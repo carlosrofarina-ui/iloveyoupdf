@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_flow_title">Flujos</string>
+    <string name="ilyp_flow_home_desc">Secuencias de herramientas guardadas, en uno o varios archivos</string>
+    <string name="ilyp_flow_back">Volver</string>
+    <string name="ilyp_flow_new">Nuevo flujo</string>
+    <string name="ilyp_flow_intro">Arma una secuencia de herramientas (por ejemplo, OCR → comprimir → proteger), guárdala y ejecútala en un archivo o en varios a la vez.</string>
+    <string name="ilyp_flow_run">Ejecutar</string>
+    <string name="ilyp_flow_edit">Editar flujo</string>
+    <string name="ilyp_flow_delete">Eliminar</string>
+    <string name="ilyp_flow_samples">Ideas para empezar</string>
+    <string name="ilyp_flow_steps">pasos</string>
+    <string name="ilyp_flow_use">Usar este</string>
+    <string name="ilyp_flow_name">Nombre del flujo</string>
+    <string name="ilyp_flow_up">Subir</string>
+    <string name="ilyp_flow_remove">Quitar paso</string>
+    <string name="ilyp_flow_add_step">Agregar paso</string>
+    <string name="ilyp_flow_cancel">Cancelar</string>
+    <string name="ilyp_flow_save">Guardar flujo</string>
+    <string name="ilyp_flow_err_empty">Agrega al menos un paso.</string>
+    <string name="ilyp_flow_err_missing">Completa las opciones obligatorias del paso %d.</string>
+    <string name="ilyp_flow_err_order">El paso %d no acepta el resultado del paso anterior.</string>
+    <string name="ilyp_flow_together">Todos los archivos elegidos entran juntos en el primer paso.</string>
+    <string name="ilyp_flow_each">Cada archivo elegido pasa por todo el flujo, por separado.</string>
+    <string name="ilyp_flow_pick_run">Elegir archivos y ejecutar</string>
+    <string name="ilyp_flow_progress">Archivo %1$d de %2$d, paso %3$d de %4$d</string>
+    <string name="ilyp_flow_done">Listo: %d archivo(s)</string>
+    <string name="ilyp_flow_share">Compartir resultados</string>
+    <string name="ilyp_flow_again">Ejecutar de nuevo</string>
+    <string name="ilyp_flow_failed">Falló en el paso %d.</string>
+</resources>

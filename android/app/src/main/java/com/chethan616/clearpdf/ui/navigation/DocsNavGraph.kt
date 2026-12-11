@@ -83,6 +83,7 @@ private const val ROUTE_API_SETTINGS = "api_settings"
 private const val ROUTE_SCAN = "scan_document"
 private const val ROUTE_PHOTO_TEXT = "photo_text"
 private const val ROUTE_HISTORY = "history"
+private const val ROUTE_FLOWS = "flows"
 private const val ROUTE_VIEWER_BASE = "pdf_viewer"
 private const val ROUTE_MERGE = "merge_pdf"
 private const val ROUTE_SPLIT = "split_pdf"
@@ -420,6 +421,7 @@ fun DocsNavGraph(
                         runCatching { openPdfLauncher.launch(arrayOf("application/pdf")) }
                             .onFailure { navController.navigateToPdfViewer() }
                     },
+                    onFlows = { navController.navigate(ROUTE_FLOWS) { launchSingleTop = true } },
                     onOpenPdf = {
                         runCatching { openPdfLauncher.launch(OPEN_DOC_MIMES) }
                             .onFailure { navController.navigateToPdfViewer() }
@@ -554,6 +556,12 @@ fun DocsNavGraph(
                         }
                     },
                 )
+            }
+        }
+
+        composable(ROUTE_FLOWS) {
+            com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                com.iloveyoupdf.app.ui.workflow.WorkflowsScreen(onBack = { navController.popBackStack() })
             }
         }
 

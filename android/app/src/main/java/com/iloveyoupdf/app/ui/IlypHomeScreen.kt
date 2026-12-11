@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.AccountTree
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -60,6 +61,7 @@ fun IlypHomeScreen(
     onPhotoText: () -> Unit = {},
     onHistory: () -> Unit = {},
     onEditPdf: () -> Unit = {},
+    onFlows: () -> Unit = {},
     onOpenPdf: () -> Unit,
     onServerSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -94,6 +96,7 @@ fun IlypHomeScreen(
                 item { QuickCard(Icons.Rounded.Translate, stringResource(R.string.ilyp_photo_title), stringResource(R.string.ilyp_photo_home_desc), onPhotoText) }
                 item { QuickCard(Icons.Rounded.History, stringResource(R.string.ilyp_hist_title), stringResource(R.string.ilyp_hist_home_desc), onHistory) }
                 item { QuickCard(Icons.Rounded.EditNote, stringResource(R.string.ilyp_edit_title), stringResource(R.string.ilyp_edit_home_desc), onEditPdf) }
+                item { QuickCard(Icons.Rounded.AccountTree, stringResource(R.string.ilyp_flow_title), stringResource(R.string.ilyp_flow_home_desc), onFlows) }
             }
             var any = false
             for (group in ToolGroup.entries) {
