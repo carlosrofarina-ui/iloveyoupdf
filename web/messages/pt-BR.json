@@ -15,14 +15,18 @@
   },
   "home": {
     "headline": "Seu PDF, do jeito que você precisa.",
-    "sub": "28 ferramentas para juntar, dividir, converter, assinar e proteger documentos. Os arquivos são processados e descartados na hora.",
+    "sub": "30 ferramentas para escanear, juntar, dividir, converter, assinar e proteger documentos. Os arquivos são processados e descartados na hora.",
     "drop": "Solte um arquivo aqui para ver o que dá pra fazer com ele",
     "dropButton": "ou escolha um arquivo",
     "matching": "{count, plural, one {# ferramenta aceita} other {# ferramentas aceitam}} {name}",
     "clear": "Mostrar todas",
     "searchLabel": "Buscar ferramenta",
     "searchPlaceholder": "Ex.: comprimir, Word, senha",
-    "noResults": "Nenhuma ferramenta com esse nome. Tente outra palavra, como “converter” ou “juntar”."
+    "noResults": "Nenhuma ferramenta com esse nome. Tente outra palavra, como “converter” ou “juntar”.",
+    "featuredTag": "Novo",
+    "featuredTitle": "Escaneie papéis com o celular",
+    "featuredText": "Bordas detectadas sozinhas, perspectiva corrigida e filtro de documento. Tudo no seu navegador.",
+    "featuredCta": "Escanear agora"
   },
   "groups": {
     "organize": "Organizar",
@@ -148,6 +152,10 @@
     "redact-pdf": {
       "name": "Redigir PDF",
       "desc": "Apague de vez palavras e dados sensíveis."
+    },
+    "scan-to-pdf": {
+      "name": "Escanear para PDF",
+      "desc": "Fotografe documentos com a câmera, corrija a perspectiva e gere um PDF limpo."
     }
   },
   "fields": {
@@ -345,5 +353,65 @@
   },
   "footer": {
     "made": "Feito para facilitar o seu dia com documentos."
+  },
+  "scan": {
+    "camera": "Tirar foto",
+    "upload": "Escolher fotos",
+    "webcam": "Usar webcam",
+    "drop": "Fotografe ou arraste as fotos do documento",
+    "hint": "Uma ou várias páginas. JPG, PNG ou WebP.",
+    "local": "Tudo acontece no seu navegador: as fotos não saem do seu dispositivo.",
+    "pages": "{count, plural, one {# página} other {# páginas}}",
+    "page": "Página {n}",
+    "edit": "Editar página {n}",
+    "remove": "Excluir página {n}",
+    "moveLeft": "Mover página {n} para a esquerda",
+    "moveRight": "Mover página {n} para a direita",
+    "rotate": "Girar 90°",
+    "detect": "Detectar bordas",
+    "whole": "Página inteira",
+    "cropMode": "Recorte",
+    "cropPerspective": "4 cantos",
+    "cropRect": "Retangular",
+    "cornersHint": "Arraste os cantos até as bordas do papel.",
+    "filter": "Filtro",
+    "filters": {
+      "original": "Original",
+      "enhanced": "Melhorado",
+      "gray": "Tons de cinza",
+      "bw": "Preto e branco"
+    },
+    "applyAll": "Aplicar a todas as páginas",
+    "applied": "Aplicado a todas.",
+    "pageSize": "Tamanho da página",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Carta",
+      "fit": "Ajustado à imagem"
+    },
+    "quality": "Qualidade da imagem",
+    "qualities": {
+      "high": "Alta",
+      "medium": "Média (menor arquivo)",
+      "low": "Compacta"
+    },
+    "output": "Saída",
+    "outputs": {
+      "single": "Um PDF com todas as páginas",
+      "batch": "Um PDF por imagem (ZIP)"
+    },
+    "make": "Gerar PDF",
+    "makeBatch": "Gerar PDFs",
+    "working": "Gerando… {n} de {total}",
+    "done": "Pronto.",
+    "download": "Baixar {file}",
+    "again": "Escanear outro",
+    "watermark": "Cada página leva a marca iloveyoupdf.org no canto.",
+    "webcamTitle": "Webcam",
+    "shoot": "Capturar",
+    "close": "Fechar",
+    "noCamera": "Não foi possível abrir a câmera.",
+    "badImage": "Não foi possível abrir {name}.",
+    "preview": "Prévia"
   }
 }

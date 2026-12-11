@@ -5,7 +5,7 @@ export type Field =
   | { name: string; kind: "select"; choices: string[]; default: string }
   | { name: string; kind: "text" | "password" | "number"; default?: string; required?: boolean; send?: string };
 
-export type Runner = "server" | "browser" | "compare" | "sign";
+export type Runner = "server" | "browser" | "compare" | "sign" | "scan";
 
 export interface Tool {
   id: string;
@@ -56,6 +56,7 @@ export const TOOLS: Tool[] = [
   { id: "compress-image", group: "optimize", accept: IMG, min: 1, max: 20, runner: "browser", out: "jpg",
     fields: [{ name: "quality", kind: "select", choices: ["0.8", "0.6", "0.4"], default: "0.6" }] },
   // Converter para PDF
+  { id: "scan-to-pdf", group: "toPdf", accept: IMG, min: 1, max: 50, runner: "scan", out: "pdf", fields: [] },
   { id: "word-to-pdf", group: "toPdf", accept: ".doc,.docx,.odt,.rtf", min: 1, max: 1, runner: "server", out: "pdf",
     endpoint: "/api/v1/convert/file/pdf", fields: [] },
   { id: "powerpoint-to-pdf", group: "toPdf", accept: ".ppt,.pptx,.odp", min: 1, max: 1, runner: "server", out: "pdf",
@@ -117,6 +118,9 @@ export const TOOLS: Tool[] = [
     endpoint: "/api/v1/security/auto-redact", fixed: { useRegex: "false", wholeWordSearch: "false", convertPDFToImage: "true", customPadding: "0", redactColor: "#000000" },
     fields: [{ name: "listOfText", kind: "text", required: true }] },
 ];
+
+/** Tools highlighted on the home page. */
+export const FEATURED = ["scan-to-pdf"];
 
 export const getTool = (id: string) => TOOLS.find((t) => t.id === id);
 
