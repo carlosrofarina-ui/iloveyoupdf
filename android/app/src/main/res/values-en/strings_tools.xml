@@ -75,6 +75,8 @@
     <string name="ilyp_tool_pdf_to_markdown_desc">Turn a PDF into Markdown with headings, lists, tables and links.</string>
     <string name="ilyp_tool_edit_pdf_name">Edit PDF</string>
     <string name="ilyp_tool_edit_pdf_desc">Add text, images, shapes, drawings and highlights, and fill in forms, right in your browser.</string>
+    <string name="ilyp_tool_workflows_name">Chained workflows</string>
+    <string name="ilyp_tool_workflows_desc">Build a sequence of tools, like Scan → OCR → Compress → Protect, and run it on one file or in batch.</string>
     <string name="ilyp_tool_translate_pdf_name">Translate PDF</string>
     <string name="ilyp_tool_translate_pdf_desc">Translate PDF text between Portuguese, English and Spanish, keeping the layout.</string>
     <string name="ilyp_field_pageNumbers_label">Split after pages</string>

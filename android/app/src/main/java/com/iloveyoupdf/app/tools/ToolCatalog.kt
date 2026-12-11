@@ -90,6 +90,8 @@ object ToolCatalog {
         const val EXTRACT_TEXT = "extract_text"
         /** Picks a PDF and opens it in the reader, whose toolbar is the editor. */
         const val EDIT = "edit_pdf"
+        /** Saved tool sequences (DocsNavGraph ROUTE_FLOWS). */
+        const val FLOWS = "flows"
     }
 
     private fun pdf(id: String, group: ToolGroup, runner: Runner = Runner.Server, out: String = "pdf", min: Int = 1, max: Int = 1, fields: List<Field> = emptyList()) =
@@ -107,6 +109,7 @@ object ToolCatalog {
         // on the site these run in the browser; here, the on-device ClearPDF screens
         pdf("remove-pages", ToolGroup.ORGANIZE, Runner.Local(Routes.ORGANIZE)),
         pdf("extract-pages", ToolGroup.ORGANIZE, Runner.Local(Routes.EXTRACT_PAGES), fields = listOf(Field.Select("extractMode", listOf("single", "each"), "single"))),
+        pdf("workflows", ToolGroup.ORGANIZE, Runner.Local(Routes.FLOWS), max = 50),
         pdf("compare-pdf", ToolGroup.ORGANIZE, Runner.Compare, out = "txt", min = 2, max = 2),
         // Otimizar
         pdf("compress-pdf", ToolGroup.OPTIMIZE, Runner.Local(Routes.COMPRESS)),
