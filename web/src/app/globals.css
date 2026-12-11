@@ -79,6 +79,8 @@ body {
 /* Hero backdrop: a perspective grid drifting toward the viewer, under a breathing glow.
    Only transform/opacity animate, so it stays on the compositor. */
 .hero-grid { isolation: isolate; }
+/* The hero glow and grid bleed past the content column on purpose; never let them widen the page */
+#main { overflow-x: clip; }
 .hero-grid::before, .hero-grid::after { content: ""; position: absolute; pointer-events: none; z-index: -1; }
 .hero-grid::before {
   inset: 10% -30% -10% 20%;

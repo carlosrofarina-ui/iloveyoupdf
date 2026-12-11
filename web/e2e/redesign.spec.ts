@@ -45,3 +45,15 @@ test("tool cards light up on hover", async ({ browser }) => {
     await ctx.close();
   }
 });
+
+for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height: 1000 }, mobile: { width: 390, height: 844 } }))
+  for (const path of ["/pt-BR", "/pt-BR/merge-pdf", "/en/sign-pdf"])
+    test(`no horizontal overflow on ${path} (${device})`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport });
+      const page = await ctx.newPage();
+      await page.goto(path);
+      await page.waitForTimeout(1500);
+      const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth }));
+      expect(sw).toBeLessThanOrEqual(iw);
+      await ctx.close();
+    });
