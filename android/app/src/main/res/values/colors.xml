@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_red">#FF2D46</color>
+    <color name="brand_coral">#FF6B5B</color>
+    <color name="brand_navy">#1B2539</color>
+    <color name="brand_blush">#FFE3E7</color>
+    <color name="splash_background">#FFF7F8</color>
+</resources>
