@@ -30,7 +30,7 @@ class PdfSignerTest {
     @Before fun init() = PDFBoxResourceLoader.init(context)
 
     private fun blankPdf(vararg rotations: Int): File {
-        val f = File.createTempFile("in", ".pdf")
+        val f = File.createTempFile("input", ".pdf")
         PDDocument().use { doc ->
             rotations.forEach { r -> doc.addPage(PDPage(PDRectangle.A4).apply { rotation = r }) }
             doc.save(f)
@@ -52,7 +52,7 @@ class PdfSignerTest {
 
     @Test fun signaturesLandAtTheExactPointsOnTheChosenPages() {
         val input = blankPdf(0, 0)
-        val out = File.createTempFile("out", ".pdf")
+        val out = File.createTempFile("output", ".pdf")
         val box = NormRect(0.6f, 0.85f, 0.3f, 0.3f * (595.27563f / 841.8898f) / 2f)
         out.outputStream().use { PdfSigner(context).sign(input, listOf(Placement(1, sig, box), Placement(1, sig, NormRect(0f, 0f, 0.1f, 0.05f))), it) }
         PDDocument.load(out).use { doc ->
@@ -69,7 +69,7 @@ class PdfSignerTest {
 
     @Test fun rotatedPagesGetARotatedMatrix() {
         val input = blankPdf(90)
-        val out = File.createTempFile("out", ".pdf")
+        val out = File.createTempFile("output", ".pdf")
         out.outputStream().use { PdfSigner(context).sign(input, listOf(Placement(0, sig, NormRect(0.1f, 0.1f, 0.2f, 0.1f))), it) }
         PDDocument.load(out).use { doc ->
             val m = cms(doc, 0).single()
@@ -87,7 +87,7 @@ class PdfSignerTest {
 
     @Test fun imageInputBecomesAOnePagePdf() {
         val photo = Bitmap.createBitmap(1200, 1600, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
-        val f = File.createTempFile("img", ".pdf")
+        val f = File.createTempFile("image", ".pdf")
         PdfSigner.imageToPdf(context, photo, f)
         PDDocument.load(f).use { doc ->
             assertEquals(1, doc.numberOfPages)
