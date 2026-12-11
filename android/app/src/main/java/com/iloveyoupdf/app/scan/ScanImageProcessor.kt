@@ -38,12 +38,35 @@ object ScanImageProcessor {
     fun apply(src: Bitmap, edit: PageEdit, quality: ImageQuality = ImageQuality.HIGH): Bitmap {
         var out = if (edit.crop.isFull) src else warp(src, edit.crop)
         if (edit.rotation != 0) out = rotate(out, edit.rotation)
+        out = enhance(out, edit)
         out = filter(out, edit.filter)
         val scale = quality.scaleFor(out.width, out.height)
         if (scale < 1f) {
             out = Bitmap.createScaledBitmap(out, (out.width * scale).roundToInt(), (out.height * scale).roundToInt(), true)
         }
         return out
+    }
+
+    /** Mode and cleanups ([ScanEnhance]) on the pixels; order: pen, moiré, creases, bleed, slide levels. */
+    fun enhance(src: Bitmap, edit: PageEdit): Bitmap {
+        if (edit.mode == ScanMode.DOCUMENT && edit.cleanups.isEmpty()) return src
+        val w = src.width; val h = src.height
+        val px = IntArray(w * h)
+        src.getPixels(px, 0, w, 0, 0, w, h)
+        if (edit.mode == ScanMode.EXAM) ScanEnhance.removeHandwriting(px, w, h)
+        if (Cleanup.MOIRE in edit.cleanups) ScanEnhance.removeMoire(px, w, h)
+        if (Cleanup.BLEED_THROUGH in edit.cleanups) ScanEnhance.removeBleedThrough(px, w, h)
+        else if (Cleanup.CREASES in edit.cleanups) ScanEnhance.removeCreases(px, w, h)
+        if (edit.mode == ScanMode.SLIDES) ScanEnhance.stretchContrast(px)
+        return Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { setPixels(px, 0, w, 0, 0, w, h) }
+    }
+
+    /** The slide / screen in [src], as a crop, when one stands out. */
+    fun detectScreen(src: Bitmap): Quad? {
+        val w = src.width; val h = src.height
+        val px = IntArray(w * h)
+        src.getPixels(px, 0, w, 0, 0, w, h)
+        return ScanEnhance.findScreen(px, w, h)
     }
 
     fun rotate(src: Bitmap, degrees: Int): Bitmap =

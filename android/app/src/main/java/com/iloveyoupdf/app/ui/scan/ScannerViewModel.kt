@@ -12,6 +12,7 @@ import com.iloveyoupdf.app.scan.ImageQuality
 import com.iloveyoupdf.app.scan.PageEdit
 import com.iloveyoupdf.app.scan.ScanExporter
 import com.iloveyoupdf.app.scan.ScanImageProcessor
+import com.iloveyoupdf.app.scan.ScanMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,6 +36,7 @@ data class ScanPage(
 data class ScannerState(
     val pages: List<ScanPage> = emptyList(),
     val settings: ExportSettings = ExportSettings(),
+    val mode: ScanMode = ScanMode.DOCUMENT,
     val editingId: Long? = null,
     val busy: Boolean = false,
     val results: List<File> = emptyList(),
@@ -52,8 +54,11 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             _state.update { it.copy(busy = true) }
             val decoded = withContext(Dispatchers.IO) {
+                val mode = _state.value.mode
                 uris.mapNotNull { uri ->
-                    ScanImageProcessor.decode(getApplication(), uri, PREVIEW_SIDE)?.let { ScanPage(ids.getAndIncrement(), uri, it) }
+                    ScanImageProcessor.decode(getApplication(), uri, PREVIEW_SIDE)?.let { src ->
+                        ScanPage(ids.getAndIncrement(), uri, src, editFor(src, PageEdit(), mode))
+                    }
                 }
             }
             _state.update { s ->
@@ -82,6 +87,24 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
             editingId = null,
             results = emptyList(),
         )
+    }
+
+    /** Document-wide mode; Slides also looks for the screen in each page and crops to it. */
+    fun setMode(mode: ScanMode) {
+        viewModelScope.launch {
+            val pages = withContext(Dispatchers.Default) {
+                _state.value.pages.map { p -> p.withEdit(editFor(p.source, p.edit, mode)) }
+            }
+            _state.update { it.copy(mode = mode, pages = pages, results = emptyList()) }
+        }
+    }
+
+    private fun editFor(src: Bitmap, edit: PageEdit, mode: ScanMode): PageEdit {
+        val crop = when {
+            mode == ScanMode.SLIDES && edit.crop.isFull -> ScanImageProcessor.detectScreen(src) ?: edit.crop
+            else -> edit.crop
+        }
+        return edit.copy(mode = mode, crop = crop)
     }
 
     fun settings(settings: ExportSettings) = _state.update { it.copy(settings = settings, results = emptyList()) }

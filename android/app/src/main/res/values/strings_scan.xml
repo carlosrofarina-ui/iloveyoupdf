@@ -47,4 +47,15 @@
     <string name="ilyp_scan_home_badge">Bordas automáticas, filtros e PDF</string>
     <string name="ilyp_scan_filter">Filtro</string>
     <string name="ilyp_scan_crop">Recorte</string>
+    <string name="ilyp_scan_mode">Modo</string>
+    <string name="ilyp_scan_mode_document">Documento</string>
+    <string name="ilyp_scan_mode_slides">Slides</string>
+    <string name="ilyp_scan_mode_exam">Prova sem escrita</string>
+    <string name="ilyp_scan_mode_document_hint">Papel comum: bordas e perspectiva corrigidas.</string>
+    <string name="ilyp_scan_mode_slides_hint">Tela ou projeção: encontra o slide na foto, recorta, corrige a perspectiva e o contraste.</string>
+    <string name="ilyp_scan_mode_exam_hint">Remove a escrita à mão de caneta azul (e preto-azulada), mantendo o impresso. Caneta preta pura e lápis continuam.</string>
+    <string name="ilyp_scan_cleanup">Limpeza</string>
+    <string name="ilyp_scan_cleanup_creases">Dobras e vincos</string>
+    <string name="ilyp_scan_cleanup_bleed">Verso aparecendo</string>
+    <string name="ilyp_scan_cleanup_moire">Moiré de tela</string>
 </resources>

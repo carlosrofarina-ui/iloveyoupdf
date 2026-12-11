@@ -47,4 +47,15 @@
     <string name="ilyp_scan_home_badge">Bordes automáticos, filtros y PDF</string>
     <string name="ilyp_scan_filter">Filtro</string>
     <string name="ilyp_scan_crop">Recorte</string>
+    <string name="ilyp_scan_mode">Modo</string>
+    <string name="ilyp_scan_mode_document">Documento</string>
+    <string name="ilyp_scan_mode_slides">Diapositivas</string>
+    <string name="ilyp_scan_mode_exam">Examen sin escritura</string>
+    <string name="ilyp_scan_mode_document_hint">Papel común: bordes y perspectiva corregidos.</string>
+    <string name="ilyp_scan_mode_slides_hint">Pantalla o proyección: encuentra la diapositiva en la foto, la recorta, corrige perspectiva y contraste.</string>
+    <string name="ilyp_scan_mode_exam_hint">Quita la escritura a mano de bolígrafo azul (y azul oscuro) y mantiene lo impreso. El bolígrafo negro puro y el lápiz se quedan.</string>
+    <string name="ilyp_scan_cleanup">Limpieza</string>
+    <string name="ilyp_scan_cleanup_creases">Pliegues y dobleces</string>
+    <string name="ilyp_scan_cleanup_bleed">Transparencia del reverso</string>
+    <string name="ilyp_scan_cleanup_moire">Moiré de pantalla</string>
 </resources>

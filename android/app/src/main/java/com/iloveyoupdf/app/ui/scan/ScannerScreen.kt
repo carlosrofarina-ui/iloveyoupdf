@@ -96,7 +96,9 @@ import com.iloveyoupdf.app.scan.PageEdit
 import com.iloveyoupdf.app.scan.PageFormat
 import com.iloveyoupdf.app.scan.Pt
 import com.iloveyoupdf.app.scan.Quad
+import com.iloveyoupdf.app.scan.Cleanup
 import com.iloveyoupdf.app.scan.ScanFilter
+import com.iloveyoupdf.app.scan.ScanMode
 import com.iloveyoupdf.app.scan.ScanImageProcessor
 import com.iloveyoupdf.app.ui.Brand
 import com.iloveyoupdf.app.ui.LocalIlypDark
@@ -142,6 +144,7 @@ fun ScannerScreen(onBack: () -> Unit, vm: ScannerViewModel = viewModel()) {
         onDelete = vm::remove,
         onMove = vm::move,
         onSettings = vm::settings,
+        onMode = vm::setMode,
         onCreate = vm::export,
         onSave = {
             val ok = state.results.all { ResultFiles.saveToDownloads(context, it, "application/pdf") != null }
@@ -170,6 +173,7 @@ fun ScannerContent(
     onDelete: (Long) -> Unit = {},
     onMove: (Long, Int) -> Unit = { _, _ -> },
     onSettings: (ExportSettings) -> Unit = {},
+    onMode: (ScanMode) -> Unit = {},
     onCreate: () -> Unit = {},
     onSave: () -> Unit = {},
     onShare: () -> Unit = {},
@@ -203,6 +207,7 @@ fun ScannerContent(
                     onEdit = { onEdit(page.id) }, onRetake = { onRetake(page.id) }, onDelete = { onDelete(page.id) },
                     onUp = { onMove(page.id, -1) }, onDown = { onMove(page.id, 1) })
             }
+            item { ModePanel(state.mode, card, ink, sub, onMode) }
             item { ExportPanel(state.settings, card, ink, sub, onSettings) }
         }
         BottomAction(state, ink, sub, card, onCreate, onSave, onShare, onPrint)
@@ -331,6 +336,28 @@ private fun <T> ChoiceRow(title: Int, options: List<Pair<T, Int>>, selected: T, 
 }
 
 @Composable
+private fun ModePanel(mode: ScanMode, card: Color, ink: Color, sub: Color, onMode: (ScanMode) -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(card).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        ChoiceRow(
+            R.string.ilyp_scan_mode,
+            listOf(ScanMode.DOCUMENT to R.string.ilyp_scan_mode_document, ScanMode.SLIDES to R.string.ilyp_scan_mode_slides, ScanMode.EXAM to R.string.ilyp_scan_mode_exam),
+            mode, ink, onMode,
+        )
+        Text(
+            stringResource(when (mode) {
+                ScanMode.DOCUMENT -> R.string.ilyp_scan_mode_document_hint
+                ScanMode.SLIDES -> R.string.ilyp_scan_mode_slides_hint
+                ScanMode.EXAM -> R.string.ilyp_scan_mode_exam_hint
+            }),
+            color = sub, fontSize = 12.sp, lineHeight = 16.sp,
+        )
+    }
+}
+
+@Composable
 private fun ExportPanel(s: ExportSettings, card: Color, ink: Color, sub: Color, onChange: (ExportSettings) -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(card).padding(16.dp),
@@ -393,7 +420,12 @@ fun PageEditor(
     var edit by remember { mutableStateOf(initial) }
     var mode by remember { mutableStateOf(initialMode) }
     val image = remember(source) { source.asImage() }
-    val filtered = remember(source, edit.filter) { ScanImageProcessor.filter(source, edit.filter).asImage() }
+    // the whole look (mode, cleanups, filter) on the uncropped page, computed off the main thread
+    val filtered by androidx.compose.runtime.produceState(image, source, edit.filter, edit.cleanups, edit.mode) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            ScanImageProcessor.filter(ScanImageProcessor.enhance(source, edit.copy(crop = Quad.FULL, rotation = 0)), edit.filter).asImage()
+        }
+    }
     Column(Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onCancel) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.ilyp_scan_cancel), tint = ink) }
@@ -414,6 +446,20 @@ fun PageEditor(
                 listOf(ScanFilter.ORIGINAL to R.string.ilyp_scan_filter_original, ScanFilter.ENHANCED to R.string.ilyp_scan_filter_enhanced, ScanFilter.GRAYSCALE to R.string.ilyp_scan_filter_gray, ScanFilter.BLACK_WHITE to R.string.ilyp_scan_filter_bw),
                 edit.filter, ink,
             ) { edit = edit.copy(filter = it) }
+            Text(stringResource(R.string.ilyp_scan_cleanup), color = ink, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(
+                    Cleanup.CREASES to R.string.ilyp_scan_cleanup_creases,
+                    Cleanup.BLEED_THROUGH to R.string.ilyp_scan_cleanup_bleed,
+                    Cleanup.MOIRE to R.string.ilyp_scan_cleanup_moire,
+                ).forEach { (c, label) ->
+                    FilterChip(
+                        selected = c in edit.cleanups, onClick = { edit = edit.toggled(c) },
+                        label = { Text(stringResource(label)) },
+                        colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Brand.Red, selectedLabelColor = Color.White, labelColor = ink),
+                    )
+                }
+            }
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (pageCount > 1) {
