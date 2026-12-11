@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Redigera PDF",
       "desc": "Lägg till text, bilder, former, teckningar och markeringar och fyll i formulär, direkt i webbläsaren."
+    },
+    "workflows": {
+      "name": "Kedjade arbetsflöden",
+      "desc": "Bygg en följd av verktyg, som Skanna → OCR → Komprimera → Skydda, och kör den på en fil eller i batch."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Ladda ned {file}",
     "added": "Objekt tillagt på sida {n}.",
     "removed": "Objekt borttaget."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Skanna, OCR, komprimera och skydda",
+      "photos-searchable": "Foton till sökbar PDF",
+      "office-archive": "Word till arkiv-PDF/A",
+      "share-ready": "Klar att dela"
+    },
+    "state": {
+      "waiting": "Väntar",
+      "running": "Pågår",
+      "done": "Klart",
+      "error": "Misslyckades"
+    },
+    "invalid": {
+      "empty": "Lägg till minst ett steg.",
+      "unknown": "Det här steget kan inte ingå i ett arbetsflöde.",
+      "chain": "Det här steget kan inte ta emot föregående resultat: efter konvertering till ett annat format passar bara PDF-skapande steg i början.",
+      "missing_field": "Fyll i stegets obligatoriska fält."
+    },
+    "ready": "Färdiga arbetsflöden",
+    "mine": "Mina arbetsflöden",
+    "none": "Inga sparade arbetsflöden än. Bygg ett och spara det med ett namn.",
+    "stepsCount": "{count, plural, one {# steg} other {# steg}}",
+    "forget": "Glöm {name}",
+    "loaded": "Arbetsflödet {name} har laddats.",
+    "needName": "Ge arbetsflödet ett namn för att spara det.",
+    "savedOk": "Arbetsflödet {name} sparades i den här webbläsaren.",
+    "build": "Bygg arbetsflödet",
+    "name": "Arbetsflödets namn",
+    "namePlaceholder": "T.ex. Signerade avtal",
+    "save": "Spara",
+    "scanStep": "Skanna (foton → PDF)",
+    "up": "Flytta upp steg {n}",
+    "down": "Flytta ned steg {n}",
+    "removeStep": "Ta bort steg {n}",
+    "addStep": "Lägg till steg",
+    "pickStep": "Välj ett verktyg…",
+    "run": "Kör arbetsflödet",
+    "drop": "Släpp filerna här",
+    "choose": "Välj filer",
+    "filesChosen": "{count, plural, one {# fil vald} other {# filer valda}}",
+    "mode": "Hur flera filer används",
+    "together": "Slå ihop allt till ett resultat",
+    "batch": "Batch: ett resultat per fil",
+    "batchHint": "{count, plural, one {Batch: arbetsflödet körs # gång.} other {Batch: arbetsflödet körs # gånger, en per fil.}}",
+    "start": "{count, plural, one {Kör # steg} other {Kör # steg}}",
+    "progress": "Förlopp per steg",
+    "file": "Fil",
+    "downloadAll": "{count, plural, one {Ladda ned # resultat (ZIP)} other {Ladda ned alla # resultat (ZIP)}}",
+    "download": "Ladda ned {file}",
+    "finished": "Klart: {ok} av {total}.",
+    "privacy": "Dina arbetsflöden finns bara i den här webbläsaren, utan lösenord. Serversteg raderar filen så snart resultatet levererats."
   }
 }

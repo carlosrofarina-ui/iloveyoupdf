@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Edytuj PDF",
       "desc": "Dodawaj tekst, obrazy, kształty, rysunki i zakreślenia oraz wypełniaj formularze w przeglądarce."
+    },
+    "workflows": {
+      "name": "Przepływy łańcuchowe",
+      "desc": "Ułóż sekwencję narzędzi, np. Skanuj → OCR → Kompresuj → Zabezpiecz, i uruchom ją na jednym pliku lub wsadowo."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Pobierz {file}",
     "added": "Dodano obiekt na stronie {n}.",
     "removed": "Usunięto obiekt."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Skanuj, OCR, kompresuj i zabezpiecz",
+      "photos-searchable": "Zdjęcia do przeszukiwalnego PDF",
+      "office-archive": "Word do archiwalnego PDF/A",
+      "share-ready": "Gotowe do udostępnienia"
+    },
+    "state": {
+      "waiting": "Oczekuje",
+      "running": "W toku",
+      "done": "Gotowe",
+      "error": "Błąd"
+    },
+    "invalid": {
+      "empty": "Dodaj co najmniej jeden krok.",
+      "unknown": "Ten krok nie może być częścią przepływu.",
+      "chain": "Ten krok nie przyjmie wyniku poprzedniego: po konwersji do innego formatu na początku pasują tylko kroki tworzące PDF.",
+      "missing_field": "Wypełnij wymagane pola tego kroku."
+    },
+    "ready": "Gotowe przepływy",
+    "mine": "Moje przepływy",
+    "none": "Brak zapisanych przepływów. Ułóż jeden i zapisz go pod nazwą.",
+    "stepsCount": "{count, plural, one {# krok} few {# kroki} other {# kroków}}",
+    "forget": "Zapomnij {name}",
+    "loaded": "Wczytano przepływ {name}.",
+    "needName": "Nadaj przepływowi nazwę, aby go zapisać.",
+    "savedOk": "Zapisano przepływ {name} w tej przeglądarce.",
+    "build": "Ułóż przepływ",
+    "name": "Nazwa przepływu",
+    "namePlaceholder": "Np. Podpisane umowy",
+    "save": "Zapisz",
+    "scanStep": "Skanuj (zdjęcia → PDF)",
+    "up": "Przesuń krok {n} w górę",
+    "down": "Przesuń krok {n} w dół",
+    "removeStep": "Usuń krok {n}",
+    "addStep": "Dodaj krok",
+    "pickStep": "Wybierz narzędzie…",
+    "run": "Uruchom przepływ",
+    "drop": "Upuść pliki tutaj",
+    "choose": "Wybierz pliki",
+    "filesChosen": "{count, plural, one {Wybrano # plik} few {Wybrano # pliki} other {Wybrano # plików}}",
+    "mode": "Jak użyć wielu plików",
+    "together": "Połącz wszystko w jeden wynik",
+    "batch": "Wsadowo: jeden wynik na plik",
+    "batchHint": "{count, plural, one {Wsadowo: przepływ uruchomi się # raz.} other {Wsadowo: przepływ uruchomi się # razy, raz na plik.}}",
+    "start": "{count, plural, one {Uruchom # krok} few {Uruchom # kroki} other {Uruchom # kroków}}",
+    "progress": "Postęp na krok",
+    "file": "Plik",
+    "downloadAll": "{count, plural, one {Pobierz # wynik (ZIP)} few {Pobierz # wyniki (ZIP)} other {Pobierz # wyników (ZIP)}}",
+    "download": "Pobierz {file}",
+    "finished": "Gotowe: {ok} z {total}.",
+    "privacy": "Twoje przepływy zostają tylko w tej przeglądarce, bez haseł. Kroki serwerowe usuwają plik zaraz po oddaniu wyniku."
   }
 }

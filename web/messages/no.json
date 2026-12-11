@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Rediger PDF",
       "desc": "Legg til tekst, bilder, figurer, tegninger og markeringer, og fyll ut skjemaer, rett i nettleseren."
+    },
+    "workflows": {
+      "name": "Kjedede arbeidsflyter",
+      "desc": "Sett sammen en rekke verktøy, som Skann → OCR → Komprimer → Beskytt, og kjør den på én fil eller i bunt."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Last ned {file}",
     "added": "Objekt lagt til på side {n}.",
     "removed": "Objekt slettet."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Skann, OCR, komprimer og beskytt",
+      "photos-searchable": "Bilder til søkbar PDF",
+      "office-archive": "Word til arkiv-PDF/A",
+      "share-ready": "Klar til deling"
+    },
+    "state": {
+      "waiting": "Venter",
+      "running": "Pågår",
+      "done": "Ferdig",
+      "error": "Mislyktes"
+    },
+    "invalid": {
+      "empty": "Legg til minst ett trinn.",
+      "unknown": "Dette trinnet kan ikke være del av en arbeidsflyt.",
+      "chain": "Dette trinnet kan ikke ta imot forrige resultat: etter konvertering til et annet format passer bare PDF-lagende trinn i starten.",
+      "missing_field": "Fyll ut trinnets obligatoriske felt."
+    },
+    "ready": "Ferdige arbeidsflyter",
+    "mine": "Mine arbeidsflyter",
+    "none": "Ingen lagrede arbeidsflyter ennå. Lag en og lagre den med et navn.",
+    "stepsCount": "{count, plural, one {# trinn} other {# trinn}}",
+    "forget": "Glem {name}",
+    "loaded": "Arbeidsflyten {name} er lastet inn.",
+    "needName": "Gi arbeidsflyten et navn for å lagre den.",
+    "savedOk": "Arbeidsflyten {name} er lagret i denne nettleseren.",
+    "build": "Lag arbeidsflyten",
+    "name": "Navn på arbeidsflyt",
+    "namePlaceholder": "F.eks. Signerte kontrakter",
+    "save": "Lagre",
+    "scanStep": "Skann (bilder → PDF)",
+    "up": "Flytt trinn {n} opp",
+    "down": "Flytt trinn {n} ned",
+    "removeStep": "Fjern trinn {n}",
+    "addStep": "Legg til trinn",
+    "pickStep": "Velg et verktøy…",
+    "run": "Kjør arbeidsflyten",
+    "drop": "Slipp filene her",
+    "choose": "Velg filer",
+    "filesChosen": "{count, plural, one {# fil valgt} other {# filer valgt}}",
+    "mode": "Slik brukes flere filer",
+    "together": "Slå sammen alt til ett resultat",
+    "batch": "Bunt: ett resultat per fil",
+    "batchHint": "{count, plural, one {Bunt: arbeidsflyten kjøres # gang.} other {Bunt: arbeidsflyten kjøres # ganger, én per fil.}}",
+    "start": "{count, plural, one {Kjør # trinn} other {Kjør # trinn}}",
+    "progress": "Fremdrift per trinn",
+    "file": "Fil",
+    "downloadAll": "{count, plural, one {Last ned # resultat (ZIP)} other {Last ned alle # resultater (ZIP)}}",
+    "download": "Last ned {file}",
+    "finished": "Ferdig: {ok} av {total}.",
+    "privacy": "Arbeidsflytene dine blir bare i denne nettleseren, uten passord. Servertrinn sletter filen så snart resultatet er levert."
   }
 }

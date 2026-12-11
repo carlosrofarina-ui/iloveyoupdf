@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Editar PDF",
       "desc": "Añade texto, imágenes, formas, dibujos y resaltados, y rellena formularios, en el navegador."
+    },
+    "workflows": {
+      "name": "Flujos encadenados",
+      "desc": "Arma una secuencia de herramientas, como Escanear → OCR → Comprimir → Proteger, y úsala con un archivo o en lote."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Descargar {file}",
     "added": "Objeto añadido en la página {n}.",
     "removed": "Objeto borrado."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Escanear, OCR, comprimir y proteger",
+      "photos-searchable": "Fotos a PDF con búsqueda",
+      "office-archive": "Word a PDF/A de archivo",
+      "share-ready": "Listo para compartir"
+    },
+    "state": {
+      "waiting": "En cola",
+      "running": "En curso",
+      "done": "Completado",
+      "error": "Falló"
+    },
+    "invalid": {
+      "empty": "Añade al menos un paso.",
+      "unknown": "Este paso no puede formar parte de un flujo.",
+      "chain": "Este paso no recibe el resultado del anterior: tras convertir a otro formato, solo caben pasos que generan PDF al inicio.",
+      "missing_field": "Completa los campos obligatorios de este paso."
+    },
+    "ready": "Flujos listos",
+    "mine": "Mis flujos",
+    "none": "Aún no hay flujos guardados. Arma uno y guárdalo con un nombre.",
+    "stepsCount": "{count, plural, one {# paso} other {# pasos}}",
+    "forget": "Olvidar {name}",
+    "loaded": "Flujo {name} cargado.",
+    "needName": "Ponle un nombre al flujo para guardarlo.",
+    "savedOk": "Flujo {name} guardado en este navegador.",
+    "build": "Arma el flujo",
+    "name": "Nombre del flujo",
+    "namePlaceholder": "Ej.: Contratos firmados",
+    "save": "Guardar",
+    "scanStep": "Escanear (fotos → PDF)",
+    "up": "Subir el paso {n}",
+    "down": "Bajar el paso {n}",
+    "removeStep": "Quitar el paso {n}",
+    "addStep": "Añadir paso",
+    "pickStep": "Elige una herramienta…",
+    "run": "Ejecutar el flujo",
+    "drop": "Arrastra los archivos aquí",
+    "choose": "Elegir archivos",
+    "filesChosen": "{count, plural, one {# archivo elegido} other {# archivos elegidos}}",
+    "mode": "Cómo usar varios archivos",
+    "together": "Unir todos en un resultado",
+    "batch": "Lote: un resultado por archivo",
+    "batchHint": "{count, plural, one {Lote: el flujo se ejecuta # vez, una por archivo.} other {Lote: el flujo se ejecuta # veces, una por archivo.}}",
+    "start": "{count, plural, one {Ejecutar # paso} other {Ejecutar # pasos}}",
+    "progress": "Progreso por paso",
+    "file": "Archivo",
+    "downloadAll": "{count, plural, one {Descargar # resultado (ZIP)} other {Descargar los # resultados (ZIP)}}",
+    "download": "Descargar {file}",
+    "finished": "Listo: {ok} de {total} completados.",
+    "privacy": "Tus flujos se quedan solo en este navegador, sin contraseñas. Los pasos de servidor borran el archivo en cuanto entregan el resultado."
   }
 }

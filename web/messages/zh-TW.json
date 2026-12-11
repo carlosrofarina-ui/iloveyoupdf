@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "編輯 PDF",
       "desc": "加入文字、圖片、形狀、手繪與螢光標記，並填寫表單，全部在瀏覽器中完成。"
+    },
+    "workflows": {
+      "name": "串接工作流程",
+      "desc": "組合一串工具，例如 掃描 → OCR → 壓縮 → 加密，並對單一檔案或批次執行。"
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "下載 {file}",
     "added": "已在第 {n} 頁加入物件。",
     "removed": "已刪除物件。"
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "掃描、OCR、壓縮並加密",
+      "photos-searchable": "照片轉可搜尋 PDF",
+      "office-archive": "Word 轉封存 PDF/A",
+      "share-ready": "準備分享"
+    },
+    "state": {
+      "waiting": "等待中",
+      "running": "進行中",
+      "done": "已完成",
+      "error": "失敗"
+    },
+    "invalid": {
+      "empty": "請至少加入一個步驟。",
+      "unknown": "此步驟無法用於工作流程。",
+      "chain": "此步驟無法接收上一步的結果：轉換為其他格式後，只有產生 PDF 的步驟可以放在開頭。",
+      "missing_field": "請填寫此步驟的必填欄位。"
+    },
+    "ready": "現成工作流程",
+    "mine": "我的工作流程",
+    "none": "還沒有儲存的工作流程。建立一個並命名儲存。",
+    "stepsCount": "{count, plural, other {# 個步驟}}",
+    "forget": "刪除 {name}",
+    "loaded": "已載入 {name}。",
+    "needName": "請為工作流程命名後再儲存。",
+    "savedOk": "{name} 已儲存在此瀏覽器中。",
+    "build": "建立工作流程",
+    "name": "工作流程名稱",
+    "namePlaceholder": "例如：已簽署的合約",
+    "save": "儲存",
+    "scanStep": "掃描（照片 → PDF）",
+    "up": "上移第 {n} 步",
+    "down": "下移第 {n} 步",
+    "removeStep": "移除第 {n} 步",
+    "addStep": "加入步驟",
+    "pickStep": "選擇工具…",
+    "run": "執行工作流程",
+    "drop": "將檔案拖到這裡",
+    "choose": "選擇檔案",
+    "filesChosen": "{count, plural, other {已選擇 # 個檔案}}",
+    "mode": "多個檔案的處理方式",
+    "together": "全部合併為一個結果",
+    "batch": "批次：每個檔案一個結果",
+    "batchHint": "{count, plural, other {批次：工作流程將執行 # 次，每個檔案一次。}}",
+    "start": "{count, plural, other {執行 # 個步驟}}",
+    "progress": "各步驟進度",
+    "file": "檔案",
+    "downloadAll": "{count, plural, other {下載 # 個結果（ZIP）}}",
+    "download": "下載 {file}",
+    "finished": "完成：{total} 個中 {ok} 個成功。",
+    "privacy": "工作流程只儲存在此瀏覽器中，不含密碼。伺服器步驟在傳回結果後立即刪除檔案。"
   }
 }

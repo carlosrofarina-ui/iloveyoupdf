@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Editează PDF",
       "desc": "Adaugă text, imagini, forme, desene și evidențieri și completează formulare, direct în browser."
+    },
+    "workflows": {
+      "name": "Fluxuri înlănțuite",
+      "desc": "Construiește o succesiune de instrumente, ca Scanează → OCR → Comprimă → Protejează, și rulează pe un fișier sau în lot."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Descarcă {file}",
     "added": "Obiect adăugat pe pagina {n}.",
     "removed": "Obiect șters."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Scanează, OCR, comprimă și protejează",
+      "photos-searchable": "Fotografii în PDF căutabil",
+      "office-archive": "Word în PDF/A de arhivă",
+      "share-ready": "Gata de partajat"
+    },
+    "state": {
+      "waiting": "În așteptare",
+      "running": "În curs",
+      "done": "Gata",
+      "error": "Eșuat"
+    },
+    "invalid": {
+      "empty": "Adaugă cel puțin un pas.",
+      "unknown": "Acest pas nu poate face parte dintr-un flux.",
+      "chain": "Acest pas nu poate primi rezultatul anterior: după conversia în alt format, la început se potrivesc doar pașii care produc PDF.",
+      "missing_field": "Completează câmpurile obligatorii ale acestui pas."
+    },
+    "ready": "Fluxuri gata făcute",
+    "mine": "Fluxurile mele",
+    "none": "Niciun flux salvat încă. Construiește unul și salvează-l cu un nume.",
+    "stepsCount": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
+    "forget": "Uită {name}",
+    "loaded": "Fluxul {name} a fost încărcat.",
+    "needName": "Denumește fluxul pentru a-l salva.",
+    "savedOk": "Fluxul {name} a fost salvat în acest browser.",
+    "build": "Construiește fluxul",
+    "name": "Numele fluxului",
+    "namePlaceholder": "Ex.: Contracte semnate",
+    "save": "Salvează",
+    "scanStep": "Scanează (fotografii → PDF)",
+    "up": "Mută pasul {n} în sus",
+    "down": "Mută pasul {n} în jos",
+    "removeStep": "Elimină pasul {n}",
+    "addStep": "Adaugă pas",
+    "pickStep": "Alege un instrument…",
+    "run": "Rulează fluxul",
+    "drop": "Trage fișierele aici",
+    "choose": "Alege fișiere",
+    "filesChosen": "{count, plural, one {# fișier ales} few {# fișiere alese} other {# de fișiere alese}}",
+    "mode": "Cum se folosesc mai multe fișiere",
+    "together": "Unește totul într-un rezultat",
+    "batch": "Lot: un rezultat pe fișier",
+    "batchHint": "{count, plural, one {Lot: fluxul rulează o dată.} few {Lot: fluxul rulează de # ori, o dată pe fișier.} other {Lot: fluxul rulează de # de ori, o dată pe fișier.}}",
+    "start": "{count, plural, one {Rulează # pas} few {Rulează # pași} other {Rulează # de pași}}",
+    "progress": "Progres pe pas",
+    "file": "Fișier",
+    "downloadAll": "{count, plural, one {Descarcă # rezultat (ZIP)} few {Descarcă # rezultate (ZIP)} other {Descarcă # de rezultate (ZIP)}}",
+    "download": "Descarcă {file}",
+    "finished": "Gata: {ok} din {total}.",
+    "privacy": "Fluxurile tale rămân doar în acest browser, fără parole. Pașii de pe server șterg fișierul imediat ce livrează rezultatul."
   }
 }

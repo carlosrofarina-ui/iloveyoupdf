@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "编辑 PDF",
       "desc": "添加文字、图片、形状、手绘和高亮，并填写表单，全部在浏览器中完成。"
+    },
+    "workflows": {
+      "name": "串联工作流",
+      "desc": "组合一串工具，例如 扫描 → OCR → 压缩 → 加密，并对单个文件或批量运行。"
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "下载 {file}",
     "added": "已在第 {n} 页添加对象。",
     "removed": "已删除对象。"
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "扫描、OCR、压缩并加密",
+      "photos-searchable": "照片转可搜索 PDF",
+      "office-archive": "Word 转存档 PDF/A",
+      "share-ready": "准备分享"
+    },
+    "state": {
+      "waiting": "等待中",
+      "running": "进行中",
+      "done": "已完成",
+      "error": "失败"
+    },
+    "invalid": {
+      "empty": "请至少添加一个步骤。",
+      "unknown": "此步骤不能用于工作流。",
+      "chain": "此步骤无法接收上一步的结果：转换为其他格式后，只有生成 PDF 的步骤可以放在开头。",
+      "missing_field": "请填写此步骤的必填项。"
+    },
+    "ready": "现成工作流",
+    "mine": "我的工作流",
+    "none": "还没有保存的工作流。创建一个并命名保存。",
+    "stepsCount": "{count, plural, other {# 个步骤}}",
+    "forget": "删除 {name}",
+    "loaded": "已载入 {name}。",
+    "needName": "请为工作流命名后再保存。",
+    "savedOk": "{name} 已保存在此浏览器中。",
+    "build": "创建工作流",
+    "name": "工作流名称",
+    "namePlaceholder": "例如：已签署的合同",
+    "save": "保存",
+    "scanStep": "扫描（照片 → PDF）",
+    "up": "上移第 {n} 步",
+    "down": "下移第 {n} 步",
+    "removeStep": "移除第 {n} 步",
+    "addStep": "添加步骤",
+    "pickStep": "选择工具…",
+    "run": "运行工作流",
+    "drop": "将文件拖到这里",
+    "choose": "选择文件",
+    "filesChosen": "{count, plural, other {已选择 # 个文件}}",
+    "mode": "多个文件的处理方式",
+    "together": "全部合并为一个结果",
+    "batch": "批量：每个文件一个结果",
+    "batchHint": "{count, plural, other {批量：工作流将运行 # 次，每个文件一次。}}",
+    "start": "{count, plural, other {运行 # 个步骤}}",
+    "progress": "各步骤进度",
+    "file": "文件",
+    "downloadAll": "{count, plural, other {下载 # 个结果（ZIP）}}",
+    "download": "下载 {file}",
+    "finished": "完成：{total} 个中 {ok} 个成功。",
+    "privacy": "工作流只保存在此浏览器中，不含密码。服务器步骤在返回结果后立即删除文件。"
   }
 }

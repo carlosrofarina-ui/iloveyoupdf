@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "PDF を編集",
       "desc": "テキスト・画像・図形・手書き・マーカーを追加し、フォームに入力。すべてブラウザ内で。"
+    },
+    "workflows": {
+      "name": "連結ワークフロー",
+      "desc": "スキャン → OCR → 圧縮 → 保護 のようにツールを並べ、1 つのファイルまたは一括で実行します。"
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "{file} をダウンロード",
     "added": "{n} ページにオブジェクトを追加しました。",
     "removed": "オブジェクトを削除しました。"
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "スキャン・OCR・圧縮・保護",
+      "photos-searchable": "写真を検索可能な PDF に",
+      "office-archive": "Word を保存用 PDF/A に",
+      "share-ready": "共有用に整える"
+    },
+    "state": {
+      "waiting": "待機中",
+      "running": "実行中",
+      "done": "完了",
+      "error": "失敗"
+    },
+    "invalid": {
+      "empty": "ステップを 1 つ以上追加してください。",
+      "unknown": "このステップはワークフローに使えません。",
+      "chain": "このステップは前の結果を受け取れません。別形式に変換した後は、PDF を作るステップを先頭にだけ置けます。",
+      "missing_field": "このステップの必須項目を入力してください。"
+    },
+    "ready": "用意されたワークフロー",
+    "mine": "マイワークフロー",
+    "none": "保存したワークフローはまだありません。作成して名前を付けて保存しましょう。",
+    "stepsCount": "{count, plural, other {# ステップ}}",
+    "forget": "{name} を削除",
+    "loaded": "{name} を読み込みました。",
+    "needName": "保存するにはワークフローに名前を付けてください。",
+    "savedOk": "{name} をこのブラウザに保存しました。",
+    "build": "ワークフローを作成",
+    "name": "ワークフロー名",
+    "namePlaceholder": "例：署名済み契約書",
+    "save": "保存",
+    "scanStep": "スキャン（写真 → PDF）",
+    "up": "ステップ {n} を上へ",
+    "down": "ステップ {n} を下へ",
+    "removeStep": "ステップ {n} を削除",
+    "addStep": "ステップを追加",
+    "pickStep": "ツールを選択…",
+    "run": "ワークフローを実行",
+    "drop": "ここにファイルをドロップ",
+    "choose": "ファイルを選択",
+    "filesChosen": "{count, plural, other {# 個のファイルを選択}}",
+    "mode": "複数ファイルの扱い",
+    "together": "すべてを 1 つの結果にまとめる",
+    "batch": "一括：ファイルごとに 1 つの結果",
+    "batchHint": "{count, plural, other {一括：ファイルごとに 1 回、計 # 回実行します。}}",
+    "start": "{count, plural, other {# ステップを実行}}",
+    "progress": "ステップごとの進行状況",
+    "file": "ファイル",
+    "downloadAll": "{count, plural, other {# 件の結果をダウンロード (ZIP)}}",
+    "download": "{file} をダウンロード",
+    "finished": "完了：{total} 件中 {ok} 件。",
+    "privacy": "ワークフローはパスワードを除いてこのブラウザにだけ保存されます。サーバーのステップは結果を返すとすぐにファイルを削除します。"
   }
 }

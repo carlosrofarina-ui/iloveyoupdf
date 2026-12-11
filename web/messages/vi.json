@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Chỉnh sửa PDF",
       "desc": "Thêm chữ, hình ảnh, hình khối, nét vẽ và tô sáng, điền biểu mẫu, ngay trong trình duyệt."
+    },
+    "workflows": {
+      "name": "Quy trình nối tiếp",
+      "desc": "Ghép chuỗi công cụ, như Quét → OCR → Nén → Bảo vệ, rồi chạy cho một tệp hoặc hàng loạt."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Tải {file}",
     "added": "Đã thêm đối tượng ở trang {n}.",
     "removed": "Đã xóa đối tượng."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Quét, OCR, nén và bảo vệ",
+      "photos-searchable": "Ảnh thành PDF tìm kiếm được",
+      "office-archive": "Word thành PDF/A lưu trữ",
+      "share-ready": "Sẵn sàng chia sẻ"
+    },
+    "state": {
+      "waiting": "Đang chờ",
+      "running": "Đang chạy",
+      "done": "Xong",
+      "error": "Lỗi"
+    },
+    "invalid": {
+      "empty": "Hãy thêm ít nhất một bước.",
+      "unknown": "Bước này không thể nằm trong quy trình.",
+      "chain": "Bước này không nhận được kết quả của bước trước: sau khi chuyển sang định dạng khác, chỉ các bước tạo PDF mới đặt ở đầu.",
+      "missing_field": "Điền các trường bắt buộc của bước này."
+    },
+    "ready": "Quy trình có sẵn",
+    "mine": "Quy trình của tôi",
+    "none": "Chưa có quy trình nào được lưu. Hãy tạo và đặt tên để lưu.",
+    "stepsCount": "{count, plural, other {# bước}}",
+    "forget": "Quên {name}",
+    "loaded": "Đã tải quy trình {name}.",
+    "needName": "Đặt tên cho quy trình để lưu.",
+    "savedOk": "Đã lưu {name} trong trình duyệt này.",
+    "build": "Tạo quy trình",
+    "name": "Tên quy trình",
+    "namePlaceholder": "VD: Hợp đồng đã ký",
+    "save": "Lưu",
+    "scanStep": "Quét (ảnh → PDF)",
+    "up": "Đưa bước {n} lên",
+    "down": "Đưa bước {n} xuống",
+    "removeStep": "Xóa bước {n}",
+    "addStep": "Thêm bước",
+    "pickStep": "Chọn công cụ…",
+    "run": "Chạy quy trình",
+    "drop": "Thả tệp vào đây",
+    "choose": "Chọn tệp",
+    "filesChosen": "{count, plural, other {Đã chọn # tệp}}",
+    "mode": "Cách dùng nhiều tệp",
+    "together": "Gộp tất cả thành một kết quả",
+    "batch": "Hàng loạt: mỗi tệp một kết quả",
+    "batchHint": "{count, plural, other {Hàng loạt: quy trình chạy # lần, mỗi tệp một lần.}}",
+    "start": "{count, plural, other {Chạy # bước}}",
+    "progress": "Tiến độ từng bước",
+    "file": "Tệp",
+    "downloadAll": "{count, plural, other {Tải # kết quả (ZIP)}}",
+    "download": "Tải {file}",
+    "finished": "Xong: {ok}/{total} hoàn tất.",
+    "privacy": "Quy trình chỉ lưu trong trình duyệt này, không kèm mật khẩu. Các bước trên máy chủ xóa tệp ngay khi trả kết quả."
   }
 }

@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Modifica PDF",
       "desc": "Aggiungi testo, immagini, forme, disegni ed evidenziazioni e compila moduli, nel browser."
+    },
+    "workflows": {
+      "name": "Flussi concatenati",
+      "desc": "Componi una sequenza di strumenti, come Scansiona → OCR → Comprimi → Proteggi, ed eseguila su un file o in blocco."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Scarica {file}",
     "added": "Oggetto aggiunto a pagina {n}.",
     "removed": "Oggetto eliminato."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Scansiona, OCR, comprimi e proteggi",
+      "photos-searchable": "Foto in PDF ricercabile",
+      "office-archive": "Word in PDF/A d'archivio",
+      "share-ready": "Pronto da condividere"
+    },
+    "state": {
+      "waiting": "In attesa",
+      "running": "In corso",
+      "done": "Completato",
+      "error": "Non riuscito"
+    },
+    "invalid": {
+      "empty": "Aggiungi almeno un passaggio.",
+      "unknown": "Questo passaggio non può far parte di un flusso.",
+      "chain": "Questo passaggio non può ricevere il risultato precedente: dopo una conversione in un altro formato, all'inizio vanno solo passaggi che producono PDF.",
+      "missing_field": "Compila i campi obbligatori di questo passaggio."
+    },
+    "ready": "Flussi pronti",
+    "mine": "I miei flussi",
+    "none": "Nessun flusso salvato. Componine uno e salvalo con un nome.",
+    "stepsCount": "{count, plural, one {# passaggio} other {# passaggi}}",
+    "forget": "Dimentica {name}",
+    "loaded": "Flusso {name} caricato.",
+    "needName": "Dai un nome al flusso per salvarlo.",
+    "savedOk": "Flusso {name} salvato in questo browser.",
+    "build": "Componi il flusso",
+    "name": "Nome del flusso",
+    "namePlaceholder": "Es.: Contratti firmati",
+    "save": "Salva",
+    "scanStep": "Scansiona (foto → PDF)",
+    "up": "Sposta su il passaggio {n}",
+    "down": "Sposta giù il passaggio {n}",
+    "removeStep": "Rimuovi il passaggio {n}",
+    "addStep": "Aggiungi passaggio",
+    "pickStep": "Scegli uno strumento…",
+    "run": "Esegui il flusso",
+    "drop": "Trascina qui i file",
+    "choose": "Scegli file",
+    "filesChosen": "{count, plural, one {# file scelto} other {# file scelti}}",
+    "mode": "Come usare più file",
+    "together": "Unisci tutto in un risultato",
+    "batch": "Blocco: un risultato per file",
+    "batchHint": "{count, plural, one {Blocco: il flusso viene eseguito # volta, una per file.} other {Blocco: il flusso viene eseguito # volte, una per file.}}",
+    "start": "{count, plural, one {Esegui # passaggio} other {Esegui # passaggi}}",
+    "progress": "Avanzamento per passaggio",
+    "file": "File",
+    "downloadAll": "{count, plural, one {Scarica # risultato (ZIP)} other {Scarica tutti i # risultati (ZIP)}}",
+    "download": "Scarica {file}",
+    "finished": "Fatto: {ok} su {total} completati.",
+    "privacy": "I tuoi flussi restano solo in questo browser, senza password. I passaggi sul server eliminano il file appena consegnano il risultato."
   }
 }
