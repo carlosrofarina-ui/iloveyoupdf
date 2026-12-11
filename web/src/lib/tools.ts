@@ -102,7 +102,7 @@ export const TOOLS: Tool[] = [
       { name: "x", kind: "number", default: "0" }, { name: "y", kind: "number", default: "0" },
       { name: "width", kind: "number", default: "595", required: true }, { name: "height", kind: "number", default: "842", required: true },
     ] },
-  { id: "sign-pdf", group: "edit", accept: PDF, min: 1, max: 1, runner: "sign", out: "pdf",
+  { id: "sign-pdf", group: "edit", accept: `${PDF},image/jpeg,image/png,.jpg,.jpeg,.png`, min: 1, max: 1, runner: "sign", out: "pdf",
     endpoint: "/api/v1/misc/add-image", fixed: { everyPage: "false" },
     fields: [{ name: "x", kind: "number", default: "50" }, { name: "y", kind: "number", default: "50" }] },
   { id: "resize-image", group: "edit", accept: IMG, min: 1, max: 20, runner: "browser", out: "jpg",
