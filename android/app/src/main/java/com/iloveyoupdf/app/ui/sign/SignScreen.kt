@@ -302,8 +302,14 @@ private fun PlacedView(p: PlacedSignature, selected: Boolean, page: IntSize, a: 
         }
         // actions under (or above, near the bottom) the selected signature
         val below = y + h + 44.dp.toPx() < page.height
+        var rowW by remember { mutableStateOf(0) }
         Row(
-            Modifier.offset { IntOffset(x, if (below) (y + h + 8.dp.toPx()).roundToInt() else (y - 44.dp.toPx()).roundToInt()) }
+            Modifier.offset {
+                // keep the whole row on the page
+                val rx = x.coerceAtMost(page.width - rowW).coerceAtLeast(0)
+                IntOffset(rx, if (below) (y + h + 8.dp.toPx()).roundToInt() else (y - 44.dp.toPx()).roundToInt())
+            }
+                .onSizeChanged { rowW = it.width }
                 .clip(RoundedCornerShape(12.dp)).background(Brand.Navy).padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
