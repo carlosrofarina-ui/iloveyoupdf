@@ -42,6 +42,8 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+        // One universal APK for phones (ARM 32/64) and x86_64 emulators; 32-bit x86 is dropped.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
     signingConfigs {
@@ -97,7 +99,10 @@ android {
                 "META-INF/LICENSE",
                 "META-INF/LICENSE.md",
                 "META-INF/NOTICE",
-                "META-INF/NOTICE.md"
+                "META-INF/NOTICE.md",
+                // Post-quantum tables of BouncyCastle (Picnic, SIKE): never used for PDF crypto.
+                "org/bouncycastle/pqc/crypto/picnic/**",
+                "org/bouncycastle/pqc/crypto/sike/**"
             )
         }
     }

@@ -12,7 +12,7 @@ navigation = "2.9.0"
 lifecycle = "2.9.0"
 serialization = "1.8.1"
 mlkit = "16.0.0"
-mlkitTextRecognition = "16.0.1"
+mlkitTextRecognition = "19.0.1"
 camerax = "1.4.1"
 coil = "3.0.4"
 accompanist = "0.36.0"
@@ -59,7 +59,8 @@ acccompanist-permissions = { group = "com.google.accompanist", name = "accompani
 
 # OCR (fully on-device — see ocr-core module + THIRD_PARTY_NOTICES.md)
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
-mlkit-text-recognition = { group = "com.google.mlkit", name = "text-recognition", version.ref = "mlkitTextRecognition" }
+# Play-services variant: same API, model delivered by Google Play services (no ~40 MB of bundled .so).
+mlkit-text-recognition = { group = "com.google.android.gms", name = "play-services-mlkit-text-recognition", version.ref = "mlkitTextRecognition" }
 tesseract4android = { group = "cz.adaptech.tesseract4android", name = "tesseract4android", version.ref = "tesseract4android" }
 
 # Optional Office engine (see app/src/main/java/com/chethan616/clearpdf/office)
