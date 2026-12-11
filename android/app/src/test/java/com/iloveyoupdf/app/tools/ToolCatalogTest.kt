@@ -41,7 +41,7 @@ class ToolCatalogTest {
             assertTrue("${t.id}.${f.name} not on the site", webTools!!.contains("name: \"${f.name}\""))
         }
         val ocr = ToolCatalog.byId("ocr-pdf")!!.fields.single() as Field.Select
-        assertEquals(listOf("por", "spa", "eng"), ocr.choices)
+        assertEquals(OcrLanguages.CODES, ocr.choices)
         assertEquals("por", ocr.default)
     }
 
@@ -63,7 +63,8 @@ class ToolCatalogTest {
             assertNotNull(t.id, ToolStrings.byKey["tool_${t.id.replace('-', '_')}_name"])
             for (f in t.fields) {
                 assertNotNull("${t.id}.${f.name}", ToolStrings.byKey["field_${f.name}_label"])
-                if (f is Field.Select) for (c in f.choices) {
+                // OCR language names come from the system's locale data (OcrLanguages), not the site.
+                if (f is Field.Select && f.name != "languages") for (c in f.choices) {
                     assertNotNull("${f.name}.$c", ToolStrings.byKey["field_${f.name}_${ToolCatalog.choiceKey(c).replace('-', '_')}"])
                 }
             }
@@ -88,5 +89,23 @@ class ToolCatalogTest {
     @Test fun `diff marks added and removed lines`() {
         val d = TextDiff.diff("a\nb\nc", "a\nc\nd")
         assertEquals(listOf(TextDiff.Kind.SAME, TextDiff.Kind.REMOVED, TextDiff.Kind.SAME, TextDiff.Kind.ADDED), d.map { it.kind })
+    }
+
+    @Test fun `OCR languages are exactly the server's OCR_LANGS`() {
+        val compose = listOf("../../docker-compose.yml", "../docker-compose.yml").map(::File).first { it.isFile }.readText()
+        val langs = Regex("""OCR_LANGS:-([^}]+)}""").find(compose)!!.groupValues[1].trim().split(" ")
+        assertEquals(17, langs.size)
+        assertEquals(langs.toSet(), OcrLanguages.CODES.toSet())
+    }
+
+    @Test fun `OCR language names are localized`() {
+        val pt = java.util.Locale.forLanguageTag("pt-BR")
+        assertEquals("Português", OcrLanguages.label("por", pt))
+        assertEquals("Inglês", OcrLanguages.label("eng", pt))
+        assertEquals("Japanese", OcrLanguages.label("jpn", java.util.Locale.ENGLISH))
+        assertEquals("Alemán", OcrLanguages.label("deu", java.util.Locale.forLanguageTag("es")))
+        assertTrue(OcrLanguages.label("chi_tra", java.util.Locale.ENGLISH).startsWith("Chinese"))
+        assertEquals("spa", OcrLanguages.forLocale(java.util.Locale.forLanguageTag("es-MX")))
+        assertEquals("por", OcrLanguages.forLocale(java.util.Locale.forLanguageTag("xx")))
     }
 }
