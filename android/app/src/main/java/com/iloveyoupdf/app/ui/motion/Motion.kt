@@ -61,7 +61,7 @@ internal const val TILT_DEGREES = 5f
 internal fun tiltFor(x: Float, y: Float): Pair<Float, Float> {
     val cx = (x.coerceIn(0f, 1f) - 0.5f) * 2f
     val cy = (y.coerceIn(0f, 1f) - 0.5f) * 2f
-    return (-cy * TILT_DEGREES) to (cx * TILT_DEGREES)
+    return (-cy * TILT_DEGREES + 0f) to (cx * TILT_DEGREES + 0f) // + 0f turns -0.0 into 0.0
 }
 
 /**
