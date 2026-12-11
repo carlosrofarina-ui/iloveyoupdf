@@ -30,6 +30,16 @@ val hasReleaseSigning = listOf("storeFile", "storePassword", "keyAlias", "keyPas
 // users can also change it in Settings.
 val apiBaseUrl: String = (findProperty("apiBaseUrl") as String?) ?: "http://38.49.216.109:3080"
 
+// Robolectric's runtime for SDK 35, resolved by Gradle so CI never hits Maven Central's rate limit
+// from inside a test (HTTP 429); the copy goes where robolectric.offline looks for it.
+val robolectricRuntime: Configuration by configurations.creating
+dependencies { robolectricRuntime("org.robolectric:android-all-instrumented:15-robolectric-13954326-i7") }
+val robolectricDeps = layout.buildDirectory.dir("robolectric-deps")
+val copyRobolectricJars = tasks.register<Copy>("copyRobolectricJars") {
+    from(robolectricRuntime)
+    into(robolectricDeps)
+}
+
 android {
     namespace = "com.chethan616.clearpdf"
     compileSdk = 36
@@ -83,6 +93,10 @@ android {
             it.systemProperty("liveApi", (project.findProperty("liveApi") as String?) ?: "false")
             it.systemProperty("apiBaseUrl", apiBaseUrl)
             it.systemProperty("roborazzi.test.record", "true")
+            // Robolectric's Android jar comes through Gradle (cached in CI), not fetched at test time.
+            it.dependsOn(copyRobolectricJars)
+            it.systemProperty("robolectric.offline", "true")
+            it.systemProperty("robolectric.dependency.dir", robolectricDeps.get().asFile.absolutePath)
             it.systemProperty("roborazzi.output.dir", rootProject.file("docs/screenshots").absolutePath)
         }
     }
