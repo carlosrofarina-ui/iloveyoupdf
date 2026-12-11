@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { CircleUserRound } from "lucide-react";
 import { signOut } from "next-auth/react";
 import { Link } from "@/i18n/navigation";
@@ -10,6 +10,7 @@ import { useMe } from "./useMe";
 export function AccountMenu() {
   const t = useTranslations("account");
   const me = useMe();
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -38,7 +39,7 @@ export function AccountMenu() {
           <p className="px-4 py-2 text-xs text-ink/65 dark:text-white/60 truncate">{me.user.email}</p>
           <Link role="menuitem" href="/files" className={item} onClick={() => setOpen(false)}>{t("myFiles")}</Link>
           <Link role="menuitem" href="/sign-requests" className={item} onClick={() => setOpen(false)}>{t("signRequests")}</Link>
-          <button role="menuitem" type="button" className={`${item} w-full text-start`} onClick={() => signOut({ redirectTo: "/" })}>{t("signOut")}</button>
+          <button role="menuitem" type="button" className={`${item} w-full text-start`} onClick={async () => { await signOut({ redirect: false }); window.location.assign(`/${locale}`); }}>{t("signOut")}</button>
         </div>
       )}
     </div>

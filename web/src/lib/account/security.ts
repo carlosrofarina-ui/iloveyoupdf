@@ -31,7 +31,7 @@ export class RateLimiter {
 /** Login: 5 tries per e-mail+IP and 30 per IP every 15 minutes. */
 export const loginLimiter = new RateLimiter(Number(process.env.LOGIN_MAX_ATTEMPTS ?? 5), 15 * 60_000);
 export const ipLimiter = new RateLimiter(30, 15 * 60_000);
-export const signupLimiter = new RateLimiter(5, 60 * 60_000);
+export const signupLimiter = new RateLimiter(Number(process.env.SIGNUP_MAX_PER_HOUR ?? 5), 60 * 60_000);
 
 export function clientIp(req: Request | { headers: Headers }): string {
   const h = req.headers;

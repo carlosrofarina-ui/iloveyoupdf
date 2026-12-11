@@ -12,7 +12,7 @@ const g = globalThis as unknown as { __ilypDb?: Db; __ilypSql?: ReturnType<typeo
 export function db(): Db {
   if (!g.__ilypDb) {
     if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL not set");
-    g.__ilypSql = postgres(process.env.DATABASE_URL, { max: Number(process.env.DB_POOL ?? 5), idle_timeout: 30 });
+    g.__ilypSql = postgres(process.env.DATABASE_URL, { max: Number(process.env.DB_POOL ?? 5), idle_timeout: 30, onnotice: () => {} });
     g.__ilypDb = drizzle(g.__ilypSql, { schema });
   }
   return g.__ilypDb;
