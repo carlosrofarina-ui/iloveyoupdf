@@ -52,4 +52,5 @@
     <string name="ilyp_ui_compare_same">Both documents have the same text.</string>
     <string name="ilyp_ui_compare_legend">Green lines only exist in the second file; red ones only in the first.</string>
     <string name="ilyp_ui_error_cancelled">Upload cancelled.</string>
+    <string name="ilyp_ui_print">Print</string>
 </resources>

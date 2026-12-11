@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.RotateRight
 import androidx.compose.material.icons.rounded.Save
@@ -147,6 +148,8 @@ fun ScannerScreen(onBack: () -> Unit, vm: ScannerViewModel = viewModel()) {
             if (ok) Toast.makeText(context, savedMsg, Toast.LENGTH_SHORT).show()
         },
         onShare = { ResultFiles.shareAll(context, state.results, "application/pdf") },
+        // one print job per PDF (batch mode makes several)
+        onPrint = { state.results.forEach { ResultFiles.print(context, it) } },
     )
 }
 
@@ -170,6 +173,7 @@ fun ScannerContent(
     onCreate: () -> Unit = {},
     onSave: () -> Unit = {},
     onShare: () -> Unit = {},
+    onPrint: () -> Unit = {},
 ) {
     val (ink, sub, card) = palette()
     Column(Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background).statusBarsPadding()) {
@@ -201,7 +205,7 @@ fun ScannerContent(
             }
             item { ExportPanel(state.settings, card, ink, sub, onSettings) }
         }
-        BottomAction(state, ink, sub, card, onCreate, onSave, onShare)
+        BottomAction(state, ink, sub, card, onCreate, onSave, onShare, onPrint)
     }
 }
 
@@ -340,7 +344,7 @@ private fun ExportPanel(s: ExportSettings, card: Color, ink: Color, sub: Color, 
 }
 
 @Composable
-private fun BottomAction(state: ScannerState, ink: Color, sub: Color, card: Color, onCreate: () -> Unit, onSave: () -> Unit, onShare: () -> Unit) {
+private fun BottomAction(state: ScannerState, ink: Color, sub: Color, card: Color, onCreate: () -> Unit, onSave: () -> Unit, onShare: () -> Unit, onPrint: () -> Unit) {
     Column(Modifier.fillMaxWidth().background(card).navigationBarsPadding().padding(16.dp, 12.dp)) {
         if (state.busy) {
             SheetProcessing(stringResource(R.string.ilyp_scan_creating), Modifier.fillMaxWidth().padding(vertical = 8.dp), size = 64.dp)
@@ -348,7 +352,8 @@ private fun BottomAction(state: ScannerState, ink: Color, sub: Color, card: Colo
             Row(verticalAlignment = Alignment.CenterVertically) {
                 DoneCheck(size = 40.dp)
                 Spacer(Modifier.width(10.dp))
-                Text(stringResource(R.string.ilyp_scan_done_title), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text(stringResource(R.string.ilyp_scan_done_title), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.weight(1f))
+                IconButton(onClick = onPrint) { Icon(Icons.Rounded.Print, stringResource(R.string.ilyp_ui_print), tint = ink) }
             }
             state.results.take(3).forEach { Text(it.name, color = sub, fontSize = 12.sp, maxLines = 1) }
             if (state.results.size > 3) Text("+${state.results.size - 3}", color = sub, fontSize = 12.sp)
