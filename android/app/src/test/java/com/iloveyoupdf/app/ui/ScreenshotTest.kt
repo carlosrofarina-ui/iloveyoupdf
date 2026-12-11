@@ -48,15 +48,16 @@ class ScreenshotTest {
     }
 
     @Composable
-    private fun Home(dark: Boolean) {
+    private fun Home(dark: Boolean, online: Boolean = true) {
         Box(Modifier.fillMaxSize()) {
-            IlypHomeScreen(onOpenTool = {}, onScan = {}, onOpenPdf = {}, onServerSettings = {})
+            IlypHomeScreen(onOpenTool = {}, onScan = {}, onOpenPdf = {}, onServerSettings = {}, online = online)
             IlypBottomBar(0, {}, dark, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
         }
     }
 
     @Test fun homeLight() = shot("home_light", false) { Home(false) }
     @Test fun homeDark() = shot("home_dark", true) { Home(true) }
+    @Test fun homeOfflineLight() = shot("home_offline_light", false) { Home(false, online = false) }
 
     private val watermarkFiles = listOf(PickedFile("contrato-2026.pdf", 482_133, null))
 
@@ -91,4 +92,15 @@ class ScreenshotTest {
     @Test fun ocrLight() = shot("tool_ocr_done_light", false) { OcrDone() }
     @Test fun ocrDark() = shot("tool_ocr_done_dark", true) { OcrDone() }
 
+
+    @Test fun offlineToolLight() = shot("tool_offline_light", false) {
+        RemoteToolContent(
+            ToolCatalog.byId("pdf-to-word")!!, listOf(PickedFile("relatorio.pdf", 820_000, null)),
+            mutableStateMapOf(), RunState.Idle, online = false,
+        )
+    }
+
+    @Test fun offlineQueuedDark() = shot("tool_offline_queued_dark", true) {
+        RemoteToolContent(ToolCatalog.byId("pdf-to-word")!!, emptyList(), mutableStateMapOf(), RunState.Idle, online = false, queued = true)
+    }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_offline_title">Sin internet</string>
+    <string name="ilyp_offline_tool">Esta herramienta funciona en el servidor. Ponla en la cola: se ejecuta sola cuando vuelva la conexión y el resultado aparece en Recientes.</string>
+    <string name="ilyp_offline_tool_noqueue">Esta herramienta funciona en el servidor y necesita conexión ahora.</string>
+    <string name="ilyp_offline_home">Las herramientas con el icono de teléfono funcionan con normalidad. Las del servidor pueden ir a la cola.</string>
+    <string name="ilyp_offline_queue">Poner en la cola</string>
+    <string name="ilyp_offline_queued">En la cola. Se ejecutará cuando vuelva la conexión; recibirás un aviso y el archivo aparecerá en Recientes.</string>
+    <string name="ilyp_queue_channel">Cola sin conexión</string>
+    <string name="ilyp_queue_done_title">Archivo de la cola listo</string>
+</resources>

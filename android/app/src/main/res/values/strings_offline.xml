@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_offline_title">Sem internet</string>
+    <string name="ilyp_offline_tool">Esta ferramenta roda no servidor. Coloque na fila: ela roda sozinha quando a conexão voltar e o resultado aparece nos Recentes.</string>
+    <string name="ilyp_offline_tool_noqueue">Esta ferramenta roda no servidor e precisa de conexão agora.</string>
+    <string name="ilyp_offline_home">Ferramentas com o ícone de celular funcionam normalmente. As do servidor podem ir para a fila.</string>
+    <string name="ilyp_offline_queue">Colocar na fila</string>
+    <string name="ilyp_offline_queued">Na fila. Vai rodar quando a conexão voltar; você recebe um aviso e o arquivo aparece nos Recentes.</string>
+    <string name="ilyp_queue_channel">Fila offline</string>
+    <string name="ilyp_queue_done_title">Arquivo da fila pronto</string>
+</resources>

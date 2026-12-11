@@ -59,6 +59,7 @@ fun IlypHomeScreen(
     onOpenPdf: () -> Unit,
     onServerSettings: () -> Unit,
     modifier: Modifier = Modifier,
+    online: Boolean = com.iloveyoupdf.app.offline.rememberOnline(),
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     val res = androidx.compose.ui.platform.LocalResources.current
@@ -78,6 +79,7 @@ fun IlypHomeScreen(
             modifier = Modifier.fillMaxSize().statusBarsPadding(),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) { Header(onServerSettings) }
+            if (!online) item(span = { GridItemSpan(maxLineSpan) }) { OfflineHomeBanner() }
             item(span = { GridItemSpan(maxLineSpan) }) {
                 SearchField(query, { query = it })
             }
@@ -244,6 +246,22 @@ private fun ScanHero(onScan: () -> Unit) {
                 modifier = Modifier.sharedHero("scan-title"))
             Spacer(Modifier.height(2.dp))
             Text(stringResource(R.string.ilyp_scan_home_badge), color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/** Offline: on-device tools still work, server ones can be queued. */
+@Composable
+private fun OfflineHomeBanner() {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Brand.Navy).padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.Smartphone, null, tint = Color.White, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.ilyp_offline_title), color = Color.White, style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.ilyp_offline_home), color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
