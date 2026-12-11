@@ -58,4 +58,16 @@
     <string name="ilyp_scan_cleanup_creases">Dobras e vincos</string>
     <string name="ilyp_scan_cleanup_bleed">Verso aparecendo</string>
     <string name="ilyp_scan_cleanup_moire">Moiré de tela</string>
+    <string name="ilyp_scan_mode_book">Livro</string>
+    <string name="ilyp_scan_mode_id">Identidade</string>
+    <string name="ilyp_scan_mode_receipt">Recibo</string>
+    <string name="ilyp_scan_mode_whiteboard">Quadro branco</string>
+    <string name="ilyp_scan_mode_book_hint">Livro aberto: cada foto vira duas páginas, divididas na lombada, com a curvatura reduzida.</string>
+    <string name="ilyp_scan_mode_id_hint">Fotografe a frente e depois o verso: os dois lados vão numa única página, em tamanho real.</string>
+    <string name="ilyp_scan_mode_receipt_hint">Cupom e recibo térmico: o texto apagado fica escuro e o papel, branco.</string>
+    <string name="ilyp_scan_mode_whiteboard_hint">Quadro branco: remove reflexos, deixa o fundo branco e realça as cores das canetas.</string>
+    <string name="ilyp_scan_cleanup_shadows">Sombra e dedos</string>
+    <string name="ilyp_scan_ocr">Texto pesquisável (OCR)</string>
+    <string name="ilyp_scan_ocr_on">Ativado</string>
+    <string name="ilyp_scan_ocr_off">Desativado</string>
 </resources>

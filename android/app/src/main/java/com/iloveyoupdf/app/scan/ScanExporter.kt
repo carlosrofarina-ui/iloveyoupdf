@@ -2,26 +2,57 @@ package com.iloveyoupdf.app.scan
 
 import android.content.Context
 import android.graphics.Bitmap
+import com.kyant.pdfcore.searchable.InvisibleWord
 import java.io.File
 import java.util.Date
 
-/** Builds the output PDFs: one with every page, or one per image (named -01, -02, …). */
+/**
+ * Builds the output PDFs: one with every page, or one per image (named -01, -02, …).
+ *
+ * [mode] reshapes the pages first: Livro splits each photo at the spine into two pages; Identidade
+ * puts front and back (two photos) on one sheet. [ocr], when given, recognizes each final page and
+ * its words go in as an invisible text layer (searchable PDF); the recognized text is also written
+ * next to each PDF as `<name>.txt`, which the local history indexes for search.
+ */
 class ScanExporter(private val context: Context, private val outDir: File) {
 
-    fun export(pages: List<() -> Bitmap>, settings: ExportSettings, now: Date = Date()): List<File> {
+    fun export(
+        pages: List<() -> Bitmap>,
+        settings: ExportSettings,
+        now: Date = Date(),
+        mode: ScanMode = ScanMode.DOCUMENT,
+        ocr: ((Bitmap) -> List<InvisibleWord>)? = null,
+    ): List<File> {
         outDir.mkdirs()
         val writer = ScanPdfWriter(context)
+        val arranged = arrange(pages, mode)
+        fun writeFile(file: File, group: List<() -> Bitmap>) {
+            val bitmaps = group.map { it() }
+            val recognize = ocr?.takeIf { settings.ocr }
+            val words: List<List<InvisibleWord>>? = recognize?.let { f ->
+                bitmaps.map { bmp -> runCatching { f(bmp) }.getOrElse { emptyList() } }
+            }
+            file.outputStream().use { writer.write(bitmaps, settings.format, settings.quality, it, words) }
+            val text = words?.joinToString("\n\n") { OcrText.plainText(it) }?.trim()
+            if (!text.isNullOrEmpty()) File(file.parentFile, file.nameWithoutExtension + ".txt").writeText(text)
+        }
         return when (settings.mode) {
-            OutputMode.SINGLE_PDF -> {
-                val file = File(outDir, ScanNaming.pdf(now))
-                file.outputStream().use { writer.write(pages.map { it() }, settings.format, settings.quality, it) }
-                listOf(file)
+            OutputMode.SINGLE_PDF -> listOf(File(outDir, ScanNaming.pdf(now)).also { writeFile(it, arranged) })
+            OutputMode.PDF_PER_IMAGE -> arranged.mapIndexed { i, page ->
+                File(outDir, ScanNaming.pdf(now, i + 1)).also { writeFile(it, listOf(page)) }
             }
-            OutputMode.PDF_PER_IMAGE -> pages.mapIndexed { i, page ->
-                File(outDir, ScanNaming.pdf(now, i + 1)).also { file ->
-                    file.outputStream().use { writer.write(listOf(page()), settings.format, settings.quality, it) }
-                }
+        }
+    }
+
+    companion object {
+        /** The pages that go in the PDF for [mode]; still lazy, so only one full image is in memory at a time. */
+        fun arrange(pages: List<() -> Bitmap>, mode: ScanMode): List<() -> Bitmap> = when (mode) {
+            ScanMode.BOOK -> pages.flatMap { page ->
+                val halves by lazy { ScanImageProcessor.splitBook(page()) }
+                listOf({ halves[0] }, { halves.getOrElse(1) { halves[0] } })
             }
+            ScanMode.ID_CARD -> IdCardLayout.pairs(pages).map { pair -> { ScanImageProcessor.idCardSheet(pair.map { it() }) } }
+            else -> pages
         }
     }
 }

@@ -14,6 +14,9 @@ import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
 import com.tom_roush.pdfbox.pdmodel.graphics.image.LosslessFactory
 import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
 import com.tom_roush.pdfbox.pdmodel.graphics.state.PDExtendedGraphicsState
+import com.tom_roush.pdfbox.pdmodel.graphics.state.RenderingMode
+import com.tom_roush.pdfbox.util.Matrix
+import com.kyant.pdfcore.searchable.InvisibleWord
 import java.io.OutputStream
 
 /**
@@ -22,7 +25,15 @@ import java.io.OutputStream
  */
 class ScanPdfWriter(private val context: Context) {
 
-    fun write(pages: List<Bitmap>, format: PageFormat, quality: ImageQuality, out: OutputStream) {
+    /**
+     * [words], when given, holds the OCR words of each page (normalized to that page's bitmap);
+     * they're written over the image as invisible text (render mode 3), so the PDF is searchable
+     * and its text can be selected and copied in any reader.
+     */
+    fun write(
+        pages: List<Bitmap>, format: PageFormat, quality: ImageQuality, out: OutputStream,
+        words: List<List<InvisibleWord>>? = null,
+    ) {
         PDFBoxResourceLoader.init(context.applicationContext)
         PDDocument().use { doc ->
             val symbolBmp = BitmapFactory.decodeResource(context.resources, R.drawable.ilyp_watermark_symbol)
@@ -32,7 +43,7 @@ class ScanPdfWriter(private val context: Context) {
                 nonStrokingAlphaConstant = WatermarkLayout.OPACITY
                 strokingAlphaConstant = WatermarkLayout.OPACITY
             }
-            for (bitmap in pages) {
+            for ((index, bitmap) in pages.withIndex()) {
                 val size = format.pageSize(bitmap.width, bitmap.height)
                 val page = PDPage(PDRectangle(size.width, size.height))
                 doc.addPage(page)
@@ -41,6 +52,7 @@ class ScanPdfWriter(private val context: Context) {
                 PDPageContentStream(doc, page).use { cs ->
                     val r = WatermarkLayout.fit(bitmap.width, bitmap.height, layout.content)
                     cs.drawImage(image, r.left, r.bottom, r.width, r.height)
+                    words?.getOrNull(index)?.let { drawInvisibleText(cs, it, r) }
                     drawWatermark(cs, layout, symbol, font, alpha)
                 }
             }
@@ -61,6 +73,27 @@ class ScanPdfWriter(private val context: Context) {
         cs.showText(WatermarkLayout.TEXT)
         cs.endText()
         cs.restoreGraphicsState()
+    }
+
+    private fun drawInvisibleText(cs: PDPageContentStream, words: List<InvisibleWord>, r: Box) {
+        val font = PDType1Font.HELVETICA
+        for (word in words) {
+            val text = OcrText.latin1(word.text)
+            if (text.isBlank()) continue
+            val wPt = ((word.right - word.left) * r.width).coerceAtLeast(0.01f)
+            val hPt = ((word.bottom - word.top) * r.height).coerceAtLeast(0.01f)
+            val size = hPt.coerceIn(2f, 400f)
+            val raw = runCatching { font.getStringWidth(text) / 1000f * size }.getOrNull() ?: continue
+            val scaleX = if (raw > 0.01f) (wPt / raw).coerceIn(0.05f, 20f) else 1f
+            val x = r.left + word.left * r.width
+            val y = r.top - word.bottom * r.height
+            cs.beginText()
+            cs.setRenderingMode(RenderingMode.NEITHER)
+            cs.setFont(font, size)
+            cs.setTextMatrix(Matrix(scaleX, 0f, 0f, 1f, x, y))
+            cs.showText(text)
+            cs.endText()
+        }
     }
 
     /** JPEG has no alpha: flatten onto white. */

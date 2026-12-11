@@ -53,12 +53,42 @@ object ScanImageProcessor {
         val w = src.width; val h = src.height
         val px = IntArray(w * h)
         src.getPixels(px, 0, w, 0, 0, w, h)
+        if (Cleanup.SHADOWS in edit.cleanups) ScanModesLogic.removeShadowsAndFingers(px, w, h)
         if (edit.mode == ScanMode.EXAM) ScanEnhance.removeHandwriting(px, w, h)
         if (Cleanup.MOIRE in edit.cleanups) ScanEnhance.removeMoire(px, w, h)
         if (Cleanup.BLEED_THROUGH in edit.cleanups) ScanEnhance.removeBleedThrough(px, w, h)
         else if (Cleanup.CREASES in edit.cleanups) ScanEnhance.removeCreases(px, w, h)
         if (edit.mode == ScanMode.SLIDES) ScanEnhance.stretchContrast(px)
-        return Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { setPixels(px, 0, w, 0, 0, w, h) }
+        if (edit.mode == ScanMode.RECEIPT) ScanModesLogic.receipt(px, w, h)
+        if (edit.mode == ScanMode.WHITEBOARD) ScanModesLogic.whiteboard(px, w, h)
+        val out = if (edit.mode == ScanMode.BOOK) ScanModesLogic.flattenCurl(px, w, h) else px
+        return Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { setPixels(out, 0, w, 0, 0, w, h) }
+    }
+
+    /** An open-book photo as its two pages (left, right), split at the spine. */
+    fun splitBook(src: Bitmap): List<Bitmap> {
+        val w = src.width; val h = src.height
+        val px = IntArray(w * h)
+        src.getPixels(px, 0, w, 0, 0, w, h)
+        return ScanModesLogic.splitBook(px, w, h).filter { it.last > it.first }.map { r ->
+            Bitmap.createBitmap(src, r.first, 0, r.last - r.first + 1, h)
+        }
+    }
+
+    /** Front and back of a card composed on one A4-shaped white sheet, real size (150 dpi). */
+    fun idCardSheet(cards: List<Bitmap>): Bitmap {
+        val pageW = 595.28f; val pageH = 841.89f
+        val k = 150f / 72f
+        val out = Bitmap.createBitmap((pageW * k).roundToInt(), (pageH * k).roundToInt(), Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out).apply { drawColor(android.graphics.Color.WHITE) }
+        val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+        cards.take(2).forEachIndexed { i, card ->
+            val slot = IdCardLayout.slots(pageW, pageH, card.width, card.height)[i]
+            val top = pageH - slot.bottom - slot.height
+            val dst = android.graphics.RectF(slot.left * k, top * k, (slot.left + slot.width) * k, (top + slot.height) * k)
+            canvas.drawBitmap(card, null, dst, paint)
+        }
+        return out
     }
 
     /** The slide / screen in [src], as a crop, when one stands out. */

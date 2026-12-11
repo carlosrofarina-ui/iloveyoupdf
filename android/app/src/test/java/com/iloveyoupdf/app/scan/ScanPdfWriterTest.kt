@@ -97,4 +97,43 @@ class ScanPdfWriterTest {
         assertEquals(500, rect.width)
         assertEquals(250, rect.height)
     }
+
+    @Test fun ocrWordsBecomeAnInvisibleSearchableLayerAndASidecarText() {
+        val now = java.util.Calendar.getInstance().apply { clear(); set(2026, 11, 11, 2, 35, 7) }.time
+        val dir = kotlin.io.path.createTempDirectory("ocr").toFile()
+        val words = listOf(
+            com.kyant.pdfcore.searchable.InvisibleWord("Contrato", 0.1f, 0.1f, 0.4f, 0.15f),
+            com.kyant.pdfcore.searchable.InvisibleWord("aluguel", 0.45f, 0.1f, 0.7f, 0.15f),
+        )
+        val files = ScanExporter(context, dir).export(listOf({ page(600, 800, Color.WHITE) }), ExportSettings(), now, ocr = { words })
+        val text = textOfEachPage(files[0])[0]
+        assertTrue(text, text.contains("Contrato") && text.contains("aluguel"))
+        assertEquals("Contrato aluguel", File(dir, "iloveyoupdf.org-2026-12-11_02-35-07.txt").readText())
+    }
+
+    @Test fun ocrOffWritesNoTextLayer() {
+        val dir = kotlin.io.path.createTempDirectory("noocr").toFile()
+        val files = ScanExporter(context, dir).export(
+            listOf({ page(600, 800, Color.WHITE) }), ExportSettings(ocr = false),
+            ocr = { listOf(com.kyant.pdfcore.searchable.InvisibleWord("Segredo", 0.1f, 0.1f, 0.4f, 0.15f)) },
+        )
+        assertTrue(!textOfEachPage(files[0])[0].contains("Segredo"))
+    }
+
+    @Test fun bookModeSplitsEachPhotoIntoTwoPages() {
+        val dir = kotlin.io.path.createTempDirectory("book").toFile()
+        val spread = page(800, 500, Color.WHITE).apply {
+            for (x in 390 until 410) for (y in 0 until 500) setPixel(x, y, Color.DKGRAY)
+        }
+        val files = ScanExporter(context, dir).export(listOf({ spread }), ExportSettings(ocr = false), mode = ScanMode.BOOK)
+        assertEquals(2, textOfEachPage(files[0]).size)
+    }
+
+    @Test fun idModePutsFrontAndBackOnOnePage() {
+        val dir = kotlin.io.path.createTempDirectory("id").toFile()
+        val files = ScanExporter(context, dir).export(
+            listOf({ page(856, 540, Color.BLUE) }, { page(856, 540, Color.RED) }), ExportSettings(ocr = false), mode = ScanMode.ID_CARD,
+        )
+        assertEquals(1, textOfEachPage(files[0]).size)
+    }
 }

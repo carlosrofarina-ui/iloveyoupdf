@@ -58,4 +58,16 @@
     <string name="ilyp_scan_cleanup_creases">Folds and creases</string>
     <string name="ilyp_scan_cleanup_bleed">Show-through</string>
     <string name="ilyp_scan_cleanup_moire">Screen moiré</string>
+    <string name="ilyp_scan_mode_book">Book</string>
+    <string name="ilyp_scan_mode_id">ID card</string>
+    <string name="ilyp_scan_mode_receipt">Receipt</string>
+    <string name="ilyp_scan_mode_whiteboard">Whiteboard</string>
+    <string name="ilyp_scan_mode_book_hint">Open book: each photo becomes two pages, split at the spine, with less curvature.</string>
+    <string name="ilyp_scan_mode_id_hint">Shoot the front, then the back: both sides go on one page, at real size.</string>
+    <string name="ilyp_scan_mode_receipt_hint">Thermal receipts: faded text turns dark and the paper white.</string>
+    <string name="ilyp_scan_mode_whiteboard_hint">Whiteboard: removes glare, makes the board white and boosts marker colours.</string>
+    <string name="ilyp_scan_cleanup_shadows">Shadows and fingers</string>
+    <string name="ilyp_scan_ocr">Searchable text (OCR)</string>
+    <string name="ilyp_scan_ocr_on">On</string>
+    <string name="ilyp_scan_ocr_off">Off</string>
 </resources>
