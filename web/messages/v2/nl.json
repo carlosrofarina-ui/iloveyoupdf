@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "PDF vertalen",
+      "desc": "Vertaal PDF-tekst tussen Portugees, Engels en Spaans met behoud van de opmaak."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Taal van het document",
+      "auto": "Automatisch detecteren",
+      "pt": "Portugees",
+      "en": "Engels",
+      "es": "Spaans"
+    },
+    "targetLang": {
+      "label": "Vertalen naar",
+      "pt": "Portugees",
+      "en": "Engels",
+      "es": "Spaans"
+    }
+  }
+}

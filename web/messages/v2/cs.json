@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Přeložit PDF",
+      "desc": "Překládejte text PDF mezi portugalštinou, angličtinou a španělštinou se zachováním rozvržení."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Jazyk dokumentu",
+      "auto": "Rozpoznat automaticky",
+      "pt": "Portugalština",
+      "en": "Angličtina",
+      "es": "Španělština"
+    },
+    "targetLang": {
+      "label": "Přeložit do",
+      "pt": "Portugalština",
+      "en": "Angličtina",
+      "es": "Španělština"
+    }
+  }
+}

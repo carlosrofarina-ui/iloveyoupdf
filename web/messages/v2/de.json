@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "PDF übersetzen",
+      "desc": "PDF-Text zwischen Portugiesisch, Englisch und Spanisch übersetzen, Layout bleibt erhalten."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Dokumentsprache",
+      "auto": "Automatisch erkennen",
+      "pt": "Portugiesisch",
+      "en": "Englisch",
+      "es": "Spanisch"
+    },
+    "targetLang": {
+      "label": "Übersetzen in",
+      "pt": "Portugiesisch",
+      "en": "Englisch",
+      "es": "Spanisch"
+    }
+  }
+}

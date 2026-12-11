@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Traducir PDF",
+      "desc": "Traduce el texto del PDF entre portugués, inglés y español manteniendo el diseño."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Idioma del documento",
+      "auto": "Detectar automáticamente",
+      "pt": "Portugués",
+      "en": "Inglés",
+      "es": "Español"
+    },
+    "targetLang": {
+      "label": "Traducir a",
+      "pt": "Portugués",
+      "en": "Inglés",
+      "es": "Español"
+    }
+  }
+}

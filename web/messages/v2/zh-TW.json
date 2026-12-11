@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "翻譯 PDF",
+      "desc": "在葡萄牙文、英文和西班牙文之間翻譯 PDF 文字，並保留版面。"
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "文件語言",
+      "auto": "自動偵測",
+      "pt": "葡萄牙文",
+      "en": "英文",
+      "es": "西班牙文"
+    },
+    "targetLang": {
+      "label": "翻譯為",
+      "pt": "葡萄牙文",
+      "en": "英文",
+      "es": "西班牙文"
+    }
+  }
+}

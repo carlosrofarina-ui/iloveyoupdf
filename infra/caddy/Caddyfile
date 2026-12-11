@@ -30,7 +30,7 @@
 	rate_limit {
 		zone ferramentas {
 			match {
-				path /api/tools/*
+				path /api/tools/* /api/translate-text
 			}
 			key {remote_host}
 			events {$RATE_LIMIT_EVENTS:30}

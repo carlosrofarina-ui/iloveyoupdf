@@ -50,3 +50,40 @@ confere o conteúdo: nº de páginas, texto presente/ausente, tipo do arquivo).
 - Ferramentas extra disponíveis sem custo: `misc/auto-rotate-pdf`, `misc/remove-blanks`, `misc/flatten`,
   `general/scale-pages`, `misc/extract-images`, `misc/update-metadata`, `security/sanitize-pdf`,
   `convert/pdf/markdown`, `convert/markdown/pdf`. Spec OpenAPI completa: `GET /v1/api-docs`.
+
+## Endpoints próprios do `web` para o app (v2)
+
+Base pública: `https://iloveyoupdf.org`. Sem autenticação. Limite por IP do Caddy (`RATE_LIMIT_*`)
+vale para `/api/tools/*` e `/api/translate-text`. Erros: JSON `{ "error": "<código>" }`.
+
+### Traduzir PDF — `POST /api/tools/translate` (alias usado pelo site: `/api/tools/translate-pdf`)
+
+Tradução local com **LibreTranslate** (serviço `libretranslate`, só rede interna; idiomas `pt`, `en`, `es`).
+O `web` extrai o texto de cada página (pdf.js), agrupa em blocos (linhas próximas, mesma fonte),
+traduz em lotes de até 4.000 caracteres e escreve a tradução **na mesma caixa** de cada bloco
+(retângulo branco por cima do original + Helvetica no maior tamanho que caiba). Imagens e vetores ficam.
+PDFs só com imagem (escaneados) não têm texto: rode OCR antes.
+
+| Campo (multipart) | Valores | Padrão |
+|---|---|---|
+| `fileInput` | 1 PDF (≤ `MAX_UPLOAD_MB`, ≤ `TRANSLATE_MAX_PAGES` páginas = 50) | — |
+| `sourceLang` | `auto` \| `pt` \| `en` \| `es` | `auto` |
+| `targetLang` | `pt` \| `en` \| `es` | `en` |
+
+Retorno `200 application/pdf`, `Content-Disposition: attachment; filename="<nome>-<alvo>.pdf"`.
+Erros: `400 no_file|bad_request`, `413 too_large` (tamanho ou páginas), `422 bad_type` (não é PDF/ilegível),
+`502 upstream`, `503 unavailable` (LibreTranslate fora/iniciando).
+
+```sh
+curl -F fileInput=@doc.pdf -F sourceLang=pt -F targetLang=en https://iloveyoupdf.org/api/tools/translate -o doc-en.pdf
+```
+
+### Traduzir texto — `POST /api/translate-text` (usado por "Traduzir foto" no app)
+
+JSON `{ "text": "...", "source": "auto"|"pt"|"en"|"es", "target": "pt"|"en"|"es" }` (≤ `TRANSLATE_MAX_CHARS` = 20.000).
+Quebras de linha são preservadas (cada linha é traduzida separadamente).
+Retorno `200 { "text": "...", "source": "pt", "target": "en" }`. Erros como acima.
+
+```sh
+curl -H 'content-type: application/json' -d '{"text":"Bom dia","source":"pt","target":"en"}' https://iloveyoupdf.org/api/translate-text
+```

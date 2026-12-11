@@ -83,6 +83,12 @@ export const TOOLS: Tool[] = [
     fields: [{ name: "dpi", kind: "select", choices: ["72", "150", "300"], default: "150" }] },
   { id: "extract-text", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "txt",
     endpoint: "/api/v1/convert/pdf/text", fixed: { outputFormat: "txt" }, fields: [] },
+  // Rota própria (/api/tools/translate-pdf): pdf.js + LibreTranslate, não Stirling
+  { id: "translate-pdf", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    fields: [
+      { name: "sourceLang", kind: "select", choices: ["auto", "pt", "en", "es"], default: "auto" },
+      { name: "targetLang", kind: "select", choices: ["en", "pt", "es"], default: "en" },
+    ] },
   { id: "pdf-to-markdown", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "markdown", out: "md", fields: [] },
   // Editar
   { id: "page-numbers", group: "edit", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",

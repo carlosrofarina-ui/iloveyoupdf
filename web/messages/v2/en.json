@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Translate PDF",
+      "desc": "Translate PDF text between Portuguese, English and Spanish, keeping the layout."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Document language",
+      "auto": "Detect automatically",
+      "pt": "Portuguese",
+      "en": "English",
+      "es": "Spanish"
+    },
+    "targetLang": {
+      "label": "Translate to",
+      "pt": "Portuguese",
+      "en": "English",
+      "es": "Spanish"
+    }
+  }
+}

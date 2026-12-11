@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Oversett PDF",
+      "desc": "Oversett PDF-tekst mellom portugisisk, engelsk og spansk med oppsettet bevart."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Dokumentets språk",
+      "auto": "Oppdag automatisk",
+      "pt": "Portugisisk",
+      "en": "Engelsk",
+      "es": "Spansk"
+    },
+    "targetLang": {
+      "label": "Oversett til",
+      "pt": "Portugisisk",
+      "en": "Engelsk",
+      "es": "Spansk"
+    }
+  }
+}
