@@ -34,10 +34,9 @@ class PhotoTextTest {
         server.enqueue(MockResponse().setResponseCode(404).setBody("""{"error":"unknown_tool"}"""))
         assertEquals(TranslateOutcome.ComingSoon, TranslateApi.translate(client, "Olá", "en", dir))
         val req = server.takeRequest()
-        assertEquals("/api/tools/translate", req.path)
-        val body = req.body.readUtf8()
-        assertTrue(body.contains("name=\"text\"") && body.contains("Olá"))
-        assertTrue(body.contains("name=\"target\"") && body.contains("\r\nen\r\n"))
+        assertEquals("/api/translate-text", req.path)
+        assertTrue(req.getHeader("Content-Type")!!.startsWith("application/json"))
+        assertEquals("""{"text":"Olá","source":"auto","target":"en"}""", req.body.readUtf8())
     }
 
     @Test fun jsonAndPlainTextAnswers() {
@@ -46,11 +45,13 @@ class PhotoTextTest {
         server.enqueue(MockResponse().setBody("""{"translatedText":"Hola"}""").setHeader("Content-Type", "application/json; charset=utf-8"))
         assertEquals(TranslateOutcome.Translated("Hola"), TranslateApi.translate(client, "Olá", "es", dir))
         server.enqueue(MockResponse().setBody("Bonjour\n").setHeader("Content-Type", "text/plain"))
-        assertEquals(TranslateOutcome.Translated("Bonjour"), TranslateApi.translate(client, "Olá", "fr", dir))
+        assertEquals(TranslateOutcome.Translated("Bonjour"), TranslateApi.translate(client, "Olá", "pt", dir))
     }
 
     @Test fun otherErrorsAreFailures() {
         server.enqueue(MockResponse().setResponseCode(503).setBody("""{"error":"unavailable"}"""))
         assertEquals(TranslateOutcome.Failed(ApiError.UNAVAILABLE), TranslateApi.translate(client, "x", "en", dir))
     }
+
+    @Test fun targetsAreTheServersLanguages() = assertEquals(listOf("pt", "en", "es"), TranslateApi.TARGETS)
 }

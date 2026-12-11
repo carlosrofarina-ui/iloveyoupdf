@@ -7,7 +7,8 @@ import com.kyant.ocrcore.OcrWord
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import okhttp3.MultipartBody
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.File
 
 /** Text out of recognized words: words grouped into lines by vertical overlap, read left to right. */
@@ -36,21 +37,21 @@ sealed interface TranslateOutcome {
 }
 
 /**
- * `POST /api/tools/translate`, multipart: `text`, `target` (BCP-47, e.g. "en"), `source` ("auto" or a
- * code). The answer may be JSON (`{"text": …}` or `{"translatedText": …}`) or plain text.
+ * `POST /api/translate-text`, JSON `{text, source, target}` → `{text, source, target}`. The server
+ * (LibreTranslate on the site's machine) translates between Portuguese, English and Spanish.
  */
 object TranslateApi {
-    const val TOOL = "translate"
+    const val PATH = "/api/translate-text"
 
-    /** Targets offered, BCP-47 tags. */
-    val TARGETS = listOf("pt", "en", "es", "fr", "de", "it", "nl", "ru", "uk", "pl", "tr", "ar", "hi", "ja", "ko", "zh-Hans", "zh-Hant")
+    /** Targets the server offers (web/src/lib/translate/libre.ts TRANSLATE_LANGS). */
+    val TARGETS = listOf("pt", "en", "es")
 
-    fun body(text: String, target: String, source: String = "auto"): MultipartBody = MultipartBody.Builder()
-        .setType(MultipartBody.FORM)
-        .addFormDataPart("text", text)
-        .addFormDataPart("target", target)
-        .addFormDataPart("source", source)
-        .build()
+    fun body(text: String, target: String, source: String = "auto"): okhttp3.RequestBody =
+        kotlinx.serialization.json.buildJsonObject {
+            put("text", kotlinx.serialization.json.JsonPrimitive(text))
+            put("source", kotlinx.serialization.json.JsonPrimitive(source))
+            put("target", kotlinx.serialization.json.JsonPrimitive(target))
+        }.toString().toRequestBody("application/json; charset=utf-8".toMediaType())
 
     fun outcome(result: ApiResult): TranslateOutcome = when (result) {
         is ApiResult.Success -> TranslateOutcome.Translated(parse(result.file.readText(), result.mime))
@@ -68,5 +69,5 @@ object TranslateApi {
 
     /** Blocking: call from a background thread. */
     fun translate(client: ApiClient, text: String, target: String, outDir: File): TranslateOutcome =
-        outcome(client.runRaw(TOOL, "txt", body(text, target), outDir))
+        outcome(client.runPath(PATH, "translation.json", body(text, target), outDir))
 }

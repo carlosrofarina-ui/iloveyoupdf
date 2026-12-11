@@ -565,6 +565,21 @@ fun DocsNavGraph(
             }
         }
 
+        // "Editar PDF" from the catalog: pick a PDF, then the reader (its toolbar is the editor)
+        composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.EDIT) {
+            val editContext = LocalContext.current
+            val pickToEdit = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                navController.popBackStack()
+                if (uri != null) {
+                    runCatching {
+                        editContext.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                    navController.navigateToDocument(editContext, uri)
+                }
+            }
+            LaunchedEffect(Unit) { runCatching { pickToEdit.launch(arrayOf("application/pdf")) }.onFailure { navController.popBackStack() } }
+        }
+
         composable(ROUTE_SCAN) {
             androidx.compose.runtime.CompositionLocalProvider(com.iloveyoupdf.app.ui.motion.LocalNavAnimatedScope provides this@composable) {
                 com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {

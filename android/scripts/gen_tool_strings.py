@@ -54,6 +54,19 @@ def main():
     all_keys = None
     for loc, folder in LOCALES.items():
         msgs = json.load(open(os.path.join(ROOT, "web", "messages", loc + ".json"), encoding="utf-8"))
+        # newer tools' messages live in web/messages/v2/ (merged over the base file)
+        v2 = os.path.join(ROOT, "web", "messages", "v2", loc + ".json")
+        if os.path.exists(v2):
+            def merge(a, b):
+                for k, v in b.items():
+                    if isinstance(v, dict) and isinstance(a.get(k), dict):
+                        merge(a[k], v)
+                    else:
+                        a[k] = v
+            extra = json.load(open(v2, encoding="utf-8"))
+            for section in ("groups", "tools", "fields", "errors"):
+                if isinstance(extra.get(section), dict):
+                    merge(msgs.setdefault(section, {}), extra[section])
         es = entries(msgs)
         keys = [k for k, _ in es]
         all_keys = keys if all_keys is None else all_keys

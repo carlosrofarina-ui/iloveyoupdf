@@ -88,6 +88,10 @@ object ToolCatalog {
         const val ORGANIZE = "organize_pdf"
         const val EXTRACT_PAGES = "extract_pages"
         const val EXTRACT_TEXT = "extract_text"
+        /** Picks a PDF and opens it in the reader, whose toolbar is the editor. */
+        const val EDIT = "edit_pdf"
+        /** Saved tool sequences (DocsNavGraph ROUTE_FLOWS). */
+        const val FLOWS = "flows"
     }
 
     private fun pdf(id: String, group: ToolGroup, runner: Runner = Runner.Server, out: String = "pdf", min: Int = 1, max: Int = 1, fields: List<Field> = emptyList()) =
@@ -105,6 +109,7 @@ object ToolCatalog {
         // on the site these run in the browser; here, the on-device ClearPDF screens
         pdf("remove-pages", ToolGroup.ORGANIZE, Runner.Local(Routes.ORGANIZE)),
         pdf("extract-pages", ToolGroup.ORGANIZE, Runner.Local(Routes.EXTRACT_PAGES), fields = listOf(Field.Select("extractMode", listOf("single", "each"), "single"))),
+        pdf("workflows", ToolGroup.ORGANIZE, Runner.Local(Routes.FLOWS), max = 50),
         pdf("compare-pdf", ToolGroup.ORGANIZE, Runner.Compare, out = "txt", min = 2, max = 2),
         // Otimizar
         pdf("compress-pdf", ToolGroup.OPTIMIZE, Runner.Local(Routes.COMPRESS)),
@@ -127,7 +132,14 @@ object ToolCatalog {
         pdf("pdf-to-jpg", ToolGroup.FROM_PDF, out = "zip", fields = listOf(Field.Select("dpi", listOf("72", "150", "300"), "150"))),
         pdf("extract-text", ToolGroup.FROM_PDF, out = "txt"),
         pdf("pdf-to-markdown", ToolGroup.FROM_PDF, Runner.Local(Routes.EXTRACT_TEXT), out = "md"),
+        // the site's own route (pdf.js + LibreTranslate), not Stirling
+        pdf("translate-pdf", ToolGroup.FROM_PDF, fields = listOf(
+            Field.Select("sourceLang", listOf("auto", "pt", "en", "es"), "auto"),
+            Field.Select("targetLang", listOf("en", "pt", "es"), "en"),
+        )),
         // Editar
+        // the site edits in the browser; here, the app's reader/editor (text, images, shapes, pen, forms)
+        pdf("edit-pdf", ToolGroup.EDIT, Runner.Local(Routes.EDIT)),
         pdf("page-numbers", ToolGroup.EDIT, fields = listOf(
             Field.Select("position", listOf("8", "2", "9", "7"), "8"),
             Field.Input("startingNumber", Field.Kind.NUMBER, "1"),
