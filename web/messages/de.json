@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — kostenlose PDF-Werkzeuge",
+    "description": "PDFs im Browser zusammenfügen, teilen, komprimieren, umwandeln und schützen. Ohne Anmeldung, ohne gespeicherte Dateien."
+  },
+  "nav": {
+    "skip": "Zum Inhalt springen",
+    "tools": "Werkzeuge",
+    "about": "Über uns",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "theme": "Helles/dunkles Design umschalten",
+    "language": "Sprache",
+    "home": "iloveyoupdf Startseite",
+    "languageSearch": "Sprache suchen",
+    "noLanguage": "Keine Sprache gefunden"
+  },
+  "home": {
+    "headline": "Dein PDF, so wie du es brauchst.",
+    "sub": "33 Werkzeuge zum Scannen, Zusammenfügen, Teilen, Umwandeln, Signieren und Schützen von Dokumenten. Dateien werden verarbeitet und sofort verworfen.",
+    "drop": "Lege hier eine Datei ab, um zu sehen, was du damit machen kannst",
+    "dropButton": "oder Datei auswählen",
+    "matching": "{count, plural, one {# Werkzeug akzeptiert} other {# Werkzeuge akzeptieren}} {name}",
+    "clear": "Alle anzeigen",
+    "searchLabel": "Werkzeuge suchen",
+    "searchPlaceholder": "Z. B. komprimieren, Word, Passwort",
+    "noResults": "Kein Werkzeug mit diesem Namen. Versuche ein anderes Wort, etwa „umwandeln“ oder „zusammenfügen“.",
+    "featuredTag": "Neu",
+    "featuredTitle": "Papier mit dem Handy scannen",
+    "featuredText": "Ränder automatisch erkannt, Perspektive korrigiert, Dokumentfilter. Alles im Browser.",
+    "featuredCta": "Jetzt scannen",
+    "how": {
+      "title": "So funktioniert’s",
+      "s1t": "Werkzeug wählen",
+      "s1d": "Suche nach Namen oder lege eine Datei auf der Seite ab, um zu sehen, welche Werkzeuge sie akzeptieren.",
+      "s2t": "Datei hinzufügen",
+      "s2d": "Viele Werkzeuge laufen direkt im Browser. Die übrigen nutzen unseren Server und löschen die Datei sofort danach.",
+      "s3t": "Ergebnis herunterladen",
+      "s3d": "Dein fertiges PDF ist in Sekunden bereit, ohne Anmeldung."
+    },
+    "benefits": {
+      "title": "Warum iloveyoupdf",
+      "privacyT": "Privat",
+      "privacyD": "Nichts wird aufbewahrt: Dateien werden gelöscht, sobald das Ergebnis geliefert ist.",
+      "freeT": "Kostenlos",
+      "freeD": "Kein Konto und nichts zu bezahlen, bei allen Werkzeugen.",
+      "toolsT": "{n} Werkzeuge",
+      "toolsD": "Zusammenfügen, teilen, umwandeln, signieren, schützen und scannen.",
+      "langsT": "{n} Sprachen",
+      "langsD": "Von Arabisch bis Japanisch, mit Rechts-nach-links-Unterstützung und hellem und dunklem Design."
+    },
+    "showcase": {
+      "title": "Vom Papier zum PDF, auf dem Handy",
+      "text": "Richte die Kamera auf ein Dokument: Der Scanner findet die Ränder, korrigiert die Perspektive und liefert ein sauberes PDF. Unter Android macht die App dasselbe offline.",
+      "scan": "Scanner öffnen",
+      "apk": "Android-App herunterladen",
+      "apkNote": "APK für {tag}, direkt von GitHub.",
+      "apkNoteGeneric": "APK der neuesten Version, direkt von GitHub."
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "q1": "Werden meine Dateien gespeichert?",
+      "a1": "Nein. Was im Browser läuft, verlässt dein Gerät nie; was an den Server geht, wird gelöscht, sobald das Ergebnis geliefert ist.",
+      "q2": "Brauche ich ein Konto?",
+      "a2": "Nein. Alle Werkzeuge funktionieren ohne Anmeldung.",
+      "q3": "Gibt es eine Größenbeschränkung?",
+      "a3": "Jeder Upload akzeptiert bis zu dem auf der Werkzeugseite angezeigten Limit, meist 100 MB insgesamt.",
+      "q4": "Funktioniert es auf dem Handy?",
+      "a4": "Ja. Die Seite passt sich deinem Bildschirm an und der Scanner nutzt die Handykamera. Es gibt auch eine Android-App.",
+      "q5": "Ist es wirklich kostenlos?",
+      "a5": "Ja. iloveyoupdf ist kostenlos und der Code ist offen auf GitHub."
+    }
+  },
+  "groups": {
+    "organize": "Organisieren",
+    "optimize": "Optimieren",
+    "toPdf": "In PDF umwandeln",
+    "fromPdf": "Aus PDF umwandeln",
+    "edit": "Bearbeiten",
+    "security": "Sicherheit"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "PDF zusammenfügen",
+      "desc": "Mehrere PDFs in beliebiger Reihenfolge zu einem vereinen."
+    },
+    "split-pdf": {
+      "name": "PDF teilen",
+      "desc": "Ein PDF an den gewählten Seiten in Teile zerlegen."
+    },
+    "organize-pdf": {
+      "name": "Seiten organisieren",
+      "desc": "Seiten neu ordnen, umkehren oder entfernen."
+    },
+    "rotate-pdf": {
+      "name": "PDF drehen",
+      "desc": "Alle Seiten um 90°, 180° oder 270° drehen."
+    },
+    "compare-pdf": {
+      "name": "PDFs vergleichen",
+      "desc": "Textunterschiede zwischen zwei Versionen anzeigen."
+    },
+    "compress-pdf": {
+      "name": "PDF komprimieren",
+      "desc": "Die Datei verkleinern und lesbar halten."
+    },
+    "repair-pdf": {
+      "name": "PDF reparieren",
+      "desc": "Beschädigte oder nicht öffnende Dateien wiederherstellen."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Gescannte PDFs durchsuchbar und kopierbar machen."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF zu PDF/A",
+      "desc": "In das Format für Langzeitarchivierung umwandeln."
+    },
+    "compress-image": {
+      "name": "Bild komprimieren",
+      "desc": "Fotos im Browser verkleinern, ohne Upload."
+    },
+    "word-to-pdf": {
+      "name": "Word zu PDF",
+      "desc": "DOC, DOCX und ODT in PDF umwandeln."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint zu PDF",
+      "desc": "PPT- und PPTX-Folien in PDF umwandeln."
+    },
+    "excel-to-pdf": {
+      "name": "Excel zu PDF",
+      "desc": "XLS- und XLSX-Tabellen in PDF umwandeln."
+    },
+    "jpg-to-pdf": {
+      "name": "Bild zu PDF",
+      "desc": "JPG-, PNG- und WebP-Bilder in ein PDF verwandeln."
+    },
+    "html-to-pdf": {
+      "name": "HTML zu PDF",
+      "desc": "Eine HTML-Seite (oder ZIP) in PDF umwandeln."
+    },
+    "pdf-to-word": {
+      "name": "PDF zu Word",
+      "desc": "Ein bearbeitbares DOCX aus deinem PDF erhalten."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF zu PowerPoint",
+      "desc": "Eine PPTX-Präsentation aus deinem PDF erhalten."
+    },
+    "pdf-to-excel": {
+      "name": "PDF zu Excel",
+      "desc": "Tabellen in eine XLSX-Tabelle extrahieren."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF zu JPG",
+      "desc": "Jede Seite als JPG-Bild exportieren."
+    },
+    "extract-text": {
+      "name": "Text extrahieren",
+      "desc": "Den gesamten Text des PDFs in eine TXT-Datei kopieren."
+    },
+    "page-numbers": {
+      "name": "Seitenzahlen",
+      "desc": "Seiten an der gewählten Position nummerieren."
+    },
+    "watermark": {
+      "name": "Wasserzeichen",
+      "desc": "Text auf jede Seite stempeln."
+    },
+    "crop-pdf": {
+      "name": "PDF zuschneiden",
+      "desc": "Ränder auf einen festgelegten Bereich beschneiden."
+    },
+    "sign-pdf": {
+      "name": "PDF signieren",
+      "desc": "Unterschrift zeichnen, tippen oder hochladen und beliebig platzieren."
+    },
+    "resize-image": {
+      "name": "Bildgröße ändern",
+      "desc": "Fotoabmessungen direkt im Browser ändern."
+    },
+    "convert-to-jpg": {
+      "name": "In JPG umwandeln",
+      "desc": "PNG, WebP und andere Bilder im Browser in JPG umwandeln."
+    },
+    "protect-pdf": {
+      "name": "PDF schützen",
+      "desc": "Zum Öffnen der Datei ein Passwort verlangen."
+    },
+    "unlock-pdf": {
+      "name": "PDF entsperren",
+      "desc": "Das Passwort eines PDFs entfernen, das du öffnen kannst."
+    },
+    "redact-pdf": {
+      "name": "PDF schwärzen",
+      "desc": "Wörter und sensible Daten dauerhaft schwärzen."
+    },
+    "scan-to-pdf": {
+      "name": "Scannen zu PDF",
+      "desc": "Dokumente mit der Kamera aufnehmen, Perspektive korrigieren und ein sauberes PDF erhalten."
+    },
+    "remove-pages": {
+      "name": "Seiten entfernen",
+      "desc": "Wähle die Seiten, die du nicht willst, und erhalte das PDF ohne sie."
+    },
+    "extract-pages": {
+      "name": "Seiten extrahieren",
+      "desc": "Die gewählten Seiten in ein neues PDF übernehmen, oder ein PDF pro Seite."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF zu Markdown",
+      "desc": "Ein PDF in Markdown mit Überschriften, Listen, Tabellen und Links verwandeln."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Teilen nach Seiten",
+      "hint": "Z. B. 2,5 ergibt die Teile 1–2, 3–5 und den Rest"
+    },
+    "customMode": {
+      "label": "Modus",
+      "CUSTOM": "Eigene Reihenfolge",
+      "REVERSE_ORDER": "Umgekehrte Reihenfolge",
+      "ODD_EVEN_SPLIT": "Ungerade, dann gerade",
+      "REMOVE_FIRST": "Erste Seite entfernen",
+      "REMOVE_LAST": "Letzte Seite entfernen"
+    },
+    "pageOrder": {
+      "label": "Neue Seitenreihenfolge",
+      "hint": "Z. B. 3,1,2,4-10 (nur im eigenen Modus)"
+    },
+    "angle": {
+      "label": "Winkel",
+      "90": "90° im Uhrzeigersinn",
+      "180": "180°",
+      "270": "90° gegen den Uhrzeigersinn"
+    },
+    "optimizeLevel": {
+      "label": "Komprimierungsstufe",
+      "2": "Leicht — beste Qualität",
+      "5": "Empfohlen",
+      "8": "Stark — kleinste Datei"
+    },
+    "languages": {
+      "label": "Dokumentsprache",
+      "por": "Portugiesisch",
+      "spa": "Spanisch",
+      "eng": "Englisch"
+    },
+    "outputFormat": {
+      "label": "Variante",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Qualität",
+      "0_8": "Hoch",
+      "0_6": "Mittel",
+      "0_4": "Niedrig"
+    },
+    "fitOption": {
+      "label": "Bildanpassung",
+      "fillPage": "Seite füllen",
+      "fitDocumentToImage": "Seite an Bild anpassen",
+      "maintainAspectRatio": "Seitenverhältnis beibehalten"
+    },
+    "dpi": {
+      "label": "Auflösung",
+      "72": "72 dpi (Bildschirm)",
+      "150": "150 dpi",
+      "300": "300 dpi (Druck)"
+    },
+    "position": {
+      "label": "Position",
+      "8": "Unten Mitte",
+      "2": "Oben Mitte",
+      "9": "Unten rechts",
+      "7": "Unten links"
+    },
+    "startingNumber": {
+      "label": "Beginnen bei"
+    },
+    "customText": {
+      "label": "Text",
+      "hint": "'{n}' wird zur Zahl; z. B. Seite '{n}' von '{total}'"
+    },
+    "watermarkText": {
+      "label": "Wasserzeichentext"
+    },
+    "fontSize": {
+      "label": "Schriftgröße"
+    },
+    "rotation": {
+      "label": "Neigung (Grad)"
+    },
+    "opacity": {
+      "label": "Deckkraft",
+      "0_2": "Dezent",
+      "0_5": "Mittel",
+      "0_8": "Stark"
+    },
+    "x": {
+      "label": "X-Position (pt)"
+    },
+    "y": {
+      "label": "Y-Position (pt)"
+    },
+    "width": {
+      "label": "Breite (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Höhe (pt)"
+    },
+    "password": {
+      "label": "Passwort"
+    },
+    "listOfText": {
+      "label": "Zu entfernender Text",
+      "hint": "Einer pro Zeile"
+    },
+    "scale": {
+      "label": "Neue Größe",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Ergebnis",
+      "single": "Ein PDF mit den ausgewählten Seiten",
+      "each": "Ein PDF pro Seite (ZIP)"
+    }
+  },
+  "tool": {
+    "back": "Alle Werkzeuge",
+    "drop": "{what} hierher ziehen",
+    "dropOne": "Eine Datei",
+    "dropMany": "Deine Dateien",
+    "choose": "Datei auswählen",
+    "chooseMany": "Dateien auswählen",
+    "accepted": "Akzeptiert: {types}. Bis zu {mb} MB insgesamt.",
+    "files": "Ausgewählte Dateien",
+    "orderHint": "Ziehen oder Pfeile nutzen, um die Reihenfolge festzulegen.",
+    "remove": "{name} entfernen",
+    "moveUp": "{name} nach oben",
+    "moveDown": "{name} nach unten",
+    "options": "Optionen",
+    "run": "{tool}",
+    "uploading": "Hochladen… {pct} %",
+    "processing": "Verarbeitung…",
+    "done": "Fertig.",
+    "download": "{file} herunterladen",
+    "again": "Neu beginnen",
+    "needMore": "Füge mindestens {min} Dateien hinzu.",
+    "local": "Im Browser erledigt: Die Datei verlässt dein Gerät nie.",
+    "remote": "Die Datei wird auf unserem Server verarbeitet und gelöscht, sobald das Ergebnis geliefert ist.",
+    "signTitle": "Deine Unterschrift",
+    "signHint": "Mit Maus oder Finger zeichnen.",
+    "signClear": "Löschen",
+    "signEmpty": "Zeichne deine Unterschrift, bevor du fortfährst.",
+    "compareSame": "Beide Dokumente haben denselben Text.",
+    "compareLegend": "Grüne Zeilen gibt es nur in der zweiten Datei, rote nur in der ersten.",
+    "added": "Hinzugefügt",
+    "removed": "Entfernt"
+  },
+  "errors": {
+    "unknown_tool": "Dieses Werkzeug gibt es nicht.",
+    "no_file": "Wähle eine Datei, um fortzufahren.",
+    "too_many_files": "Zu viele Dateien für dieses Werkzeug. Entferne einige und versuche es erneut.",
+    "too_large": "Die Dateien überschreiten das Limit von {mb} MB. Lade kleinere Dateien hoch.",
+    "bad_type": "Diese Datei konnte nicht verarbeitet werden. Prüfe den Dateityp und ob das Passwort stimmt.",
+    "missing_field": "Fülle die Pflichtfelder aus.",
+    "bad_request": "Eine Option ist ungültig. Prüfe sie und versuche es erneut.",
+    "upstream": "Die Verarbeitung ist fehlgeschlagen. Versuche es gleich noch einmal.",
+    "unavailable": "Der Verarbeitungsdienst ist nicht erreichbar. Versuche es in ein paar Minuten erneut.",
+    "network": "Die Verbindung brach beim Hochladen ab. Prüfe dein Internet und versuche es erneut.",
+    "wrong_type": "{name} wird von diesem Werkzeug nicht unterstützt.",
+    "no_tables": "In diesem PDF wurden keine Tabellen gefunden. Versuche „Text extrahieren“."
+  },
+  "pages": {
+    "about": {
+      "title": "Über iloveyoupdf",
+      "body": [
+        "iloveyoupdf bündelt alltägliche PDF-Aufgaben an einem Ort: zusammenfügen, teilen, umwandeln, signieren, schützen.",
+        "Es läuft im Browser, ohne Anmeldung. Eine Android-App ist unterwegs.",
+        "Die Verarbeitung übernimmt Stirling-PDF, ein Open-Source-Projekt, auf unserem eigenen Server."
+      ]
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "body": [
+        "Wir behalten deine Dateien nicht. Jeder Upload wird im Arbeitsspeicher verarbeitet und nach Lieferung des Ergebnisses verworfen.",
+        "Bildwerkzeuge laufen vollständig im Browser; nichts wird hochgeladen.",
+        "Wir verwenden keine Tracking-Cookies. Nur deine Design-Einstellung wird gespeichert, in deinem eigenen Browser.",
+        "Technische Serverprotokolle (Datum, Route, Antwortcode) können bis zu 7 Tage aufbewahrt werden, um Fehler zu analysieren."
+      ]
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "body": [
+        "Der Dienst wird ohne Gewähr für Verfügbarkeit oder Ergebnisse bereitgestellt.",
+        "Du bist für die hochgeladenen Dateien verantwortlich und musst berechtigt sein, sie zu verarbeiten.",
+        "Die Nutzung für illegale Zwecke oder zur Überlastung der Infrastruktur ist verboten.",
+        "Diese Bedingungen können sich ändern; maßgeblich ist die auf dieser Seite veröffentlichte Fassung."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Die Adresse hat sich vielleicht geändert oder wurde falsch eingegeben.",
+    "home": "Alle Werkzeuge ansehen"
+  },
+  "footer": {
+    "made": "Gemacht, um deinen Alltag mit Dokumenten leichter zu machen."
+  },
+  "scan": {
+    "camera": "Foto aufnehmen",
+    "upload": "Fotos auswählen",
+    "webcam": "Webcam nutzen",
+    "drop": "Fotografiere das Dokument oder lege Fotos ab",
+    "hint": "Eine oder mehrere Seiten. JPG, PNG oder WebP.",
+    "local": "Alles passiert im Browser: Fotos verlassen dein Gerät nie.",
+    "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+    "page": "Seite {n}",
+    "edit": "Seite {n} bearbeiten",
+    "remove": "Seite {n} löschen",
+    "moveLeft": "Seite {n} nach links",
+    "moveRight": "Seite {n} nach rechts",
+    "rotate": "90° drehen",
+    "detect": "Ränder erkennen",
+    "whole": "Ganzes Bild",
+    "cropMode": "Zuschnitt",
+    "cropPerspective": "4 Ecken",
+    "cropRect": "Rechteck",
+    "cornersHint": "Ziehe die Ecken an die Ränder des Papiers.",
+    "filter": "Filter",
+    "filters": {
+      "original": "Original",
+      "enhanced": "Verbessert",
+      "gray": "Graustufen",
+      "bw": "Schwarzweiß"
+    },
+    "applyAll": "Auf alle Seiten anwenden",
+    "applied": "Auf alle angewendet.",
+    "pageSize": "Seitenformat",
+    "sizes": {
+      "a4": "A4",
+      "letter": "US Letter",
+      "fit": "An Bild anpassen"
+    },
+    "quality": "Bildqualität",
+    "qualities": {
+      "high": "Hoch",
+      "medium": "Mittel (kleinere Datei)",
+      "low": "Kompakt"
+    },
+    "output": "Ergebnis",
+    "outputs": {
+      "single": "Ein PDF mit allen Seiten",
+      "batch": "Ein PDF pro Bild (ZIP)"
+    },
+    "make": "PDF erstellen",
+    "makeBatch": "PDFs erstellen",
+    "working": "Erstelle… {n} von {total}",
+    "done": "Fertig.",
+    "download": "{file} herunterladen",
+    "again": "Weiteres scannen",
+    "watermark": "Jede Seite trägt in der Ecke ein kleines iloveyoupdf.org-Zeichen.",
+    "webcamTitle": "Webcam",
+    "shoot": "Aufnehmen",
+    "close": "Schließen",
+    "noCamera": "Die Kamera konnte nicht geöffnet werden.",
+    "badImage": "{name} konnte nicht geöffnet werden.",
+    "preview": "Vorschau"
+  },
+  "sign": {
+    "drop": "Lege das PDF oder Bild ab, das du signieren willst",
+    "choose": "Datei auswählen",
+    "accepted": "PDF, JPG oder PNG. Ein Bild wird zu einem einseitigen PDF.",
+    "local": "Alles passiert im Browser: Das Dokument verlässt dein Gerät nie.",
+    "badFile": "{name} konnte nicht geöffnet werden.",
+    "document": "Dokument",
+    "pageOf": "Seite {n} von {total}",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "other": "Datei wechseln",
+    "pages": "Seiten",
+    "goPage": "Zu Seite {n}",
+    "create": "Unterschrift erstellen",
+    "tabs": {
+      "draw": "Zeichnen",
+      "type": "Tippen",
+      "image": "Bild"
+    },
+    "padLabel": "Fläche zum Zeichnen der Unterschrift mit Maus oder Finger",
+    "thickness": "Strichstärke",
+    "yourName": "Dein Name",
+    "font": "Schriftzug",
+    "imageFile": "Unterschriftsbild (PNG oder JPG)",
+    "removeWhite": "Weißen Hintergrund entfernen",
+    "color": "Farbe",
+    "colors": {
+      "1b2539": "Marineblau",
+      "1d4ed8": "Blau",
+      "000000": "Schwarz",
+      "d81f37": "Rot"
+    },
+    "clear": "Löschen",
+    "keep": "Auf diesem Gerät zum Wiederverwenden speichern",
+    "place": "Auf Dokument platzieren",
+    "emptyDraw": "Zeichne zuerst deine Unterschrift.",
+    "emptyType": "Gib deinen Namen ein.",
+    "emptyImage": "Wähle ein Bild.",
+    "badImage": "Dieses Bild konnte nicht verwendet werden.",
+    "saved": "Gespeicherte Unterschriften",
+    "useSaved": "Gespeicherte Unterschrift {n} platzieren",
+    "forget": "Gespeicherte Unterschrift {n} löschen",
+    "textTitle": "Text und Datum",
+    "textLabel": "Freier Text",
+    "addText": "Hinzufügen",
+    "addDate": "Heutiges Datum hinzufügen",
+    "selected": "Ausgewähltes Objekt (Seite {n})",
+    "hint": "Zum Verschieben ziehen, mit den Eckgriffen die Größe ändern.",
+    "rotateLeft": "15° nach links drehen",
+    "rotateRight": "15° nach rechts drehen",
+    "remove": "Entfernen",
+    "allPages": "Auf alle Seiten anwenden",
+    "choosePages": "Auf Seiten kopieren",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "Kopieren",
+    "objSig": "Unterschrift {n}",
+    "objText": "Text {n}",
+    "object": "verschiebbares Objekt",
+    "keys": "Pfeile verschieben, Umschalt+Pfeile oder + und − ändern die Größe, R dreht, Entf entfernt.",
+    "placed": "Auf Seite {n} platziert.",
+    "removed": "Entfernt.",
+    "copied": "{count, plural, =0 {Keine neuen Seiten.} one {Auf # Seite kopiert.} other {Auf # Seiten kopiert.}}",
+    "count": "{count, plural, =0 {Noch nichts platziert.} one {# Objekt im Dokument.} other {# Objekte im Dokument.}}",
+    "nothing": "Platziere eine Unterschrift auf dem Dokument, bevor du es erstellst.",
+    "failed": "Das PDF konnte nicht erstellt werden.",
+    "generate": "Signiertes PDF erstellen",
+    "download": "{file} herunterladen"
+  },
+  "pagePick": {
+    "badPdf": "Dieses PDF konnte nicht gelesen werden. Ist es beschädigt oder passwortgeschützt?",
+    "noneSelected": "Wähle mindestens eine Seite aus.",
+    "cantRemoveAll": "Du kannst nicht alle Seiten entfernen. Lass mindestens eine übrig.",
+    "pickRemove": "Klicke auf die zu entfernenden Seiten",
+    "pickExtract": "Klicke auf die zu extrahierenden Seiten",
+    "count": "{count, plural, one {# Seite} other {# Seiten}}",
+    "all": "Alle",
+    "none": "Keine",
+    "invert": "Umkehren",
+    "range": "Oder Seiten eingeben",
+    "rangeHint": "Beispiel: 1,3-5 (Seiten 1 bis {total})",
+    "rangeBad": "Nutze Seitenzahlen von 1 bis {total}, etwa 1,3-5.",
+    "page": "Seite {n}",
+    "runRemove": "{count, plural, =0 {Seiten entfernen} one {# Seite entfernen} other {# Seiten entfernen}}",
+    "runExtract": "{count, plural, =0 {Seiten extrahieren} one {# Seite extrahieren} other {# Seiten extrahieren}}"
+  },
+  "markdown": {
+    "noText": "Dieses PDF hat keinen markierbaren Text. Führe zuerst OCR aus und wandle es dann erneut um.",
+    "copy": "Markdown kopieren",
+    "copied": "Kopiert!",
+    "view": "Ansicht",
+    "preview": "Vorschau",
+    "source": "Markdown",
+    "hint": "Funktioniert am besten mit Text-PDFs. Läuft im Browser: Die Datei verlässt dein Gerät nicht."
+  },
+  "relay": {
+    "button": "Mein Handy nutzen",
+    "error": "Der Handy-Link konnte nicht erstellt werden. Versuche es erneut.",
+    "title": "Mit dem Handy scannen",
+    "close": "Handy-Link schließen",
+    "expired": "Dieser Link ist abgelaufen. Erstelle einen neuen, um fortzufahren.",
+    "renew": "Neuer QR-Code",
+    "qrAlt": "QR-Code, der die Upload-Seite auf deinem Handy öffnet",
+    "step1": "Richte die Handykamera auf den QR-Code.",
+    "step2": "Scanne das Dokument oder wähle eine Datei.",
+    "step3": "Tippe auf Senden: Es erscheint hier.",
+    "orOpen": "Oder öffne diesen Link auf dem Handy:",
+    "waiting": "Warte auf dein Handy · läuft ab in {time}",
+    "received": "{count, plural, one {Empfangen: {name}} other {# Dateien empfangen, zuletzt: {name}}}",
+    "privacy": "Dateien laufen nur durch den Arbeitsspeicher des Servers, werden nie gespeichert und beim Empfang oder nach 15 Minuten gelöscht.",
+    "send": "An den Computer senden",
+    "sent": "An den Computer gesendet",
+    "sendError": "Senden fehlgeschlagen. Der Link ist vielleicht abgelaufen: Erstelle am Computer einen neuen QR-Code.",
+    "phoneTitle": "An den Computer senden",
+    "phoneDesc": "Scanne das Dokument und tippe auf An den Computer senden. Es kommt in Sekunden auf dem anderen Bildschirm an.",
+    "phoneExpired": "Dieser Link ist abgelaufen",
+    "phoneExpiredDesc": "Links gelten 15 Minuten. Erstelle am Computer einen neuen QR-Code und scanne ihn erneut.",
+    "fileInstead": "Hast du das PDF oder Foto schon auf dem Handy?",
+    "pickFile": "Datei senden",
+    "sentCount": "{count, plural, one {# Datei gesendet} other {# Dateien gesendet}}"
+  }
+}

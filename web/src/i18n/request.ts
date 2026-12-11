@@ -2,8 +2,16 @@ import { getRequestConfig } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { routing } from "./routing";
 
+type Tree = { [k: string]: string | Tree };
+/** Missing keys (e.g. a newer tool not yet translated) fall back to English instead of breaking the page. */
+const withFallback = (base: Tree, own: Tree): Tree =>
+  Object.fromEntries(Object.entries(base).map(([k, v]) => [k, typeof v === "object" && typeof own[k] === "object" ? withFallback(v, own[k] as Tree) : own[k] ?? v]));
+
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
-  return { locale, messages: (await import(`../../messages/${locale}.json`)).default };
+  const own = (await import(`../../messages/${locale}.json`)).default as Tree;
+  if (locale === "en") return { locale, messages: own };
+  const en = (await import("../../messages/en.json")).default as Tree;
+  return { locale, messages: withFallback(en, own) };
 });

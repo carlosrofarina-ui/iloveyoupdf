@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — 免費 PDF 工具",
+    "description": "在瀏覽器中合併、拆分、壓縮、轉換和保護 PDF。無需註冊，不儲存檔案。"
+  },
+  "nav": {
+    "skip": "跳到內容",
+    "tools": "工具",
+    "about": "關於",
+    "privacy": "隱私",
+    "terms": "條款",
+    "theme": "切換淺色/深色主題",
+    "language": "語言",
+    "home": "iloveyoupdf 首頁",
+    "languageSearch": "搜尋語言",
+    "noLanguage": "未找到語言"
+  },
+  "home": {
+    "headline": "你的 PDF，正如你所需。",
+    "sub": "33 款工具，用於掃描、合併、拆分、轉換、簽署和保護文件。檔案處理後立即刪除。",
+    "drop": "將檔案拖放到這裡，看看可以用它做什麼",
+    "dropButton": "或選擇檔案",
+    "matching": "{count, plural, other {# 款工具支援 {name}}}",
+    "clear": "顯示全部",
+    "searchLabel": "搜尋工具",
+    "searchPlaceholder": "例如：壓縮、Word、密碼",
+    "noResults": "沒有這個名稱的工具。試試其他詞，例如“轉換”或“合併”。",
+    "featuredTag": "新功能",
+    "featuredTitle": "用手機掃描紙質文件",
+    "featuredText": "自動識別邊緣、校正透視、文件濾鏡。全部在瀏覽器中完成。",
+    "featuredCta": "立即掃描",
+    "how": {
+      "title": "使用方法",
+      "s1t": "選擇工具",
+      "s1d": "按名稱搜尋，或把檔案拖到頁面上，檢視哪些工具支援它。",
+      "s2t": "新增檔案",
+      "s2d": "許多工具直接在瀏覽器中執行。其餘工具使用我們的伺服器，並在處理後立即刪除檔案。",
+      "s3t": "下載結果",
+      "s3d": "幾秒鐘即可得到 PDF，無需註冊。"
+    },
+    "benefits": {
+      "title": "為什麼選擇它",
+      "privacyT": "私密",
+      "privacyD": "什麼都不保留：結果交付後檔案立即刪除。",
+      "freeT": "免費",
+      "freeD": "所有工具均無需賬戶，也無需付費。",
+      "toolsT": "{n} 款工具",
+      "toolsD": "合併、拆分、轉換、簽署、保護和掃描。",
+      "langsT": "{n} 種語言",
+      "langsD": "從阿拉伯語到日語，支援從右到左書寫，並提供淺色和深色主題。"
+    },
+    "showcase": {
+      "title": "從紙張到 PDF，就在手機上",
+      "text": "把相機對準文件：掃描器會找到邊緣、校正透視，並產生乾淨的 PDF。在 Android 上，App 可離線完成同樣的操作。",
+      "scan": "開啟掃描器",
+      "apk": "下載 Android App",
+      "apkNote": "{tag} 版本的 APK，直接來自 GitHub。",
+      "apkNoteGeneric": "最新版本的 APK，直接來自 GitHub。"
+    },
+    "faq": {
+      "title": "常見問題",
+      "q1": "我的檔案會被儲存嗎？",
+      "a1": "不會。在瀏覽器中執行的內容不會離開你的裝置；傳送到伺服器的內容在結果交付後即被刪除。",
+      "q2": "需要賬戶嗎？",
+      "a2": "不需要。所有工具都無需註冊即可使用。",
+      "q3": "有大小限制嗎？",
+      "a3": "每次上傳最多可達工具頁面顯示的上限，通常總計 100 MB。",
+      "q4": "手機上能用嗎？",
+      "a4": "能。網站會適配你的螢幕，掃描器使用手機相機。另外還有 Android App。",
+      "q5": "真的免費嗎？",
+      "a5": "是的。iloveyoupdf 免費，原始碼在 GitHub 上公開。"
+    }
+  },
+  "groups": {
+    "organize": "整理",
+    "optimize": "最佳化",
+    "toPdf": "轉換為 PDF",
+    "fromPdf": "從 PDF 轉換",
+    "edit": "編輯",
+    "security": "安全"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "合併 PDF",
+      "desc": "按任意順序將多個 PDF 合併為一個。"
+    },
+    "split-pdf": {
+      "name": "拆分 PDF",
+      "desc": "在你選擇的頁面處將 PDF 拆分成多個部分。"
+    },
+    "organize-pdf": {
+      "name": "整理頁面",
+      "desc": "重新排序、倒序或刪除頁面。"
+    },
+    "rotate-pdf": {
+      "name": "旋轉 PDF",
+      "desc": "將所有頁面旋轉 90°、180° 或 270°。"
+    },
+    "compare-pdf": {
+      "name": "比較 PDF",
+      "desc": "檢視兩個版本之間的文字差異。"
+    },
+    "compress-pdf": {
+      "name": "壓縮 PDF",
+      "desc": "縮小檔案，同時保持清晰可讀。"
+    },
+    "repair-pdf": {
+      "name": "修復 PDF",
+      "desc": "恢復損壞或無法開啟的檔案。"
+    },
+    "ocr-pdf": {
+      "name": "OCR 文字識別",
+      "desc": "讓掃描的 PDF 可搜尋、可複製。"
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF 轉 PDF/A",
+      "desc": "轉換為長期存檔格式。"
+    },
+    "compress-image": {
+      "name": "壓縮圖片",
+      "desc": "在瀏覽器中縮小照片，無需上傳。"
+    },
+    "word-to-pdf": {
+      "name": "Word 轉 PDF",
+      "desc": "將 DOC、DOCX 和 ODT 轉換為 PDF。"
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint 轉 PDF",
+      "desc": "將 PPT 和 PPTX 幻燈片轉換為 PDF。"
+    },
+    "excel-to-pdf": {
+      "name": "Excel 轉 PDF",
+      "desc": "將 XLS 和 XLSX 表格轉換為 PDF。"
+    },
+    "jpg-to-pdf": {
+      "name": "圖片轉 PDF",
+      "desc": "將 JPG、PNG 和 WebP 圖片轉為 PDF。"
+    },
+    "html-to-pdf": {
+      "name": "HTML 轉 PDF",
+      "desc": "將 HTML 頁面（或 ZIP）轉換為 PDF。"
+    },
+    "pdf-to-word": {
+      "name": "PDF 轉 Word",
+      "desc": "從 PDF 獲取可編輯的 DOCX。"
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF 轉 PowerPoint",
+      "desc": "從 PDF 獲取 PPTX 簡報。"
+    },
+    "pdf-to-excel": {
+      "name": "PDF 轉 Excel",
+      "desc": "將表格提取到 XLSX 表格中。"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF 轉 JPG",
+      "desc": "將每一頁匯出為 JPG 圖片。"
+    },
+    "extract-text": {
+      "name": "提取文字",
+      "desc": "將 PDF 的全部文字複製到 TXT 檔案。"
+    },
+    "page-numbers": {
+      "name": "頁碼",
+      "desc": "在你選擇的位置新增頁碼。"
+    },
+    "watermark": {
+      "name": "水印",
+      "desc": "在每一頁上新增文字。"
+    },
+    "crop-pdf": {
+      "name": "裁剪 PDF",
+      "desc": "將頁邊距裁剪到指定區域。"
+    },
+    "sign-pdf": {
+      "name": "簽署 PDF",
+      "desc": "手繪、輸入或上傳簽名，並放到任意位置。"
+    },
+    "resize-image": {
+      "name": "調整圖片大小",
+      "desc": "直接在瀏覽器中更改照片尺寸。"
+    },
+    "convert-to-jpg": {
+      "name": "轉換為 JPG",
+      "desc": "在瀏覽器中將 PNG、WebP 等圖片轉為 JPG。"
+    },
+    "protect-pdf": {
+      "name": "加密 PDF",
+      "desc": "開啟檔案需要輸入密碼。"
+    },
+    "unlock-pdf": {
+      "name": "解鎖 PDF",
+      "desc": "移除你能開啟的 PDF 的密碼。"
+    },
+    "redact-pdf": {
+      "name": "塗黑 PDF",
+      "desc": "永久塗黑文字和敏感資料。"
+    },
+    "scan-to-pdf": {
+      "name": "掃描為 PDF",
+      "desc": "用相機拍攝文件，校正透視，得到乾淨的 PDF。"
+    },
+    "remove-pages": {
+      "name": "刪除頁面",
+      "desc": "選出不需要的頁面，得到去掉它們的 PDF。"
+    },
+    "extract-pages": {
+      "name": "提取頁面",
+      "desc": "將所選頁面放入新的 PDF，或每頁一個 PDF。"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF 轉 Markdown",
+      "desc": "將 PDF 轉換為含標題、列表、表格和連結的 Markdown。"
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "在這些頁面後拆分",
+      "hint": "例如 2,5 會產生 1–2、3–5 和其餘部分"
+    },
+    "customMode": {
+      "label": "模式",
+      "CUSTOM": "自定義順序",
+      "REVERSE_ORDER": "倒序",
+      "ODD_EVEN_SPLIT": "先奇數頁，後偶數頁",
+      "REMOVE_FIRST": "刪除第一頁",
+      "REMOVE_LAST": "刪除最後一頁"
+    },
+    "pageOrder": {
+      "label": "新的頁面順序",
+      "hint": "例如 3,1,2,4-10（僅自定義模式）"
+    },
+    "angle": {
+      "label": "角度",
+      "90": "順時針 90°",
+      "180": "180°",
+      "270": "逆時針 90°"
+    },
+    "optimizeLevel": {
+      "label": "壓縮級別",
+      "2": "輕度 — 最佳品質",
+      "5": "推薦",
+      "8": "強力 — 檔案最小"
+    },
+    "languages": {
+      "label": "文件語言",
+      "por": "葡萄牙語",
+      "spa": "西班牙語",
+      "eng": "英語"
+    },
+    "outputFormat": {
+      "label": "型別",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "品質",
+      "0_8": "高",
+      "0_6": "中",
+      "0_4": "低"
+    },
+    "fitOption": {
+      "label": "圖片適配",
+      "fillPage": "填滿頁面",
+      "fitDocumentToImage": "頁面與圖片同尺寸",
+      "maintainAspectRatio": "保持寬高比"
+    },
+    "dpi": {
+      "label": "解析度",
+      "72": "72 dpi（螢幕）",
+      "150": "150 dpi",
+      "300": "300 dpi（列印）"
+    },
+    "position": {
+      "label": "位置",
+      "8": "底部居中",
+      "2": "頂部居中",
+      "9": "右下",
+      "7": "左下"
+    },
+    "startingNumber": {
+      "label": "起始頁碼"
+    },
+    "customText": {
+      "label": "文字",
+      "hint": "'{n}' 會替換為頁碼；例如 第 '{n}' 頁，共 '{total}' 頁"
+    },
+    "watermarkText": {
+      "label": "水印文字"
+    },
+    "fontSize": {
+      "label": "字號"
+    },
+    "rotation": {
+      "label": "傾斜（度）"
+    },
+    "opacity": {
+      "label": "不透明度",
+      "0_2": "淡",
+      "0_5": "中",
+      "0_8": "濃"
+    },
+    "x": {
+      "label": "X 位置（pt）"
+    },
+    "y": {
+      "label": "Y 位置（pt）"
+    },
+    "width": {
+      "label": "寬度（pt）",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "高度（pt）"
+    },
+    "password": {
+      "label": "密碼"
+    },
+    "listOfText": {
+      "label": "要刪除的文字",
+      "hint": "每行一項"
+    },
+    "scale": {
+      "label": "新尺寸",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "輸出",
+      "single": "一個包含所選頁面的 PDF",
+      "each": "每頁一個 PDF（ZIP）"
+    }
+  },
+  "tool": {
+    "back": "全部工具",
+    "drop": "將{what}拖到這裡",
+    "dropOne": "檔案",
+    "dropMany": "檔案",
+    "choose": "選擇檔案",
+    "chooseMany": "選擇檔案",
+    "accepted": "支援：{types}。總計最多 {mb} MB。",
+    "files": "已選檔案",
+    "orderHint": "拖動或使用箭頭調整順序。",
+    "remove": "移除 {name}",
+    "moveUp": "上移 {name}",
+    "moveDown": "下移 {name}",
+    "options": "選項",
+    "run": "{tool}",
+    "uploading": "正在上傳… {pct}%",
+    "processing": "正在處理…",
+    "done": "完成。",
+    "download": "下載 {file}",
+    "again": "重新開始",
+    "needMore": "請至少新增 {min} 個檔案。",
+    "local": "在瀏覽器中完成：檔案不會離開你的裝置。",
+    "remote": "檔案在我們的伺服器上處理，結果交付後立即刪除。",
+    "signTitle": "你的簽名",
+    "signHint": "用滑鼠或手指書寫。",
+    "signClear": "清除",
+    "signEmpty": "繼續前請先寫下簽名。",
+    "compareSame": "兩份文件的文字相同。",
+    "compareLegend": "綠色行僅存在於第二個檔案，紅色行僅存在於第一個檔案。",
+    "added": "新增",
+    "removed": "刪除"
+  },
+  "errors": {
+    "unknown_tool": "此工具不存在。",
+    "no_file": "請選擇檔案以繼續。",
+    "too_many_files": "此工具的檔案太多。請移除一些後重試。",
+    "too_large": "檔案超過 {mb} MB 上限。請上傳較小的檔案。",
+    "bad_type": "無法處理此檔案。請檢查檔案型別以及密碼是否正確。",
+    "missing_field": "請填寫必填項。",
+    "bad_request": "某個選項無效。請檢查後重試。",
+    "upstream": "處理失敗。請稍後重試。",
+    "unavailable": "處理服務暫不可用。請幾分鐘後重試。",
+    "network": "上傳時連線中斷。請檢查網路後重試。",
+    "wrong_type": "此工具不支援 {name}。",
+    "no_tables": "此 PDF 中未找到表格。試試“提取文字”。"
+  },
+  "pages": {
+    "about": {
+      "title": "關於 iloveyoupdf",
+      "body": [
+        "iloveyoupdf 將日常 PDF 任務集中在一處：合併、拆分、轉換、簽署、保護。",
+        "它在瀏覽器中執行，無需註冊。Android App即將推出。",
+        "處理由開源專案 Stirling-PDF 在我們自己的伺服器上完成。"
+      ]
+    },
+    "privacy": {
+      "title": "隱私",
+      "body": [
+        "我們不保留你的檔案。每次上傳都在記憶體中處理，結果交付後即被丟棄。",
+        "圖片工具完全在瀏覽器中執行，不會上傳任何內容。",
+        "我們不使用跟蹤 Cookie。只有你的主題偏好會儲存在你自己的瀏覽器中。",
+        "為診斷故障，伺服器技術日誌（日期、路由、響應程式碼）最多保留 7 天。"
+      ]
+    },
+    "terms": {
+      "title": "使用條款",
+      "body": [
+        "本服務按現狀提供，不保證可用性或結果。",
+        "你需對上傳的檔案負責，並且必須有權處理這些檔案。",
+        "禁止將本服務用於非法目的或使基礎設施過載。",
+        "本條款可能變更；以本頁公佈的版本為準。"
+      ]
+    }
+  },
+  "notFound": {
+    "title": "頁面未找到",
+    "body": "地址可能已更改或輸入有誤。",
+    "home": "檢視全部工具"
+  },
+  "footer": {
+    "made": "讓你與文件相處的每一天更輕鬆。"
+  },
+  "scan": {
+    "camera": "拍照",
+    "upload": "選擇照片",
+    "webcam": "使用攝像頭",
+    "drop": "拍攝文件或拖入照片",
+    "hint": "一頁或多頁。JPG、PNG 或 WebP。",
+    "local": "一切都在瀏覽器中完成：照片不會離開你的裝置。",
+    "pages": "{count, plural, other {# 頁}}",
+    "page": "第 {n} 頁",
+    "edit": "編輯第 {n} 頁",
+    "remove": "刪除第 {n} 頁",
+    "moveLeft": "將第 {n} 頁左移",
+    "moveRight": "將第 {n} 頁右移",
+    "rotate": "旋轉 90°",
+    "detect": "識別邊緣",
+    "whole": "整張圖片",
+    "cropMode": "裁剪",
+    "cropPerspective": "四角",
+    "cropRect": "矩形",
+    "cornersHint": "將四個角拖到紙張邊緣。",
+    "filter": "濾鏡",
+    "filters": {
+      "original": "原圖",
+      "enhanced": "增強",
+      "gray": "灰度",
+      "bw": "黑白"
+    },
+    "applyAll": "套用到所有頁面",
+    "applied": "已套用到全部。",
+    "pageSize": "頁面大小",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "適應圖片"
+    },
+    "quality": "圖片品質",
+    "qualities": {
+      "high": "高",
+      "medium": "中（檔案更小）",
+      "low": "緊湊"
+    },
+    "output": "輸出",
+    "outputs": {
+      "single": "一個包含所有頁面的 PDF",
+      "batch": "每張圖片一個 PDF（ZIP）"
+    },
+    "make": "產生 PDF",
+    "makeBatch": "產生多個 PDF",
+    "working": "正在產生… {n}/{total}",
+    "done": "完成。",
+    "download": "下載 {file}",
+    "again": "再掃一份",
+    "watermark": "每頁角落都有一個小小的 iloveyoupdf.org 標記。",
+    "webcamTitle": "攝像頭",
+    "shoot": "拍攝",
+    "close": "關閉",
+    "noCamera": "無法開啟相機。",
+    "badImage": "無法開啟 {name}。",
+    "preview": "預覽"
+  },
+  "sign": {
+    "drop": "拖入要簽署的 PDF 或圖片",
+    "choose": "選擇檔案",
+    "accepted": "PDF、JPG 或 PNG。圖片會變成單頁 PDF。",
+    "local": "一切都在瀏覽器中完成：文件不會離開你的裝置。",
+    "badFile": "無法開啟 {name}。",
+    "document": "文件",
+    "pageOf": "第 {n} 頁，共 {total} 頁",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "other": "更換檔案",
+    "pages": "頁面",
+    "goPage": "轉到第 {n} 頁",
+    "create": "建立簽名",
+    "tabs": {
+      "draw": "手寫",
+      "type": "輸入",
+      "image": "圖片"
+    },
+    "padLabel": "用滑鼠或手指書寫簽名的區域",
+    "thickness": "粗細",
+    "yourName": "你的姓名",
+    "font": "字型",
+    "imageFile": "簽名圖片（PNG 或 JPG）",
+    "removeWhite": "去除白色背景",
+    "color": "顏色",
+    "colors": {
+      "1b2539": "藏青",
+      "1d4ed8": "藍色",
+      "000000": "黑色",
+      "d81f37": "紅色"
+    },
+    "clear": "清除",
+    "keep": "儲存在此裝置上以便重複使用",
+    "place": "放到文件上",
+    "emptyDraw": "請先寫下簽名。",
+    "emptyType": "請輸入姓名。",
+    "emptyImage": "請選擇圖片。",
+    "badImage": "無法使用該圖片。",
+    "saved": "已儲存的簽名",
+    "useSaved": "放置已儲存的簽名 {n}",
+    "forget": "刪除已儲存的簽名 {n}",
+    "textTitle": "文字和日期",
+    "textLabel": "自由文字",
+    "addText": "新增",
+    "addDate": "新增今天的日期",
+    "selected": "所選物件（第 {n} 頁）",
+    "hint": "拖動以移動，使用角上的手柄調整大小。",
+    "rotateLeft": "向左旋轉 15°",
+    "rotateRight": "向右旋轉 15°",
+    "remove": "移除",
+    "allPages": "套用到所有頁面",
+    "choosePages": "複製到頁面",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "複製",
+    "objSig": "簽名 {n}",
+    "objText": "文字 {n}",
+    "object": "可移動物件",
+    "keys": "方向鍵移動，Shift+方向鍵或 + 和 − 調整大小，R 旋轉，Delete 刪除。",
+    "placed": "已放到第 {n} 頁。",
+    "removed": "已移除。",
+    "copied": "{count, plural, =0 {沒有新頁面。} other {已複製到 # 頁。}}",
+    "count": "{count, plural, =0 {尚未放置任何內容。} other {文件上有 # 個物件。}}",
+    "nothing": "產生前請先在文件上放置簽名。",
+    "failed": "無法產生 PDF。",
+    "generate": "產生已簽署的 PDF",
+    "download": "下載 {file}"
+  },
+  "pagePick": {
+    "badPdf": "無法讀取此 PDF。它是否已損壞或受密碼保護？",
+    "noneSelected": "請至少選擇一頁。",
+    "cantRemoveAll": "不能刪除所有頁面。請至少保留一頁。",
+    "pickRemove": "點選要刪除的頁面",
+    "pickExtract": "點選要提取的頁面",
+    "count": "{count, plural, other {# 頁}}",
+    "all": "全選",
+    "none": "全不選",
+    "invert": "反選",
+    "range": "或輸入頁碼",
+    "rangeHint": "例如：1,3-5（第 1 到 {total} 頁）",
+    "rangeBad": "請使用 1 到 {total} 的頁碼，例如 1,3-5。",
+    "page": "第 {n} 頁",
+    "runRemove": "{count, plural, =0 {刪除頁面} other {刪除 # 頁}}",
+    "runExtract": "{count, plural, =0 {提取頁面} other {提取 # 頁}}"
+  },
+  "markdown": {
+    "noText": "此 PDF 沒有可選文字。請先進行 OCR，再重新轉換。",
+    "copy": "複製 Markdown",
+    "copied": "已複製！",
+    "view": "檢視",
+    "preview": "預覽",
+    "source": "Markdown",
+    "hint": "最適合文字型 PDF。在瀏覽器中執行：檔案不會離開你的裝置。"
+  },
+  "relay": {
+    "button": "使用我的手機",
+    "error": "無法建立手機連結。請重試。",
+    "title": "用手機掃描",
+    "close": "關閉手機連結",
+    "expired": "此連結已過期。請建立新連結以繼續。",
+    "renew": "新QR 碼",
+    "qrAlt": "在手機上開啟傳送頁面的QR 碼",
+    "step1": "用手機相機對準QR 碼。",
+    "step2": "掃描文件或選擇檔案。",
+    "step3": "點按“傳送”：檔案會出現在這裡。",
+    "orOpen": "或在手機上開啟此連結：",
+    "waiting": "正在等待手機 · {time} 後過期",
+    "received": "{count, plural, one {已收到：{name}} other {已收到 # 個檔案，最新：{name}}}",
+    "privacy": "檔案只經過伺服器記憶體，從不儲存，並在接收後或 15 分鐘後刪除。",
+    "send": "傳送到電腦",
+    "sent": "已傳送到電腦",
+    "sendError": "傳送失敗。連結可能已過期：請在電腦上建立新的QR 碼。",
+    "phoneTitle": "傳送到電腦",
+    "phoneDesc": "掃描文件，然後點按“傳送到電腦”。幾秒鐘後就會出現在另一塊螢幕上。",
+    "phoneExpired": "此連結已過期",
+    "phoneExpiredDesc": "連結有效期為 15 分鐘。請在電腦上建立新的QR 碼並重新掃描。",
+    "fileInstead": "PDF 或照片已經在手機上了？",
+    "pickFile": "傳送檔案",
+    "sentCount": "{count, plural, other {已傳送 # 個檔案}}"
+  }
+}

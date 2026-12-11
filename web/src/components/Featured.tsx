@@ -10,7 +10,7 @@ export async function Featured() {
       className="glass group mb-6 flex flex-col sm:flex-row sm:items-center gap-5 rounded-[28px] px-6 py-6 sm:px-8 hover:border-heart transition-colors">
       <span className="relative size-16 shrink-0 grid place-items-center rounded-2xl bg-ink text-white dark:bg-white dark:text-ink">
         <ScanLine className="size-8" aria-hidden />
-        <span className="absolute -top-2 -right-3 rounded-full hero-wash text-white text-xs font-bold uppercase tracking-wider px-2 py-0.5">{t("featuredTag")}</span>
+        <span className="absolute -top-2 -end-3 rounded-full hero-wash text-white text-xs font-bold uppercase tracking-wider px-2 py-0.5">{t("featuredTag")}</span>
       </span>
       <span className="flex-1">
         <span className="block font-display text-2xl font-bold tracking-tight">{t("featuredTitle")}</span>

@@ -74,9 +74,9 @@ export function ToolBrowser() {
         <h2 id="tools-h" className="sr-only">{t("nav.tools")}</h2>
         <label className="relative block max-w-md">
           <span className="sr-only">{t("home.searchLabel")}</span>
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-ink/50 dark:text-white/50" aria-hidden />
+          <Search className="absolute start-4 top-1/2 -translate-y-1/2 size-5 text-ink/50 dark:text-white/50" aria-hidden />
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("home.searchPlaceholder")}
-            className="glass w-full h-12 rounded-full border-2 border-ink/15 dark:border-white/20 bg-transparent pl-12 pr-4 text-base placeholder:text-ink/55 dark:placeholder:text-white/50 focus:border-heart outline-none" />
+            className="glass w-full h-12 rounded-full border-2 border-ink/15 dark:border-white/20 bg-transparent ps-12 pe-4 text-base placeholder:text-ink/55 dark:placeholder:text-white/50 focus:border-heart outline-none" />
         </label>
 
         {visible.length === 0 && <p className="mt-10 text-lg" role="status">{t("home.noResults")}</p>}

@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — ücretsiz PDF araçları",
+    "description": "PDF’leri tarayıcınızda birleştirin, bölün, sıkıştırın, dönüştürün ve koruyun. Kayıt yok, saklanan dosya yok."
+  },
+  "nav": {
+    "skip": "İçeriğe geç",
+    "tools": "Araçlar",
+    "about": "Hakkında",
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "theme": "Açık/koyu temayı değiştir",
+    "language": "Dil",
+    "home": "iloveyoupdf ana sayfa",
+    "languageSearch": "Dil ara",
+    "noLanguage": "Dil bulunamadı"
+  },
+  "home": {
+    "headline": "PDF’iniz, tam ihtiyacınız olduğu gibi.",
+    "sub": "Belgeleri taramak, birleştirmek, bölmek, dönüştürmek, imzalamak ve korumak için 33 araç. Dosyalar işlenir ve hemen silinir.",
+    "drop": "Neler yapabileceğinizi görmek için buraya bir dosya bırakın",
+    "dropButton": "veya bir dosya seçin",
+    "matching": "{count, plural, other {# araç {name} kabul ediyor}}",
+    "clear": "Tümünü göster",
+    "searchLabel": "Araç ara",
+    "searchPlaceholder": "Örn. sıkıştır, Word, şifre",
+    "noResults": "Bu adda araç yok. “dönüştür” veya “birleştir” gibi başka bir kelime deneyin.",
+    "featuredTag": "Yeni",
+    "featuredTitle": "Kâğıdı telefonunuzla tarayın",
+    "featuredText": "Kenarlar otomatik bulunur, perspektif düzeltilir, belge filtresi uygulanır. Hepsi tarayıcınızda.",
+    "featuredCta": "Şimdi tara",
+    "how": {
+      "title": "Nasıl çalışır",
+      "s1t": "Bir araç seçin",
+      "s1d": "Ada göre arayın veya hangi araçların kabul ettiğini görmek için sayfaya bir dosya bırakın.",
+      "s2t": "Dosyanızı ekleyin",
+      "s2d": "Birçok araç doğrudan tarayıcıda çalışır. Diğerleri sunucumuzu kullanır ve dosyayı hemen ardından siler.",
+      "s3t": "Sonucu indirin",
+      "s3d": "PDF’iniz saniyeler içinde hazır, kayıt olmadan."
+    },
+    "benefits": {
+      "title": "Neden kullanmalı",
+      "privacyT": "Gizli",
+      "privacyD": "Hiçbir şey saklanmaz: sonuç teslim edilir edilmez dosyalar silinir.",
+      "freeT": "Ücretsiz",
+      "freeD": "Hesap yok, ödeme yok, tüm araçlarda.",
+      "toolsT": "{n} araç",
+      "toolsD": "Birleştirme, bölme, dönüştürme, imzalama, koruma ve tarama.",
+      "langsT": "{n} dil",
+      "langsD": "Arapçadan Japoncaya, sağdan sola yazım desteği ile açık ve koyu temalar."
+    },
+    "showcase": {
+      "title": "Kâğıttan PDF’e, telefonunuzda",
+      "text": "Kamerayı bir belgeye tutun: Tarayıcı kenarları bulur, perspektifi düzeltir ve size temiz bir PDF verir. Android’de uygulama aynısını çevrimdışı yapar.",
+      "scan": "Tarayıcıyı aç",
+      "apk": "Android uygulamasını indir",
+      "apkNote": "{tag} sürümünün APK’sı, doğrudan GitHub’dan.",
+      "apkNoteGeneric": "En son sürümün APK’sı, doğrudan GitHub’dan."
+    },
+    "faq": {
+      "title": "Sık sorulan sorular",
+      "q1": "Dosyalarım saklanıyor mu?",
+      "a1": "Hayır. Tarayıcıda çalışan hiçbir şey cihazınızdan çıkmaz; sunucuya gidenler sonuç teslim edilince silinir.",
+      "q2": "Hesaba ihtiyacım var mı?",
+      "a2": "Hayır. Tüm araçlar kayıt olmadan çalışır.",
+      "q3": "Boyut sınırı var mı?",
+      "a3": "Her yükleme, araç sayfasında gösterilen sınıra kadar kabul eder; genellikle toplam 100 MB.",
+      "q4": "Telefonda çalışır mı?",
+      "a4": "Evet. Site ekranınıza uyum sağlar ve Tarayıcı telefonunuzun kamerasını kullanır. Bir Android uygulaması da var.",
+      "q5": "Gerçekten ücretsiz mi?",
+      "a5": "Evet. iloveyoupdf ücretsizdir ve kodu GitHub’da açıktır."
+    }
+  },
+  "groups": {
+    "organize": "Düzenle",
+    "optimize": "Optimize et",
+    "toPdf": "PDF’e dönüştür",
+    "fromPdf": "PDF’ten dönüştür",
+    "edit": "Düzenleme",
+    "security": "Güvenlik"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "PDF birleştir",
+      "desc": "Birden fazla PDF’i istediğiniz sırayla tek dosyada birleştirin."
+    },
+    "split-pdf": {
+      "name": "PDF böl",
+      "desc": "Bir PDF’i seçtiğiniz sayfalardan parçalara ayırın."
+    },
+    "organize-pdf": {
+      "name": "Sayfaları düzenle",
+      "desc": "Sayfaları yeniden sıralayın, ters çevirin veya kaldırın."
+    },
+    "rotate-pdf": {
+      "name": "PDF döndür",
+      "desc": "Tüm sayfaları 90°, 180° veya 270° döndürün."
+    },
+    "compare-pdf": {
+      "name": "PDF karşılaştır",
+      "desc": "İki sürüm arasındaki metin farklarını görün."
+    },
+    "compress-pdf": {
+      "name": "PDF sıkıştır",
+      "desc": "Dosyayı okunabilir tutarak küçültün."
+    },
+    "repair-pdf": {
+      "name": "PDF onar",
+      "desc": "Bozuk veya açılmayan dosyaları kurtarın."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Taranmış PDF’leri aranabilir ve kopyalanabilir yapın."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF’ten PDF/A’ya",
+      "desc": "Uzun süreli arşivleme biçimine dönüştürün."
+    },
+    "compress-image": {
+      "name": "Görsel sıkıştır",
+      "desc": "Fotoğrafları tarayıcıda küçültün, hiçbir şey yüklenmez."
+    },
+    "word-to-pdf": {
+      "name": "Word’den PDF’e",
+      "desc": "DOC, DOCX ve ODT dosyalarını PDF’e dönüştürün."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint’ten PDF’e",
+      "desc": "PPT ve PPTX slaytlarını PDF’e dönüştürün."
+    },
+    "excel-to-pdf": {
+      "name": "Excel’den PDF’e",
+      "desc": "XLS ve XLSX tablolarını PDF’e dönüştürün."
+    },
+    "jpg-to-pdf": {
+      "name": "Görselden PDF’e",
+      "desc": "JPG, PNG ve WebP görselleri PDF’e çevirin."
+    },
+    "html-to-pdf": {
+      "name": "HTML’den PDF’e",
+      "desc": "Bir HTML sayfasını (veya ZIP) PDF’e dönüştürün."
+    },
+    "pdf-to-word": {
+      "name": "PDF’ten Word’e",
+      "desc": "PDF’inizden düzenlenebilir bir DOCX alın."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF’ten PowerPoint’e",
+      "desc": "PDF’inizden bir PPTX sunumu alın."
+    },
+    "pdf-to-excel": {
+      "name": "PDF’ten Excel’e",
+      "desc": "Tabloları bir XLSX dosyasına çıkarın."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF’ten JPG’ye",
+      "desc": "Her sayfayı JPG görsel olarak dışa aktarın."
+    },
+    "extract-text": {
+      "name": "Metni çıkar",
+      "desc": "PDF’teki tüm metni bir TXT dosyasına kopyalayın."
+    },
+    "page-numbers": {
+      "name": "Sayfa numaraları",
+      "desc": "Sayfaları seçtiğiniz konumda numaralandırın."
+    },
+    "watermark": {
+      "name": "Filigran",
+      "desc": "Her sayfaya metin damgalayın."
+    },
+    "crop-pdf": {
+      "name": "PDF kırp",
+      "desc": "Kenar boşluklarını belirli bir alana kırpın."
+    },
+    "sign-pdf": {
+      "name": "PDF imzala",
+      "desc": "İmzanızı çizin, yazın veya yükleyin ve istediğiniz yere yerleştirin."
+    },
+    "resize-image": {
+      "name": "Görseli yeniden boyutlandır",
+      "desc": "Fotoğraf boyutlarını doğrudan tarayıcıda değiştirin."
+    },
+    "convert-to-jpg": {
+      "name": "JPG’ye dönüştür",
+      "desc": "PNG, WebP ve diğer görselleri tarayıcıda JPG’ye çevirin."
+    },
+    "protect-pdf": {
+      "name": "PDF koru",
+      "desc": "Dosyayı açmak için şifre isteyin."
+    },
+    "unlock-pdf": {
+      "name": "PDF kilidini aç",
+      "desc": "Açabildiğiniz bir PDF’in şifresini kaldırın."
+    },
+    "redact-pdf": {
+      "name": "PDF karart",
+      "desc": "Kelimeleri ve hassas verileri kalıcı olarak karartın."
+    },
+    "scan-to-pdf": {
+      "name": "PDF’e tara",
+      "desc": "Belgeleri kamerayla çekin, perspektifi düzeltin ve temiz bir PDF alın."
+    },
+    "remove-pages": {
+      "name": "Sayfa kaldır",
+      "desc": "İstemediğiniz sayfaları seçin ve onlar olmadan PDF’i alın."
+    },
+    "extract-pages": {
+      "name": "Sayfa çıkar",
+      "desc": "Seçtiğiniz sayfaları yeni bir PDF’e veya her sayfa için ayrı PDF’e aktarın."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF’ten Markdown’a",
+      "desc": "Bir PDF’i başlıklar, listeler, tablolar ve bağlantılarla Markdown’a çevirin."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Şu sayfalardan sonra böl",
+      "hint": "Örn. 2,5 ile 1–2, 3–5 ve kalanı parçaları oluşur"
+    },
+    "customMode": {
+      "label": "Mod",
+      "CUSTOM": "Özel sıra",
+      "REVERSE_ORDER": "Ters sıra",
+      "ODD_EVEN_SPLIT": "Önce tekler, sonra çiftler",
+      "REMOVE_FIRST": "İlk sayfayı kaldır",
+      "REMOVE_LAST": "Son sayfayı kaldır"
+    },
+    "pageOrder": {
+      "label": "Yeni sayfa sırası",
+      "hint": "Örn. 3,1,2,4-10 (yalnızca özel mod)"
+    },
+    "angle": {
+      "label": "Açı",
+      "90": "Saat yönünde 90°",
+      "180": "180°",
+      "270": "Saat yönünün tersine 90°"
+    },
+    "optimizeLevel": {
+      "label": "Sıkıştırma düzeyi",
+      "2": "Hafif — en iyi kalite",
+      "5": "Önerilen",
+      "8": "Güçlü — en küçük dosya"
+    },
+    "languages": {
+      "label": "Belge dili",
+      "por": "Portekizce",
+      "spa": "İspanyolca",
+      "eng": "İngilizce"
+    },
+    "outputFormat": {
+      "label": "Türev",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Kalite",
+      "0_8": "Yüksek",
+      "0_6": "Orta",
+      "0_4": "Düşük"
+    },
+    "fitOption": {
+      "label": "Görsel yerleşimi",
+      "fillPage": "Sayfayı doldur",
+      "fitDocumentToImage": "Sayfa görsel boyutunda",
+      "maintainAspectRatio": "En-boy oranını koru"
+    },
+    "dpi": {
+      "label": "Çözünürlük",
+      "72": "72 dpi (ekran)",
+      "150": "150 dpi",
+      "300": "300 dpi (baskı)"
+    },
+    "position": {
+      "label": "Konum",
+      "8": "Alt orta",
+      "2": "Üst orta",
+      "9": "Sağ alt",
+      "7": "Sol alt"
+    },
+    "startingNumber": {
+      "label": "Başlangıç"
+    },
+    "customText": {
+      "label": "Metin",
+      "hint": "'{n}' numaraya dönüşür; örn. Sayfa '{n}' / '{total}'"
+    },
+    "watermarkText": {
+      "label": "Filigran metni"
+    },
+    "fontSize": {
+      "label": "Yazı boyutu"
+    },
+    "rotation": {
+      "label": "Eğim (derece)"
+    },
+    "opacity": {
+      "label": "Opaklık",
+      "0_2": "Hafif",
+      "0_5": "Orta",
+      "0_8": "Güçlü"
+    },
+    "x": {
+      "label": "X konumu (pt)"
+    },
+    "y": {
+      "label": "Y konumu (pt)"
+    },
+    "width": {
+      "label": "Genişlik (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Yükseklik (pt)"
+    },
+    "password": {
+      "label": "Şifre"
+    },
+    "listOfText": {
+      "label": "Kaldırılacak metin",
+      "hint": "Her satıra bir tane"
+    },
+    "scale": {
+      "label": "Yeni boyut",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Sonuç",
+      "single": "Seçili sayfalarla tek PDF",
+      "each": "Her sayfa için bir PDF (ZIP)"
+    }
+  },
+  "tool": {
+    "back": "Tüm araçlar",
+    "drop": "{what} buraya sürükleyin",
+    "dropOne": "Bir dosyayı",
+    "dropMany": "Dosyalarınızı",
+    "choose": "Dosya seç",
+    "chooseMany": "Dosyaları seç",
+    "accepted": "Kabul edilenler: {types}. Toplam {mb} MB’a kadar.",
+    "files": "Seçili dosyalar",
+    "orderHint": "Sırayı belirlemek için sürükleyin veya okları kullanın.",
+    "remove": "{name} kaldır",
+    "moveUp": "{name} yukarı taşı",
+    "moveDown": "{name} aşağı taşı",
+    "options": "Seçenekler",
+    "run": "{tool}",
+    "uploading": "Yükleniyor… %{pct}",
+    "processing": "İşleniyor…",
+    "done": "Bitti.",
+    "download": "{file} indir",
+    "again": "Baştan başla",
+    "needMore": "En az {min} dosya ekleyin.",
+    "local": "Tarayıcınızda yapıldı: dosya cihazınızdan hiç çıkmaz.",
+    "remote": "Dosya sunucumuzda işlenir ve sonuç teslim edilir edilmez silinir.",
+    "signTitle": "İmzanız",
+    "signHint": "Fare veya parmağınızla çizin.",
+    "signClear": "Temizle",
+    "signEmpty": "Devam etmeden önce imzanızı çizin.",
+    "compareSame": "İki belge de aynı metne sahip.",
+    "compareLegend": "Yeşil satırlar yalnızca ikinci dosyada, kırmızılar yalnızca ilkinde var.",
+    "added": "Eklendi",
+    "removed": "Kaldırıldı"
+  },
+  "errors": {
+    "unknown_tool": "Bu araç mevcut değil.",
+    "no_file": "Devam etmek için bir dosya seçin.",
+    "too_many_files": "Bu araç için çok fazla dosya. Bazılarını kaldırıp tekrar deneyin.",
+    "too_large": "Dosyalar {mb} MB sınırını aşıyor. Daha küçük dosyalar yükleyin.",
+    "bad_type": "Bu dosya işlenemedi. Doğru türde olduğunu ve şifrenin doğru olduğunu kontrol edin.",
+    "missing_field": "Zorunlu alanları doldurun.",
+    "bad_request": "Bir seçenek geçersiz. Gözden geçirip tekrar deneyin.",
+    "upstream": "İşlem başarısız oldu. Birazdan tekrar deneyin.",
+    "unavailable": "İşleme hizmeti kapalı. Birkaç dakika sonra tekrar deneyin.",
+    "network": "Yükleme sırasında bağlantı koptu. İnternetinizi kontrol edip tekrar deneyin.",
+    "wrong_type": "{name} bu araç tarafından desteklenmiyor.",
+    "no_tables": "Bu PDF’te tablo bulunamadı. “Metni çıkar”ı deneyin."
+  },
+  "pages": {
+    "about": {
+      "title": "iloveyoupdf hakkında",
+      "body": [
+        "iloveyoupdf günlük PDF işlerini tek yerde toplar: birleştirme, bölme, dönüştürme, imzalama, koruma.",
+        "Tarayıcınızda, kayıt olmadan çalışır. Bir Android uygulaması yolda.",
+        "İşleme, kendi sunucumuzda çalışan açık kaynaklı Stirling-PDF projesiyle yapılır."
+      ]
+    },
+    "privacy": {
+      "title": "Gizlilik",
+      "body": [
+        "Dosyalarınızı saklamayız. Her yükleme bellekte işlenir ve sonuç teslim edilince silinir.",
+        "Görsel araçları tamamen tarayıcınızda çalışır; hiçbir şey yüklenmez.",
+        "İzleme çerezi kullanmayız. Yalnızca tema tercihiniz kendi tarayıcınızda saklanır.",
+        "Arızaları teşhis etmek için teknik sunucu kayıtları (tarih, yol, yanıt kodu) 7 güne kadar tutulabilir."
+      ]
+    },
+    "terms": {
+      "title": "Kullanım koşulları",
+      "body": [
+        "Hizmet olduğu gibi sunulur; erişilebilirlik veya sonuç garantisi yoktur.",
+        "Yüklediğiniz dosyalardan siz sorumlusunuz ve bunları işleme hakkına sahip olmalısınız.",
+        "Hizmetin yasa dışı amaçlarla veya altyapıyı aşırı yüklemek için kullanılması yasaktır.",
+        "Bu koşullar değişebilir; geçerli olan bu sayfada yayımlanan sürümdür."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Adres değişmiş veya yanlış yazılmış olabilir.",
+    "home": "Tüm araçları gör"
+  },
+  "footer": {
+    "made": "Belgelerle gününüzü kolaylaştırmak için yapıldı."
+  },
+  "scan": {
+    "camera": "Fotoğraf çek",
+    "upload": "Fotoğraf seç",
+    "webcam": "Web kamerasını kullan",
+    "drop": "Belgenin fotoğrafını çekin veya bırakın",
+    "hint": "Bir veya daha fazla sayfa. JPG, PNG veya WebP.",
+    "local": "Her şey tarayıcınızda olur: fotoğraflar cihazınızdan hiç çıkmaz.",
+    "pages": "{count, plural, other {# sayfa}}",
+    "page": "Sayfa {n}",
+    "edit": "{n}. sayfayı düzenle",
+    "remove": "{n}. sayfayı sil",
+    "moveLeft": "{n}. sayfayı sola taşı",
+    "moveRight": "{n}. sayfayı sağa taşı",
+    "rotate": "90° döndür",
+    "detect": "Kenarları algıla",
+    "whole": "Tüm görsel",
+    "cropMode": "Kırpma",
+    "cropPerspective": "4 köşe",
+    "cropRect": "Dikdörtgen",
+    "cornersHint": "Köşeleri kâğıdın kenarlarına sürükleyin.",
+    "filter": "Filtre",
+    "filters": {
+      "original": "Orijinal",
+      "enhanced": "İyileştirilmiş",
+      "gray": "Gri tonlama",
+      "bw": "Siyah beyaz"
+    },
+    "applyAll": "Tüm sayfalara uygula",
+    "applied": "Tümüne uygulandı.",
+    "pageSize": "Sayfa boyutu",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "Görsele sığdır"
+    },
+    "quality": "Görsel kalitesi",
+    "qualities": {
+      "high": "Yüksek",
+      "medium": "Orta (daha küçük dosya)",
+      "low": "Kompakt"
+    },
+    "output": "Sonuç",
+    "outputs": {
+      "single": "Tüm sayfalarla tek PDF",
+      "batch": "Her görsel için bir PDF (ZIP)"
+    },
+    "make": "PDF oluştur",
+    "makeBatch": "PDF’leri oluştur",
+    "working": "Oluşturuluyor… {n} / {total}",
+    "done": "Bitti.",
+    "download": "{file} indir",
+    "again": "Başka tara",
+    "watermark": "Her sayfanın köşesinde küçük bir iloveyoupdf.org işareti bulunur.",
+    "webcamTitle": "Web kamerası",
+    "shoot": "Çek",
+    "close": "Kapat",
+    "noCamera": "Kamera açılamadı.",
+    "badImage": "{name} açılamadı.",
+    "preview": "Önizleme"
+  },
+  "sign": {
+    "drop": "İmzalamak istediğiniz PDF’i veya görseli bırakın",
+    "choose": "Dosya seç",
+    "accepted": "PDF, JPG veya PNG. Görsel tek sayfalık bir PDF’e dönüşür.",
+    "local": "Her şey tarayıcınızda olur: belge cihazınızdan hiç çıkmaz.",
+    "badFile": "{name} açılamadı.",
+    "document": "Belge",
+    "pageOf": "Sayfa {n} / {total}",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "other": "Dosyayı değiştir",
+    "pages": "Sayfalar",
+    "goPage": "{n}. sayfaya git",
+    "create": "İmza oluştur",
+    "tabs": {
+      "draw": "Çiz",
+      "type": "Yaz",
+      "image": "Görsel"
+    },
+    "padLabel": "İmzanızı fare veya parmakla çizeceğiniz alan",
+    "thickness": "Kalınlık",
+    "yourName": "Adınız",
+    "font": "Yazı stili",
+    "imageFile": "İmza görseli (PNG veya JPG)",
+    "removeWhite": "Beyaz arka planı kaldır",
+    "color": "Renk",
+    "colors": {
+      "1b2539": "Lacivert",
+      "1d4ed8": "Mavi",
+      "000000": "Siyah",
+      "d81f37": "Kırmızı"
+    },
+    "clear": "Temizle",
+    "keep": "Tekrar kullanmak için bu cihaza kaydet",
+    "place": "Belgeye yerleştir",
+    "emptyDraw": "Önce imzanızı çizin.",
+    "emptyType": "Adınızı yazın.",
+    "emptyImage": "Bir görsel seçin.",
+    "badImage": "Bu görsel kullanılamadı.",
+    "saved": "Kayıtlı imzalar",
+    "useSaved": "{n}. kayıtlı imzayı yerleştir",
+    "forget": "{n}. kayıtlı imzayı sil",
+    "textTitle": "Metin ve tarih",
+    "textLabel": "Serbest metin",
+    "addText": "Ekle",
+    "addDate": "Bugünün tarihini ekle",
+    "selected": "Seçili nesne ({n}. sayfa)",
+    "hint": "Taşımak için sürükleyin, boyutlandırmak için köşe tutamaçlarını kullanın.",
+    "rotateLeft": "15° sola döndür",
+    "rotateRight": "15° sağa döndür",
+    "remove": "Kaldır",
+    "allPages": "Tüm sayfalara uygula",
+    "choosePages": "Sayfalara kopyala",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "Kopyala",
+    "objSig": "İmza {n}",
+    "objText": "Metin {n}",
+    "object": "taşınabilir nesne",
+    "keys": "Oklar taşır, Shift+oklar veya + ve − boyutlandırır, R döndürür, Delete kaldırır.",
+    "placed": "{n}. sayfaya yerleştirildi.",
+    "removed": "Kaldırıldı.",
+    "copied": "{count, plural, =0 {Yeni sayfa yok.} other {# sayfaya kopyalandı.}}",
+    "count": "{count, plural, =0 {Henüz bir şey yerleştirilmedi.} other {Belgede # nesne var.}}",
+    "nothing": "Oluşturmadan önce belgeye bir imza yerleştirin.",
+    "failed": "PDF oluşturulamadı.",
+    "generate": "İmzalı PDF oluştur",
+    "download": "{file} indir"
+  },
+  "pagePick": {
+    "badPdf": "Bu PDF okunamadı. Bozuk veya şifreli olabilir mi?",
+    "noneSelected": "En az bir sayfa seçin.",
+    "cantRemoveAll": "Tüm sayfaları kaldıramazsınız. En az birini bırakın.",
+    "pickRemove": "Kaldırılacak sayfalara tıklayın",
+    "pickExtract": "Çıkarılacak sayfalara tıklayın",
+    "count": "{count, plural, other {# sayfa}}",
+    "all": "Tümü",
+    "none": "Hiçbiri",
+    "invert": "Tersine çevir",
+    "range": "Veya sayfaları yazın",
+    "rangeHint": "Örnek: 1,3-5 (1 ile {total} arası sayfalar)",
+    "rangeBad": "1 ile {total} arasında sayfa numaraları kullanın, örn. 1,3-5.",
+    "page": "Sayfa {n}",
+    "runRemove": "{count, plural, =0 {Sayfaları kaldır} other {# sayfayı kaldır}}",
+    "runExtract": "{count, plural, =0 {Sayfaları çıkar} other {# sayfayı çıkar}}"
+  },
+  "markdown": {
+    "noText": "Bu PDF’te seçilebilir metin yok. Önce OCR uygulayın, sonra tekrar dönüştürün.",
+    "copy": "Markdown’ı kopyala",
+    "copied": "Kopyalandı!",
+    "view": "Görünüm",
+    "preview": "Önizleme",
+    "source": "Markdown",
+    "hint": "En iyi metin PDF’lerinde çalışır. Tarayıcınızda çalışır: dosya cihazınızdan çıkmaz."
+  },
+  "relay": {
+    "button": "Telefonumu kullan",
+    "error": "Telefon bağlantısı oluşturulamadı. Tekrar deneyin.",
+    "title": "Telefonunuzla tarayın",
+    "close": "Telefon bağlantısını kapat",
+    "expired": "Bu bağlantının süresi doldu. Devam etmek için yenisini oluşturun.",
+    "renew": "Yeni QR kodu",
+    "qrAlt": "Telefonunuzda gönderme sayfasını açan QR kodu",
+    "step1": "Telefonunuzun kamerasını QR koduna tutun.",
+    "step2": "Belgeyi tarayın veya bir dosya seçin.",
+    "step3": "Gönder’e dokunun: burada görünür.",
+    "orOpen": "Veya bu bağlantıyı telefonunuzda açın:",
+    "waiting": "Telefon bekleniyor · {time} içinde sona erer",
+    "received": "{count, plural, one {Alındı: {name}} other {# dosya alındı, son: {name}}}",
+    "privacy": "Dosyalar yalnızca sunucu belleğinden geçer, asla kaydedilmez ve alındığında ya da 15 dakika sonra silinir.",
+    "send": "Bilgisayara gönder",
+    "sent": "Bilgisayara gönderildi",
+    "sendError": "Gönderilemedi. Bağlantının süresi dolmuş olabilir: bilgisayarda yeni bir QR kodu oluşturun.",
+    "phoneTitle": "Bilgisayarınıza gönderin",
+    "phoneDesc": "Belgeyi tarayın, ardından Bilgisayara gönder’e dokunun. Saniyeler içinde diğer ekrana ulaşır.",
+    "phoneExpired": "Bu bağlantının süresi doldu",
+    "phoneExpiredDesc": "Bağlantılar 15 dakika geçerlidir. Bilgisayarda yeni bir QR kodu oluşturup tekrar tarayın.",
+    "fileInstead": "PDF veya fotoğraf zaten telefonunuzda mı?",
+    "pickFile": "Dosya gönder",
+    "sentCount": "{count, plural, other {# dosya gönderildi}}"
+  }
+}

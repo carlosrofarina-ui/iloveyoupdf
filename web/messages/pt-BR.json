@@ -11,11 +11,13 @@
     "terms": "Termos",
     "theme": "Alternar tema claro/escuro",
     "language": "Idioma",
-    "home": "Página inicial do iloveyoupdf"
+    "home": "Página inicial do iloveyoupdf",
+    "languageSearch": "Buscar idioma",
+    "noLanguage": "Nenhum idioma encontrado"
   },
   "home": {
     "headline": "Seu PDF, do jeito que você precisa.",
-    "sub": "30 ferramentas para escanear, juntar, dividir, converter, assinar e proteger documentos. Os arquivos são processados e descartados na hora.",
+    "sub": "33 ferramentas para escanear, juntar, dividir, converter, assinar e proteger documentos. Os arquivos são processados e descartados na hora.",
     "drop": "Solte um arquivo aqui para ver o que dá pra fazer com ele",
     "dropButton": "ou escolha um arquivo",
     "matching": "{count, plural, one {# ferramenta aceita} other {# ferramentas aceitam}} {name}",
@@ -45,7 +47,7 @@
       "toolsT": "{n} ferramentas",
       "toolsD": "Juntar, dividir, converter, assinar, proteger e escanear.",
       "langsT": "{n} idiomas",
-      "langsD": "Português, espanhol e inglês, com tema claro e escuro."
+      "langsD": "Do árabe ao japonês, com suporte a escrita da direita para a esquerda e tema claro e escuro."
     },
     "showcase": {
       "title": "Do papel ao PDF, no celular",
@@ -197,6 +199,18 @@
     "scan-to-pdf": {
       "name": "Escanear para PDF",
       "desc": "Fotografe documentos com a câmera, corrija a perspectiva e gere um PDF limpo."
+    },
+    "remove-pages": {
+      "name": "Remover páginas",
+      "desc": "Marque as páginas que não quer e baixe o PDF sem elas."
+    },
+    "extract-pages": {
+      "name": "Extrair páginas",
+      "desc": "Separe as páginas escolhidas em um novo PDF, ou um PDF por página."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF para Markdown",
+      "desc": "Transforme um PDF em Markdown com títulos, listas, tabelas e links."
     }
   },
   "fields": {
@@ -311,6 +325,11 @@
       "0_75": "75%",
       "0_5": "50%",
       "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Resultado",
+      "single": "Um PDF com as páginas selecionadas",
+      "each": "Um PDF por página (ZIP)"
     }
   },
   "tool": {
@@ -522,5 +541,57 @@
     "failed": "Não foi possível gerar o PDF.",
     "generate": "Gerar PDF assinado",
     "download": "Baixar {file}"
+  },
+  "pagePick": {
+    "badPdf": "Não conseguimos ler este PDF. Ele está danificado ou protegido por senha?",
+    "noneSelected": "Selecione pelo menos uma página.",
+    "cantRemoveAll": "Não dá para remover todas as páginas. Deixe pelo menos uma.",
+    "pickRemove": "Clique nas páginas para remover",
+    "pickExtract": "Clique nas páginas para extrair",
+    "count": "{count, plural, one {# página} other {# páginas}}",
+    "all": "Todas",
+    "none": "Nenhuma",
+    "invert": "Inverter",
+    "range": "Ou digite as páginas",
+    "rangeHint": "Exemplo: 1,3-5 (páginas 1 a {total})",
+    "rangeBad": "Use números de página de 1 a {total}, como 1,3-5.",
+    "page": "Página {n}",
+    "runRemove": "{count, plural, =0 {Remover páginas} one {Remover # página} other {Remover # páginas}}",
+    "runExtract": "{count, plural, =0 {Extrair páginas} one {Extrair # página} other {Extrair # páginas}}"
+  },
+  "markdown": {
+    "noText": "Este PDF não tem texto selecionável. Passe o OCR nele antes e converta de novo.",
+    "copy": "Copiar Markdown",
+    "copied": "Copiado!",
+    "view": "Visualização",
+    "preview": "Prévia",
+    "source": "Markdown",
+    "hint": "Funciona melhor com PDFs de texto. Roda no seu navegador: o arquivo não sai do seu aparelho."
+  },
+  "relay": {
+    "button": "Usar o celular",
+    "error": "Não deu para criar o link do celular. Tente de novo.",
+    "title": "Escaneie com o celular",
+    "close": "Fechar link do celular",
+    "expired": "Este link expirou. Crie um novo para continuar.",
+    "renew": "Novo QR code",
+    "qrAlt": "QR code que abre a página de envio no celular",
+    "step1": "Aponte a câmera do celular para o QR code.",
+    "step2": "Escaneie o documento ou escolha um arquivo.",
+    "step3": "Toque em Enviar: ele aparece aqui.",
+    "orOpen": "Ou abra este link no celular:",
+    "waiting": "Aguardando o celular · expira em {time}",
+    "received": "{count, plural, one {Recebido: {name}} other {# arquivos recebidos, último: {name}}}",
+    "privacy": "Os arquivos passam só pela memória do servidor, nunca são gravados e são apagados quando você os recebe ou após 15 minutos.",
+    "send": "Enviar ao computador",
+    "sent": "Enviado ao computador",
+    "sendError": "Não deu para enviar. O link pode ter expirado: crie um novo QR code no computador.",
+    "phoneTitle": "Enviar ao computador",
+    "phoneDesc": "Escaneie o documento e toque em Enviar ao computador. Ele chega na outra tela em segundos.",
+    "phoneExpired": "Este link expirou",
+    "phoneExpiredDesc": "Os links duram 15 minutos. Crie um novo QR code no computador e escaneie de novo.",
+    "fileInstead": "Já tem o PDF ou a foto no celular?",
+    "pickFile": "Enviar um arquivo",
+    "sentCount": "{count, plural, one {# arquivo enviado} other {# arquivos enviados}}"
   }
 }

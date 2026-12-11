@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — alat PDF percuma",
+    "description": "Gabung, pisah, mampat, tukar dan lindungi PDF dalam pelayar anda. Tanpa daftar, tiada fail disimpan."
+  },
+  "nav": {
+    "skip": "Langkau ke kandungan",
+    "tools": "Alat",
+    "about": "Perihal",
+    "privacy": "Privasi",
+    "terms": "Terma",
+    "theme": "Tukar tema cerah/gelap",
+    "language": "Bahasa",
+    "home": "Laman utama iloveyoupdf",
+    "languageSearch": "Cari bahasa",
+    "noLanguage": "Tiada bahasa ditemui"
+  },
+  "home": {
+    "headline": "PDF anda, seperti yang anda perlukan.",
+    "sub": "33 alat untuk mengimbas, menggabung, memisah, menukar, menandatangani dan melindungi dokumen. Fail diproses dan terus dibuang.",
+    "drop": "Lepaskan fail di sini untuk melihat apa yang boleh dibuat dengannya",
+    "dropButton": "atau pilih fail",
+    "matching": "{count, plural, other {# alat menerima {name}}}",
+    "clear": "Tunjuk semua",
+    "searchLabel": "Cari alat",
+    "searchPlaceholder": "Cth. mampat, Word, kata laluan",
+    "noResults": "Tiada alat dengan nama itu. Cuba perkataan lain, seperti “tukar” atau “gabung”.",
+    "featuredTag": "Baharu",
+    "featuredTitle": "Imbas kertas dengan telefon",
+    "featuredText": "Tepi dikesan secara automatik, perspektif dibetulkan, penapis dokumen. Semuanya dalam pelayar.",
+    "featuredCta": "Imbas sekarang",
+    "how": {
+      "title": "Cara ia berfungsi",
+      "s1t": "Pilih alat",
+      "s1d": "Cari mengikut nama, atau lepaskan fail pada halaman untuk melihat alat yang menerimanya.",
+      "s2t": "Tambah fail anda",
+      "s2d": "Banyak alat berjalan terus dalam pelayar. Selebihnya menggunakan pelayan kami dan memadam fail sejurus selepas itu.",
+      "s3t": "Muat turun hasil",
+      "s3d": "PDF anda siap dalam beberapa saat, tanpa daftar."
+    },
+    "benefits": {
+      "title": "Mengapa menggunakannya",
+      "privacyT": "Peribadi",
+      "privacyD": "Tiada apa disimpan: fail dipadam sebaik sahaja hasil diserahkan.",
+      "freeT": "Percuma",
+      "freeD": "Tanpa akaun dan tanpa bayaran, untuk semua alat.",
+      "toolsT": "{n} alat",
+      "toolsD": "Gabung, pisah, tukar, tandatangan, lindungi dan imbas.",
+      "langsT": "{n} bahasa",
+      "langsD": "Dari bahasa Arab hingga Jepun, dengan sokongan tulisan kanan-ke-kiri serta tema cerah dan gelap."
+    },
+    "showcase": {
+      "title": "Dari kertas ke PDF, di telefon anda",
+      "text": "Halakan kamera ke dokumen: Pengimbas mencari tepinya, membetulkan perspektif dan memberi anda PDF yang kemas. Di Android, aplikasi melakukan perkara sama di luar talian.",
+      "scan": "Buka Pengimbas",
+      "apk": "Muat turun aplikasi Android",
+      "apkNote": "APK untuk {tag}, terus dari GitHub.",
+      "apkNoteGeneric": "APK versi terkini, terus dari GitHub."
+    },
+    "faq": {
+      "title": "Soalan lazim",
+      "q1": "Adakah fail saya disimpan?",
+      "a1": "Tidak. Apa yang berjalan dalam pelayar tidak pernah meninggalkan peranti anda; apa yang dihantar ke pelayan dipadam sebaik hasil diserahkan.",
+      "q2": "Perlukah saya akaun?",
+      "a2": "Tidak. Semua alat berfungsi tanpa mendaftar.",
+      "q3": "Adakah had saiz?",
+      "a3": "Setiap muat naik menerima sehingga had yang ditunjukkan pada halaman alat, biasanya 100 MB keseluruhan.",
+      "q4": "Bolehkah digunakan pada telefon?",
+      "a4": "Ya. Laman menyesuaikan dengan skrin anda dan Pengimbas menggunakan kamera telefon. Ada juga aplikasi Android.",
+      "q5": "Benarkah percuma?",
+      "a5": "Ya. iloveyoupdf percuma dan kodnya terbuka di GitHub."
+    }
+  },
+  "groups": {
+    "organize": "Susun",
+    "optimize": "Optimumkan",
+    "toPdf": "Tukar ke PDF",
+    "fromPdf": "Tukar daripada PDF",
+    "edit": "Sunting",
+    "security": "Keselamatan"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "Gabung PDF",
+      "desc": "Satukan beberapa PDF menjadi satu, mengikut sebarang susunan."
+    },
+    "split-pdf": {
+      "name": "Pisah PDF",
+      "desc": "Bahagikan PDF kepada beberapa bahagian pada halaman yang dipilih."
+    },
+    "organize-pdf": {
+      "name": "Susun halaman",
+      "desc": "Susun semula, terbalikkan atau buang halaman."
+    },
+    "rotate-pdf": {
+      "name": "Putar PDF",
+      "desc": "Putar semua halaman 90°, 180° atau 270°."
+    },
+    "compare-pdf": {
+      "name": "Banding PDF",
+      "desc": "Lihat perbezaan teks antara dua versi."
+    },
+    "compress-pdf": {
+      "name": "Mampat PDF",
+      "desc": "Kecilkan fail sambil kekal mudah dibaca."
+    },
+    "repair-pdf": {
+      "name": "Baiki PDF",
+      "desc": "Pulihkan fail rosak atau yang tidak boleh dibuka."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Jadikan PDF imbasan boleh dicari dan disalin."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF ke PDF/A",
+      "desc": "Tukar ke format arkib jangka panjang."
+    },
+    "compress-image": {
+      "name": "Mampat imej",
+      "desc": "Kecilkan foto dalam pelayar, tiada muat naik."
+    },
+    "word-to-pdf": {
+      "name": "Word ke PDF",
+      "desc": "Tukar DOC, DOCX dan ODT ke PDF."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint ke PDF",
+      "desc": "Tukar slaid PPT dan PPTX ke PDF."
+    },
+    "excel-to-pdf": {
+      "name": "Excel ke PDF",
+      "desc": "Tukar hamparan XLS dan XLSX ke PDF."
+    },
+    "jpg-to-pdf": {
+      "name": "Imej ke PDF",
+      "desc": "Jadikan imej JPG, PNG dan WebP sebagai PDF."
+    },
+    "html-to-pdf": {
+      "name": "HTML ke PDF",
+      "desc": "Tukar halaman HTML (atau ZIP) ke PDF."
+    },
+    "pdf-to-word": {
+      "name": "PDF ke Word",
+      "desc": "Dapatkan DOCX yang boleh disunting daripada PDF anda."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF ke PowerPoint",
+      "desc": "Dapatkan pembentangan PPTX daripada PDF anda."
+    },
+    "pdf-to-excel": {
+      "name": "PDF ke Excel",
+      "desc": "Ekstrak jadual ke hamparan XLSX."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF ke JPG",
+      "desc": "Eksport setiap halaman sebagai imej JPG."
+    },
+    "extract-text": {
+      "name": "Ekstrak teks",
+      "desc": "Salin semua teks PDF ke fail TXT."
+    },
+    "page-numbers": {
+      "name": "Nombor halaman",
+      "desc": "Nomborkan halaman pada kedudukan pilihan anda."
+    },
+    "watermark": {
+      "name": "Tera air",
+      "desc": "Cop teks pada setiap halaman."
+    },
+    "crop-pdf": {
+      "name": "Pangkas PDF",
+      "desc": "Pangkas jidar ke kawasan yang ditetapkan."
+    },
+    "sign-pdf": {
+      "name": "Tandatangan PDF",
+      "desc": "Lukis, taip atau muat naik tandatangan anda dan letakkannya di mana-mana."
+    },
+    "resize-image": {
+      "name": "Ubah saiz imej",
+      "desc": "Tukar dimensi foto terus dalam pelayar."
+    },
+    "convert-to-jpg": {
+      "name": "Tukar ke JPG",
+      "desc": "Tukar PNG, WebP dan imej lain ke JPG dalam pelayar."
+    },
+    "protect-pdf": {
+      "name": "Lindungi PDF",
+      "desc": "Perlukan kata laluan untuk membuka fail."
+    },
+    "unlock-pdf": {
+      "name": "Buka kunci PDF",
+      "desc": "Buang kata laluan daripada PDF yang boleh anda buka."
+    },
+    "redact-pdf": {
+      "name": "Sunting keluar PDF",
+      "desc": "Hitamkan perkataan dan data sensitif secara kekal."
+    },
+    "scan-to-pdf": {
+      "name": "Imbas ke PDF",
+      "desc": "Ambil gambar dokumen dengan kamera, betulkan perspektif dan dapatkan PDF yang kemas."
+    },
+    "remove-pages": {
+      "name": "Buang halaman",
+      "desc": "Pilih halaman yang tidak diperlukan dan dapatkan PDF tanpanya."
+    },
+    "extract-pages": {
+      "name": "Ekstrak halaman",
+      "desc": "Pindahkan halaman pilihan ke PDF baharu, atau satu PDF bagi setiap halaman."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF ke Markdown",
+      "desc": "Tukar PDF menjadi Markdown dengan tajuk, senarai, jadual dan pautan."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Pisah selepas halaman",
+      "hint": "Cth. 2,5 menghasilkan bahagian 1–2, 3–5 dan selebihnya"
+    },
+    "customMode": {
+      "label": "Mod",
+      "CUSTOM": "Susunan tersuai",
+      "REVERSE_ORDER": "Susunan terbalik",
+      "ODD_EVEN_SPLIT": "Ganjil, kemudian genap",
+      "REMOVE_FIRST": "Buang halaman pertama",
+      "REMOVE_LAST": "Buang halaman terakhir"
+    },
+    "pageOrder": {
+      "label": "Susunan halaman baharu",
+      "hint": "Cth. 3,1,2,4-10 (mod tersuai sahaja)"
+    },
+    "angle": {
+      "label": "Sudut",
+      "90": "90° ikut arah jam",
+      "180": "180°",
+      "270": "90° lawan arah jam"
+    },
+    "optimizeLevel": {
+      "label": "Tahap mampatan",
+      "2": "Ringan — kualiti terbaik",
+      "5": "Disyorkan",
+      "8": "Kuat — fail terkecil"
+    },
+    "languages": {
+      "label": "Bahasa dokumen",
+      "por": "Portugis",
+      "spa": "Sepanyol",
+      "eng": "Inggeris"
+    },
+    "outputFormat": {
+      "label": "Varian",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Kualiti",
+      "0_8": "Tinggi",
+      "0_6": "Sederhana",
+      "0_4": "Rendah"
+    },
+    "fitOption": {
+      "label": "Penyesuaian imej",
+      "fillPage": "Penuhkan halaman",
+      "fitDocumentToImage": "Halaman mengikut saiz imej",
+      "maintainAspectRatio": "Kekalkan nisbah"
+    },
+    "dpi": {
+      "label": "Resolusi",
+      "72": "72 dpi (skrin)",
+      "150": "150 dpi",
+      "300": "300 dpi (cetak)"
+    },
+    "position": {
+      "label": "Kedudukan",
+      "8": "Bawah tengah",
+      "2": "Atas tengah",
+      "9": "Bawah kanan",
+      "7": "Bawah kiri"
+    },
+    "startingNumber": {
+      "label": "Mula dari"
+    },
+    "customText": {
+      "label": "Teks",
+      "hint": "'{n}' menjadi nombor; cth. Halaman '{n}' daripada '{total}'"
+    },
+    "watermarkText": {
+      "label": "Teks tera air"
+    },
+    "fontSize": {
+      "label": "Saiz fon"
+    },
+    "rotation": {
+      "label": "Kecondongan (darjah)"
+    },
+    "opacity": {
+      "label": "Kelegapan",
+      "0_2": "Halus",
+      "0_5": "Sederhana",
+      "0_8": "Kuat"
+    },
+    "x": {
+      "label": "Kedudukan X (pt)"
+    },
+    "y": {
+      "label": "Kedudukan Y (pt)"
+    },
+    "width": {
+      "label": "Lebar (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Tinggi (pt)"
+    },
+    "password": {
+      "label": "Kata laluan"
+    },
+    "listOfText": {
+      "label": "Teks untuk dibuang",
+      "hint": "Satu bagi setiap baris"
+    },
+    "scale": {
+      "label": "Saiz baharu",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Hasil",
+      "single": "Satu PDF dengan halaman terpilih",
+      "each": "Satu PDF bagi setiap halaman (ZIP)"
+    }
+  },
+  "tool": {
+    "back": "Semua alat",
+    "drop": "Seret {what} ke sini",
+    "dropOne": "fail",
+    "dropMany": "fail anda",
+    "choose": "Pilih fail",
+    "chooseMany": "Pilih fail",
+    "accepted": "Diterima: {types}. Sehingga {mb} MB keseluruhan.",
+    "files": "Fail dipilih",
+    "orderHint": "Seret atau guna anak panah untuk menetapkan susunan.",
+    "remove": "Buang {name}",
+    "moveUp": "Alih {name} ke atas",
+    "moveDown": "Alih {name} ke bawah",
+    "options": "Pilihan",
+    "run": "{tool}",
+    "uploading": "Memuat naik… {pct}%",
+    "processing": "Memproses…",
+    "done": "Selesai.",
+    "download": "Muat turun {file}",
+    "again": "Mula semula",
+    "needMore": "Tambah sekurang-kurangnya {min} fail.",
+    "local": "Dibuat dalam pelayar anda: fail tidak pernah meninggalkan peranti.",
+    "remote": "Fail diproses di pelayan kami dan dipadam sebaik hasil diserahkan.",
+    "signTitle": "Tandatangan anda",
+    "signHint": "Lukis dengan tetikus atau jari.",
+    "signClear": "Kosongkan",
+    "signEmpty": "Lukis tandatangan anda sebelum meneruskan.",
+    "compareSame": "Kedua-dua dokumen mempunyai teks yang sama.",
+    "compareLegend": "Baris hijau hanya ada dalam fail kedua; baris merah hanya dalam fail pertama.",
+    "added": "Ditambah",
+    "removed": "Dibuang"
+  },
+  "errors": {
+    "unknown_tool": "Alat ini tidak wujud.",
+    "no_file": "Pilih fail untuk meneruskan.",
+    "too_many_files": "Terlalu banyak fail untuk alat ini. Buang sebahagian dan cuba lagi.",
+    "too_large": "Fail melebihi had {mb} MB. Muat naik fail yang lebih kecil.",
+    "bad_type": "Fail ini tidak dapat diproses. Semak jenisnya dan pastikan kata laluan betul.",
+    "missing_field": "Isi medan wajib.",
+    "bad_request": "Satu pilihan tidak sah. Semak dan cuba lagi.",
+    "upstream": "Pemprosesan gagal. Cuba lagi sebentar nanti.",
+    "unavailable": "Perkhidmatan pemprosesan tidak tersedia. Cuba lagi dalam beberapa minit.",
+    "network": "Sambungan terputus semasa memuat naik. Semak internet anda dan cuba lagi.",
+    "wrong_type": "{name} tidak disokong oleh alat ini.",
+    "no_tables": "Tiada jadual ditemui dalam PDF ini. Cuba “Ekstrak teks”."
+  },
+  "pages": {
+    "about": {
+      "title": "Perihal iloveyoupdf",
+      "body": [
+        "iloveyoupdf menghimpunkan kerja PDF harian di satu tempat: gabung, pisah, tukar, tandatangan, lindungi.",
+        "Ia berjalan dalam pelayar tanpa mendaftar. Aplikasi Android sedang dalam perjalanan.",
+        "Pemprosesan dikendalikan oleh Stirling-PDF, projek sumber terbuka, di pelayan kami sendiri."
+      ]
+    },
+    "privacy": {
+      "title": "Privasi",
+      "body": [
+        "Kami tidak menyimpan fail anda. Setiap muat naik diproses dalam memori dan dibuang selepas hasil diserahkan.",
+        "Alat imej berjalan sepenuhnya dalam pelayar; tiada apa dimuat naik.",
+        "Kami tidak menggunakan kuki penjejakan. Hanya pilihan tema anda disimpan, dalam pelayar anda sendiri.",
+        "Log teknikal pelayan (tarikh, laluan, kod respons) mungkin disimpan sehingga 7 hari untuk mendiagnosis kerosakan."
+      ]
+    },
+    "terms": {
+      "title": "Terma penggunaan",
+      "body": [
+        "Perkhidmatan disediakan seadanya, tanpa jaminan ketersediaan atau hasil.",
+        "Anda bertanggungjawab atas fail yang dimuat naik dan mesti berhak untuk memprosesnya.",
+        "Dilarang menggunakan perkhidmatan untuk tujuan haram atau membebankan infrastruktur.",
+        "Terma ini mungkin berubah; versi yang diterbitkan di halaman ini adalah yang berkuat kuasa."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemui",
+    "body": "Alamat mungkin telah berubah atau tersilap taip.",
+    "home": "Lihat semua alat"
+  },
+  "footer": {
+    "made": "Dibina untuk memudahkan hari anda dengan dokumen."
+  },
+  "scan": {
+    "camera": "Ambil foto",
+    "upload": "Pilih foto",
+    "webcam": "Guna kamera web",
+    "drop": "Ambil gambar atau lepaskan foto dokumen",
+    "hint": "Satu atau lebih halaman. JPG, PNG atau WebP.",
+    "local": "Semuanya berlaku dalam pelayar: foto tidak pernah meninggalkan peranti anda.",
+    "pages": "{count, plural, other {# halaman}}",
+    "page": "Halaman {n}",
+    "edit": "Sunting halaman {n}",
+    "remove": "Padam halaman {n}",
+    "moveLeft": "Alih halaman {n} ke kiri",
+    "moveRight": "Alih halaman {n} ke kanan",
+    "rotate": "Putar 90°",
+    "detect": "Kesan tepi",
+    "whole": "Seluruh imej",
+    "cropMode": "Pangkas",
+    "cropPerspective": "4 penjuru",
+    "cropRect": "Segi empat tepat",
+    "cornersHint": "Seret penjuru ke tepi kertas.",
+    "filter": "Penapis",
+    "filters": {
+      "original": "Asal",
+      "enhanced": "Dipertingkat",
+      "gray": "Skala kelabu",
+      "bw": "Hitam putih"
+    },
+    "applyAll": "Guna pada semua halaman",
+    "applied": "Digunakan pada semua.",
+    "pageSize": "Saiz halaman",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "Ikut imej"
+    },
+    "quality": "Kualiti imej",
+    "qualities": {
+      "high": "Tinggi",
+      "medium": "Sederhana (fail lebih kecil)",
+      "low": "Padat"
+    },
+    "output": "Hasil",
+    "outputs": {
+      "single": "Satu PDF dengan semua halaman",
+      "batch": "Satu PDF bagi setiap imej (ZIP)"
+    },
+    "make": "Cipta PDF",
+    "makeBatch": "Cipta PDF",
+    "working": "Mencipta… {n} daripada {total}",
+    "done": "Selesai.",
+    "download": "Muat turun {file}",
+    "again": "Imbas lagi",
+    "watermark": "Setiap halaman mempunyai tanda kecil iloveyoupdf.org di penjuru.",
+    "webcamTitle": "Kamera web",
+    "shoot": "Tangkap",
+    "close": "Tutup",
+    "noCamera": "Tidak dapat membuka kamera.",
+    "badImage": "Tidak dapat membuka {name}.",
+    "preview": "Pratonton"
+  },
+  "sign": {
+    "drop": "Lepaskan PDF atau imej yang ingin ditandatangani",
+    "choose": "Pilih fail",
+    "accepted": "PDF, JPG atau PNG. Imej menjadi PDF satu halaman.",
+    "local": "Semuanya berlaku dalam pelayar: dokumen tidak pernah meninggalkan peranti anda.",
+    "badFile": "Tidak dapat membuka {name}.",
+    "document": "Dokumen",
+    "pageOf": "Halaman {n} daripada {total}",
+    "zoomIn": "Zum masuk",
+    "zoomOut": "Zum keluar",
+    "other": "Tukar fail",
+    "pages": "Halaman",
+    "goPage": "Pergi ke halaman {n}",
+    "create": "Cipta tandatangan",
+    "tabs": {
+      "draw": "Lukis",
+      "type": "Taip",
+      "image": "Imej"
+    },
+    "padLabel": "Ruang untuk melukis tandatangan dengan tetikus atau jari",
+    "thickness": "Ketebalan",
+    "yourName": "Nama anda",
+    "font": "Gaya tulisan",
+    "imageFile": "Imej tandatangan (PNG atau JPG)",
+    "removeWhite": "Buang latar putih",
+    "color": "Warna",
+    "colors": {
+      "1b2539": "Biru laut",
+      "1d4ed8": "Biru",
+      "000000": "Hitam",
+      "d81f37": "Merah"
+    },
+    "clear": "Kosongkan",
+    "keep": "Simpan pada peranti ini untuk digunakan semula",
+    "place": "Letak pada dokumen",
+    "emptyDraw": "Lukis tandatangan anda dahulu.",
+    "emptyType": "Taip nama anda.",
+    "emptyImage": "Pilih imej.",
+    "badImage": "Imej itu tidak dapat digunakan.",
+    "saved": "Tandatangan disimpan",
+    "useSaved": "Letak tandatangan disimpan {n}",
+    "forget": "Padam tandatangan disimpan {n}",
+    "textTitle": "Teks dan tarikh",
+    "textLabel": "Teks bebas",
+    "addText": "Tambah",
+    "addDate": "Tambah tarikh hari ini",
+    "selected": "Objek dipilih (halaman {n})",
+    "hint": "Seret untuk mengalih dan guna pemegang penjuru untuk mengubah saiz.",
+    "rotateLeft": "Putar 15° ke kiri",
+    "rotateRight": "Putar 15° ke kanan",
+    "remove": "Buang",
+    "allPages": "Guna pada semua halaman",
+    "choosePages": "Salin ke halaman",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "Salin",
+    "objSig": "Tandatangan {n}",
+    "objText": "Teks {n}",
+    "object": "objek boleh alih",
+    "keys": "Anak panah mengalih, Shift+anak panah atau + dan − mengubah saiz, R memutar, Delete membuang.",
+    "placed": "Diletakkan pada halaman {n}.",
+    "removed": "Dibuang.",
+    "copied": "{count, plural, =0 {Tiada halaman baharu.} other {Disalin ke # halaman.}}",
+    "count": "{count, plural, =0 {Belum ada apa-apa diletakkan.} other {# objek pada dokumen.}}",
+    "nothing": "Letakkan tandatangan pada dokumen sebelum menjana.",
+    "failed": "Tidak dapat menjana PDF.",
+    "generate": "Cipta PDF bertandatangan",
+    "download": "Muat turun {file}"
+  },
+  "pagePick": {
+    "badPdf": "PDF ini tidak dapat dibaca. Adakah ia rosak atau dilindungi kata laluan?",
+    "noneSelected": "Pilih sekurang-kurangnya satu halaman.",
+    "cantRemoveAll": "Anda tidak boleh membuang semua halaman. Tinggalkan sekurang-kurangnya satu.",
+    "pickRemove": "Klik halaman untuk dibuang",
+    "pickExtract": "Klik halaman untuk diekstrak",
+    "count": "{count, plural, other {# halaman}}",
+    "all": "Semua",
+    "none": "Tiada",
+    "invert": "Songsang",
+    "range": "Atau taip halaman",
+    "rangeHint": "Contoh: 1,3-5 (halaman 1 hingga {total})",
+    "rangeBad": "Guna nombor halaman 1 hingga {total}, seperti 1,3-5.",
+    "page": "Halaman {n}",
+    "runRemove": "{count, plural, =0 {Buang halaman} other {Buang # halaman}}",
+    "runExtract": "{count, plural, =0 {Ekstrak halaman} other {Ekstrak # halaman}}"
+  },
+  "markdown": {
+    "noText": "PDF ini tiada teks yang boleh dipilih. Jalankan OCR dahulu, kemudian tukar semula.",
+    "copy": "Salin Markdown",
+    "copied": "Disalin!",
+    "view": "Paparan",
+    "preview": "Pratonton",
+    "source": "Markdown",
+    "hint": "Paling sesuai untuk PDF teks. Berjalan dalam pelayar: fail tidak meninggalkan peranti anda."
+  },
+  "relay": {
+    "button": "Guna telefon saya",
+    "error": "Tidak dapat mencipta pautan telefon. Cuba lagi.",
+    "title": "Imbas dengan telefon anda",
+    "close": "Tutup pautan telefon",
+    "expired": "Pautan ini telah tamat tempoh. Cipta yang baharu untuk meneruskan.",
+    "renew": "Kod QR baharu",
+    "qrAlt": "Kod QR yang membuka halaman hantar pada telefon anda",
+    "step1": "Halakan kamera telefon ke kod QR.",
+    "step2": "Imbas dokumen atau pilih fail.",
+    "step3": "Ketik Hantar: ia akan muncul di sini.",
+    "orOpen": "Atau buka pautan ini pada telefon anda:",
+    "waiting": "Menunggu telefon anda · tamat dalam {time}",
+    "received": "{count, plural, one {Diterima: {name}} other {# fail diterima, terakhir: {name}}}",
+    "privacy": "Fail hanya melalui memori pelayan, tidak pernah disimpan, dan dipadam apabila diterima atau selepas 15 minit.",
+    "send": "Hantar ke komputer",
+    "sent": "Dihantar ke komputer",
+    "sendError": "Tidak dapat menghantar. Pautan mungkin tamat tempoh: cipta kod QR baharu pada komputer.",
+    "phoneTitle": "Hantar ke komputer anda",
+    "phoneDesc": "Imbas dokumen, kemudian ketik Hantar ke komputer. Ia tiba di skrin lain dalam beberapa saat.",
+    "phoneExpired": "Pautan ini telah tamat tempoh",
+    "phoneExpiredDesc": "Pautan sah selama 15 minit. Cipta kod QR baharu pada komputer dan imbas semula.",
+    "fileInstead": "PDF atau foto sudah ada dalam telefon anda?",
+    "pickFile": "Hantar fail",
+    "sentCount": "{count, plural, other {# fail dihantar}}"
+  }
+}

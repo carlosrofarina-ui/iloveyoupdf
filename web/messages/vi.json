@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — công cụ PDF miễn phí",
+    "description": "Gộp, tách, nén, chuyển đổi và bảo vệ PDF ngay trên trình duyệt. Không cần đăng ký, không lưu tệp."
+  },
+  "nav": {
+    "skip": "Bỏ qua đến nội dung",
+    "tools": "Công cụ",
+    "about": "Giới thiệu",
+    "privacy": "Quyền riêng tư",
+    "terms": "Điều khoản",
+    "theme": "Chuyển giao diện sáng/tối",
+    "language": "Ngôn ngữ",
+    "home": "Trang chủ iloveyoupdf",
+    "languageSearch": "Tìm ngôn ngữ",
+    "noLanguage": "Không tìm thấy ngôn ngữ"
+  },
+  "home": {
+    "headline": "PDF của bạn, đúng như bạn cần.",
+    "sub": "33 công cụ để quét, gộp, tách, chuyển đổi, ký và bảo vệ tài liệu. Tệp được xử lý rồi xóa ngay.",
+    "drop": "Thả tệp vào đây để xem bạn có thể làm gì với nó",
+    "dropButton": "hoặc chọn tệp",
+    "matching": "{count, plural, other {# công cụ hỗ trợ {name}}}",
+    "clear": "Hiện tất cả",
+    "searchLabel": "Tìm công cụ",
+    "searchPlaceholder": "VD: nén, Word, mật khẩu",
+    "noResults": "Không có công cụ nào tên như vậy. Hãy thử từ khác, như “chuyển đổi” hoặc “gộp”.",
+    "featuredTag": "Mới",
+    "featuredTitle": "Quét giấy bằng điện thoại",
+    "featuredText": "Tự động nhận diện mép, chỉnh phối cảnh, bộ lọc tài liệu. Tất cả trên trình duyệt.",
+    "featuredCta": "Quét ngay",
+    "how": {
+      "title": "Cách hoạt động",
+      "s1t": "Chọn công cụ",
+      "s1d": "Tìm theo tên, hoặc thả tệp lên trang để xem công cụ nào hỗ trợ.",
+      "s2t": "Thêm tệp",
+      "s2d": "Nhiều công cụ chạy ngay trên trình duyệt. Số còn lại dùng máy chủ của chúng tôi và xóa tệp ngay sau đó.",
+      "s3t": "Tải kết quả",
+      "s3d": "PDF của bạn sẵn sàng trong vài giây, không cần đăng ký."
+    },
+    "benefits": {
+      "title": "Vì sao nên dùng",
+      "privacyT": "Riêng tư",
+      "privacyD": "Không lưu gì cả: tệp bị xóa ngay khi trả kết quả.",
+      "freeT": "Miễn phí",
+      "freeD": "Không cần tài khoản, không mất phí, ở mọi công cụ.",
+      "toolsT": "{n} công cụ",
+      "toolsD": "Gộp, tách, chuyển đổi, ký, bảo vệ và quét.",
+      "langsT": "{n} ngôn ngữ",
+      "langsD": "Từ tiếng Ả Rập đến tiếng Nhật, hỗ trợ viết từ phải sang trái cùng giao diện sáng và tối."
+    },
+    "showcase": {
+      "title": "Từ giấy sang PDF, ngay trên điện thoại",
+      "text": "Hướng camera vào tài liệu: Trình quét tìm mép, chỉnh phối cảnh và cho bạn một PDF gọn gàng. Trên Android, ứng dụng làm điều tương tự khi ngoại tuyến.",
+      "scan": "Mở Trình quét",
+      "apk": "Tải ứng dụng Android",
+      "apkNote": "APK cho {tag}, tải thẳng từ GitHub.",
+      "apkNoteGeneric": "APK của phiên bản mới nhất, tải thẳng từ GitHub."
+    },
+    "faq": {
+      "title": "Câu hỏi thường gặp",
+      "q1": "Tệp của tôi có bị lưu không?",
+      "a1": "Không. Những gì chạy trên trình duyệt không bao giờ rời thiết bị của bạn; những gì gửi lên máy chủ bị xóa ngay khi trả kết quả.",
+      "q2": "Tôi có cần tài khoản không?",
+      "a2": "Không. Mọi công cụ đều dùng được mà không cần đăng ký.",
+      "q3": "Có giới hạn dung lượng không?",
+      "a3": "Mỗi lần tải lên nhận tối đa theo giới hạn ghi trên trang công cụ, thường là tổng 100 MB.",
+      "q4": "Có dùng được trên điện thoại không?",
+      "a4": "Có. Trang web tự điều chỉnh theo màn hình và Trình quét dùng camera điện thoại. Ngoài ra còn có ứng dụng Android.",
+      "q5": "Có thật sự miễn phí không?",
+      "a5": "Có. iloveyoupdf miễn phí và mã nguồn mở trên GitHub."
+    }
+  },
+  "groups": {
+    "organize": "Sắp xếp",
+    "optimize": "Tối ưu",
+    "toPdf": "Chuyển sang PDF",
+    "fromPdf": "Chuyển từ PDF",
+    "edit": "Chỉnh sửa",
+    "security": "Bảo mật"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "Gộp PDF",
+      "desc": "Ghép nhiều PDF thành một theo thứ tự bất kỳ."
+    },
+    "split-pdf": {
+      "name": "Tách PDF",
+      "desc": "Chia PDF thành nhiều phần tại các trang bạn chọn."
+    },
+    "organize-pdf": {
+      "name": "Sắp xếp trang",
+      "desc": "Đổi thứ tự, đảo ngược hoặc xóa trang."
+    },
+    "rotate-pdf": {
+      "name": "Xoay PDF",
+      "desc": "Xoay mọi trang 90°, 180° hoặc 270°."
+    },
+    "compare-pdf": {
+      "name": "So sánh PDF",
+      "desc": "Xem khác biệt văn bản giữa hai phiên bản."
+    },
+    "compress-pdf": {
+      "name": "Nén PDF",
+      "desc": "Giảm dung lượng tệp mà vẫn dễ đọc."
+    },
+    "repair-pdf": {
+      "name": "Sửa PDF",
+      "desc": "Khôi phục tệp bị hỏng hoặc không mở được."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Giúp PDF scan có thể tìm kiếm và sao chép."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF sang PDF/A",
+      "desc": "Chuyển sang định dạng lưu trữ lâu dài."
+    },
+    "compress-image": {
+      "name": "Nén ảnh",
+      "desc": "Giảm dung lượng ảnh trên trình duyệt, không tải lên."
+    },
+    "word-to-pdf": {
+      "name": "Word sang PDF",
+      "desc": "Chuyển DOC, DOCX và ODT sang PDF."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint sang PDF",
+      "desc": "Chuyển trang chiếu PPT và PPTX sang PDF."
+    },
+    "excel-to-pdf": {
+      "name": "Excel sang PDF",
+      "desc": "Chuyển bảng tính XLS và XLSX sang PDF."
+    },
+    "jpg-to-pdf": {
+      "name": "Ảnh sang PDF",
+      "desc": "Biến ảnh JPG, PNG và WebP thành PDF."
+    },
+    "html-to-pdf": {
+      "name": "HTML sang PDF",
+      "desc": "Chuyển trang HTML (hoặc ZIP) sang PDF."
+    },
+    "pdf-to-word": {
+      "name": "PDF sang Word",
+      "desc": "Lấy tệp DOCX có thể chỉnh sửa từ PDF."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF sang PowerPoint",
+      "desc": "Lấy bản trình chiếu PPTX từ PDF."
+    },
+    "pdf-to-excel": {
+      "name": "PDF sang Excel",
+      "desc": "Trích bảng vào bảng tính XLSX."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF sang JPG",
+      "desc": "Xuất mỗi trang thành ảnh JPG."
+    },
+    "extract-text": {
+      "name": "Trích xuất văn bản",
+      "desc": "Sao chép toàn bộ văn bản của PDF vào tệp TXT."
+    },
+    "page-numbers": {
+      "name": "Số trang",
+      "desc": "Đánh số trang ở vị trí bạn chọn."
+    },
+    "watermark": {
+      "name": "Hình mờ",
+      "desc": "Đóng dấu chữ lên mọi trang."
+    },
+    "crop-pdf": {
+      "name": "Cắt PDF",
+      "desc": "Cắt lề theo vùng xác định."
+    },
+    "sign-pdf": {
+      "name": "Ký PDF",
+      "desc": "Vẽ, gõ hoặc tải chữ ký lên và đặt ở bất kỳ đâu."
+    },
+    "resize-image": {
+      "name": "Đổi kích thước ảnh",
+      "desc": "Thay đổi kích thước ảnh ngay trên trình duyệt."
+    },
+    "convert-to-jpg": {
+      "name": "Chuyển sang JPG",
+      "desc": "Chuyển PNG, WebP và ảnh khác sang JPG trên trình duyệt."
+    },
+    "protect-pdf": {
+      "name": "Bảo vệ PDF",
+      "desc": "Yêu cầu mật khẩu để mở tệp."
+    },
+    "unlock-pdf": {
+      "name": "Mở khóa PDF",
+      "desc": "Gỡ mật khẩu khỏi PDF mà bạn mở được."
+    },
+    "redact-pdf": {
+      "name": "Bôi đen PDF",
+      "desc": "Che vĩnh viễn từ ngữ và dữ liệu nhạy cảm."
+    },
+    "scan-to-pdf": {
+      "name": "Quét sang PDF",
+      "desc": "Chụp tài liệu bằng camera, chỉnh phối cảnh và nhận PDF gọn gàng."
+    },
+    "remove-pages": {
+      "name": "Xóa trang",
+      "desc": "Chọn những trang không cần và nhận PDF không có chúng."
+    },
+    "extract-pages": {
+      "name": "Trích xuất trang",
+      "desc": "Đưa các trang đã chọn vào PDF mới, hoặc mỗi trang một PDF."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF sang Markdown",
+      "desc": "Biến PDF thành Markdown có tiêu đề, danh sách, bảng và liên kết."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Tách sau các trang",
+      "hint": "VD: 2,5 tạo các phần 1–2, 3–5 và phần còn lại"
+    },
+    "customMode": {
+      "label": "Chế độ",
+      "CUSTOM": "Thứ tự tùy chỉnh",
+      "REVERSE_ORDER": "Thứ tự đảo ngược",
+      "ODD_EVEN_SPLIT": "Trang lẻ, rồi trang chẵn",
+      "REMOVE_FIRST": "Xóa trang đầu",
+      "REMOVE_LAST": "Xóa trang cuối"
+    },
+    "pageOrder": {
+      "label": "Thứ tự trang mới",
+      "hint": "VD: 3,1,2,4-10 (chỉ chế độ tùy chỉnh)"
+    },
+    "angle": {
+      "label": "Góc",
+      "90": "90° theo chiều kim đồng hồ",
+      "180": "180°",
+      "270": "90° ngược chiều kim đồng hồ"
+    },
+    "optimizeLevel": {
+      "label": "Mức nén",
+      "2": "Nhẹ — chất lượng tốt nhất",
+      "5": "Khuyên dùng",
+      "8": "Mạnh — tệp nhỏ nhất"
+    },
+    "languages": {
+      "label": "Ngôn ngữ tài liệu",
+      "por": "Tiếng Bồ Đào Nha",
+      "spa": "Tiếng Tây Ban Nha",
+      "eng": "Tiếng Anh"
+    },
+    "outputFormat": {
+      "label": "Biến thể",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Chất lượng",
+      "0_8": "Cao",
+      "0_6": "Trung bình",
+      "0_4": "Thấp"
+    },
+    "fitOption": {
+      "label": "Căn ảnh",
+      "fillPage": "Lấp đầy trang",
+      "fitDocumentToImage": "Trang theo kích thước ảnh",
+      "maintainAspectRatio": "Giữ tỉ lệ"
+    },
+    "dpi": {
+      "label": "Độ phân giải",
+      "72": "72 dpi (màn hình)",
+      "150": "150 dpi",
+      "300": "300 dpi (in)"
+    },
+    "position": {
+      "label": "Vị trí",
+      "8": "Giữa dưới",
+      "2": "Giữa trên",
+      "9": "Góc dưới phải",
+      "7": "Góc dưới trái"
+    },
+    "startingNumber": {
+      "label": "Bắt đầu từ"
+    },
+    "customText": {
+      "label": "Văn bản",
+      "hint": "'{n}' sẽ thành số trang; VD: Trang '{n}' / '{total}'"
+    },
+    "watermarkText": {
+      "label": "Chữ hình mờ"
+    },
+    "fontSize": {
+      "label": "Cỡ chữ"
+    },
+    "rotation": {
+      "label": "Độ nghiêng (độ)"
+    },
+    "opacity": {
+      "label": "Độ mờ đục",
+      "0_2": "Nhẹ",
+      "0_5": "Vừa",
+      "0_8": "Đậm"
+    },
+    "x": {
+      "label": "Vị trí X (pt)"
+    },
+    "y": {
+      "label": "Vị trí Y (pt)"
+    },
+    "width": {
+      "label": "Chiều rộng (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Chiều cao (pt)"
+    },
+    "password": {
+      "label": "Mật khẩu"
+    },
+    "listOfText": {
+      "label": "Văn bản cần xóa",
+      "hint": "Mỗi dòng một mục"
+    },
+    "scale": {
+      "label": "Kích thước mới",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Kết quả",
+      "single": "Một PDF gồm các trang đã chọn",
+      "each": "Mỗi trang một PDF (ZIP)"
+    }
+  },
+  "tool": {
+    "back": "Tất cả công cụ",
+    "drop": "Kéo {what} vào đây",
+    "dropOne": "một tệp",
+    "dropMany": "các tệp của bạn",
+    "choose": "Chọn tệp",
+    "chooseMany": "Chọn các tệp",
+    "accepted": "Hỗ trợ: {types}. Tổng tối đa {mb} MB.",
+    "files": "Tệp đã chọn",
+    "orderHint": "Kéo hoặc dùng mũi tên để sắp thứ tự.",
+    "remove": "Xóa {name}",
+    "moveUp": "Đưa {name} lên",
+    "moveDown": "Đưa {name} xuống",
+    "options": "Tùy chọn",
+    "run": "{tool}",
+    "uploading": "Đang tải lên… {pct}%",
+    "processing": "Đang xử lý…",
+    "done": "Xong.",
+    "download": "Tải {file}",
+    "again": "Làm lại từ đầu",
+    "needMore": "Thêm ít nhất {min} tệp.",
+    "local": "Xử lý trên trình duyệt: tệp không bao giờ rời thiết bị của bạn.",
+    "remote": "Tệp được xử lý trên máy chủ của chúng tôi và bị xóa ngay khi trả kết quả.",
+    "signTitle": "Chữ ký của bạn",
+    "signHint": "Vẽ bằng chuột hoặc ngón tay.",
+    "signClear": "Xóa",
+    "signEmpty": "Hãy vẽ chữ ký trước khi tiếp tục.",
+    "compareSame": "Hai tài liệu có văn bản giống nhau.",
+    "compareLegend": "Dòng xanh chỉ có trong tệp thứ hai; dòng đỏ chỉ có trong tệp thứ nhất.",
+    "added": "Đã thêm",
+    "removed": "Đã xóa"
+  },
+  "errors": {
+    "unknown_tool": "Công cụ này không tồn tại.",
+    "no_file": "Chọn một tệp để tiếp tục.",
+    "too_many_files": "Quá nhiều tệp cho công cụ này. Bớt một số rồi thử lại.",
+    "too_large": "Các tệp vượt giới hạn {mb} MB. Hãy tải lên tệp nhỏ hơn.",
+    "bad_type": "Không xử lý được tệp này. Kiểm tra loại tệp và mật khẩu.",
+    "missing_field": "Điền các trường bắt buộc.",
+    "bad_request": "Có tùy chọn không hợp lệ. Kiểm tra lại rồi thử lần nữa.",
+    "upstream": "Xử lý thất bại. Thử lại sau giây lát.",
+    "unavailable": "Dịch vụ xử lý đang ngừng. Thử lại sau vài phút.",
+    "network": "Mất kết nối khi tải lên. Kiểm tra mạng rồi thử lại.",
+    "wrong_type": "Công cụ này không hỗ trợ {name}.",
+    "no_tables": "Không tìm thấy bảng nào trong PDF này. Hãy thử “Trích xuất văn bản”."
+  },
+  "pages": {
+    "about": {
+      "title": "Về iloveyoupdf",
+      "body": [
+        "iloveyoupdf gom các việc PDF hằng ngày về một chỗ: gộp, tách, chuyển đổi, ký, bảo vệ.",
+        "Chạy trên trình duyệt, không cần đăng ký. Ứng dụng Android đang được hoàn thiện.",
+        "Việc xử lý do Stirling-PDF, một dự án mã nguồn mở, đảm nhận trên máy chủ riêng của chúng tôi."
+      ]
+    },
+    "privacy": {
+      "title": "Quyền riêng tư",
+      "body": [
+        "Chúng tôi không giữ tệp của bạn. Mỗi lần tải lên được xử lý trong bộ nhớ và bị hủy khi trả kết quả.",
+        "Công cụ ảnh chạy hoàn toàn trên trình duyệt; không có gì được tải lên.",
+        "Chúng tôi không dùng cookie theo dõi. Chỉ lựa chọn giao diện được lưu, trong trình duyệt của bạn.",
+        "Nhật ký kỹ thuật của máy chủ (ngày, đường dẫn, mã phản hồi) có thể được giữ tối đa 7 ngày để chẩn đoán sự cố."
+      ]
+    },
+    "terms": {
+      "title": "Điều khoản sử dụng",
+      "body": [
+        "Dịch vụ được cung cấp nguyên trạng, không bảo đảm tính sẵn sàng hay kết quả.",
+        "Bạn chịu trách nhiệm về các tệp tải lên và phải có quyền xử lý chúng.",
+        "Cấm dùng dịch vụ cho mục đích bất hợp pháp hoặc để gây quá tải hạ tầng.",
+        "Các điều khoản này có thể thay đổi; phiên bản đăng trên trang này là phiên bản có hiệu lực."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Địa chỉ có thể đã thay đổi hoặc bị gõ sai.",
+    "home": "Xem tất cả công cụ"
+  },
+  "footer": {
+    "made": "Làm ra để ngày làm việc với tài liệu của bạn dễ dàng hơn."
+  },
+  "scan": {
+    "camera": "Chụp ảnh",
+    "upload": "Chọn ảnh",
+    "webcam": "Dùng webcam",
+    "drop": "Chụp hoặc thả ảnh tài liệu",
+    "hint": "Một hoặc nhiều trang. JPG, PNG hoặc WebP.",
+    "local": "Mọi thứ diễn ra trên trình duyệt: ảnh không bao giờ rời thiết bị của bạn.",
+    "pages": "{count, plural, other {# trang}}",
+    "page": "Trang {n}",
+    "edit": "Sửa trang {n}",
+    "remove": "Xóa trang {n}",
+    "moveLeft": "Chuyển trang {n} sang trái",
+    "moveRight": "Chuyển trang {n} sang phải",
+    "rotate": "Xoay 90°",
+    "detect": "Nhận diện mép",
+    "whole": "Toàn bộ ảnh",
+    "cropMode": "Cắt",
+    "cropPerspective": "4 góc",
+    "cropRect": "Hình chữ nhật",
+    "cornersHint": "Kéo các góc đến mép tờ giấy.",
+    "filter": "Bộ lọc",
+    "filters": {
+      "original": "Gốc",
+      "enhanced": "Tăng cường",
+      "gray": "Thang xám",
+      "bw": "Đen trắng"
+    },
+    "applyAll": "Áp dụng cho mọi trang",
+    "applied": "Đã áp dụng cho tất cả.",
+    "pageSize": "Khổ trang",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "Vừa với ảnh"
+    },
+    "quality": "Chất lượng ảnh",
+    "qualities": {
+      "high": "Cao",
+      "medium": "Trung bình (tệp nhỏ hơn)",
+      "low": "Gọn nhẹ"
+    },
+    "output": "Kết quả",
+    "outputs": {
+      "single": "Một PDF gồm mọi trang",
+      "batch": "Mỗi ảnh một PDF (ZIP)"
+    },
+    "make": "Tạo PDF",
+    "makeBatch": "Tạo các PDF",
+    "working": "Đang tạo… {n}/{total}",
+    "done": "Xong.",
+    "download": "Tải {file}",
+    "again": "Quét tài liệu khác",
+    "watermark": "Mỗi trang có một dấu nhỏ iloveyoupdf.org ở góc.",
+    "webcamTitle": "Webcam",
+    "shoot": "Chụp",
+    "close": "Đóng",
+    "noCamera": "Không mở được camera.",
+    "badImage": "Không mở được {name}.",
+    "preview": "Xem trước"
+  },
+  "sign": {
+    "drop": "Thả PDF hoặc ảnh bạn muốn ký",
+    "choose": "Chọn tệp",
+    "accepted": "PDF, JPG hoặc PNG. Ảnh sẽ thành PDF một trang.",
+    "local": "Mọi thứ diễn ra trên trình duyệt: tài liệu không bao giờ rời thiết bị của bạn.",
+    "badFile": "Không mở được {name}.",
+    "document": "Tài liệu",
+    "pageOf": "Trang {n}/{total}",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "other": "Đổi tệp",
+    "pages": "Các trang",
+    "goPage": "Đến trang {n}",
+    "create": "Tạo chữ ký",
+    "tabs": {
+      "draw": "Vẽ",
+      "type": "Gõ",
+      "image": "Ảnh"
+    },
+    "padLabel": "Vùng vẽ chữ ký bằng chuột hoặc ngón tay",
+    "thickness": "Độ dày nét",
+    "yourName": "Tên của bạn",
+    "font": "Kiểu chữ",
+    "imageFile": "Ảnh chữ ký (PNG hoặc JPG)",
+    "removeWhite": "Xóa nền trắng",
+    "color": "Màu",
+    "colors": {
+      "1b2539": "Xanh hải quân",
+      "1d4ed8": "Xanh dương",
+      "000000": "Đen",
+      "d81f37": "Đỏ"
+    },
+    "clear": "Xóa",
+    "keep": "Lưu trên thiết bị này để dùng lại",
+    "place": "Đặt lên tài liệu",
+    "emptyDraw": "Hãy vẽ chữ ký trước.",
+    "emptyType": "Nhập tên của bạn.",
+    "emptyImage": "Chọn một ảnh.",
+    "badImage": "Không dùng được ảnh này.",
+    "saved": "Chữ ký đã lưu",
+    "useSaved": "Đặt chữ ký đã lưu {n}",
+    "forget": "Xóa chữ ký đã lưu {n}",
+    "textTitle": "Văn bản và ngày",
+    "textLabel": "Văn bản tự do",
+    "addText": "Thêm",
+    "addDate": "Thêm ngày hôm nay",
+    "selected": "Đối tượng đang chọn (trang {n})",
+    "hint": "Kéo để di chuyển và dùng tay nắm ở góc để đổi kích thước.",
+    "rotateLeft": "Xoay trái 15°",
+    "rotateRight": "Xoay phải 15°",
+    "remove": "Xóa",
+    "allPages": "Áp dụng cho mọi trang",
+    "choosePages": "Sao chép sang trang",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "Sao chép",
+    "objSig": "Chữ ký {n}",
+    "objText": "Văn bản {n}",
+    "object": "đối tượng di chuyển được",
+    "keys": "Phím mũi tên để di chuyển, Shift+mũi tên hoặc + và − để đổi kích thước, R để xoay, Delete để xóa.",
+    "placed": "Đã đặt ở trang {n}.",
+    "removed": "Đã xóa.",
+    "copied": "{count, plural, =0 {Không có trang mới.} other {Đã sao chép sang # trang.}}",
+    "count": "{count, plural, =0 {Chưa đặt gì.} other {# đối tượng trên tài liệu.}}",
+    "nothing": "Đặt chữ ký lên tài liệu trước khi tạo.",
+    "failed": "Không tạo được PDF.",
+    "generate": "Tạo PDF đã ký",
+    "download": "Tải {file}"
+  },
+  "pagePick": {
+    "badPdf": "Không đọc được PDF này. Tệp bị hỏng hoặc được bảo vệ bằng mật khẩu?",
+    "noneSelected": "Chọn ít nhất một trang.",
+    "cantRemoveAll": "Không thể xóa tất cả các trang. Hãy giữ lại ít nhất một trang.",
+    "pickRemove": "Nhấn vào các trang cần xóa",
+    "pickExtract": "Nhấn vào các trang cần trích xuất",
+    "count": "{count, plural, other {# trang}}",
+    "all": "Tất cả",
+    "none": "Không chọn",
+    "invert": "Đảo chọn",
+    "range": "Hoặc nhập số trang",
+    "rangeHint": "Ví dụ: 1,3-5 (trang 1 đến {total})",
+    "rangeBad": "Dùng số trang từ 1 đến {total}, ví dụ 1,3-5.",
+    "page": "Trang {n}",
+    "runRemove": "{count, plural, =0 {Xóa trang} other {Xóa # trang}}",
+    "runExtract": "{count, plural, =0 {Trích xuất trang} other {Trích xuất # trang}}"
+  },
+  "markdown": {
+    "noText": "PDF này không có văn bản chọn được. Hãy chạy OCR trước rồi chuyển đổi lại.",
+    "copy": "Sao chép Markdown",
+    "copied": "Đã sao chép!",
+    "view": "Chế độ xem",
+    "preview": "Xem trước",
+    "source": "Markdown",
+    "hint": "Phù hợp nhất với PDF dạng văn bản. Chạy trên trình duyệt: tệp không rời thiết bị của bạn."
+  },
+  "relay": {
+    "button": "Dùng điện thoại",
+    "error": "Không tạo được liên kết cho điện thoại. Hãy thử lại.",
+    "title": "Quét bằng điện thoại",
+    "close": "Đóng liên kết điện thoại",
+    "expired": "Liên kết này đã hết hạn. Tạo liên kết mới để tiếp tục.",
+    "renew": "Mã QR mới",
+    "qrAlt": "Mã QR mở trang gửi trên điện thoại của bạn",
+    "step1": "Hướng camera điện thoại vào mã QR.",
+    "step2": "Quét tài liệu hoặc chọn tệp.",
+    "step3": "Nhấn Gửi: tệp sẽ xuất hiện ở đây.",
+    "orOpen": "Hoặc mở liên kết này trên điện thoại:",
+    "waiting": "Đang chờ điện thoại · hết hạn sau {time}",
+    "received": "{count, plural, one {Đã nhận: {name}} other {Đã nhận # tệp, mới nhất: {name}}}",
+    "privacy": "Tệp chỉ đi qua bộ nhớ máy chủ, không bao giờ được lưu và bị xóa khi bạn nhận hoặc sau 15 phút.",
+    "send": "Gửi sang máy tính",
+    "sent": "Đã gửi sang máy tính",
+    "sendError": "Không gửi được. Liên kết có thể đã hết hạn: hãy tạo mã QR mới trên máy tính.",
+    "phoneTitle": "Gửi sang máy tính",
+    "phoneDesc": "Quét tài liệu rồi nhấn Gửi sang máy tính. Tệp đến màn hình kia trong vài giây.",
+    "phoneExpired": "Liên kết này đã hết hạn",
+    "phoneExpiredDesc": "Liên kết có hiệu lực 15 phút. Tạo mã QR mới trên máy tính và quét lại.",
+    "fileInstead": "PDF hoặc ảnh đã có sẵn trên điện thoại?",
+    "pickFile": "Gửi tệp",
+    "sentCount": "{count, plural, other {Đã gửi # tệp}}"
+  }
+}

@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — gratis PDF-tools",
+    "description": "PDF’s samenvoegen, splitsen, comprimeren, converteren en beveiligen in je browser. Zonder account, zonder opgeslagen bestanden."
+  },
+  "nav": {
+    "skip": "Naar inhoud",
+    "tools": "Tools",
+    "about": "Over ons",
+    "privacy": "Privacy",
+    "terms": "Voorwaarden",
+    "theme": "Licht/donker thema wisselen",
+    "language": "Taal",
+    "home": "iloveyoupdf startpagina",
+    "languageSearch": "Taal zoeken",
+    "noLanguage": "Geen taal gevonden"
+  },
+  "home": {
+    "headline": "Je PDF, zoals jij hem nodig hebt.",
+    "sub": "33 tools om documenten te scannen, samen te voegen, te splitsen, te converteren, te ondertekenen en te beveiligen. Bestanden worden verwerkt en meteen verwijderd.",
+    "drop": "Sleep hier een bestand naartoe om te zien wat je ermee kunt",
+    "dropButton": "of kies een bestand",
+    "matching": "{count, plural, one {# tool accepteert} other {# tools accepteren}} {name}",
+    "clear": "Alles tonen",
+    "searchLabel": "Tools zoeken",
+    "searchPlaceholder": "Bijv. comprimeren, Word, wachtwoord",
+    "noResults": "Geen tool met die naam. Probeer een ander woord, zoals “converteren” of “samenvoegen”.",
+    "featuredTag": "Nieuw",
+    "featuredTitle": "Scan papier met je telefoon",
+    "featuredText": "Randen automatisch gevonden, perspectief gecorrigeerd, documentfilter. Alles in je browser.",
+    "featuredCta": "Nu scannen",
+    "how": {
+      "title": "Zo werkt het",
+      "s1t": "Kies een tool",
+      "s1d": "Zoek op naam, of sleep een bestand op de pagina om te zien welke tools het accepteren.",
+      "s2t": "Voeg je bestand toe",
+      "s2d": "Veel tools werken direct in je browser. De rest gebruikt onze server en verwijdert het bestand meteen daarna.",
+      "s3t": "Download het resultaat",
+      "s3d": "Je PDF is binnen seconden klaar, zonder account."
+    },
+    "benefits": {
+      "title": "Waarom dit gebruiken",
+      "privacyT": "Privé",
+      "privacyD": "Er wordt niets bewaard: bestanden worden verwijderd zodra het resultaat geleverd is.",
+      "freeT": "Gratis",
+      "freeD": "Geen account en niets te betalen, bij elke tool.",
+      "toolsT": "{n} tools",
+      "toolsD": "Samenvoegen, splitsen, converteren, ondertekenen, beveiligen en scannen.",
+      "langsT": "{n} talen",
+      "langsD": "Van Arabisch tot Japans, met ondersteuning voor rechts-naar-links en een licht en donker thema."
+    },
+    "showcase": {
+      "title": "Van papier naar PDF, op je telefoon",
+      "text": "Richt de camera op een document: de Scanner vindt de randen, corrigeert het perspectief en geeft je een strakke PDF. Op Android doet de app hetzelfde offline.",
+      "scan": "Scanner openen",
+      "apk": "Android-app downloaden",
+      "apkNote": "APK voor {tag}, rechtstreeks van GitHub.",
+      "apkNoteGeneric": "APK van de nieuwste versie, rechtstreeks van GitHub."
+    },
+    "faq": {
+      "title": "Veelgestelde vragen",
+      "q1": "Worden mijn bestanden bewaard?",
+      "a1": "Nee. Wat in de browser draait, verlaat je apparaat nooit; wat naar de server gaat, wordt verwijderd zodra het resultaat geleverd is.",
+      "q2": "Heb ik een account nodig?",
+      "a2": "Nee. Elke tool werkt zonder aanmelding.",
+      "q3": "Is er een maximale grootte?",
+      "a3": "Elke upload accepteert tot de limiet op de toolpagina, meestal 100 MB in totaal.",
+      "q4": "Werkt het op telefoons?",
+      "a4": "Ja. De site past zich aan je scherm aan en de Scanner gebruikt de camera van je telefoon. Er is ook een Android-app.",
+      "q5": "Is het echt gratis?",
+      "a5": "Ja. iloveyoupdf is gratis en de code staat open op GitHub."
+    }
+  },
+  "groups": {
+    "organize": "Ordenen",
+    "optimize": "Optimaliseren",
+    "toPdf": "Naar PDF converteren",
+    "fromPdf": "Van PDF converteren",
+    "edit": "Bewerken",
+    "security": "Beveiliging"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "PDF samenvoegen",
+      "desc": "Combineer meerdere PDF’s tot één, in elke volgorde."
+    },
+    "split-pdf": {
+      "name": "PDF splitsen",
+      "desc": "Deel een PDF op bij de pagina’s die je kiest."
+    },
+    "organize-pdf": {
+      "name": "Pagina’s ordenen",
+      "desc": "Pagina’s herschikken, omkeren of verwijderen."
+    },
+    "rotate-pdf": {
+      "name": "PDF draaien",
+      "desc": "Draai alle pagina’s 90°, 180° of 270°."
+    },
+    "compare-pdf": {
+      "name": "PDF’s vergelijken",
+      "desc": "Bekijk de tekstverschillen tussen twee versies."
+    },
+    "compress-pdf": {
+      "name": "PDF comprimeren",
+      "desc": "Maak het bestand kleiner en houd het leesbaar."
+    },
+    "repair-pdf": {
+      "name": "PDF herstellen",
+      "desc": "Herstel beschadigde bestanden of bestanden die niet openen."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Maak gescande PDF’s doorzoekbaar en kopieerbaar."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF naar PDF/A",
+      "desc": "Converteer naar het formaat voor langdurige archivering."
+    },
+    "compress-image": {
+      "name": "Afbeelding comprimeren",
+      "desc": "Verklein foto’s in je browser, zonder uploaden."
+    },
+    "word-to-pdf": {
+      "name": "Word naar PDF",
+      "desc": "Converteer DOC, DOCX en ODT naar PDF."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint naar PDF",
+      "desc": "Converteer PPT- en PPTX-dia’s naar PDF."
+    },
+    "excel-to-pdf": {
+      "name": "Excel naar PDF",
+      "desc": "Converteer XLS- en XLSX-spreadsheets naar PDF."
+    },
+    "jpg-to-pdf": {
+      "name": "Afbeelding naar PDF",
+      "desc": "Zet JPG-, PNG- en WebP-afbeeldingen om in een PDF."
+    },
+    "html-to-pdf": {
+      "name": "HTML naar PDF",
+      "desc": "Converteer een HTML-pagina (of ZIP) naar PDF."
+    },
+    "pdf-to-word": {
+      "name": "PDF naar Word",
+      "desc": "Krijg een bewerkbare DOCX van je PDF."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF naar PowerPoint",
+      "desc": "Krijg een PPTX-presentatie van je PDF."
+    },
+    "pdf-to-excel": {
+      "name": "PDF naar Excel",
+      "desc": "Haal tabellen naar een XLSX-spreadsheet."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF naar JPG",
+      "desc": "Exporteer elke pagina als JPG-afbeelding."
+    },
+    "extract-text": {
+      "name": "Tekst extraheren",
+      "desc": "Kopieer alle tekst van de PDF naar een TXT-bestand."
+    },
+    "page-numbers": {
+      "name": "Paginanummers",
+      "desc": "Nummer pagina’s op de positie die je kiest."
+    },
+    "watermark": {
+      "name": "Watermerk",
+      "desc": "Stempel tekst over elke pagina."
+    },
+    "crop-pdf": {
+      "name": "PDF bijsnijden",
+      "desc": "Snijd de marges bij tot een vast gebied."
+    },
+    "sign-pdf": {
+      "name": "PDF ondertekenen",
+      "desc": "Teken, typ of upload je handtekening en plaats hem waar je wilt."
+    },
+    "resize-image": {
+      "name": "Afbeelding schalen",
+      "desc": "Wijzig fotoafmetingen direct in de browser."
+    },
+    "convert-to-jpg": {
+      "name": "Naar JPG converteren",
+      "desc": "Zet PNG, WebP en andere afbeeldingen om in JPG in de browser."
+    },
+    "protect-pdf": {
+      "name": "PDF beveiligen",
+      "desc": "Vereis een wachtwoord om het bestand te openen."
+    },
+    "unlock-pdf": {
+      "name": "PDF ontgrendelen",
+      "desc": "Verwijder het wachtwoord van een PDF die je kunt openen."
+    },
+    "redact-pdf": {
+      "name": "PDF zwartlakken",
+      "desc": "Maak woorden en gevoelige gegevens permanent onleesbaar."
+    },
+    "scan-to-pdf": {
+      "name": "Scannen naar PDF",
+      "desc": "Fotografeer documenten, corrigeer het perspectief en krijg een strakke PDF."
+    },
+    "remove-pages": {
+      "name": "Pagina’s verwijderen",
+      "desc": "Kies de pagina’s die je niet wilt en krijg de PDF zonder ze."
+    },
+    "extract-pages": {
+      "name": "Pagina’s extraheren",
+      "desc": "Zet de gekozen pagina’s in een nieuwe PDF, of één PDF per pagina."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF naar Markdown",
+      "desc": "Zet een PDF om in Markdown met koppen, lijsten, tabellen en links."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Splitsen na pagina’s",
+      "hint": "Bijv. 2,5 maakt delen 1–2, 3–5 en de rest"
+    },
+    "customMode": {
+      "label": "Modus",
+      "CUSTOM": "Eigen volgorde",
+      "REVERSE_ORDER": "Omgekeerde volgorde",
+      "ODD_EVEN_SPLIT": "Oneven, dan even",
+      "REMOVE_FIRST": "Eerste pagina verwijderen",
+      "REMOVE_LAST": "Laatste pagina verwijderen"
+    },
+    "pageOrder": {
+      "label": "Nieuwe paginavolgorde",
+      "hint": "Bijv. 3,1,2,4-10 (alleen eigen modus)"
+    },
+    "angle": {
+      "label": "Hoek",
+      "90": "90° met de klok mee",
+      "180": "180°",
+      "270": "90° tegen de klok in"
+    },
+    "optimizeLevel": {
+      "label": "Compressieniveau",
+      "2": "Licht — beste kwaliteit",
+      "5": "Aanbevolen",
+      "8": "Sterk — kleinste bestand"
+    },
+    "languages": {
+      "label": "Taal van het document",
+      "por": "Portugees",
+      "spa": "Spaans",
+      "eng": "Engels"
+    },
+    "outputFormat": {
+      "label": "Variant",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Kwaliteit",
+      "0_8": "Hoog",
+      "0_6": "Gemiddeld",
+      "0_4": "Laag"
+    },
+    "fitOption": {
+      "label": "Afbeelding passen",
+      "fillPage": "Pagina vullen",
+      "fitDocumentToImage": "Pagina op maat van de afbeelding",
+      "maintainAspectRatio": "Verhoudingen behouden"
+    },
+    "dpi": {
+      "label": "Resolutie",
+      "72": "72 dpi (scherm)",
+      "150": "150 dpi",
+      "300": "300 dpi (afdrukken)"
+    },
+    "position": {
+      "label": "Positie",
+      "8": "Onder midden",
+      "2": "Boven midden",
+      "9": "Rechtsonder",
+      "7": "Linksonder"
+    },
+    "startingNumber": {
+      "label": "Beginnen bij"
+    },
+    "customText": {
+      "label": "Tekst",
+      "hint": "'{n}' wordt het nummer; bijv. Pagina '{n}' van '{total}'"
+    },
+    "watermarkText": {
+      "label": "Watermerktekst"
+    },
+    "fontSize": {
+      "label": "Lettergrootte"
+    },
+    "rotation": {
+      "label": "Kanteling (graden)"
+    },
+    "opacity": {
+      "label": "Dekking",
+      "0_2": "Subtiel",
+      "0_5": "Gemiddeld",
+      "0_8": "Sterk"
+    },
+    "x": {
+      "label": "X-positie (pt)"
+    },
+    "y": {
+      "label": "Y-positie (pt)"
+    },
+    "width": {
+      "label": "Breedte (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Hoogte (pt)"
+    },
+    "password": {
+      "label": "Wachtwoord"
+    },
+    "listOfText": {
+      "label": "Te verwijderen tekst",
+      "hint": "Eén per regel"
+    },
+    "scale": {
+      "label": "Nieuwe grootte",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Resultaat",
+      "single": "Eén PDF met de geselecteerde pagina’s",
+      "each": "Eén PDF per pagina (ZIP)"
+    }
+  },
+  "tool": {
+    "back": "Alle tools",
+    "drop": "Sleep {what} hierheen",
+    "dropOne": "een bestand",
+    "dropMany": "je bestanden",
+    "choose": "Bestand kiezen",
+    "chooseMany": "Bestanden kiezen",
+    "accepted": "Accepteert: {types}. Tot {mb} MB in totaal.",
+    "files": "Geselecteerde bestanden",
+    "orderHint": "Sleep of gebruik de pijlen om de volgorde te bepalen.",
+    "remove": "{name} verwijderen",
+    "moveUp": "{name} omhoog",
+    "moveDown": "{name} omlaag",
+    "options": "Opties",
+    "run": "{tool}",
+    "uploading": "Uploaden… {pct}%",
+    "processing": "Verwerken…",
+    "done": "Klaar.",
+    "download": "{file} downloaden",
+    "again": "Opnieuw beginnen",
+    "needMore": "Voeg minstens {min} bestanden toe.",
+    "local": "Gedaan in je browser: het bestand verlaat je apparaat nooit.",
+    "remote": "Het bestand wordt op onze server verwerkt en verwijderd zodra het resultaat geleverd is.",
+    "signTitle": "Je handtekening",
+    "signHint": "Teken met je muis of vinger.",
+    "signClear": "Wissen",
+    "signEmpty": "Teken je handtekening voordat je verdergaat.",
+    "compareSame": "Beide documenten hebben dezelfde tekst.",
+    "compareLegend": "Groene regels staan alleen in het tweede bestand; rode alleen in het eerste.",
+    "added": "Toegevoegd",
+    "removed": "Verwijderd"
+  },
+  "errors": {
+    "unknown_tool": "Deze tool bestaat niet.",
+    "no_file": "Kies een bestand om verder te gaan.",
+    "too_many_files": "Te veel bestanden voor deze tool. Verwijder er een paar en probeer opnieuw.",
+    "too_large": "De bestanden overschrijden de limiet van {mb} MB. Upload kleinere bestanden.",
+    "bad_type": "Dit bestand kon niet worden verwerkt. Controleer het bestandstype en of het wachtwoord klopt.",
+    "missing_field": "Vul de verplichte velden in.",
+    "bad_request": "Een optie is ongeldig. Controleer hem en probeer opnieuw.",
+    "upstream": "Verwerking mislukt. Probeer het zo meteen opnieuw.",
+    "unavailable": "De verwerkingsdienst is niet bereikbaar. Probeer het over een paar minuten opnieuw.",
+    "network": "De verbinding viel weg tijdens het uploaden. Controleer je internet en probeer opnieuw.",
+    "wrong_type": "{name} wordt niet ondersteund door deze tool.",
+    "no_tables": "Geen tabellen gevonden in deze PDF. Probeer “Tekst extraheren”."
+  },
+  "pages": {
+    "about": {
+      "title": "Over iloveyoupdf",
+      "body": [
+        "iloveyoupdf brengt alledaagse PDF-klussen samen op één plek: samenvoegen, splitsen, converteren, ondertekenen, beveiligen.",
+        "Het werkt in je browser, zonder account. Er komt een Android-app aan.",
+        "De verwerking gebeurt met Stirling-PDF, een opensourceproject, op onze eigen server."
+      ]
+    },
+    "privacy": {
+      "title": "Privacy",
+      "body": [
+        "We bewaren je bestanden niet. Elke upload wordt in het geheugen verwerkt en verwijderd zodra het resultaat geleverd is.",
+        "Afbeeldingstools werken volledig in je browser; er wordt niets geüpload.",
+        "We gebruiken geen trackingcookies. Alleen je themavoorkeur wordt opgeslagen, in je eigen browser.",
+        "Technische serverlogs (datum, route, responscode) kunnen tot 7 dagen bewaard worden om storingen te onderzoeken."
+      ]
+    },
+    "terms": {
+      "title": "Gebruiksvoorwaarden",
+      "body": [
+        "De dienst wordt geleverd zoals hij is, zonder garantie op beschikbaarheid of resultaten.",
+        "Je bent verantwoordelijk voor de bestanden die je uploadt en moet het recht hebben ze te verwerken.",
+        "Het is verboden de dienst te gebruiken voor illegale doeleinden of om de infrastructuur te overbelasten.",
+        "Deze voorwaarden kunnen veranderen; de versie op deze pagina is de geldende."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "body": "Het adres is misschien veranderd of verkeerd getypt.",
+    "home": "Alle tools bekijken"
+  },
+  "footer": {
+    "made": "Gemaakt om je dag met documenten makkelijker te maken."
+  },
+  "scan": {
+    "camera": "Foto maken",
+    "upload": "Foto’s kiezen",
+    "webcam": "Webcam gebruiken",
+    "drop": "Fotografeer of sleep foto’s van het document",
+    "hint": "Eén of meer pagina’s. JPG, PNG of WebP.",
+    "local": "Alles gebeurt in je browser: foto’s verlaten je apparaat nooit.",
+    "pages": "{count, plural, one {# pagina} other {# pagina’s}}",
+    "page": "Pagina {n}",
+    "edit": "Pagina {n} bewerken",
+    "remove": "Pagina {n} verwijderen",
+    "moveLeft": "Pagina {n} naar links",
+    "moveRight": "Pagina {n} naar rechts",
+    "rotate": "90° draaien",
+    "detect": "Randen detecteren",
+    "whole": "Hele afbeelding",
+    "cropMode": "Bijsnijden",
+    "cropPerspective": "4 hoeken",
+    "cropRect": "Rechthoek",
+    "cornersHint": "Sleep de hoeken naar de randen van het papier.",
+    "filter": "Filter",
+    "filters": {
+      "original": "Origineel",
+      "enhanced": "Verbeterd",
+      "gray": "Grijstinten",
+      "bw": "Zwart-wit"
+    },
+    "applyAll": "Op alle pagina’s toepassen",
+    "applied": "Op alle toegepast.",
+    "pageSize": "Paginaformaat",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "Passend bij afbeelding"
+    },
+    "quality": "Beeldkwaliteit",
+    "qualities": {
+      "high": "Hoog",
+      "medium": "Gemiddeld (kleiner bestand)",
+      "low": "Compact"
+    },
+    "output": "Resultaat",
+    "outputs": {
+      "single": "Eén PDF met alle pagina’s",
+      "batch": "Eén PDF per afbeelding (ZIP)"
+    },
+    "make": "PDF maken",
+    "makeBatch": "PDF’s maken",
+    "working": "Bezig… {n} van {total}",
+    "done": "Klaar.",
+    "download": "{file} downloaden",
+    "again": "Nog een scannen",
+    "watermark": "Elke pagina heeft een klein iloveyoupdf.org-merkje in de hoek.",
+    "webcamTitle": "Webcam",
+    "shoot": "Vastleggen",
+    "close": "Sluiten",
+    "noCamera": "Kon de camera niet openen.",
+    "badImage": "Kon {name} niet openen.",
+    "preview": "Voorbeeld"
+  },
+  "sign": {
+    "drop": "Sleep de PDF of afbeelding die je wilt ondertekenen",
+    "choose": "Bestand kiezen",
+    "accepted": "PDF, JPG of PNG. Een afbeelding wordt een PDF van één pagina.",
+    "local": "Alles gebeurt in je browser: het document verlaat je apparaat nooit.",
+    "badFile": "Kon {name} niet openen.",
+    "document": "Document",
+    "pageOf": "Pagina {n} van {total}",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen",
+    "other": "Ander bestand",
+    "pages": "Pagina’s",
+    "goPage": "Ga naar pagina {n}",
+    "create": "Handtekening maken",
+    "tabs": {
+      "draw": "Tekenen",
+      "type": "Typen",
+      "image": "Afbeelding"
+    },
+    "padLabel": "Vlak om je handtekening te tekenen met muis of vinger",
+    "thickness": "Dikte",
+    "yourName": "Je naam",
+    "font": "Lettertype",
+    "imageFile": "Afbeelding van handtekening (PNG of JPG)",
+    "removeWhite": "Witte achtergrond verwijderen",
+    "color": "Kleur",
+    "colors": {
+      "1b2539": "Marineblauw",
+      "1d4ed8": "Blauw",
+      "000000": "Zwart",
+      "d81f37": "Rood"
+    },
+    "clear": "Wissen",
+    "keep": "Op dit apparaat bewaren voor hergebruik",
+    "place": "Op document plaatsen",
+    "emptyDraw": "Teken eerst je handtekening.",
+    "emptyType": "Typ je naam.",
+    "emptyImage": "Kies een afbeelding.",
+    "badImage": "Kon die afbeelding niet gebruiken.",
+    "saved": "Bewaarde handtekeningen",
+    "useSaved": "Bewaarde handtekening {n} plaatsen",
+    "forget": "Bewaarde handtekening {n} verwijderen",
+    "textTitle": "Tekst en datum",
+    "textLabel": "Vrije tekst",
+    "addText": "Toevoegen",
+    "addDate": "Datum van vandaag toevoegen",
+    "selected": "Geselecteerd object (pagina {n})",
+    "hint": "Sleep om te verplaatsen en gebruik de hoekgrepen om de grootte te wijzigen.",
+    "rotateLeft": "15° naar links draaien",
+    "rotateRight": "15° naar rechts draaien",
+    "remove": "Verwijderen",
+    "allPages": "Op alle pagina’s toepassen",
+    "choosePages": "Naar pagina’s kopiëren",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "Kopiëren",
+    "objSig": "Handtekening {n}",
+    "objText": "Tekst {n}",
+    "object": "verplaatsbaar object",
+    "keys": "Pijlen verplaatsen, Shift+pijlen of + en − schalen, R draait, Delete verwijdert.",
+    "placed": "Geplaatst op pagina {n}.",
+    "removed": "Verwijderd.",
+    "copied": "{count, plural, =0 {Geen nieuwe pagina’s.} one {Gekopieerd naar # pagina.} other {Gekopieerd naar # pagina’s.}}",
+    "count": "{count, plural, =0 {Nog niets geplaatst.} one {# object op het document.} other {# objecten op het document.}}",
+    "nothing": "Plaats een handtekening op het document voordat je het genereert.",
+    "failed": "Kon de PDF niet genereren.",
+    "generate": "Ondertekende PDF maken",
+    "download": "{file} downloaden"
+  },
+  "pagePick": {
+    "badPdf": "We konden deze PDF niet lezen. Is hij beschadigd of met een wachtwoord beveiligd?",
+    "noneSelected": "Selecteer minstens één pagina.",
+    "cantRemoveAll": "Je kunt niet alle pagina’s verwijderen. Laat er minstens één staan.",
+    "pickRemove": "Klik op de pagina’s die je wilt verwijderen",
+    "pickExtract": "Klik op de pagina’s die je wilt extraheren",
+    "count": "{count, plural, one {# pagina} other {# pagina’s}}",
+    "all": "Alle",
+    "none": "Geen",
+    "invert": "Omkeren",
+    "range": "Of typ de pagina’s",
+    "rangeHint": "Voorbeeld: 1,3-5 (pagina’s 1 tot {total})",
+    "rangeBad": "Gebruik paginanummers van 1 tot {total}, zoals 1,3-5.",
+    "page": "Pagina {n}",
+    "runRemove": "{count, plural, =0 {Pagina’s verwijderen} one {# pagina verwijderen} other {# pagina’s verwijderen}}",
+    "runExtract": "{count, plural, =0 {Pagina’s extraheren} one {# pagina extraheren} other {# pagina’s extraheren}}"
+  },
+  "markdown": {
+    "noText": "Deze PDF heeft geen selecteerbare tekst. Voer eerst OCR uit en converteer opnieuw.",
+    "copy": "Markdown kopiëren",
+    "copied": "Gekopieerd!",
+    "view": "Weergave",
+    "preview": "Voorbeeld",
+    "source": "Markdown",
+    "hint": "Werkt het best met tekst-PDF’s. Draait in je browser: het bestand verlaat je apparaat niet."
+  },
+  "relay": {
+    "button": "Mijn telefoon gebruiken",
+    "error": "Kon de telefoonlink niet maken. Probeer opnieuw.",
+    "title": "Scan met je telefoon",
+    "close": "Telefoonlink sluiten",
+    "expired": "Deze link is verlopen. Maak een nieuwe om door te gaan.",
+    "renew": "Nieuwe QR-code",
+    "qrAlt": "QR-code die de uploadpagina op je telefoon opent",
+    "step1": "Richt de camera van je telefoon op de QR-code.",
+    "step2": "Scan het document of kies een bestand.",
+    "step3": "Tik op Versturen: het verschijnt hier.",
+    "orOpen": "Of open deze link op je telefoon:",
+    "waiting": "Wachten op je telefoon · verloopt over {time}",
+    "received": "{count, plural, one {Ontvangen: {name}} other {# bestanden ontvangen, laatste: {name}}}",
+    "privacy": "Bestanden gaan alleen door het geheugen van onze server, worden nooit opgeslagen en worden verwijderd bij ontvangst of na 15 minuten.",
+    "send": "Naar computer sturen",
+    "sent": "Naar je computer gestuurd",
+    "sendError": "Versturen mislukt. De link is misschien verlopen: maak een nieuwe QR-code op de computer.",
+    "phoneTitle": "Naar je computer sturen",
+    "phoneDesc": "Scan het document en tik op Naar computer sturen. Het staat binnen seconden op het andere scherm.",
+    "phoneExpired": "Deze link is verlopen",
+    "phoneExpiredDesc": "Links zijn 15 minuten geldig. Maak een nieuwe QR-code op de computer en scan hem opnieuw.",
+    "fileInstead": "Heb je de PDF of foto al op je telefoon?",
+    "pickFile": "Bestand versturen",
+    "sentCount": "{count, plural, one {# bestand verstuurd} other {# bestanden verstuurd}}"
+  }
+}
