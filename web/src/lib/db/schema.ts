@@ -1,0 +1,76 @@
+import { pgTable, text, timestamp, integer, uuid, primaryKey, jsonb, index, uniqueIndex, bigint } from "drizzle-orm/pg-core";
+
+/** Auth.js user (adapter columns + our password hash). */
+export const users = pgTable("users", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  name: text("name"),
+  email: text("email").notNull(),
+  emailVerified: timestamp("email_verified", { mode: "date" }),
+  image: text("image"),
+  passwordHash: text("password_hash"),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+}, (t) => [uniqueIndex("users_email_idx").on(t.email)]);
+
+/** Auth.js OAuth accounts (Google, when configured). */
+export const accounts = pgTable("accounts", {
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  type: text("type").notNull(),
+  provider: text("provider").notNull(),
+  providerAccountId: text("provider_account_id").notNull(),
+  refresh_token: text("refresh_token"),
+  access_token: text("access_token"),
+  expires_at: integer("expires_at"),
+  token_type: text("token_type"),
+  scope: text("scope"),
+  id_token: text("id_token"),
+  session_state: text("session_state"),
+}, (t) => [primaryKey({ columns: [t.provider, t.providerAccountId] })]);
+
+export const folders = pgTable("folders", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+}, (t) => [uniqueIndex("folders_user_name_idx").on(t.userId, t.name)]);
+
+/** "Meus arquivos": results the user chose to keep. Bytes live in DATA_DIR/history/<userId>/<id>. */
+export const files = pgTable("files", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  folderId: uuid("folder_id").references(() => folders.id, { onDelete: "set null" }),
+  name: text("name").notNull(),
+  mime: text("mime").notNull(),
+  size: bigint("size", { mode: "number" }).notNull(),
+  tool: text("tool"),
+  /** text extracted from the file (PDF text layer / OCR result), for search */
+  content: text("content").notNull().default(""),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+}, (t) => [index("files_user_idx").on(t.userId, t.createdAt)]);
+
+/** OAuth tokens for Google Drive / Dropbox export (only when configured). */
+export const cloudTokens = pgTable("cloud_tokens", {
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  provider: text("provider").notNull(),
+  accessToken: text("access_token").notNull(),
+  refreshToken: text("refresh_token"),
+  expiresAt: timestamp("expires_at", { mode: "date" }),
+}, (t) => [primaryKey({ columns: [t.userId, t.provider] })]);
+
+export interface SignField { page: number; x: number; y: number; w: number; h: number }
+
+/** "Pedir assinatura": one PDF, one signer reached by an unguessable link. */
+export const signRequests = pgTable("sign_requests", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  ownerId: text("owner_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  token: text("token").notNull(),
+  fileName: text("file_name").notNull(),
+  fields: jsonb("fields").$type<SignField[]>().notNull(),
+  status: text("status").$type<"pending" | "signed">().notNull().default("pending"),
+  expiresAt: timestamp("expires_at", { mode: "date" }).notNull(),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+  signedAt: timestamp("signed_at", { mode: "date" }),
+  signerName: text("signer_name"),
+  signerIp: text("signer_ip"),
+  originalSha256: text("original_sha256").notNull(),
+  finalSha256: text("final_sha256"),
+}, (t) => [uniqueIndex("sign_requests_token_idx").on(t.token), index("sign_requests_owner_idx").on(t.ownerId)]);

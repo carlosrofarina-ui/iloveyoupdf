@@ -87,3 +87,30 @@ Retorno `200 { "text": "...", "source": "pt", "target": "en" }`. Erros como acim
 ```sh
 curl -H 'content-type: application/json' -d '{"text":"Bom dia","source":"pt","target":"en"}' https://iloveyoupdf.org/api/translate-text
 ```
+## Contas, histórico e pedidos de assinatura (v2)
+
+Autenticação por cookie de sessão (Auth.js, `/api/auth/*`). Toda rota que grava exige mesma origem
+(`Origin` igual ao host); um app nativo deve chamar pelo WebView logado ou ganhar um token próprio no futuro.
+Com contas desligadas (`DATABASE_URL` vazio) estas rotas respondem `404 accounts_disabled`. Erros: `{ "error": "<código>" }`.
+
+| Método e rota | Corpo | Retorno |
+|---|---|---|
+| `GET /api/account/me` | — | `{ enabled, google, user: {id,name,email} \| null }` |
+| `POST /api/account/register` | JSON `{ name?, email, password }` | `201`; `400 invalid_email\|weak_password`, `409 email_taken`, `429 rate_limited` |
+| `POST /api/auth/callback/credentials` | form `email`, `password`, `csrfToken` (de `GET /api/auth/csrf`) | cookie de sessão (fluxo padrão do Auth.js) |
+| `GET /api/history?q=&folder=<id\|none>` | — | `{ files[], folders[], usage, quota, cloud: {enabled[], connected[]} }`; `q` busca no nome e no texto extraído (`snippet`) |
+| `POST /api/history` | multipart `file`, `tool?`, `folderId?` | `201 { file }`; `413 quota_exceeded` (`{quota}`) ou `too_large` |
+| `GET /api/history/:id` | — | o arquivo (`attachment`) |
+| `PATCH /api/history/:id` | JSON `{ name?, folderId?: id\|null }` | `{ ok }` |
+| `DELETE /api/history/:id` | — | `204` |
+| `GET/POST /api/history/folders` | POST JSON `{ name }` | `{ folders }` / `201 { folder }`, `409 exists` |
+| `DELETE /api/history/folders/:id` | — | `204`; os arquivos voltam para a raiz |
+| `GET /api/cloud/:provider/connect` | — | redirect OAuth (`gdrive`\|`dropbox`; `404` se não configurado) |
+| `POST /api/cloud/:provider/export` | JSON `{ fileId }` | `{ ok }`; `409 not_connected` |
+| `GET /api/sign-requests` | — | `{ requests[] }` (status `pending\|signed\|expired`, hashes, assinante) |
+| `POST /api/sign-requests` | multipart `file` (PDF), `fields` (JSON `[{page,x,y,w,h}]`, frações da página exibida, origem no topo-esquerda), `days` (1–30) | `201 { request }` com `token`; link público `/<idioma>/s/<token>` |
+| `GET /api/sign-requests/:id?download=signed\|original` | — | PDF (assinado = com página de auditoria); `409 not_signed` |
+| `DELETE /api/sign-requests/:id` | — | `204` |
+| `GET /api/sign/:token` (público) | — | `{ fileName, status, expiresAt, fields }` |
+| `GET /api/sign/:token/file` (público) | — | PDF original enquanto `pending`; senão `410` |
+| `POST /api/sign/:token` (público) | multipart `name` (2–120), `signature` (PNG ≤ 2 MB) | `{ ok }`; `409 already_signed`, `410 expired`, `400 bad_name\|bad_signature`, `429` |

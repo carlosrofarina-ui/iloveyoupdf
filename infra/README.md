@@ -171,3 +171,55 @@ WEB=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}
 (cd web && BASE_URL=http://$WEB:3000 npx playwright test e2e/translate.spec.ts)
 docker compose -p ilyp-test -f docker-compose.yml -f infra/compose.test.yml down -v
 ```
+## Contas, "Meus arquivos" e pedidos de assinatura
+
+Serviços: `postgres` (16-alpine, `mem_limit` 256m, volume `pg-data`, só rede interna) e `pg-backup`.
+O `web` grava os arquivos dos usuários no volume `user-data` (`/data`).
+
+**Ligar** (no `.env`):
+1. `POSTGRES_PASSWORD=<senha forte>` **antes** do 1º start. Trocar depois exige `ALTER USER` no banco.
+2. `AUTH_SECRET=$(openssl rand -base64 32)` e `AUTH_URL=https://iloveyoupdf.org`. Atrás de HTTPS os cookies saem `Secure`/`__Secure-`.
+3. `docker compose up -d`. As migrações (Drizzle, `web/drizzle/`) rodam sozinhas no start do `web`.
+
+**Desligar**: `DATABASE_URL=` (vazio). O site volta a funcionar sem login e sem guardar nada.
+
+- Login com **e-mail + senha** (bcrypt custo 11). Sessão JWT de 30 dias em cookie httpOnly.
+- Limite de tentativas: 5 por e-mail+IP e 30 por IP a cada 15 min; cadastro limitado a `SIGNUP_MAX_PER_HOUR` por IP.
+  Os contadores ficam em memória (um container `web`).
+- CSRF: as rotas do Auth.js usam token próprio. As rotas `/api/history`, `/api/sign-requests`, `/api/sign/*` e `/api/cloud/*` recusam POST/PATCH/DELETE de outra origem (`Origin`/`Sec-Fetch-Site`).
+- **Verificação de e-mail**: desligada até haver SMTP.
+- **Recuperação de senha (para depois, quando houver SMTP)**: tabela `password_resets(token_hash, user_id, expires_at)`,
+  rota que envia link de uso único válido por 1 h, página que grava o novo hash e invalida o token.
+  Até lá, para trocar a senha de alguém, gere o hash e atualize direto no banco:
+  `docker compose exec web node -e "require('bcryptjs').hash('NovaSenha123',11).then(console.log)"` e depois
+  `docker compose exec postgres psql -U ilyp -c "update users set password_hash='<hash>' where email='<email>'"`.
+- **Google OAuth**: crie um cliente OAuth "Aplicativo da Web" com redirect `https://iloveyoupdf.org/api/auth/callback/google`
+  e preencha `AUTH_GOOGLE_ID`/`AUTH_GOOGLE_SECRET`. Vazio = botão escondido.
+
+### Meus arquivos
+- Só com login. O botão "Salvar no meu histórico" aparece no resultado das ferramentas. Sem login nada é gravado.
+- Cota por usuário: `HISTORY_QUOTA_MB` (500). A busca procura no nome e no texto extraído (camada de texto/OCR do PDF; .txt/.md/.csv).
+- Limpeza de órfãos no start e a cada 6 h: arquivos em disco sem registro e registros sem arquivo (com tolerância de 10 min).
+
+### Exportar para Google Drive / Dropbox (pronto, desligado)
+O botão só aparece em "Meus arquivos" quando as credenciais existem.
+- **Drive**: no Google Cloud, ative a "Google Drive API" e crie um cliente OAuth Web com redirect
+  `https://iloveyoupdf.org/api/cloud/gdrive/callback`. Escopo `drive.file` (só arquivos criados pelo app). Preencha `GDRIVE_CLIENT_ID/SECRET`.
+- **Dropbox**: crie um app "Scoped access" com a permissão `files.content.write` e redirect
+  `https://iloveyoupdf.org/api/cloud/dropbox/callback`. Preencha `DROPBOX_CLIENT_ID/SECRET`. Os arquivos vão para `/iloveyoupdf/`.
+- Os tokens ficam na tabela `cloud_tokens` (com refresh). Depois de mudar o `.env`, rode `docker compose up -d web`.
+
+### Pedir assinatura por link
+O dono (logado) envia o PDF, marca os campos e recebe `https://…/<idioma>/s/<token>` (24 bytes aleatórios), válido por 1–30 dias.
+Quem abre o link assina sem conta (nome digitado + desenho), e o link vale **uma vez**. O PDF final ganha uma página de auditoria
+com nome, data/hora UTC, IP, navegador, SHA-256 do original e do documento assinado. O SHA-256 do arquivo final fica no banco (`final_sha256`).
+Sem e-mail por enquanto: o dono copia o link. Arquivos em `/data/sign/<id>/`.
+
+### Backup do banco
+`pg-backup` roda `pg_dump | gzip` a cada `PG_BACKUP_INTERVAL_S` (86400) no volume `pg-backups` e apaga os dumps com mais de `PG_BACKUP_KEEP_DAYS` (7) dias.
+```sh
+docker compose exec pg-backup ls -lh /backups
+# restaurar (banco vazio):
+docker compose exec -T pg-backup sh -c 'gunzip -c /backups/ilyp-AAAAMMDDTHHMMSSZ.sql.gz | psql'
+```
+Os arquivos dos usuários (`user-data`) não entram no dump. Faça backup do volume junto (ver "Backup" acima).

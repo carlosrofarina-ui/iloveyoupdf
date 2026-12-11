@@ -106,9 +106,77 @@ services:
       STIRLING_URL: http://stirling:8080
       LIBRETRANSLATE_URL: http://libretranslate:5000
       TRANSLATE_MAX_PAGES: ${TRANSLATE_MAX_PAGES:-50}
+      # Contas: DATABASE_URL vazio (DATABASE_URL=) = site sem login, como antes
+      DATABASE_URL: ${DATABASE_URL-postgres://ilyp:${POSTGRES_PASSWORD:-troque-esta-senha}@postgres:5432/ilyp}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      AUTH_URL: ${AUTH_URL:-}
+      AUTH_GOOGLE_ID: ${AUTH_GOOGLE_ID:-}
+      AUTH_GOOGLE_SECRET: ${AUTH_GOOGLE_SECRET:-}
+      GDRIVE_CLIENT_ID: ${GDRIVE_CLIENT_ID:-}
+      GDRIVE_CLIENT_SECRET: ${GDRIVE_CLIENT_SECRET:-}
+      DROPBOX_CLIENT_ID: ${DROPBOX_CLIENT_ID:-}
+      DROPBOX_CLIENT_SECRET: ${DROPBOX_CLIENT_SECRET:-}
+      HISTORY_QUOTA_MB: ${HISTORY_QUOTA_MB:-500}
+      SIGNUP_MAX_PER_HOUR: ${SIGNUP_MAX_PER_HOUR:-5}
+      SIGN_REQUEST_MAX_DAYS: ${SIGN_REQUEST_MAX_DAYS:-30}
+      DATA_DIR: /data
+    volumes:
+      - user-data:/data
     depends_on:
       stirling:
         condition: service_healthy
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *logging
+    networks: [internal]
+
+  # Contas, "Meus arquivos" e pedidos de assinatura. Só rede interna.
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    environment:
+      POSTGRES_DB: ilyp
+      POSTGRES_USER: ilyp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-troque-esta-senha}
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=40", "-c", "work_mem=4MB"]
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    mem_limit: ${PG_MEM_LIMIT:-256m}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ilyp -d ilyp"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+    restart: unless-stopped
+    logging: *logging
+    networks: [internal]
+
+  # Backup diário (pg_dump + gzip) no volume pg-backups; apaga os mais velhos que PG_BACKUP_KEEP_DAYS.
+  pg-backup:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGUSER: ilyp
+      PGDATABASE: ilyp
+      PGPASSWORD: ${POSTGRES_PASSWORD:-troque-esta-senha}
+      KEEP_DAYS: ${PG_BACKUP_KEEP_DAYS:-7}
+      INTERVAL_S: ${PG_BACKUP_INTERVAL_S:-86400}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        while true; do
+          f=/backups/ilyp-$$(date -u +%Y%m%dT%H%M%SZ).sql.gz
+          if pg_dump --no-owner | gzip > "$$f.tmp"; then mv "$$f.tmp" "$$f"; echo "backup ok $$f"; else rm -f "$$f.tmp"; echo "backup FALHOU"; fi
+          find /backups -name 'ilyp-*.sql.gz' -mtime +$$((KEEP_DAYS - 1)) -delete
+          sleep "$$INTERVAL_S"
+        done
+    volumes:
+      - pg-backups:/backups
+    mem_limit: 64m
     restart: unless-stopped
     logging: *logging
     networks: [internal]
@@ -147,3 +215,6 @@ volumes:
   caddy-data:
   caddy-config:
   lt-models:
+  pg-data:
+  pg-backups:
+  user-data:

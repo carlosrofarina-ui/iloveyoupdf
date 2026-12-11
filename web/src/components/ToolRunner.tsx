@@ -9,6 +9,7 @@ import { imageToJpeg, postTool } from "@/lib/upload";
 import { takeHandoff } from "@/lib/handoff";
 import { SignaturePad } from "./SignaturePad";
 import { PhoneRelay } from "./PhoneRelay";
+import { SaveToHistory } from "./account/SaveToHistory";
 
 type Result = { url: string; name: string };
 type Phase = "idle" | "uploading" | "processing" | "done";
@@ -136,6 +137,7 @@ export function ToolRunner({ toolId, maxMb }: { toolId: string; maxMb: number })
                 className="inline-flex items-center gap-3 rounded-full bg-heart-deep text-white px-6 py-4 text-lg font-semibold hover:bg-ink dark:hover:bg-coral dark:hover:text-ink break-all">
                 <Download className="size-5 shrink-0" aria-hidden /> {t("tool.download", { file: r.name })}
               </a>
+              <div className="mt-2"><SaveToHistory url={r.url} name={r.name} tool={tool.id} /></div>
             </li>
           ))}
         </ul>
