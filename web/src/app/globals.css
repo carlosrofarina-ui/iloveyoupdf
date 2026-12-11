@@ -17,6 +17,9 @@
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
 
+/* Linux Chromium hints glyph advances at small sizes ("f erramentas"); keep exact metrics */
+html { text-rendering: geometricPrecision; }
+
 body { @apply bg-paper text-ink font-sans antialiased dark:bg-night dark:text-[#eef1f7]; }
 
 :focus-visible { outline: 3px solid var(--color-heart); outline-offset: 3px; border-radius: 6px; }

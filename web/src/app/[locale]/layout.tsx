@@ -9,7 +9,8 @@ import { Footer } from "@/components/Footer";
 import "../globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", weight: ["600", "800"] });
-const body = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
+// Static weights: the variable Figtree renders wrong advance widths for "f"/"t" at 500 in Chromium
+const body = Figtree({ subsets: ["latin"], variable: "--font-figtree", weight: ["400", "500", "600", "700"] });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
