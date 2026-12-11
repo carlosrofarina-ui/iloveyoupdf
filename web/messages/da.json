@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — gratis PDF-værktøjer",
+    "description": "Flet, opdel, komprimer, konverter og beskyt PDF’er i browseren. Ingen tilmelding, ingen gemte filer."
+  },
+  "nav": {
+    "skip": "Spring til indhold",
+    "tools": "Værktøjer",
+    "about": "Om",
+    "privacy": "Privatliv",
+    "terms": "Vilkår",
+    "theme": "Skift lyst/mørkt tema",
+    "language": "Sprog",
+    "home": "iloveyoupdf forside",
+    "languageSearch": "Søg efter sprog",
+    "noLanguage": "Intet sprog fundet"
+  },
+  "home": {
+    "headline": "Din PDF, præcis som du har brug for den.",
+    "sub": "33 værktøjer til at scanne, flette, opdele, konvertere, underskrive og beskytte dokumenter. Filerne behandles og slettes med det samme.",
+    "drop": "Slip en fil her for at se, hvad du kan gøre med den",
+    "dropButton": "eller vælg en fil",
+    "matching": "{count, plural, one {# værktøj understøtter} other {# værktøjer understøtter}} {name}",
+    "clear": "Vis alle",
+    "searchLabel": "Søg i værktøjer",
+    "searchPlaceholder": "F.eks. komprimer, Word, adgangskode",
+    "noResults": "Intet værktøj med det navn. Prøv et andet ord, som “konverter” eller “flet”.",
+    "featuredTag": "Nyt",
+    "featuredTitle": "Scan papir med mobilen",
+    "featuredText": "Kanter findes automatisk, perspektivet rettes, dokumentfilter. Alt i browseren.",
+    "featuredCta": "Scan nu",
+    "how": {
+      "title": "Sådan virker det",
+      "s1t": "Vælg et værktøj",
+      "s1d": "Søg på navn, eller slip en fil på siden for at se, hvilke værktøjer der kan tage den.",
+      "s2t": "Tilføj din fil",
+      "s2d": "Mange værktøjer kører direkte i browseren. Resten bruger vores server og sletter filen lige bagefter.",
+      "s3t": "Download resultatet",
+      "s3d": "Din PDF er klar på få sekunder, uden tilmelding."
+    },
+    "benefits": {
+      "title": "Hvorfor bruge det",
+      "privacyT": "Privat",
+      "privacyD": "Intet gemmes: filerne slettes, så snart resultatet er leveret.",
+      "freeT": "Gratis",
+      "freeD": "Ingen konto og intet at betale, i alle værktøjer.",
+      "toolsT": "{n} værktøjer",
+      "toolsD": "Flet, opdel, konverter, underskriv, beskyt og scan.",
+      "langsT": "{n} sprog",
+      "langsD": "Fra arabisk til japansk, med understøttelse af højre-til-venstre og lyst og mørkt tema."
+    },
+    "showcase": {
+      "title": "Fra papir til PDF, på mobilen",
+      "text": "Ret kameraet mod et dokument: Scanneren finder kanterne, retter perspektivet og giver dig en ren PDF. På Android gør appen det samme offline.",
+      "scan": "Åbn Scanneren",
+      "apk": "Download Android-appen",
+      "apkNote": "APK til {tag}, direkte fra GitHub.",
+      "apkNoteGeneric": "APK til nyeste version, direkte fra GitHub."
+    },
+    "faq": {
+      "title": "Ofte stillede spørgsmål",
+      "q1": "Bliver mine filer gemt?",
+      "a1": "Nej. Det, der kører i browseren, forlader aldrig din enhed; det, der sendes til serveren, slettes, når resultatet er leveret.",
+      "q2": "Skal jeg have en konto?",
+      "a2": "Nej. Alle værktøjer virker uden tilmelding.",
+      "q3": "Er der en størrelsesgrænse?",
+      "a3": "Hver upload tager op til grænsen på værktøjssiden, normalt 100 MB i alt.",
+      "q4": "Virker det på mobilen?",
+      "a4": "Ja. Siden tilpasser sig skærmen, og Scanneren bruger mobilens kamera. Der er også en Android-app.",
+      "q5": "Er det virkelig gratis?",
+      "a5": "Ja. iloveyoupdf er gratis, og koden er åben på GitHub."
+    }
+  },
+  "groups": {
+    "organize": "Organiser",
+    "optimize": "Optimer",
+    "toPdf": "Konverter til PDF",
+    "fromPdf": "Konverter fra PDF",
+    "edit": "Rediger",
+    "security": "Sikkerhed"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "Flet PDF",
+      "desc": "Saml flere PDF’er til én, i valgfri rækkefølge."
+    },
+    "split-pdf": {
+      "name": "Opdel PDF",
+      "desc": "Del en PDF op ved de sider, du vælger."
+    },
+    "organize-pdf": {
+      "name": "Organiser sider",
+      "desc": "Omarranger, vend eller fjern sider."
+    },
+    "rotate-pdf": {
+      "name": "Roter PDF",
+      "desc": "Drej alle sider 90°, 180° eller 270°."
+    },
+    "compare-pdf": {
+      "name": "Sammenlign PDF’er",
+      "desc": "Se tekstforskellene mellem to versioner."
+    },
+    "compress-pdf": {
+      "name": "Komprimer PDF",
+      "desc": "Gør filen mindre, men stadig læsbar."
+    },
+    "repair-pdf": {
+      "name": "Reparer PDF",
+      "desc": "Gendan beskadigede filer eller filer, der ikke kan åbnes."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Gør scannede PDF’er søgbare og kopierbare."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF til PDF/A",
+      "desc": "Konverter til formatet for langtidsarkivering."
+    },
+    "compress-image": {
+      "name": "Komprimer billede",
+      "desc": "Gør fotos mindre i browseren, intet uploades."
+    },
+    "word-to-pdf": {
+      "name": "Word til PDF",
+      "desc": "Konverter DOC, DOCX og ODT til PDF."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint til PDF",
+      "desc": "Konverter PPT- og PPTX-dias til PDF."
+    },
+    "excel-to-pdf": {
+      "name": "Excel til PDF",
+      "desc": "Konverter XLS- og XLSX-regneark til PDF."
+    },
+    "jpg-to-pdf": {
+      "name": "Billede til PDF",
+      "desc": "Lav JPG-, PNG- og WebP-billeder om til en PDF."
+    },
+    "html-to-pdf": {
+      "name": "HTML til PDF",
+      "desc": "Konverter en HTML-side (eller ZIP) til PDF."
+    },
+    "pdf-to-word": {
+      "name": "PDF til Word",
+      "desc": "Få en redigerbar DOCX fra din PDF."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF til PowerPoint",
+      "desc": "Få en PPTX-præsentation fra din PDF."
+    },
+    "pdf-to-excel": {
+      "name": "PDF til Excel",
+      "desc": "Udtræk tabeller til et XLSX-regneark."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF til JPG",
+      "desc": "Eksporter hver side som et JPG-billede."
+    },
+    "extract-text": {
+      "name": "Udtræk tekst",
+      "desc": "Kopier al tekst fra PDF’en til en TXT-fil."
+    },
+    "page-numbers": {
+      "name": "Sidetal",
+      "desc": "Nummerer siderne, hvor du vil."
+    },
+    "watermark": {
+      "name": "Vandmærke",
+      "desc": "Stempl tekst hen over hver side."
+    },
+    "crop-pdf": {
+      "name": "Beskær PDF",
+      "desc": "Beskær margenerne til et bestemt område."
+    },
+    "sign-pdf": {
+      "name": "Underskriv PDF",
+      "desc": "Tegn, skriv eller upload din underskrift og placer den hvor som helst."
+    },
+    "resize-image": {
+      "name": "Skift billedstørrelse",
+      "desc": "Ændr fotoets mål direkte i browseren."
+    },
+    "convert-to-jpg": {
+      "name": "Konverter til JPG",
+      "desc": "Lav PNG, WebP og andre billeder om til JPG i browseren."
+    },
+    "protect-pdf": {
+      "name": "Beskyt PDF",
+      "desc": "Kræv en adgangskode for at åbne filen."
+    },
+    "unlock-pdf": {
+      "name": "Lås PDF op",
+      "desc": "Fjern adgangskoden fra en PDF, du kan åbne."
+    },
+    "redact-pdf": {
+      "name": "Sløre PDF",
+      "desc": "Sværte ord og følsomme data permanent."
+    },
+    "scan-to-pdf": {
+      "name": "Scan til PDF",
+      "desc": "Fotografer dokumenter, ret perspektivet og få en ren PDF."
+    },
+    "remove-pages": {
+      "name": "Fjern sider",
+      "desc": "Vælg de sider, du ikke vil have, og få PDF’en uden dem."
+    },
+    "extract-pages": {
+      "name": "Udtræk sider",
+      "desc": "Læg de valgte sider i en ny PDF, eller én PDF pr. side."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF til Markdown",
+      "desc": "Lav en PDF om til Markdown med overskrifter, lister, tabeller og links."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Opdel efter sider",
+      "hint": "F.eks. 2,5 giver delene 1–2, 3–5 og resten"
+    },
+    "customMode": {
+      "label": "Tilstand",
+      "CUSTOM": "Egen rækkefølge",
+      "REVERSE_ORDER": "Omvendt rækkefølge",
+      "ODD_EVEN_SPLIT": "Ulige, derefter lige",
+      "REMOVE_FIRST": "Fjern første side",
+      "REMOVE_LAST": "Fjern sidste side"
+    },
+    "pageOrder": {
+      "label": "Ny siderækkefølge",
+      "hint": "F.eks. 3,1,2,4-10 (kun egen tilstand)"
+    },
+    "angle": {
+      "label": "Vinkel",
+      "90": "90° med uret",
+      "180": "180°",
+      "270": "90° mod uret"
+    },
+    "optimizeLevel": {
+      "label": "Komprimeringsniveau",
+      "2": "Let — bedste kvalitet",
+      "5": "Anbefalet",
+      "8": "Kraftig — mindste fil"
+    },
+    "languages": {
+      "label": "Dokumentets sprog",
+      "por": "Portugisisk",
+      "spa": "Spansk",
+      "eng": "Engelsk"
+    },
+    "outputFormat": {
+      "label": "Variant",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Kvalitet",
+      "0_8": "Høj",
+      "0_6": "Middel",
+      "0_4": "Lav"
+    },
+    "fitOption": {
+      "label": "Billedtilpasning",
+      "fillPage": "Fyld siden",
+      "fitDocumentToImage": "Side i billedets størrelse",
+      "maintainAspectRatio": "Bevar proportioner"
+    },
+    "dpi": {
+      "label": "Opløsning",
+      "72": "72 dpi (skærm)",
+      "150": "150 dpi",
+      "300": "300 dpi (tryk)"
+    },
+    "position": {
+      "label": "Placering",
+      "8": "Nederst i midten",
+      "2": "Øverst i midten",
+      "9": "Nederst til højre",
+      "7": "Nederst til venstre"
+    },
+    "startingNumber": {
+      "label": "Start ved"
+    },
+    "customText": {
+      "label": "Tekst",
+      "hint": "'{n}' bliver til nummeret; f.eks. Side '{n}' af '{total}'"
+    },
+    "watermarkText": {
+      "label": "Vandmærketekst"
+    },
+    "fontSize": {
+      "label": "Skriftstørrelse"
+    },
+    "rotation": {
+      "label": "Hældning (grader)"
+    },
+    "opacity": {
+      "label": "Gennemsigtighed",
+      "0_2": "Diskret",
+      "0_5": "Middel",
+      "0_8": "Kraftig"
+    },
+    "x": {
+      "label": "X-position (pt)"
+    },
+    "y": {
+      "label": "Y-position (pt)"
+    },
+    "width": {
+      "label": "Bredde (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Højde (pt)"
+    },
+    "password": {
+      "label": "Adgangskode"
+    },
+    "listOfText": {
+      "label": "Tekst der skal fjernes",
+      "hint": "Én pr. linje"
+    },
+    "scale": {
+      "label": "Ny størrelse",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Resultat",
+      "single": "Én PDF med de valgte sider",
+      "each": "Én PDF pr. side (ZIP)"
+    }
+  },
+  "tool": {
+    "back": "Alle værktøjer",
+    "drop": "Træk {what} hertil",
+    "dropOne": "en fil",
+    "dropMany": "dine filer",
+    "choose": "Vælg fil",
+    "chooseMany": "Vælg filer",
+    "accepted": "Understøtter: {types}. Op til {mb} MB i alt.",
+    "files": "Valgte filer",
+    "orderHint": "Træk eller brug pilene for at bestemme rækkefølgen.",
+    "remove": "Fjern {name}",
+    "moveUp": "Flyt {name} op",
+    "moveDown": "Flyt {name} ned",
+    "options": "Indstillinger",
+    "run": "{tool}",
+    "uploading": "Uploader… {pct} %",
+    "processing": "Behandler…",
+    "done": "Færdig.",
+    "download": "Download {file}",
+    "again": "Start forfra",
+    "needMore": "Tilføj mindst {min} filer.",
+    "local": "Klaret i browseren: filen forlader aldrig din enhed.",
+    "remote": "Filen behandles på vores server og slettes, så snart resultatet er leveret.",
+    "signTitle": "Din underskrift",
+    "signHint": "Tegn med musen eller fingeren.",
+    "signClear": "Ryd",
+    "signEmpty": "Tegn din underskrift, før du fortsætter.",
+    "compareSame": "Begge dokumenter har den samme tekst.",
+    "compareLegend": "Grønne linjer findes kun i den anden fil; røde kun i den første.",
+    "added": "Tilføjet",
+    "removed": "Fjernet"
+  },
+  "errors": {
+    "unknown_tool": "Dette værktøj findes ikke.",
+    "no_file": "Vælg en fil for at fortsætte.",
+    "too_many_files": "For mange filer til dette værktøj. Fjern nogle, og prøv igen.",
+    "too_large": "Filerne overstiger grænsen på {mb} MB. Upload mindre filer.",
+    "bad_type": "Filen kunne ikke behandles. Tjek filtypen, og at adgangskoden er korrekt.",
+    "missing_field": "Udfyld de påkrævede felter.",
+    "bad_request": "En indstilling er ugyldig. Tjek den, og prøv igen.",
+    "upstream": "Behandlingen mislykkedes. Prøv igen om lidt.",
+    "unavailable": "Behandlingstjenesten er nede. Prøv igen om et par minutter.",
+    "network": "Forbindelsen blev afbrudt under upload. Tjek internettet, og prøv igen.",
+    "wrong_type": "{name} understøttes ikke af dette værktøj.",
+    "no_tables": "Der blev ikke fundet tabeller i denne PDF. Prøv “Udtræk tekst”."
+  },
+  "pages": {
+    "about": {
+      "title": "Om iloveyoupdf",
+      "body": [
+        "iloveyoupdf samler hverdagens PDF-opgaver ét sted: flet, opdel, konverter, underskriv, beskyt.",
+        "Det kører i browseren uden tilmelding. En Android-app er på vej.",
+        "Behandlingen klares af Stirling-PDF, et open source-projekt, på vores egen server."
+      ]
+    },
+    "privacy": {
+      "title": "Privatliv",
+      "body": [
+        "Vi gemmer ikke dine filer. Hver upload behandles i hukommelsen og kasseres, når resultatet er leveret.",
+        "Billedværktøjerne kører helt i browseren; intet uploades.",
+        "Vi bruger ingen sporingscookies. Kun dit temavalg gemmes, i din egen browser.",
+        "Tekniske serverlogs (dato, rute, svarkode) kan gemmes i op til 7 dage til fejlfinding."
+      ]
+    },
+    "terms": {
+      "title": "Brugsvilkår",
+      "body": [
+        "Tjenesten leveres, som den er, uden garanti for tilgængelighed eller resultater.",
+        "Du er ansvarlig for de filer, du uploader, og skal have ret til at behandle dem.",
+        "Det er forbudt at bruge tjenesten til ulovlige formål eller til at overbelaste infrastrukturen.",
+        "Vilkårene kan ændres; den version, der er offentliggjort på denne side, gælder."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Siden blev ikke fundet",
+    "body": "Adressen kan være ændret eller skrevet forkert.",
+    "home": "Se alle værktøjer"
+  },
+  "footer": {
+    "made": "Lavet for at gøre din dag med dokumenter lettere."
+  },
+  "scan": {
+    "camera": "Tag foto",
+    "upload": "Vælg fotos",
+    "webcam": "Brug webcam",
+    "drop": "Fotografer dokumentet eller slip fotos",
+    "hint": "En eller flere sider. JPG, PNG eller WebP.",
+    "local": "Alt sker i browseren: fotos forlader aldrig din enhed.",
+    "pages": "{count, plural, one {# side} other {# sider}}",
+    "page": "Side {n}",
+    "edit": "Rediger side {n}",
+    "remove": "Slet side {n}",
+    "moveLeft": "Flyt side {n} til venstre",
+    "moveRight": "Flyt side {n} til højre",
+    "rotate": "Roter 90°",
+    "detect": "Find kanter",
+    "whole": "Hele billedet",
+    "cropMode": "Beskæring",
+    "cropPerspective": "4 hjørner",
+    "cropRect": "Rektangel",
+    "cornersHint": "Træk hjørnerne ud til papirets kanter.",
+    "filter": "Filter",
+    "filters": {
+      "original": "Original",
+      "enhanced": "Forbedret",
+      "gray": "Gråtoner",
+      "bw": "Sort-hvid"
+    },
+    "applyAll": "Anvend på alle sider",
+    "applied": "Anvendt på alle.",
+    "pageSize": "Sidestørrelse",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "Tilpas til billede"
+    },
+    "quality": "Billedkvalitet",
+    "qualities": {
+      "high": "Høj",
+      "medium": "Middel (mindre fil)",
+      "low": "Kompakt"
+    },
+    "output": "Resultat",
+    "outputs": {
+      "single": "Én PDF med alle sider",
+      "batch": "Én PDF pr. billede (ZIP)"
+    },
+    "make": "Opret PDF",
+    "makeBatch": "Opret PDF’er",
+    "working": "Opretter… {n} af {total}",
+    "done": "Færdig.",
+    "download": "Download {file}",
+    "again": "Scan en til",
+    "watermark": "Hver side har et lille iloveyoupdf.org-mærke i hjørnet.",
+    "webcamTitle": "Webcam",
+    "shoot": "Tag billede",
+    "close": "Luk",
+    "noCamera": "Kunne ikke åbne kameraet.",
+    "badImage": "Kunne ikke åbne {name}.",
+    "preview": "Forhåndsvisning"
+  },
+  "sign": {
+    "drop": "Slip den PDF eller det billede, du vil underskrive",
+    "choose": "Vælg fil",
+    "accepted": "PDF, JPG eller PNG. Et billede bliver til en PDF på én side.",
+    "local": "Alt sker i browseren: dokumentet forlader aldrig din enhed.",
+    "badFile": "Kunne ikke åbne {name}.",
+    "document": "Dokument",
+    "pageOf": "Side {n} af {total}",
+    "zoomIn": "Zoom ind",
+    "zoomOut": "Zoom ud",
+    "other": "Skift fil",
+    "pages": "Sider",
+    "goPage": "Gå til side {n}",
+    "create": "Opret underskrift",
+    "tabs": {
+      "draw": "Tegn",
+      "type": "Skriv",
+      "image": "Billede"
+    },
+    "padLabel": "Felt til at tegne underskriften med mus eller finger",
+    "thickness": "Tykkelse",
+    "yourName": "Dit navn",
+    "font": "Håndskrift",
+    "imageFile": "Billede af underskrift (PNG eller JPG)",
+    "removeWhite": "Fjern hvid baggrund",
+    "color": "Farve",
+    "colors": {
+      "1b2539": "Marineblå",
+      "1d4ed8": "Blå",
+      "000000": "Sort",
+      "d81f37": "Rød"
+    },
+    "clear": "Ryd",
+    "keep": "Gem på denne enhed til genbrug",
+    "place": "Placer på dokumentet",
+    "emptyDraw": "Tegn din underskrift først.",
+    "emptyType": "Skriv dit navn.",
+    "emptyImage": "Vælg et billede.",
+    "badImage": "Billedet kunne ikke bruges.",
+    "saved": "Gemte underskrifter",
+    "useSaved": "Placer gemt underskrift {n}",
+    "forget": "Slet gemt underskrift {n}",
+    "textTitle": "Tekst og dato",
+    "textLabel": "Fri tekst",
+    "addText": "Tilføj",
+    "addDate": "Tilføj dagens dato",
+    "selected": "Valgt objekt (side {n})",
+    "hint": "Træk for at flytte, og brug hjørnehåndtagene til at ændre størrelse.",
+    "rotateLeft": "Roter 15° til venstre",
+    "rotateRight": "Roter 15° til højre",
+    "remove": "Fjern",
+    "allPages": "Anvend på alle sider",
+    "choosePages": "Kopier til sider",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "Kopier",
+    "objSig": "Underskrift {n}",
+    "objText": "Tekst {n}",
+    "object": "flytbart objekt",
+    "keys": "Pile flytter, Skift+pile eller + og − ændrer størrelse, R roterer, Delete fjerner.",
+    "placed": "Placeret på side {n}.",
+    "removed": "Fjernet.",
+    "copied": "{count, plural, =0 {Ingen nye sider.} one {Kopieret til # side.} other {Kopieret til # sider.}}",
+    "count": "{count, plural, =0 {Intet placeret endnu.} one {# objekt på dokumentet.} other {# objekter på dokumentet.}}",
+    "nothing": "Placer en underskrift på dokumentet, før du opretter det.",
+    "failed": "Kunne ikke oprette PDF’en.",
+    "generate": "Opret underskrevet PDF",
+    "download": "Download {file}"
+  },
+  "pagePick": {
+    "badPdf": "Vi kunne ikke læse denne PDF. Er den beskadiget eller beskyttet med adgangskode?",
+    "noneSelected": "Vælg mindst én side.",
+    "cantRemoveAll": "Du kan ikke fjerne alle sider. Lad mindst én blive.",
+    "pickRemove": "Klik på de sider, der skal fjernes",
+    "pickExtract": "Klik på de sider, der skal udtrækkes",
+    "count": "{count, plural, one {# side} other {# sider}}",
+    "all": "Alle",
+    "none": "Ingen",
+    "invert": "Inverter",
+    "range": "Eller skriv siderne",
+    "rangeHint": "Eksempel: 1,3-5 (side 1 til {total})",
+    "rangeBad": "Brug sidetal fra 1 til {total}, f.eks. 1,3-5.",
+    "page": "Side {n}",
+    "runRemove": "{count, plural, =0 {Fjern sider} one {Fjern # side} other {Fjern # sider}}",
+    "runExtract": "{count, plural, =0 {Udtræk sider} one {Udtræk # side} other {Udtræk # sider}}"
+  },
+  "markdown": {
+    "noText": "Denne PDF har ingen markerbar tekst. Kør OCR først, og konverter så igen.",
+    "copy": "Kopier Markdown",
+    "copied": "Kopieret!",
+    "view": "Visning",
+    "preview": "Forhåndsvisning",
+    "source": "Markdown",
+    "hint": "Virker bedst med tekst-PDF’er. Kører i browseren: filen forlader ikke din enhed."
+  },
+  "relay": {
+    "button": "Brug min mobil",
+    "error": "Kunne ikke oprette mobillinket. Prøv igen.",
+    "title": "Scan med mobilen",
+    "close": "Luk mobillinket",
+    "expired": "Linket er udløbet. Opret et nyt for at fortsætte.",
+    "renew": "Ny QR-kode",
+    "qrAlt": "QR-kode, der åbner afsendersiden på mobilen",
+    "step1": "Ret mobilens kamera mod QR-koden.",
+    "step2": "Scan dokumentet, eller vælg en fil.",
+    "step3": "Tryk på Send: den dukker op her.",
+    "orOpen": "Eller åbn dette link på mobilen:",
+    "waiting": "Venter på mobilen · udløber om {time}",
+    "received": "{count, plural, one {Modtaget: {name}} other {# filer modtaget, seneste: {name}}}",
+    "privacy": "Filerne passerer kun serverens hukommelse, gemmes aldrig og slettes, når du modtager dem, eller efter 15 minutter.",
+    "send": "Send til computeren",
+    "sent": "Sendt til computeren",
+    "sendError": "Kunne ikke sende. Linket kan være udløbet: opret en ny QR-kode på computeren.",
+    "phoneTitle": "Send til computeren",
+    "phoneDesc": "Scan dokumentet, og tryk på Send til computeren. Det ankommer på den anden skærm på få sekunder.",
+    "phoneExpired": "Linket er udløbet",
+    "phoneExpiredDesc": "Links gælder i 15 minutter. Opret en ny QR-kode på computeren, og scan igen.",
+    "fileInstead": "Har du allerede PDF’en eller fotoet på mobilen?",
+    "pickFile": "Send en fil",
+    "sentCount": "{count, plural, one {# fil sendt} other {# filer sendt}}"
+  }
+}
