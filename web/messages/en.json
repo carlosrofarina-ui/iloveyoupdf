@@ -15,14 +15,18 @@
   },
   "home": {
     "headline": "Your PDF, the way you need it.",
-    "sub": "28 tools to merge, split, convert, sign and protect documents. Files are processed and discarded right away.",
+    "sub": "30 tools to scan, merge, split, convert, sign and protect documents. Files are processed and discarded right away.",
     "drop": "Drop a file here to see what you can do with it",
     "dropButton": "or choose a file",
     "matching": "{count, plural, one {# tool accepts} other {# tools accept}} {name}",
     "clear": "Show all",
     "searchLabel": "Search tools",
     "searchPlaceholder": "E.g. compress, Word, password",
-    "noResults": "No tool with that name. Try another word, like “convert” or “merge”."
+    "noResults": "No tool with that name. Try another word, like “convert” or “merge”.",
+    "featuredTag": "New",
+    "featuredTitle": "Scan paper with your phone",
+    "featuredText": "Edges found automatically, perspective corrected, document filter. All in your browser.",
+    "featuredCta": "Scan now"
   },
   "groups": {
     "organize": "Organize",
@@ -148,6 +152,10 @@
     "redact-pdf": {
       "name": "Redact PDF",
       "desc": "Permanently black out words and sensitive data."
+    },
+    "scan-to-pdf": {
+      "name": "Scan to PDF",
+      "desc": "Snap documents with your camera, fix the perspective and get a clean PDF."
     }
   },
   "fields": {
@@ -345,5 +353,65 @@
   },
   "footer": {
     "made": "Made to make your day with documents easier."
+  },
+  "scan": {
+    "camera": "Take photo",
+    "upload": "Choose photos",
+    "webcam": "Use webcam",
+    "drop": "Snap or drop photos of the document",
+    "hint": "One or more pages. JPG, PNG or WebP.",
+    "local": "Everything happens in your browser: photos never leave your device.",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "page": "Page {n}",
+    "edit": "Edit page {n}",
+    "remove": "Delete page {n}",
+    "moveLeft": "Move page {n} left",
+    "moveRight": "Move page {n} right",
+    "rotate": "Rotate 90°",
+    "detect": "Detect edges",
+    "whole": "Whole image",
+    "cropMode": "Crop",
+    "cropPerspective": "4 corners",
+    "cropRect": "Rectangle",
+    "cornersHint": "Drag the corners to the edges of the paper.",
+    "filter": "Filter",
+    "filters": {
+      "original": "Original",
+      "enhanced": "Enhanced",
+      "gray": "Grayscale",
+      "bw": "Black & white"
+    },
+    "applyAll": "Apply to all pages",
+    "applied": "Applied to all.",
+    "pageSize": "Page size",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "Fit to image"
+    },
+    "quality": "Image quality",
+    "qualities": {
+      "high": "High",
+      "medium": "Medium (smaller file)",
+      "low": "Compact"
+    },
+    "output": "Output",
+    "outputs": {
+      "single": "One PDF with all pages",
+      "batch": "One PDF per image (ZIP)"
+    },
+    "make": "Create PDF",
+    "makeBatch": "Create PDFs",
+    "working": "Creating… {n} of {total}",
+    "done": "Done.",
+    "download": "Download {file}",
+    "again": "Scan another",
+    "watermark": "Every page carries a small iloveyoupdf.org mark in the corner.",
+    "webcamTitle": "Webcam",
+    "shoot": "Capture",
+    "close": "Close",
+    "noCamera": "Couldn't open the camera.",
+    "badImage": "Couldn't open {name}.",
+    "preview": "Preview"
   }
 }
