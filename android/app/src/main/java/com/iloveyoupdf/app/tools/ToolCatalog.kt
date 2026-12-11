@@ -85,6 +85,9 @@ object ToolCatalog {
         const val SCAN = "scan_document"
         const val SIGN = "sign_pdf_visual"
         const val VIEWER = "pdf_viewer"
+        const val ORGANIZE = "organize_pdf"
+        const val EXTRACT_PAGES = "extract_pages"
+        const val EXTRACT_TEXT = "extract_text"
     }
 
     private fun pdf(id: String, group: ToolGroup, runner: Runner = Runner.Server, out: String = "pdf", min: Int = 1, max: Int = 1, fields: List<Field> = emptyList()) =
@@ -99,6 +102,9 @@ object ToolCatalog {
             Field.Input("pageOrder", Field.Kind.TEXT),
         )),
         pdf("rotate-pdf", ToolGroup.ORGANIZE, fields = listOf(Field.Select("angle", listOf("90", "180", "270"), "90"))),
+        // on the site these run in the browser; here, the on-device ClearPDF screens
+        pdf("remove-pages", ToolGroup.ORGANIZE, Runner.Local(Routes.ORGANIZE)),
+        pdf("extract-pages", ToolGroup.ORGANIZE, Runner.Local(Routes.EXTRACT_PAGES), fields = listOf(Field.Select("extractMode", listOf("single", "each"), "single"))),
         pdf("compare-pdf", ToolGroup.ORGANIZE, Runner.Compare, out = "txt", min = 2, max = 2),
         // Otimizar
         pdf("compress-pdf", ToolGroup.OPTIMIZE, Runner.Local(Routes.COMPRESS)),
@@ -119,6 +125,7 @@ object ToolCatalog {
         pdf("pdf-to-excel", ToolGroup.FROM_PDF, out = "xlsx"),
         pdf("pdf-to-jpg", ToolGroup.FROM_PDF, out = "zip", fields = listOf(Field.Select("dpi", listOf("72", "150", "300"), "150"))),
         pdf("extract-text", ToolGroup.FROM_PDF, out = "txt"),
+        pdf("pdf-to-markdown", ToolGroup.FROM_PDF, Runner.Local(Routes.EXTRACT_TEXT), out = "md"),
         // Editar
         pdf("page-numbers", ToolGroup.EDIT, fields = listOf(
             Field.Select("position", listOf("8", "2", "9", "7"), "8"),
