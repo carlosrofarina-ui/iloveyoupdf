@@ -241,6 +241,9 @@ fun DocsNavGraph(
     onOnboardingLocaleSelected: (String) -> Unit = {},
     onOnboardingFinished: () -> Unit = {}
 ) {
+    @OptIn(androidx.compose.animation.ExperimentalSharedTransitionApi::class)
+    androidx.compose.animation.SharedTransitionLayout {
+    androidx.compose.runtime.CompositionLocalProvider(com.iloveyoupdf.app.ui.motion.LocalSharedTransitionScope provides this) {
     NavHost(
         navController = navController,
         startDestination = startDestination,
@@ -399,6 +402,7 @@ fun DocsNavGraph(
                     navController.navigateToDocument(toolsContext, uri)
                 }
             }
+            androidx.compose.runtime.CompositionLocalProvider(com.iloveyoupdf.app.ui.motion.LocalNavAnimatedScope provides this@composable) {
             com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
                 com.iloveyoupdf.app.ui.IlypHomeScreen(
                     onOpenTool = { tool ->
@@ -413,6 +417,7 @@ fun DocsNavGraph(
                     },
                     onServerSettings = { navController.navigate(ROUTE_API_SETTINGS) { launchSingleTop = true } },
                 )
+            }
             }
         }
 
@@ -499,8 +504,10 @@ fun DocsNavGraph(
         }
 
         composable(ROUTE_SCAN) {
-            com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
-                com.iloveyoupdf.app.ui.scan.ScannerScreen(onBack = { navController.popBackStack() })
+            androidx.compose.runtime.CompositionLocalProvider(com.iloveyoupdf.app.ui.motion.LocalNavAnimatedScope provides this@composable) {
+                com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                    com.iloveyoupdf.app.ui.scan.ScannerScreen(onBack = { navController.popBackStack() })
+                }
             }
         }
 
@@ -834,5 +841,7 @@ fun DocsNavGraph(
                 onFillOnPage = { uri -> navController.navigateToPdfViewer(uri) }
             )
         }
+    }
+    }
     }
 }

@@ -286,6 +286,7 @@ fun RemoteToolContent(
 @Composable
 private fun Progress(label: String, fraction: Float?, onCancel: () -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.iloveyoupdf.app.ui.motion.SheetProcessing(null, Modifier.fillMaxWidth(), size = 64.dp)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
             TextButton(onClick = onCancel) { Text(stringResource(R.string.ilyp_ui_cancel)) }
@@ -350,7 +351,7 @@ private fun DonePanel(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.CheckCircle, null, tint = Color(0xFF1B9E5A), modifier = Modifier.size(28.dp))
+            com.iloveyoupdf.app.ui.motion.DoneCheck(size = 36.dp)
             Spacer(Modifier.width(10.dp))
             Column {
                 Text(stringResource(R.string.ilyp_ui_done), style = MaterialTheme.typography.titleSmall)

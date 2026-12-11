@@ -42,6 +42,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.chethan616.clearpdf.R
 import com.iloveyoupdf.app.tools.Tool
+import com.iloveyoupdf.app.ui.motion.depth
+import com.iloveyoupdf.app.ui.motion.pressable
+import com.iloveyoupdf.app.ui.motion.sharedHero
+import com.iloveyoupdf.app.ui.motion.sheen
 import com.iloveyoupdf.app.tools.ToolCatalog
 import com.iloveyoupdf.app.tools.ToolGroup
 
@@ -90,8 +94,9 @@ fun IlypHomeScreen(
             }
             if (!any) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    Text(stringResource(R.string.ilyp_ui_no_results), style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 24.dp))
+                    com.iloveyoupdf.app.ui.motion.SheetProcessing(
+                        stringResource(R.string.ilyp_ui_no_results), Modifier.fillMaxWidth().padding(vertical = 32.dp), staticProgress = 0f,
+                    )
                 }
             }
         }
@@ -150,15 +155,17 @@ private fun GroupTitle(text: String) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 14.dp, bottom = 2.dp)) {
         Box(Modifier.size(8.dp).clip(CircleShape).background(Brand.gradient))
         Spacer(Modifier.width(8.dp))
-        Text(text.uppercase(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
     }
 }
 
 @Composable
 private fun QuickCard(icon: ImageVector, title: String, desc: String, onClick: () -> Unit) {
     Column(
-        Modifier.fillMaxWidth().heightIn(min = 128.dp).clip(RoundedCornerShape(22.dp)).background(Brand.gradient)
-            .clickable(role = Role.Button, onClick = onClick).padding(16.dp),
+        Modifier.fillMaxWidth().heightIn(min = 128.dp)
+            .pressable(onClick = onClick)
+            .depth(RoundedCornerShape(22.dp), LocalIlypDark.current)
+            .clip(RoundedCornerShape(22.dp)).background(Brand.gradient).sheen(true).padding(16.dp),
     ) {
         Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(28.dp))
         Spacer(Modifier.height(14.dp))
@@ -172,9 +179,11 @@ private fun QuickCard(icon: ImageVector, title: String, desc: String, onClick: (
 fun ToolCard(tool: Tool, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Column(
-        Modifier.fillMaxWidth().heightIn(min = 148.dp).clip(RoundedCornerShape(22.dp)).background(scheme.surface)
-            .border(1.dp, scheme.outlineVariant, RoundedCornerShape(22.dp))
-            .clickable(role = Role.Button, onClick = onClick).padding(16.dp),
+        Modifier.fillMaxWidth().heightIn(min = 148.dp)
+            .pressable(onClick = onClick)
+            .depth(RoundedCornerShape(22.dp), LocalIlypDark.current, elevation = 6.dp)
+            .clip(RoundedCornerShape(22.dp)).background(scheme.surface).sheen(LocalIlypDark.current)
+            .border(1.dp, scheme.outlineVariant, RoundedCornerShape(22.dp)).padding(16.dp),
     ) {
         Row(verticalAlignment = Alignment.Top) {
             Box(Modifier.size(42.dp).clip(RoundedCornerShape(13.dp)).background(scheme.primaryContainer), contentAlignment = Alignment.Center) {
@@ -205,8 +214,10 @@ private fun RunBadge(local: Boolean) {
 @Composable
 private fun ScanHero(onScan: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
-            .background(Brand.gradient).clickable(onClick = onScan).padding(18.dp),
+        Modifier.fillMaxWidth()
+            .pressable(onClick = onScan)
+            .depth(RoundedCornerShape(22.dp), LocalIlypDark.current, elevation = 14.dp)
+            .clip(RoundedCornerShape(22.dp)).background(Brand.gradient).sheen(true).padding(18.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
@@ -226,7 +237,8 @@ private fun ScanHero(onScan: () -> Unit) {
         }
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.ilyp_scan_title), color = Color.White, style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.ilyp_scan_title), color = Color.White, style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.sharedHero("scan-title"))
             Spacer(Modifier.height(2.dp))
             Text(stringResource(R.string.ilyp_scan_home_badge), color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyMedium)
         }

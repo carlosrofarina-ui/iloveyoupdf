@@ -95,4 +95,7 @@ class ScannerScreenshotTest {
     @Test fun cornersDark() = shot("scanner_crop_corners_dark", true) { Editor(CropMode.CORNERS) }
     @Test fun rectLight() = shot("scanner_crop_rect_light", false) { Editor(CropMode.RECT) }
     @Test fun rectDark() = shot("scanner_crop_rect_dark", true) { Editor(CropMode.RECT) }
+
+    @Test fun processingLight() = shot("scanner_processing_light", false) { ScannerContent(ScannerState(pages, busy = true)) }
+    @Test fun processingDark() = shot("scanner_processing_dark", true) { ScannerContent(ScannerState(pages, busy = true)) }
 }
