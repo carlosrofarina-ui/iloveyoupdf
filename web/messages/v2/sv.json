@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Översätt PDF",
+      "desc": "Översätt PDF-text mellan portugisiska, engelska och spanska med layouten bevarad."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Dokumentets språk",
+      "auto": "Identifiera automatiskt",
+      "pt": "Portugisiska",
+      "en": "Engelska",
+      "es": "Spanska"
+    },
+    "targetLang": {
+      "label": "Översätt till",
+      "pt": "Portugisiska",
+      "en": "Engelska",
+      "es": "Spanska"
+    }
+  }
+}

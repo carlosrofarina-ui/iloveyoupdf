@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Terjemah PDF",
+      "desc": "Terjemah teks PDF antara bahasa Portugis, Inggeris dan Sepanyol dengan susun atur dikekalkan."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Bahasa dokumen",
+      "auto": "Kesan secara automatik",
+      "pt": "Portugis",
+      "en": "Inggeris",
+      "es": "Sepanyol"
+    },
+    "targetLang": {
+      "label": "Terjemah ke",
+      "pt": "Portugis",
+      "en": "Inggeris",
+      "es": "Sepanyol"
+    }
+  }
+}

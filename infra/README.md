@@ -152,3 +152,22 @@ O build compila Go e precisa de ~3 GB livres temporariamente; depois `docker bui
 2. `SITE_DOMAIN=iloveyoupdf.org docker compose --profile proxy up -d`; certificado em `docker compose logs -f caddy`.
 3. Testes do passo 4 acima; fechar a 3080 com `WEB_BIND=127.0.0.1` e `docker compose up -d web`
    (o Caddy do compose fala com o `web` pela rede interna).
+
+## Tradução (LibreTranslate)
+
+Serviço `libretranslate` (`libretranslate/libretranslate:v1.10.0`, imagem ~960 MB), sem portas, só na rede `internal`.
+- Idiomas: `LT_LOAD_ONLY=pt,en,es`. Os modelos (~725 MB) são baixados no **primeiro** start para o volume `lt-models`
+  (precisa de internet; leva ~1–3 min). Depois `LT_UPDATE_MODELS=false` evita downloads.
+- Memória: `mem_limit` 1200m (`LT_MEM_LIMIT`); medido ~300 MB parado, ~400–600 MB traduzindo.
+- O `web` usa `LIBRETRANSLATE_URL=http://libretranslate:5000`. Se o serviço estiver fora, as rotas respondem `503 unavailable`.
+- Endpoints: ver `docs/api-tools.md` ("Endpoints próprios do web").
+- Acrescentar idiomas: inclua o código em `LT_LOAD_ONLY` e em `TRANSLATE_LANGS` (`web/src/lib/translate/libre.ts`); cada par custa ~100–150 MB de disco.
+
+### Teste isolado (sem portas públicas)
+
+```sh
+docker compose -p ilyp-test -f docker-compose.yml -f infra/compose.test.yml up -d --build --no-deps libretranslate web
+WEB=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' ilyp-test-web-1)
+(cd web && BASE_URL=http://$WEB:3000 npx playwright test e2e/translate.spec.ts)
+docker compose -p ilyp-test -f docker-compose.yml -f infra/compose.test.yml down -v
+```

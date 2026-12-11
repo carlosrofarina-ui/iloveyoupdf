@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "PDF fordítása",
+      "desc": "Fordítsa le a PDF szövegét portugál, angol és spanyol között az elrendezés megtartásával."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "A dokumentum nyelve",
+      "auto": "Automatikus felismerés",
+      "pt": "Portugál",
+      "en": "Angol",
+      "es": "Spanyol"
+    },
+    "targetLang": {
+      "label": "Fordítás erre",
+      "pt": "Portugál",
+      "en": "Angol",
+      "es": "Spanyol"
+    }
+  }
+}

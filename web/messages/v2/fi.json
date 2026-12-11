@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Käännä PDF",
+      "desc": "Käännä PDF-teksti portugalin, englannin ja espanjan välillä asettelu säilyttäen."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Asiakirjan kieli",
+      "auto": "Tunnista automaattisesti",
+      "pt": "Portugali",
+      "en": "Englanti",
+      "es": "Espanja"
+    },
+    "targetLang": {
+      "label": "Käännä kielelle",
+      "pt": "Portugali",
+      "en": "Englanti",
+      "es": "Espanja"
+    }
+  }
+}

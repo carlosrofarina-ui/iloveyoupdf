@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Oversæt PDF",
+      "desc": "Oversæt PDF-tekst mellem portugisisk, engelsk og spansk, så layoutet bevares."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Dokumentets sprog",
+      "auto": "Registrer automatisk",
+      "pt": "Portugisisk",
+      "en": "Engelsk",
+      "es": "Spansk"
+    },
+    "targetLang": {
+      "label": "Oversæt til",
+      "pt": "Portugisisk",
+      "en": "Engelsk",
+      "es": "Spansk"
+    }
+  }
+}

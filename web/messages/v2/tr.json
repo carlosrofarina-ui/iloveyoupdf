@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "PDF çevir",
+      "desc": "PDF metnini düzeni koruyarak Portekizce, İngilizce ve İspanyolca arasında çevirin."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Belge dili",
+      "auto": "Otomatik algıla",
+      "pt": "Portekizce",
+      "en": "İngilizce",
+      "es": "İspanyolca"
+    },
+    "targetLang": {
+      "label": "Şu dile çevir",
+      "pt": "Portekizce",
+      "en": "İngilizce",
+      "es": "İspanyolca"
+    }
+  }
+}

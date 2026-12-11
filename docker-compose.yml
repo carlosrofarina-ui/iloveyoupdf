@@ -71,12 +71,41 @@ services:
     logging: *logging
     networks: [internal]
 
+  # Tradução (Traduzir PDF / /api/translate-text). Só pt, en, es; sem portas, só rede interna.
+  # Modelos (~300 MB) baixados no 1º start para o volume lt-models.
+  libretranslate:
+    image: ${LIBRETRANSLATE_IMAGE:-libretranslate/libretranslate:v1.10.0}
+    expose:
+      - "5000"
+    environment:
+      LT_LOAD_ONLY: ${LT_LOAD_ONLY:-pt,en,es}
+      LT_UPDATE_MODELS: "false"
+      LT_DISABLE_WEB_UI: "true"
+      LT_DISABLE_FILES_TRANSLATION: "true"
+      LT_THREADS: ${LT_THREADS:-2}
+      LT_CHAR_LIMIT: ${LT_CHAR_LIMIT:-5000}
+    volumes:
+      - lt-models:/home/libretranslate/.local
+    mem_limit: ${LT_MEM_LIMIT:-1200m}
+    cpus: ${LT_CPUS:-2}
+    healthcheck:
+      test: ["CMD-SHELL", "./venv/bin/python scripts/healthcheck.py"]
+      interval: 30s
+      timeout: 10s
+      start_period: 300s
+      retries: 5
+    restart: unless-stopped
+    logging: *logging
+    networks: [internal]
+
   web:
     build: ./web
     ports:
       - "${WEB_BIND:-0.0.0.0}:${WEB_PORT:-3080}:3000"
     environment:
       STIRLING_URL: http://stirling:8080
+      LIBRETRANSLATE_URL: http://libretranslate:5000
+      TRANSLATE_MAX_PAGES: ${TRANSLATE_MAX_PAGES:-50}
     depends_on:
       stirling:
         condition: service_healthy
@@ -117,3 +146,4 @@ volumes:
   stirling-logs:
   caddy-data:
   caddy-config:
+  lt-models:

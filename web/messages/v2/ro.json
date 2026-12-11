@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Traduce PDF",
+      "desc": "Traduceți textul PDF între portugheză, engleză și spaniolă, păstrând aspectul."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Limba documentului",
+      "auto": "Detectează automat",
+      "pt": "Portugheză",
+      "en": "Engleză",
+      "es": "Spaniolă"
+    },
+    "targetLang": {
+      "label": "Tradu în",
+      "pt": "Portugheză",
+      "en": "Engleză",
+      "es": "Spaniolă"
+    }
+  }
+}

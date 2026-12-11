@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Przetłumacz PDF",
+      "desc": "Tłumacz tekst PDF między portugalskim, angielskim i hiszpańskim z zachowaniem układu."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Język dokumentu",
+      "auto": "Wykryj automatycznie",
+      "pt": "Portugalski",
+      "en": "Angielski",
+      "es": "Hiszpański"
+    },
+    "targetLang": {
+      "label": "Przetłumacz na",
+      "pt": "Portugalski",
+      "en": "Angielski",
+      "es": "Hiszpański"
+    }
+  }
+}

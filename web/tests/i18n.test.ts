@@ -9,7 +9,14 @@ type Tree = { [k: string]: string | string[] | Tree };
 const keys = (o: Tree, p = ""): string[] =>
   Object.entries(o).flatMap(([k, v]) => (typeof v === "object" && !Array.isArray(v) ? keys(v, `${p}${k}.`) : [`${p}${k}`]));
 const get = (o: Tree, path: string) => path.split(".").reduce<unknown>((a, k) => (a as Tree)?.[k], o);
-const all = Object.fromEntries(routing.locales.map((l) => [l, JSON.parse(readFileSync(`messages/${l}.json`, "utf8"))])) as Record<string, Tree>;
+const read = (f: string) => JSON.parse(readFileSync(f, "utf8")) as Tree;
+const deep = (a: Tree, b: Tree): Tree =>
+  Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => {
+    const x = a[k], y = b[k];
+    return [k, x && y && typeof x === "object" && typeof y === "object" && !Array.isArray(x) ? deep(x as Tree, y as Tree) : y ?? x];
+  }));
+// messages/v2/<l>.json is merged over messages/<l>.json at runtime (src/i18n/request.ts)
+const all = Object.fromEntries(routing.locales.map((l) => [l, deep(read(`messages/${l}.json`), read(`messages/v2/${l}.json`))])) as Record<string, Tree>;
 const pt = all["pt-BR"];
 
 describe("i18n", () => {

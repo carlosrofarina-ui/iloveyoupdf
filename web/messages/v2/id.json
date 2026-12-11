@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Terjemahkan PDF",
+      "desc": "Terjemahkan teks PDF antara Portugis, Inggris, dan Spanyol dengan tata letak tetap."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Bahasa dokumen",
+      "auto": "Deteksi otomatis",
+      "pt": "Portugis",
+      "en": "Inggris",
+      "es": "Spanyol"
+    },
+    "targetLang": {
+      "label": "Terjemahkan ke",
+      "pt": "Portugis",
+      "en": "Inggris",
+      "es": "Spanyol"
+    }
+  }
+}

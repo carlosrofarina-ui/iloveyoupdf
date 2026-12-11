@@ -1,7 +1,7 @@
 import {
   Combine, Scissors, LayoutList, RotateCw, GitCompare, Minimize2, Wrench, ScanText, Archive, ImageDown,
   FileText, Presentation, Sheet, ImagePlus, Code, FileType, Images, TextSelect, Hash, Stamp, Crop, PenLine,
-  Scaling, FileImage, Lock, LockOpen, EyeOff, ScanLine, FileMinus2, FileOutput, FileCode2, type LucideIcon,
+  Scaling, FileImage, Lock, LockOpen, EyeOff, ScanLine, FileMinus2, FileOutput, FileCode2, Languages, type LucideIcon,
 } from "lucide-react";
 
 export const TOOL_ICONS: Record<string, LucideIcon> = {
@@ -10,5 +10,5 @@ export const TOOL_ICONS: Record<string, LucideIcon> = {
   "word-to-pdf": FileText, "powerpoint-to-pdf": Presentation, "excel-to-pdf": Sheet, "jpg-to-pdf": ImagePlus, "html-to-pdf": Code,
   "pdf-to-word": FileType, "pdf-to-powerpoint": Presentation, "pdf-to-excel": Sheet, "pdf-to-jpg": Images, "extract-text": TextSelect,
   "page-numbers": Hash, watermark: Stamp, "crop-pdf": Crop, "sign-pdf": PenLine, "resize-image": Scaling, "convert-to-jpg": FileImage,
-  "scan-to-pdf": ScanLine, "protect-pdf": Lock, "unlock-pdf": LockOpen, "redact-pdf": EyeOff,
+  "scan-to-pdf": ScanLine, "protect-pdf": Lock, "unlock-pdf": LockOpen, "redact-pdf": EyeOff, "translate-pdf": Languages,
 };

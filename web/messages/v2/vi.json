@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Dịch PDF",
+      "desc": "Dịch văn bản PDF giữa tiếng Bồ Đào Nha, tiếng Anh và tiếng Tây Ban Nha, giữ nguyên bố cục."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Ngôn ngữ tài liệu",
+      "auto": "Tự động phát hiện",
+      "pt": "Tiếng Bồ Đào Nha",
+      "en": "Tiếng Anh",
+      "es": "Tiếng Tây Ban Nha"
+    },
+    "targetLang": {
+      "label": "Dịch sang",
+      "pt": "Tiếng Bồ Đào Nha",
+      "en": "Tiếng Anh",
+      "es": "Tiếng Tây Ban Nha"
+    }
+  }
+}

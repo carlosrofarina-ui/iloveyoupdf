@@ -1,0 +1,23 @@
+{
+  "tools": {
+    "translate-pdf": {
+      "name": "Traduire un PDF",
+      "desc": "Traduisez le texte du PDF entre portugais, anglais et espagnol en gardant la mise en page."
+    }
+  },
+  "fields": {
+    "sourceLang": {
+      "label": "Langue du document",
+      "auto": "Détecter automatiquement",
+      "pt": "Portugais",
+      "en": "Anglais",
+      "es": "Espagnol"
+    },
+    "targetLang": {
+      "label": "Traduire en",
+      "pt": "Portugais",
+      "en": "Anglais",
+      "es": "Espagnol"
+    }
+  }
+}
