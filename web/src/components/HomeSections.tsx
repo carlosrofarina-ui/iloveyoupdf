@@ -1,3 +1,4 @@
+import { routing } from "@/i18n/routing";
 import { getTranslations } from "next-intl/server";
 import { Download, ScanLine, ShieldCheck, Gift, LayoutGrid, Languages, ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -30,7 +31,7 @@ export async function Benefits() {
     { icon: ShieldCheck, k: "privacy", v: null },
     { icon: Gift, k: "free", v: null },
     { icon: LayoutGrid, k: "tools", v: TOOLS.length },
-    { icon: Languages, k: "langs", v: 3 },
+    { icon: Languages, k: "langs", v: routing.locales.length },
   ] as const;
   return (
     <section aria-labelledby="ben-h" className="pt-24">

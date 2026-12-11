@@ -1,24 +1,31 @@
 import { describe, it, expect } from "vitest";
 import { IntlMessageFormat } from "intl-messageformat";
-import pt from "../messages/pt-BR.json";
-import es from "../messages/es.json";
-import en from "../messages/en.json";
+import { readFileSync } from "fs";
 import { TOOLS, GROUPS, choiceKey } from "@/lib/tools";
 import { routing } from "@/i18n/routing";
+import { LOCALES, isRtl } from "@/i18n/locales";
 
 type Tree = { [k: string]: string | string[] | Tree };
 const keys = (o: Tree, p = ""): string[] =>
   Object.entries(o).flatMap(([k, v]) => (typeof v === "object" && !Array.isArray(v) ? keys(v, `${p}${k}.`) : [`${p}${k}`]));
 const get = (o: Tree, path: string) => path.split(".").reduce<unknown>((a, k) => (a as Tree)?.[k], o);
-const all = { "pt-BR": pt, es, en } as Record<string, Tree>;
+const all = Object.fromEntries(routing.locales.map((l) => [l, JSON.parse(readFileSync(`messages/${l}.json`, "utf8"))])) as Record<string, Tree>;
+const pt = all["pt-BR"];
 
 describe("i18n", () => {
-  it("routes pt-BR (default), es and en", () => {
-    expect(routing.locales).toEqual(["pt-BR", "es", "en"]);
+  it("routes 30 locales with pt-BR as default", () => {
+    expect(routing.locales.slice(0, 3)).toEqual(["pt-BR", "es", "en"]);
+    expect(routing.locales).toHaveLength(30);
+    for (const l of ["fr", "de", "it", "nl", "pl", "tr", "ru", "uk", "ar", "hi", "ja", "ko", "zh-CN", "zh-TW", "id", "vi", "th", "ms", "sv", "da", "no", "fi", "cs", "ro", "hu", "el", "he"])
+      expect(routing.locales, l).toContain(l);
     expect(routing.defaultLocale).toBe("pt-BR");
   });
 
-  it.each(["es", "en"])("%s has exactly the same keys as pt-BR", (l) => {
+  it("marks only Arabic and Hebrew as right-to-left", () => {
+    expect(Object.keys(LOCALES).filter(isRtl)).toEqual(["ar", "he"]);
+  });
+
+  it.each(routing.locales.filter((l) => l !== "pt-BR"))("%s has exactly the same keys as pt-BR", (l) => {
     expect(keys(all[l]).sort()).toEqual(keys(pt as Tree).sort());
   });
 
@@ -39,7 +46,13 @@ describe("i18n", () => {
   it.each(Object.keys(all))("%s messages are valid ICU", (l) => {
     for (const k of keys(all[l])) {
       const v = get(all[l], k);
-      for (const s of Array.isArray(v) ? v : [v as string]) expect(() => new IntlMessageFormat(s, l), k).not.toThrow();
+      for (const s of Array.isArray(v) ? v : [v as string]) {
+        expect(() => new IntlMessageFormat(s, l), k).not.toThrow();
+        // placeholders must survive translation
+        const ph = (x: string) => [...x.matchAll(/\{(\w+)[,}]/g)].map((m) => m[1]).sort();
+        const src = get(pt, k);
+        if (typeof src === "string" && l !== "pt-BR") expect(new Set(ph(s)), `${l}:${k}`).toEqual(new Set(ph(src)));
+      }
     }
   });
 });

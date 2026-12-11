@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — bezplatné nástroje pro PDF",
+    "description": "Spojujte, rozdělujte, komprimujte, převádějte a chraňte PDF v prohlížeči. Bez registrace, žádné uložené soubory."
+  },
+  "nav": {
+    "skip": "Přejít na obsah",
+    "tools": "Nástroje",
+    "about": "O nás",
+    "privacy": "Soukromí",
+    "terms": "Podmínky",
+    "theme": "Přepnout světlý/tmavý motiv",
+    "language": "Jazyk",
+    "home": "Domovská stránka iloveyoupdf",
+    "languageSearch": "Hledat jazyk",
+    "noLanguage": "Jazyk nenalezen"
+  },
+  "home": {
+    "headline": "Vaše PDF přesně tak, jak ho potřebujete.",
+    "sub": "33 nástrojů pro skenování, spojování, rozdělování, převod, podepisování a ochranu dokumentů. Soubory se zpracují a hned smažou.",
+    "drop": "Přetáhněte sem soubor a uvidíte, co s ním můžete dělat",
+    "dropButton": "nebo vyberte soubor",
+    "matching": "{count, plural, one {# nástroj podporuje} few {# nástroje podporují} many {# nástroje podporuje} other {# nástrojů podporuje}} {name}",
+    "clear": "Zobrazit vše",
+    "searchLabel": "Hledat nástroje",
+    "searchPlaceholder": "Např. komprimovat, Word, heslo",
+    "noResults": "Žádný nástroj s tímto názvem. Zkuste jiné slovo, třeba „převést“ nebo „spojit“.",
+    "featuredTag": "Novinka",
+    "featuredTitle": "Skenujte papír telefonem",
+    "featuredText": "Automatická detekce okrajů, oprava perspektivy, filtry pro dokumenty. Vše v prohlížeči.",
+    "featuredCta": "Skenovat",
+    "how": {
+      "title": "Jak to funguje",
+      "s1t": "Vyberte nástroj",
+      "s1d": "Hledejte podle názvu nebo přetáhněte soubor na stránku a uvidíte, které nástroje ho přijmou.",
+      "s2t": "Přidejte soubor",
+      "s2d": "Mnoho nástrojů běží přímo v prohlížeči. Ostatní používají náš server a soubor hned poté smažou.",
+      "s3t": "Stáhněte výsledek",
+      "s3d": "Vaše PDF je hotové za pár sekund, bez registrace."
+    },
+    "benefits": {
+      "title": "Proč ho používat",
+      "privacyT": "Soukromé",
+      "privacyD": "Nic se neukládá: soubory se smažou, jakmile je výsledek předán.",
+      "freeT": "Zdarma",
+      "freeD": "Bez účtu a bez placení, ve všech nástrojích.",
+      "toolsT": "Nástroje: {n}",
+      "toolsD": "Spojte, rozdělte, převeďte, podepište, chraňte a skenujte.",
+      "langsT": "Jazyky: {n}",
+      "langsD": "Od arabštiny po japonštinu, s podporou psaní zprava doleva a světlým i tmavým motivem."
+    },
+    "showcase": {
+      "title": "Z papíru do PDF v telefonu",
+      "text": "Namiřte fotoaparát na dokument: Skener najde okraje, opraví perspektivu a dá vám čisté PDF. Na Androidu totéž zvládne aplikace i offline.",
+      "scan": "Otevřít Skener",
+      "apk": "Stáhnout aplikaci pro Android",
+      "apkNote": "APK pro {tag}, přímo z GitHubu.",
+      "apkNoteGeneric": "APK nejnovější verze, přímo z GitHubu."
+    },
+    "faq": {
+      "title": "Časté dotazy",
+      "q1": "Ukládají se moje soubory?",
+      "a1": "Ne. Co běží v prohlížeči, nikdy neopustí vaše zařízení; co se odešle na server, smaže se po předání výsledku.",
+      "q2": "Potřebuji účet?",
+      "a2": "Ne. Všechny nástroje fungují bez registrace.",
+      "q3": "Je nějaký limit velikosti?",
+      "a3": "Každé nahrání přijme až limit uvedený na stránce nástroje, obvykle celkem 100 MB.",
+      "q4": "Funguje to v telefonu?",
+      "a4": "Ano. Web se přizpůsobí obrazovce a Skener používá fotoaparát telefonu. K dispozici je i aplikace pro Android.",
+      "q5": "Je to opravdu zdarma?",
+      "a5": "Ano. iloveyoupdf je zdarma a jeho kód je otevřený na GitHubu."
+    }
+  },
+  "groups": {
+    "organize": "Uspořádat",
+    "optimize": "Optimalizovat",
+    "toPdf": "Převést do PDF",
+    "fromPdf": "Převést z PDF",
+    "edit": "Upravit",
+    "security": "Zabezpečení"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "Spojit PDF",
+      "desc": "Spojte několik PDF do jednoho v libovolném pořadí."
+    },
+    "split-pdf": {
+      "name": "Rozdělit PDF",
+      "desc": "Rozdělte PDF na části u vybraných stránek."
+    },
+    "organize-pdf": {
+      "name": "Uspořádat stránky",
+      "desc": "Změňte pořadí, obraťte nebo odstraňte stránky."
+    },
+    "rotate-pdf": {
+      "name": "Otočit PDF",
+      "desc": "Otočte všechny stránky o 90°, 180° nebo 270°."
+    },
+    "compare-pdf": {
+      "name": "Porovnat PDF",
+      "desc": "Zobrazte rozdíly v textu mezi dvěma verzemi."
+    },
+    "compress-pdf": {
+      "name": "Komprimovat PDF",
+      "desc": "Zmenšete soubor a zachovejte čitelnost."
+    },
+    "repair-pdf": {
+      "name": "Opravit PDF",
+      "desc": "Obnovte poškozené soubory nebo ty, které nejdou otevřít."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Udělejte ze skenovaných PDF prohledávatelný a kopírovatelný text."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF do PDF/A",
+      "desc": "Převeďte do formátu pro dlouhodobou archivaci."
+    },
+    "compress-image": {
+      "name": "Komprimovat obrázek",
+      "desc": "Zmenšete fotky v prohlížeči, bez nahrávání."
+    },
+    "word-to-pdf": {
+      "name": "Word do PDF",
+      "desc": "Převeďte DOC, DOCX a ODT do PDF."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint do PDF",
+      "desc": "Převeďte snímky PPT a PPTX do PDF."
+    },
+    "excel-to-pdf": {
+      "name": "Excel do PDF",
+      "desc": "Převeďte tabulky XLS a XLSX do PDF."
+    },
+    "jpg-to-pdf": {
+      "name": "Obrázek do PDF",
+      "desc": "Udělejte z obrázků JPG, PNG a WebP PDF."
+    },
+    "html-to-pdf": {
+      "name": "HTML do PDF",
+      "desc": "Převeďte stránku HTML (nebo ZIP) do PDF."
+    },
+    "pdf-to-word": {
+      "name": "PDF do Wordu",
+      "desc": "Získejte z PDF upravitelný DOCX."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF do PowerPointu",
+      "desc": "Získejte z PDF prezentaci PPTX."
+    },
+    "pdf-to-excel": {
+      "name": "PDF do Excelu",
+      "desc": "Vytáhněte tabulky do sešitu XLSX."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF do JPG",
+      "desc": "Exportujte každou stránku jako obrázek JPG."
+    },
+    "extract-text": {
+      "name": "Extrahovat text",
+      "desc": "Zkopírujte veškerý text PDF do souboru TXT."
+    },
+    "page-numbers": {
+      "name": "Čísla stránek",
+      "desc": "Očíslujte stránky na zvoleném místě."
+    },
+    "watermark": {
+      "name": "Vodoznak",
+      "desc": "Vložte text přes každou stránku."
+    },
+    "crop-pdf": {
+      "name": "Oříznout PDF",
+      "desc": "Ořízněte okraje na zadanou oblast."
+    },
+    "sign-pdf": {
+      "name": "Podepsat PDF",
+      "desc": "Nakreslete, napište nebo nahrajte podpis a umístěte ho kamkoli."
+    },
+    "resize-image": {
+      "name": "Změnit velikost obrázku",
+      "desc": "Změňte rozměry fotky přímo v prohlížeči."
+    },
+    "convert-to-jpg": {
+      "name": "Převést do JPG",
+      "desc": "Převeďte PNG, WebP a další obrázky do JPG v prohlížeči."
+    },
+    "protect-pdf": {
+      "name": "Chránit PDF",
+      "desc": "Vyžadujte heslo pro otevření souboru."
+    },
+    "unlock-pdf": {
+      "name": "Odemknout PDF",
+      "desc": "Odstraňte heslo z PDF, které umíte otevřít."
+    },
+    "redact-pdf": {
+      "name": "Začernit PDF",
+      "desc": "Trvale začerněte slova a citlivé údaje."
+    },
+    "scan-to-pdf": {
+      "name": "Skenovat do PDF",
+      "desc": "Vyfoťte dokumenty, opravte perspektivu a získejte čisté PDF."
+    },
+    "remove-pages": {
+      "name": "Odstranit stránky",
+      "desc": "Vyberte nechtěné stránky a získejte PDF bez nich."
+    },
+    "extract-pages": {
+      "name": "Extrahovat stránky",
+      "desc": "Přesuňte vybrané stránky do nového PDF, nebo každou do vlastního PDF."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF do Markdownu",
+      "desc": "Převeďte PDF do Markdownu s nadpisy, seznamy, tabulkami a odkazy."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Rozdělit za stránkami",
+      "hint": "Např. 2,5 vytvoří části 1–2, 3–5 a zbytek"
+    },
+    "customMode": {
+      "label": "Režim",
+      "CUSTOM": "Vlastní pořadí",
+      "REVERSE_ORDER": "Obrácené pořadí",
+      "ODD_EVEN_SPLIT": "Liché, pak sudé",
+      "REMOVE_FIRST": "Odstranit první stránku",
+      "REMOVE_LAST": "Odstranit poslední stránku"
+    },
+    "pageOrder": {
+      "label": "Nové pořadí stránek",
+      "hint": "Např. 3,1,2,4-10 (jen vlastní režim)"
+    },
+    "angle": {
+      "label": "Úhel",
+      "90": "90° po směru hodin",
+      "180": "180°",
+      "270": "90° proti směru hodin"
+    },
+    "optimizeLevel": {
+      "label": "Úroveň komprese",
+      "2": "Lehká — nejlepší kvalita",
+      "5": "Doporučená",
+      "8": "Silná — nejmenší soubor"
+    },
+    "languages": {
+      "label": "Jazyk dokumentu",
+      "por": "Portugalština",
+      "spa": "Španělština",
+      "eng": "Angličtina"
+    },
+    "outputFormat": {
+      "label": "Varianta",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Kvalita",
+      "0_8": "Vysoká",
+      "0_6": "Střední",
+      "0_4": "Nízká"
+    },
+    "fitOption": {
+      "label": "Přizpůsobení obrázku",
+      "fillPage": "Vyplnit stránku",
+      "fitDocumentToImage": "Stránka podle obrázku",
+      "maintainAspectRatio": "Zachovat poměr stran"
+    },
+    "dpi": {
+      "label": "Rozlišení",
+      "72": "72 dpi (obrazovka)",
+      "150": "150 dpi",
+      "300": "300 dpi (tisk)"
+    },
+    "position": {
+      "label": "Pozice",
+      "8": "Dole uprostřed",
+      "2": "Nahoře uprostřed",
+      "9": "Vpravo dole",
+      "7": "Vlevo dole"
+    },
+    "startingNumber": {
+      "label": "Začít od"
+    },
+    "customText": {
+      "label": "Text",
+      "hint": "'{n}' se nahradí číslem; např. Strana '{n}' z '{total}'"
+    },
+    "watermarkText": {
+      "label": "Text vodoznaku"
+    },
+    "fontSize": {
+      "label": "Velikost písma"
+    },
+    "rotation": {
+      "label": "Sklon (stupně)"
+    },
+    "opacity": {
+      "label": "Krytí",
+      "0_2": "Jemné",
+      "0_5": "Střední",
+      "0_8": "Silné"
+    },
+    "x": {
+      "label": "Pozice X (pt)"
+    },
+    "y": {
+      "label": "Pozice Y (pt)"
+    },
+    "width": {
+      "label": "Šířka (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Výška (pt)"
+    },
+    "password": {
+      "label": "Heslo"
+    },
+    "listOfText": {
+      "label": "Text k odstranění",
+      "hint": "Jeden na řádek"
+    },
+    "scale": {
+      "label": "Nová velikost",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Výsledek",
+      "single": "Jedno PDF s vybranými stránkami",
+      "each": "Jedno PDF na stránku (ZIP)"
+    }
+  },
+  "tool": {
+    "back": "Všechny nástroje",
+    "drop": "Přetáhněte sem {what}",
+    "dropOne": "soubor",
+    "dropMany": "své soubory",
+    "choose": "Vybrat soubor",
+    "chooseMany": "Vybrat soubory",
+    "accepted": "Podporováno: {types}. Celkem až {mb} MB.",
+    "files": "Vybrané soubory",
+    "orderHint": "Pořadí nastavíte přetažením nebo šipkami.",
+    "remove": "Odstranit {name}",
+    "moveUp": "Posunout {name} nahoru",
+    "moveDown": "Posunout {name} dolů",
+    "options": "Možnosti",
+    "run": "{tool}",
+    "uploading": "Nahrávání… {pct} %",
+    "processing": "Zpracování…",
+    "done": "Hotovo.",
+    "download": "Stáhnout {file}",
+    "again": "Začít znovu",
+    "needMore": "Přidejte alespoň {min} soubory.",
+    "local": "Zpracováno v prohlížeči: soubor nikdy neopustí vaše zařízení.",
+    "remote": "Soubor se zpracuje na našem serveru a smaže se, jakmile je výsledek předán.",
+    "signTitle": "Váš podpis",
+    "signHint": "Kreslete myší nebo prstem.",
+    "signClear": "Vymazat",
+    "signEmpty": "Než budete pokračovat, nakreslete podpis.",
+    "compareSame": "Oba dokumenty mají stejný text.",
+    "compareLegend": "Zelené řádky jsou jen ve druhém souboru; červené jen v prvním.",
+    "added": "Přidáno",
+    "removed": "Odstraněno"
+  },
+  "errors": {
+    "unknown_tool": "Tento nástroj neexistuje.",
+    "no_file": "Pokračujte výběrem souboru.",
+    "too_many_files": "Příliš mnoho souborů pro tento nástroj. Některé odeberte a zkuste to znovu.",
+    "too_large": "Soubory překračují limit {mb} MB. Nahrajte menší soubory.",
+    "bad_type": "Soubor nelze zpracovat. Zkontrolujte typ souboru a správnost hesla.",
+    "missing_field": "Vyplňte povinná pole.",
+    "bad_request": "Některá možnost je neplatná. Zkontrolujte ji a zkuste to znovu.",
+    "upstream": "Zpracování selhalo. Zkuste to za chvíli znovu.",
+    "unavailable": "Služba zpracování je nedostupná. Zkuste to za pár minut.",
+    "network": "Při nahrávání se přerušilo spojení. Zkontrolujte internet a zkuste to znovu.",
+    "wrong_type": "Soubor {name} tento nástroj nepodporuje.",
+    "no_tables": "V tomto PDF nebyly nalezeny žádné tabulky. Zkuste „Extrahovat text“."
+  },
+  "pages": {
+    "about": {
+      "title": "O iloveyoupdf",
+      "body": [
+        "iloveyoupdf soustřeďuje každodenní práci s PDF na jedno místo: spojit, rozdělit, převést, podepsat, chránit.",
+        "Běží v prohlížeči bez registrace. Aplikace pro Android je na cestě.",
+        "Zpracování zajišťuje open source projekt Stirling-PDF na našem vlastním serveru."
+      ]
+    },
+    "privacy": {
+      "title": "Soukromí",
+      "body": [
+        "Vaše soubory neuchováváme. Každé nahrání se zpracuje v paměti a po předání výsledku zahodí.",
+        "Nástroje pro obrázky běží celé v prohlížeči; nic se nenahrává.",
+        "Nepoužíváme sledovací cookies. Ukládá se jen volba motivu, a to ve vašem prohlížeči.",
+        "Technické záznamy serveru (datum, cesta, kód odpovědi) se mohou uchovávat až 7 dní kvůli diagnostice poruch."
+      ]
+    },
+    "terms": {
+      "title": "Podmínky používání",
+      "body": [
+        "Služba je poskytována tak, jak je, bez záruky dostupnosti či výsledků.",
+        "Za nahrané soubory odpovídáte vy a musíte mít právo je zpracovat.",
+        "Je zakázáno používat službu k nezákonným účelům nebo k přetěžování infrastruktury.",
+        "Podmínky se mohou změnit; platí verze zveřejněná na této stránce."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Stránka nenalezena",
+    "body": "Adresa se mohla změnit nebo je v ní překlep.",
+    "home": "Zobrazit všechny nástroje"
+  },
+  "footer": {
+    "made": "Vytvořeno, aby vám práce s dokumenty šla snáz."
+  },
+  "scan": {
+    "camera": "Vyfotit",
+    "upload": "Vybrat fotky",
+    "webcam": "Použít webkameru",
+    "drop": "Vyfoťte dokument nebo sem přetáhněte fotky",
+    "hint": "Jedna či více stránek. JPG, PNG nebo WebP.",
+    "local": "Vše probíhá v prohlížeči: fotky nikdy neopustí vaše zařízení.",
+    "pages": "{count, plural, one {# stránka} few {# stránky} many {# stránky} other {# stránek}}",
+    "page": "Stránka {n}",
+    "edit": "Upravit stránku {n}",
+    "remove": "Smazat stránku {n}",
+    "moveLeft": "Posunout stránku {n} doleva",
+    "moveRight": "Posunout stránku {n} doprava",
+    "rotate": "Otočit o 90°",
+    "detect": "Najít okraje",
+    "whole": "Celý obrázek",
+    "cropMode": "Oříznutí",
+    "cropPerspective": "4 rohy",
+    "cropRect": "Obdélník",
+    "cornersHint": "Přetáhněte rohy k okrajům papíru.",
+    "filter": "Filtr",
+    "filters": {
+      "original": "Původní",
+      "enhanced": "Vylepšený",
+      "gray": "Odstíny šedi",
+      "bw": "Černobílý"
+    },
+    "applyAll": "Použít na všechny stránky",
+    "applied": "Použito na všechny.",
+    "pageSize": "Velikost stránky",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "Podle obrázku"
+    },
+    "quality": "Kvalita obrázku",
+    "qualities": {
+      "high": "Vysoká",
+      "medium": "Střední (menší soubor)",
+      "low": "Úsporná"
+    },
+    "output": "Výsledek",
+    "outputs": {
+      "single": "Jedno PDF se všemi stránkami",
+      "batch": "Jedno PDF na obrázek (ZIP)"
+    },
+    "make": "Vytvořit PDF",
+    "makeBatch": "Vytvořit PDF",
+    "working": "Vytváření… {n} z {total}",
+    "done": "Hotovo.",
+    "download": "Stáhnout {file}",
+    "again": "Skenovat další",
+    "watermark": "Každá stránka má v rohu malou značku iloveyoupdf.org.",
+    "webcamTitle": "Webkamera",
+    "shoot": "Vyfotit",
+    "close": "Zavřít",
+    "noCamera": "Fotoaparát nelze otevřít.",
+    "badImage": "{name} nelze otevřít.",
+    "preview": "Náhled"
+  },
+  "sign": {
+    "drop": "Přetáhněte PDF nebo obrázek k podpisu",
+    "choose": "Vybrat soubor",
+    "accepted": "PDF, JPG nebo PNG. Z obrázku se stane jednostránkové PDF.",
+    "local": "Vše probíhá v prohlížeči: dokument nikdy neopustí vaše zařízení.",
+    "badFile": "{name} nelze otevřít.",
+    "document": "Dokument",
+    "pageOf": "Stránka {n} z {total}",
+    "zoomIn": "Přiblížit",
+    "zoomOut": "Oddálit",
+    "other": "Změnit soubor",
+    "pages": "Stránky",
+    "goPage": "Přejít na stránku {n}",
+    "create": "Vytvořit podpis",
+    "tabs": {
+      "draw": "Kreslit",
+      "type": "Napsat",
+      "image": "Obrázek"
+    },
+    "padLabel": "Plocha pro kreslení podpisu myší nebo prstem",
+    "thickness": "Tloušťka",
+    "yourName": "Vaše jméno",
+    "font": "Styl písma",
+    "imageFile": "Obrázek podpisu (PNG nebo JPG)",
+    "removeWhite": "Odstranit bílé pozadí",
+    "color": "Barva",
+    "colors": {
+      "1b2539": "Námořnická modrá",
+      "1d4ed8": "Modrá",
+      "000000": "Černá",
+      "d81f37": "Červená"
+    },
+    "clear": "Vymazat",
+    "keep": "Uložit v tomto zařízení pro další použití",
+    "place": "Umístit do dokumentu",
+    "emptyDraw": "Nejdřív nakreslete podpis.",
+    "emptyType": "Napište své jméno.",
+    "emptyImage": "Vyberte obrázek.",
+    "badImage": "Tento obrázek nelze použít.",
+    "saved": "Uložené podpisy",
+    "useSaved": "Umístit uložený podpis {n}",
+    "forget": "Smazat uložený podpis {n}",
+    "textTitle": "Text a datum",
+    "textLabel": "Volný text",
+    "addText": "Přidat",
+    "addDate": "Přidat dnešní datum",
+    "selected": "Vybraný objekt (stránka {n})",
+    "hint": "Přetažením přesunete, rohovými úchyty změníte velikost.",
+    "rotateLeft": "Otočit o 15° doleva",
+    "rotateRight": "Otočit o 15° doprava",
+    "remove": "Odstranit",
+    "allPages": "Použít na všechny stránky",
+    "choosePages": "Kopírovat na stránky",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "Kopírovat",
+    "objSig": "Podpis {n}",
+    "objText": "Text {n}",
+    "object": "přesouvatelný objekt",
+    "keys": "Šipky posouvají, Shift+šipky nebo + a − mění velikost, R otáčí, Delete odstraní.",
+    "placed": "Umístěno na stránku {n}.",
+    "removed": "Odstraněno.",
+    "copied": "{count, plural, =0 {Žádné nové stránky.} one {Zkopírováno na # stránku.} few {Zkopírováno na # stránky.} many {Zkopírováno na # stránky.} other {Zkopírováno na # stránek.}}",
+    "count": "{count, plural, =0 {Zatím nic neumístěno.} one {# objekt v dokumentu.} few {# objekty v dokumentu.} many {# objektu v dokumentu.} other {# objektů v dokumentu.}}",
+    "nothing": "Před vytvořením umístěte do dokumentu podpis.",
+    "failed": "PDF nelze vytvořit.",
+    "generate": "Vytvořit podepsané PDF",
+    "download": "Stáhnout {file}"
+  },
+  "pagePick": {
+    "badPdf": "Toto PDF nelze přečíst. Je poškozené nebo chráněné heslem?",
+    "noneSelected": "Vyberte alespoň jednu stránku.",
+    "cantRemoveAll": "Nelze odstranit všechny stránky. Ponechte alespoň jednu.",
+    "pickRemove": "Klikněte na stránky k odstranění",
+    "pickExtract": "Klikněte na stránky k extrahování",
+    "count": "{count, plural, one {# stránka} few {# stránky} many {# stránky} other {# stránek}}",
+    "all": "Vše",
+    "none": "Nic",
+    "invert": "Obrátit výběr",
+    "range": "Nebo napište stránky",
+    "rangeHint": "Příklad: 1,3-5 (stránky 1 až {total})",
+    "rangeBad": "Použijte čísla stránek 1 až {total}, např. 1,3-5.",
+    "page": "Stránka {n}",
+    "runRemove": "{count, plural, =0 {Odstranit stránky} one {Odstranit # stránku} few {Odstranit # stránky} many {Odstranit # stránky} other {Odstranit # stránek}}",
+    "runExtract": "{count, plural, =0 {Extrahovat stránky} one {Extrahovat # stránku} few {Extrahovat # stránky} many {Extrahovat # stránky} other {Extrahovat # stránek}}"
+  },
+  "markdown": {
+    "noText": "Toto PDF nemá text, který lze označit. Nejdřív spusťte OCR a pak převeďte znovu.",
+    "copy": "Kopírovat Markdown",
+    "copied": "Zkopírováno!",
+    "view": "Zobrazení",
+    "preview": "Náhled",
+    "source": "Markdown",
+    "hint": "Nejlépe funguje s textovými PDF. Běží v prohlížeči: soubor neopustí vaše zařízení."
+  },
+  "relay": {
+    "button": "Použít telefon",
+    "error": "Odkaz pro telefon se nepodařilo vytvořit. Zkuste to znovu.",
+    "title": "Skenovat telefonem",
+    "close": "Zavřít odkaz pro telefon",
+    "expired": "Platnost odkazu vypršela. Vytvořte nový a pokračujte.",
+    "renew": "Nový QR kód",
+    "qrAlt": "QR kód, který v telefonu otevře stránku pro odeslání",
+    "step1": "Namiřte fotoaparát telefonu na QR kód.",
+    "step2": "Naskenujte dokument nebo vyberte soubor.",
+    "step3": "Klepněte na Odeslat: objeví se tady.",
+    "orOpen": "Nebo otevřete tento odkaz v telefonu:",
+    "waiting": "Čekání na telefon · vyprší za {time}",
+    "received": "{count, plural, one {Přijato: {name}} few {Přijaty # soubory, poslední: {name}} many {Přijato # souboru, poslední: {name}} other {Přijato # souborů, poslední: {name}}}",
+    "privacy": "Soubory jen projdou pamětí serveru, nikdy se neukládají a smažou se po převzetí nebo po 15 minutách.",
+    "send": "Odeslat do počítače",
+    "sent": "Odesláno do počítače",
+    "sendError": "Odeslání se nezdařilo. Odkaz možná vypršel: vytvořte v počítači nový QR kód.",
+    "phoneTitle": "Odeslat do počítače",
+    "phoneDesc": "Naskenujte dokument a klepněte na Odeslat do počítače. Na druhé obrazovce se objeví během pár sekund.",
+    "phoneExpired": "Platnost odkazu vypršela",
+    "phoneExpiredDesc": "Odkazy platí 15 minut. Vytvořte v počítači nový QR kód a naskenujte ho znovu.",
+    "fileInstead": "Máte PDF nebo fotku už v telefonu?",
+    "pickFile": "Odeslat soubor",
+    "sentCount": "{count, plural, one {Odeslán # soubor} few {Odeslány # soubory} many {Odesláno # souboru} other {Odesláno # souborů}}"
+  }
+}

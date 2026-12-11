@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent, type KeyboardEvent as RKeyboardEvent } from "react";
 import { useTranslations } from "next-intl";
 import {
-  ArrowLeft, ArrowRight, Camera, Check, Crop, Download, ImagePlus, Loader2, Maximize, RotateCcw, RotateCw, ScanLine, SquareDashed, Trash2, Video, X,
+  ArrowLeft, ArrowRight, Camera, Check, Crop, Download, ImagePlus, Loader2, Maximize, RotateCcw, RotateCw, ScanLine, Send, SquareDashed, Trash2, Video, X,
 } from "lucide-react";
 import { FILTERS, boundingRect, fullQuad, moveCorner, rotateQuad90, type Filter, type Quad } from "@/lib/scan/geometry";
 import { PAGE_SIZES, buildPdf, type PageSize, type ScanPage } from "@/lib/scan/pdf";
@@ -11,6 +11,7 @@ import { zip } from "@/lib/scan/zip";
 import { outputNames } from "@/lib/scan/names";
 import { takeHandoff } from "@/lib/handoff";
 import { moveItem } from "@/lib/diff";
+import { PhoneRelay } from "./PhoneRelay";
 
 interface Page {
   id: number;
@@ -50,8 +51,11 @@ function Segmented<T extends string>({ label, value, options, onChange, name }: 
   );
 }
 
-export default function Scanner() {
+export default function Scanner({ relay }: { relay?: string } = {}) {
   const t = useTranslations("scan");
+  const tr = useTranslations("relay");
+  const [incoming, setIncoming] = useState<Result[]>([]);
+  const [sent, setSent] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [pages, setPages] = useState<Page[]>([]);
   const [sel, setSel] = useState(0);
   const [size, setSize] = useState<PageSize>("a4");
@@ -184,7 +188,34 @@ export default function Scanner() {
     setBusy(null);
   };
 
+  /** Phone side of the relay: upload the finished file(s) to the waiting computer. */
+  const sendToComputer = async () => {
+    if (!relay) return;
+    setSent("sending");
+    try {
+      for (const r of results) {
+        const blob = await (await fetch(r.url)).blob();
+        const form = new FormData();
+        form.append("file", new File([blob], r.name, { type: blob.type }));
+        const res = await fetch(`/api/relay/${relay}`, { method: "POST", body: form });
+        if (!res.ok) throw new Error(String(res.status));
+      }
+      setSent("sent");
+    } catch {
+      setSent("error");
+    }
+  };
+
+  /** Computer side: photos go to the editor, finished PDFs become downloads. */
+  const receive = (files: File[]) => {
+    const imgs = files.filter((f) => f.type.startsWith("image/"));
+    if (imgs.length) add(imgs);
+    const docs = files.filter((f) => !f.type.startsWith("image/"));
+    if (docs.length) setIncoming((c) => [...c, ...docs.map((f) => ({ url: URL.createObjectURL(f), name: f.name }))]);
+  };
+
   const reset = () => {
+    setSent("idle");
     pages.forEach((p) => { URL.revokeObjectURL(p.url); if (p.preview) URL.revokeObjectURL(p.preview); });
     results.forEach((r) => URL.revokeObjectURL(r.url));
     setPages([]); setResults([]); setSel(0);
@@ -228,6 +259,14 @@ export default function Scanner() {
         <input ref={fileInput} data-testid="file-input" type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden
           onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} />
         <p className="mt-5 text-sm text-ink/70 dark:text-white/65">{t("local")}</p>
+        {!relay && <PhoneRelay onFiles={receive} />}
+        {incoming.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-3" aria-live="polite">
+            {incoming.map((r) => (
+              <li key={r.url}><a href={r.url} download={r.name} className="inline-flex items-center gap-2 rounded-full hero-wash text-white px-5 py-3 font-semibold"><Download className="size-5" aria-hidden /> {t("download", { file: r.name })}</a></li>
+            ))}
+          </ul>
+        )}
       </div>
 
       {error && <p role="alert" className="mt-4 rounded-2xl bg-blush text-heart-deep px-4 py-3 font-medium">{error}</p>}
@@ -304,6 +343,14 @@ export default function Scanner() {
                     <Download className="size-5" aria-hidden /> {t("download", { file: r.name })}
                   </a>
                 ))}
+                {relay && (
+                  <button type="button" onClick={sendToComputer} disabled={sent === "sending" || sent === "sent"} data-testid="relay-send"
+                    className="inline-flex items-center gap-2 rounded-full bg-ink text-white dark:bg-white dark:text-ink px-6 py-3.5 font-semibold disabled:opacity-80">
+                    {sent === "sending" ? <Loader2 className="size-5 animate-spin" aria-hidden /> : sent === "sent" ? <Check className="size-5" aria-hidden /> : <Send className="size-5" aria-hidden />}
+                    {sent === "sent" ? tr("sent") : tr("send")}
+                  </button>
+                )}
+                {sent === "error" && <span role="alert" className="font-medium text-heart-deep dark:text-coral">{tr("sendError")}</span>}
                 <button type="button" onClick={reset} className={btn}><RotateCcw className="size-4" aria-hidden />{t("again")}</button>
               </div>
             ) : (

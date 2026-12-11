@@ -8,6 +8,7 @@ import { diffLines, moveItem, type DiffLine } from "@/lib/diff";
 import { imageToJpeg, postTool } from "@/lib/upload";
 import { takeHandoff } from "@/lib/handoff";
 import { SignaturePad } from "./SignaturePad";
+import { PhoneRelay } from "./PhoneRelay";
 
 type Result = { url: string; name: string };
 type Phase = "idle" | "uploading" | "processing" | "done";
@@ -165,6 +166,7 @@ export function ToolRunner({ toolId, maxMb }: { toolId: string; maxMb: number })
         </p>
         <input ref={input} type="file" accept={tool.accept} multiple={multi} className="sr-only" tabIndex={-1} aria-hidden
           data-testid="file-input" onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} />
+        <div className="flex justify-center"><PhoneRelay onFiles={add} /></div>
       </div>
 
       {files.length > 0 && (

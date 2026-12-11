@@ -162,7 +162,7 @@ export default function Signer() {
           <Icon label={t("zoomOut")} disabled={zoom <= ZOOMS[0]} onClick={() => setZoom((z) => ZOOMS[Math.max(0, ZOOMS.indexOf(z) - 1)])}><ZoomOut className="size-4" /></Icon>
           <span className="w-12 text-center text-sm tabular-nums" aria-live="polite">{Math.round(zoom * 100)}%</span>
           <Icon label={t("zoomIn")} disabled={zoom >= ZOOMS[ZOOMS.length - 1]} onClick={() => setZoom((z) => ZOOMS[Math.min(ZOOMS.length - 1, ZOOMS.indexOf(z) + 1)])}><ZoomIn className="size-4" /></Icon>
-          <button type="button" onClick={reset} className="ml-1 rounded-full px-3 py-1.5 text-sm font-semibold hover:bg-white dark:hover:bg-night">{t("other")}</button>
+          <button type="button" onClick={reset} className="ms-1 rounded-full px-3 py-1.5 text-sm font-semibold hover:bg-white dark:hover:bg-night">{t("other")}</button>
         </div>
 
         <div className="flex flex-col-reverse gap-3 md:flex-row">
@@ -497,20 +497,20 @@ function Creator({ t, onUse }: { t: T; onUse: (a: Asset, keep: boolean) => void 
           <>
             <label className="text-sm font-medium" htmlFor="sig-img">{t("imageFile")}</label>
             <input id="sig-img" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:font-semibold file:text-white dark:file:bg-white dark:file:text-ink" />
+              className="text-sm file:me-3 file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:font-semibold file:text-white dark:file:bg-white dark:file:text-ink" />
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={noWhite} onChange={(e) => setNoWhite(e.target.checked)} className="size-4 accent-heart" />{t("removeWhite")}</label>
           </>
         )}
         {tab !== "image" && (
           <fieldset className="flex items-center gap-2">
             <legend className="sr-only">{t("color")}</legend>
-            <span aria-hidden className="text-sm font-medium mr-1">{t("color")}</span>
+            <span aria-hidden className="text-sm font-medium me-1">{t("color")}</span>
             {COLORS.map((c) => (
               <label key={c} className={`size-8 rounded-full cursor-pointer border-2 has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-heart ${color === c ? "border-heart ring-2 ring-heart/40" : "border-white dark:border-night"}`} style={{ background: c }}>
                 <input type="radio" name="sig-color" className="sr-only" checked={color === c} onChange={() => setColor(c)} aria-label={t(`colors.${c.slice(1)}`)} />
               </label>
             ))}
-            {tab === "draw" && <button type="button" onClick={clear} className="ml-auto text-sm font-semibold underline underline-offset-4">{t("clear")}</button>}
+            {tab === "draw" && <button type="button" onClick={clear} className="ms-auto text-sm font-semibold underline underline-offset-4">{t("clear")}</button>}
           </fieldset>
         )}
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="size-4 accent-heart" />{t("keep")}</label>

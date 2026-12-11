@@ -5,7 +5,7 @@ export type Field =
   | { name: string; kind: "select"; choices: string[]; default: string }
   | { name: string; kind: "text" | "password" | "number"; default?: string; required?: boolean; send?: string };
 
-export type Runner = "server" | "browser" | "compare" | "sign" | "scan";
+export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown";
 
 export interface Tool {
   id: string;
@@ -42,6 +42,9 @@ export const TOOLS: Tool[] = [
     ] },
   { id: "rotate-pdf", group: "organize", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
     endpoint: "/api/v1/general/rotate-pdf", fields: [{ name: "angle", kind: "select", choices: ["90", "180", "270"], default: "90" }] },
+  { id: "remove-pages", group: "organize", accept: PDF, min: 1, max: 1, runner: "pages", out: "pdf", fields: [] },
+  { id: "extract-pages", group: "organize", accept: PDF, min: 1, max: 1, runner: "pages", out: "pdf",
+    fields: [{ name: "extractMode", kind: "select", choices: ["single", "each"], default: "single" }] },
   { id: "compare-pdf", group: "organize", accept: PDF, min: 2, max: 2, runner: "compare", out: "txt", fields: [] },
   // Otimizar
   { id: "compress-pdf", group: "optimize", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
@@ -80,6 +83,7 @@ export const TOOLS: Tool[] = [
     fields: [{ name: "dpi", kind: "select", choices: ["72", "150", "300"], default: "150" }] },
   { id: "extract-text", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "txt",
     endpoint: "/api/v1/convert/pdf/text", fixed: { outputFormat: "txt" }, fields: [] },
+  { id: "pdf-to-markdown", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "markdown", out: "md", fields: [] },
   // Editar
   { id: "page-numbers", group: "edit", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
     endpoint: "/api/v1/misc/add-page-numbers", fixed: { customMargin: "medium", fontType: "helvetica" },

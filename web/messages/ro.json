@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — instrumente PDF gratuite",
+    "description": "Unește, împarte, comprimă, convertește și protejează PDF-uri în browser. Fără cont, fără fișiere păstrate."
+  },
+  "nav": {
+    "skip": "Salt la conținut",
+    "tools": "Instrumente",
+    "about": "Despre",
+    "privacy": "Confidențialitate",
+    "terms": "Termeni",
+    "theme": "Comută tema deschisă/întunecată",
+    "language": "Limbă",
+    "home": "Pagina principală iloveyoupdf",
+    "languageSearch": "Caută o limbă",
+    "noLanguage": "Nicio limbă găsită"
+  },
+  "home": {
+    "headline": "PDF-ul tău, exact cum ai nevoie.",
+    "sub": "33 de instrumente pentru a scana, uni, împărți, converti, semna și proteja documente. Fișierele sunt procesate și șterse imediat.",
+    "drop": "Plasează un fișier aici ca să vezi ce poți face cu el",
+    "dropButton": "sau alege un fișier",
+    "matching": "{count, plural, one {# instrument acceptă} few {# instrumente acceptă} other {# de instrumente acceptă}} {name}",
+    "clear": "Arată tot",
+    "searchLabel": "Caută instrumente",
+    "searchPlaceholder": "Ex.: comprimă, Word, parolă",
+    "noResults": "Niciun instrument cu acest nume. Încearcă alt cuvânt, precum „convertește” sau „unește”.",
+    "featuredTag": "Nou",
+    "featuredTitle": "Scanează hârtii cu telefonul",
+    "featuredText": "Margini detectate automat, perspectivă corectată, filtre de document. Totul în browser.",
+    "featuredCta": "Scanează acum",
+    "how": {
+      "title": "Cum funcționează",
+      "s1t": "Alege un instrument",
+      "s1d": "Caută după nume sau plasează un fișier pe pagină ca să vezi ce instrumente îl acceptă.",
+      "s2t": "Adaugă fișierul",
+      "s2d": "Multe instrumente rulează direct în browser. Restul folosesc serverul nostru și șterg fișierul imediat după.",
+      "s3t": "Descarcă rezultatul",
+      "s3d": "PDF-ul tău e gata în câteva secunde, fără cont."
+    },
+    "benefits": {
+      "title": "De ce să-l folosești",
+      "privacyT": "Privat",
+      "privacyD": "Nimic nu se păstrează: fișierele sunt șterse imediat ce rezultatul e livrat.",
+      "freeT": "Gratuit",
+      "freeD": "Fără cont și fără plată, la toate instrumentele.",
+      "toolsT": "{n} instrumente",
+      "toolsD": "Unește, împarte, convertește, semnează, protejează și scanează.",
+      "langsT": "{n} limbi",
+      "langsD": "De la arabă la japoneză, cu suport pentru scriere de la dreapta la stânga și teme deschisă și întunecată."
+    },
+    "showcase": {
+      "title": "De pe hârtie în PDF, pe telefon",
+      "text": "Îndreaptă camera spre un document: Scannerul găsește marginile, corectează perspectiva și îți dă un PDF curat. Pe Android, aplicația face același lucru offline.",
+      "scan": "Deschide Scannerul",
+      "apk": "Descarcă aplicația Android",
+      "apkNote": "APK pentru {tag}, direct de pe GitHub.",
+      "apkNoteGeneric": "APK pentru cea mai nouă versiune, direct de pe GitHub."
+    },
+    "faq": {
+      "title": "Întrebări frecvente",
+      "q1": "Fișierele mele sunt păstrate?",
+      "a1": "Nu. Ce rulează în browser nu părăsește niciodată dispozitivul; ce se trimite la server e șters după livrarea rezultatului.",
+      "q2": "Am nevoie de cont?",
+      "a2": "Nu. Toate instrumentele funcționează fără înregistrare.",
+      "q3": "Există o limită de dimensiune?",
+      "a3": "Fiecare încărcare acceptă până la limita afișată pe pagina instrumentului, de obicei 100 MB în total.",
+      "q4": "Funcționează pe telefon?",
+      "a4": "Da. Site-ul se adaptează ecranului, iar Scannerul folosește camera telefonului. Există și o aplicație Android.",
+      "q5": "Chiar e gratuit?",
+      "a5": "Da. iloveyoupdf este gratuit, iar codul e deschis pe GitHub."
+    }
+  },
+  "groups": {
+    "organize": "Organizare",
+    "optimize": "Optimizare",
+    "toPdf": "Conversie în PDF",
+    "fromPdf": "Conversie din PDF",
+    "edit": "Editare",
+    "security": "Securitate"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "Unește PDF",
+      "desc": "Combină mai multe PDF-uri într-unul, în orice ordine."
+    },
+    "split-pdf": {
+      "name": "Împarte PDF",
+      "desc": "Împarte un PDF în părți la paginile alese."
+    },
+    "organize-pdf": {
+      "name": "Organizează paginile",
+      "desc": "Reordonează, inversează sau elimină pagini."
+    },
+    "rotate-pdf": {
+      "name": "Rotește PDF",
+      "desc": "Rotește toate paginile cu 90°, 180° sau 270°."
+    },
+    "compare-pdf": {
+      "name": "Compară PDF-uri",
+      "desc": "Vezi diferențele de text dintre două versiuni."
+    },
+    "compress-pdf": {
+      "name": "Comprimă PDF",
+      "desc": "Micșorează fișierul păstrând lizibilitatea."
+    },
+    "repair-pdf": {
+      "name": "Repară PDF",
+      "desc": "Recuperează fișiere deteriorate sau care nu se deschid."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Fă PDF-urile scanate căutabile și copiabile."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF în PDF/A",
+      "desc": "Convertește în formatul de arhivare pe termen lung."
+    },
+    "compress-image": {
+      "name": "Comprimă imaginea",
+      "desc": "Micșorează fotografii în browser, fără încărcare."
+    },
+    "word-to-pdf": {
+      "name": "Word în PDF",
+      "desc": "Convertește DOC, DOCX și ODT în PDF."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint în PDF",
+      "desc": "Convertește diapozitive PPT și PPTX în PDF."
+    },
+    "excel-to-pdf": {
+      "name": "Excel în PDF",
+      "desc": "Convertește foi de calcul XLS și XLSX în PDF."
+    },
+    "jpg-to-pdf": {
+      "name": "Imagine în PDF",
+      "desc": "Transformă imagini JPG, PNG și WebP în PDF."
+    },
+    "html-to-pdf": {
+      "name": "HTML în PDF",
+      "desc": "Convertește o pagină HTML (sau ZIP) în PDF."
+    },
+    "pdf-to-word": {
+      "name": "PDF în Word",
+      "desc": "Obține un DOCX editabil din PDF-ul tău."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF în PowerPoint",
+      "desc": "Obține o prezentare PPTX din PDF-ul tău."
+    },
+    "pdf-to-excel": {
+      "name": "PDF în Excel",
+      "desc": "Extrage tabelele într-o foaie de calcul XLSX."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF în JPG",
+      "desc": "Exportă fiecare pagină ca imagine JPG."
+    },
+    "extract-text": {
+      "name": "Extrage textul",
+      "desc": "Copiază tot textul PDF-ului într-un fișier TXT."
+    },
+    "page-numbers": {
+      "name": "Numere de pagină",
+      "desc": "Numerotează paginile în poziția aleasă."
+    },
+    "watermark": {
+      "name": "Filigran",
+      "desc": "Aplică un text peste fiecare pagină."
+    },
+    "crop-pdf": {
+      "name": "Decupează PDF",
+      "desc": "Decupează marginile la o zonă definită."
+    },
+    "sign-pdf": {
+      "name": "Semnează PDF",
+      "desc": "Desenează, scrie sau încarcă semnătura și plaseaz-o oriunde."
+    },
+    "resize-image": {
+      "name": "Redimensionează imaginea",
+      "desc": "Schimbă dimensiunile fotografiei direct în browser."
+    },
+    "convert-to-jpg": {
+      "name": "Convertește în JPG",
+      "desc": "Transformă PNG, WebP și alte imagini în JPG în browser."
+    },
+    "protect-pdf": {
+      "name": "Protejează PDF",
+      "desc": "Cere o parolă pentru deschiderea fișierului."
+    },
+    "unlock-pdf": {
+      "name": "Deblochează PDF",
+      "desc": "Elimină parola dintr-un PDF pe care îl poți deschide."
+    },
+    "redact-pdf": {
+      "name": "Anonimizează PDF",
+      "desc": "Acoperă permanent cuvinte și date sensibile."
+    },
+    "scan-to-pdf": {
+      "name": "Scanează în PDF",
+      "desc": "Fotografiază documente, corectează perspectiva și obține un PDF curat."
+    },
+    "remove-pages": {
+      "name": "Elimină pagini",
+      "desc": "Alege paginile nedorite și obține PDF-ul fără ele."
+    },
+    "extract-pages": {
+      "name": "Extrage pagini",
+      "desc": "Pune paginile alese într-un PDF nou sau câte un PDF pe pagină."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF în Markdown",
+      "desc": "Transformă un PDF în Markdown cu titluri, liste, tabele și linkuri."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Împarte după paginile",
+      "hint": "Ex.: 2,5 creează părțile 1–2, 3–5 și restul"
+    },
+    "customMode": {
+      "label": "Mod",
+      "CUSTOM": "Ordine personalizată",
+      "REVERSE_ORDER": "Ordine inversă",
+      "ODD_EVEN_SPLIT": "Impare, apoi pare",
+      "REMOVE_FIRST": "Elimină prima pagină",
+      "REMOVE_LAST": "Elimină ultima pagină"
+    },
+    "pageOrder": {
+      "label": "Noua ordine a paginilor",
+      "hint": "Ex.: 3,1,2,4-10 (doar modul personalizat)"
+    },
+    "angle": {
+      "label": "Unghi",
+      "90": "90° în sens orar",
+      "180": "180°",
+      "270": "90° în sens antiorar"
+    },
+    "optimizeLevel": {
+      "label": "Nivel de compresie",
+      "2": "Ușor — calitate maximă",
+      "5": "Recomandat",
+      "8": "Puternic — fișier minim"
+    },
+    "languages": {
+      "label": "Limba documentului",
+      "por": "Portugheză",
+      "spa": "Spaniolă",
+      "eng": "Engleză"
+    },
+    "outputFormat": {
+      "label": "Variantă",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Calitate",
+      "0_8": "Înaltă",
+      "0_6": "Medie",
+      "0_4": "Scăzută"
+    },
+    "fitOption": {
+      "label": "Încadrarea imaginii",
+      "fillPage": "Umple pagina",
+      "fitDocumentToImage": "Pagină de mărimea imaginii",
+      "maintainAspectRatio": "Păstrează proporțiile"
+    },
+    "dpi": {
+      "label": "Rezoluție",
+      "72": "72 dpi (ecran)",
+      "150": "150 dpi",
+      "300": "300 dpi (tipar)"
+    },
+    "position": {
+      "label": "Poziție",
+      "8": "Jos la mijloc",
+      "2": "Sus la mijloc",
+      "9": "Jos în dreapta",
+      "7": "Jos în stânga"
+    },
+    "startingNumber": {
+      "label": "Începe de la"
+    },
+    "customText": {
+      "label": "Text",
+      "hint": "'{n}' devine numărul; ex.: Pagina '{n}' din '{total}'"
+    },
+    "watermarkText": {
+      "label": "Textul filigranului"
+    },
+    "fontSize": {
+      "label": "Mărimea fontului"
+    },
+    "rotation": {
+      "label": "Înclinare (grade)"
+    },
+    "opacity": {
+      "label": "Opacitate",
+      "0_2": "Discretă",
+      "0_5": "Medie",
+      "0_8": "Puternică"
+    },
+    "x": {
+      "label": "Poziția X (pt)"
+    },
+    "y": {
+      "label": "Poziția Y (pt)"
+    },
+    "width": {
+      "label": "Lățime (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Înălțime (pt)"
+    },
+    "password": {
+      "label": "Parolă"
+    },
+    "listOfText": {
+      "label": "Text de eliminat",
+      "hint": "Câte unul pe rând"
+    },
+    "scale": {
+      "label": "Dimensiune nouă",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Rezultat",
+      "single": "Un PDF cu paginile alese",
+      "each": "Un PDF pe pagină (ZIP)"
+    }
+  },
+  "tool": {
+    "back": "Toate instrumentele",
+    "drop": "Trage {what} aici",
+    "dropOne": "un fișier",
+    "dropMany": "fișierele tale",
+    "choose": "Alege fișierul",
+    "chooseMany": "Alege fișierele",
+    "accepted": "Acceptă: {types}. Până la {mb} MB în total.",
+    "files": "Fișiere selectate",
+    "orderHint": "Trage sau folosește săgețile pentru a stabili ordinea.",
+    "remove": "Elimină {name}",
+    "moveUp": "Mută {name} în sus",
+    "moveDown": "Mută {name} în jos",
+    "options": "Opțiuni",
+    "run": "{tool}",
+    "uploading": "Se încarcă… {pct}%",
+    "processing": "Se procesează…",
+    "done": "Gata.",
+    "download": "Descarcă {file}",
+    "again": "Începe din nou",
+    "needMore": "Adaugă cel puțin {min} fișiere.",
+    "local": "Procesat în browser: fișierul nu părăsește niciodată dispozitivul.",
+    "remote": "Fișierul e procesat pe serverul nostru și șters imediat ce rezultatul e livrat.",
+    "signTitle": "Semnătura ta",
+    "signHint": "Desenează cu mouse-ul sau cu degetul.",
+    "signClear": "Șterge",
+    "signEmpty": "Desenează semnătura înainte de a continua.",
+    "compareSame": "Ambele documente au același text.",
+    "compareLegend": "Rândurile verzi există doar în al doilea fișier; cele roșii doar în primul.",
+    "added": "Adăugat",
+    "removed": "Eliminat"
+  },
+  "errors": {
+    "unknown_tool": "Acest instrument nu există.",
+    "no_file": "Alege un fișier pentru a continua.",
+    "too_many_files": "Prea multe fișiere pentru acest instrument. Elimină câteva și încearcă din nou.",
+    "too_large": "Fișierele depășesc limita de {mb} MB. Încarcă fișiere mai mici.",
+    "bad_type": "Fișierul nu a putut fi procesat. Verifică tipul și dacă parola e corectă.",
+    "missing_field": "Completează câmpurile obligatorii.",
+    "bad_request": "O opțiune nu este validă. Verific-o și încearcă din nou.",
+    "upstream": "Procesarea a eșuat. Încearcă din nou peste puțin timp.",
+    "unavailable": "Serviciul de procesare nu este disponibil. Încearcă din nou peste câteva minute.",
+    "network": "Conexiunea s-a întrerupt la încărcare. Verifică internetul și încearcă din nou.",
+    "wrong_type": "{name} nu este acceptat de acest instrument.",
+    "no_tables": "Nu s-au găsit tabele în acest PDF. Încearcă „Extrage textul”."
+  },
+  "pages": {
+    "about": {
+      "title": "Despre iloveyoupdf",
+      "body": [
+        "iloveyoupdf adună într-un singur loc sarcinile zilnice cu PDF: unește, împarte, convertește, semnează, protejează.",
+        "Rulează în browser, fără cont. O aplicație Android e pe drum.",
+        "Procesarea e realizată de Stirling-PDF, un proiect open source, pe propriul nostru server."
+      ]
+    },
+    "privacy": {
+      "title": "Confidențialitate",
+      "body": [
+        "Nu păstrăm fișierele tale. Fiecare încărcare e procesată în memorie și eliminată după livrarea rezultatului.",
+        "Instrumentele pentru imagini rulează integral în browser; nu se încarcă nimic.",
+        "Nu folosim cookie-uri de urmărire. Se salvează doar tema aleasă, în propriul tău browser.",
+        "Jurnalele tehnice ale serverului (dată, rută, cod de răspuns) pot fi păstrate până la 7 zile pentru diagnosticarea erorilor."
+      ]
+    },
+    "terms": {
+      "title": "Termeni de utilizare",
+      "body": [
+        "Serviciul este oferit ca atare, fără garanții de disponibilitate sau de rezultate.",
+        "Ești responsabil pentru fișierele încărcate și trebuie să ai dreptul de a le procesa.",
+        "Este interzisă folosirea serviciului în scopuri ilegale sau pentru supraîncărcarea infrastructurii.",
+        "Acești termeni se pot schimba; este valabilă versiunea publicată pe această pagină."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Pagina nu a fost găsită",
+    "body": "Adresa s-ar putea să se fi schimbat sau să fie greșită.",
+    "home": "Vezi toate instrumentele"
+  },
+  "footer": {
+    "made": "Făcut ca să-ți fie mai ușoară ziua cu documentele."
+  },
+  "scan": {
+    "camera": "Fă o fotografie",
+    "upload": "Alege fotografii",
+    "webcam": "Folosește camera web",
+    "drop": "Fotografiază sau plasează fotografii ale documentului",
+    "hint": "Una sau mai multe pagini. JPG, PNG sau WebP.",
+    "local": "Totul se întâmplă în browser: fotografiile nu părăsesc niciodată dispozitivul.",
+    "pages": "{count, plural, one {# pagină} few {# pagini} other {# de pagini}}",
+    "page": "Pagina {n}",
+    "edit": "Editează pagina {n}",
+    "remove": "Șterge pagina {n}",
+    "moveLeft": "Mută pagina {n} la stânga",
+    "moveRight": "Mută pagina {n} la dreapta",
+    "rotate": "Rotește cu 90°",
+    "detect": "Detectează marginile",
+    "whole": "Toată imaginea",
+    "cropMode": "Decupare",
+    "cropPerspective": "4 colțuri",
+    "cropRect": "Dreptunghi",
+    "cornersHint": "Trage colțurile la marginile hârtiei.",
+    "filter": "Filtru",
+    "filters": {
+      "original": "Original",
+      "enhanced": "Îmbunătățit",
+      "gray": "Tonuri de gri",
+      "bw": "Alb-negru"
+    },
+    "applyAll": "Aplică tuturor paginilor",
+    "applied": "Aplicat tuturor.",
+    "pageSize": "Dimensiunea paginii",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "Potrivit imaginii"
+    },
+    "quality": "Calitatea imaginii",
+    "qualities": {
+      "high": "Înaltă",
+      "medium": "Medie (fișier mai mic)",
+      "low": "Compactă"
+    },
+    "output": "Rezultat",
+    "outputs": {
+      "single": "Un PDF cu toate paginile",
+      "batch": "Un PDF pe imagine (ZIP)"
+    },
+    "make": "Creează PDF",
+    "makeBatch": "Creează PDF-urile",
+    "working": "Se creează… {n} din {total}",
+    "done": "Gata.",
+    "download": "Descarcă {file}",
+    "again": "Scanează altul",
+    "watermark": "Fiecare pagină are un mic marcaj iloveyoupdf.org în colț.",
+    "webcamTitle": "Cameră web",
+    "shoot": "Fotografiază",
+    "close": "Închide",
+    "noCamera": "Camera nu a putut fi deschisă.",
+    "badImage": "Nu s-a putut deschide {name}.",
+    "preview": "Previzualizare"
+  },
+  "sign": {
+    "drop": "Plasează PDF-ul sau imaginea pe care vrei s-o semnezi",
+    "choose": "Alege fișierul",
+    "accepted": "PDF, JPG sau PNG. O imagine devine un PDF de o pagină.",
+    "local": "Totul se întâmplă în browser: documentul nu părăsește niciodată dispozitivul.",
+    "badFile": "Nu s-a putut deschide {name}.",
+    "document": "Document",
+    "pageOf": "Pagina {n} din {total}",
+    "zoomIn": "Mărește",
+    "zoomOut": "Micșorează",
+    "other": "Schimbă fișierul",
+    "pages": "Pagini",
+    "goPage": "Mergi la pagina {n}",
+    "create": "Creează semnătura",
+    "tabs": {
+      "draw": "Desenează",
+      "type": "Scrie",
+      "image": "Imagine"
+    },
+    "padLabel": "Zonă pentru desenarea semnăturii cu mouse-ul sau degetul",
+    "thickness": "Grosime",
+    "yourName": "Numele tău",
+    "font": "Stil de scris",
+    "imageFile": "Imaginea semnăturii (PNG sau JPG)",
+    "removeWhite": "Elimină fundalul alb",
+    "color": "Culoare",
+    "colors": {
+      "1b2539": "Bleumarin",
+      "1d4ed8": "Albastru",
+      "000000": "Negru",
+      "d81f37": "Roșu"
+    },
+    "clear": "Șterge",
+    "keep": "Salvează pe acest dispozitiv pentru reutilizare",
+    "place": "Plasează în document",
+    "emptyDraw": "Desenează mai întâi semnătura.",
+    "emptyType": "Scrie-ți numele.",
+    "emptyImage": "Alege o imagine.",
+    "badImage": "Imaginea nu a putut fi folosită.",
+    "saved": "Semnături salvate",
+    "useSaved": "Plasează semnătura salvată {n}",
+    "forget": "Șterge semnătura salvată {n}",
+    "textTitle": "Text și dată",
+    "textLabel": "Text liber",
+    "addText": "Adaugă",
+    "addDate": "Adaugă data de azi",
+    "selected": "Obiect selectat (pagina {n})",
+    "hint": "Trage pentru a muta și folosește mânerele din colțuri pentru redimensionare.",
+    "rotateLeft": "Rotește cu 15° la stânga",
+    "rotateRight": "Rotește cu 15° la dreapta",
+    "remove": "Elimină",
+    "allPages": "Aplică tuturor paginilor",
+    "choosePages": "Copiază pe pagini",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "Copiază",
+    "objSig": "Semnătura {n}",
+    "objText": "Textul {n}",
+    "object": "obiect mobil",
+    "keys": "Săgețile mută, Shift+săgeți sau + și − redimensionează, R rotește, Delete elimină.",
+    "placed": "Plasat pe pagina {n}.",
+    "removed": "Eliminat.",
+    "copied": "{count, plural, =0 {Nicio pagină nouă.} one {Copiat pe # pagină.} few {Copiat pe # pagini.} other {Copiat pe # de pagini.}}",
+    "count": "{count, plural, =0 {Nimic plasat încă.} one {# obiect în document.} few {# obiecte în document.} other {# de obiecte în document.}}",
+    "nothing": "Plasează o semnătură în document înainte de generare.",
+    "failed": "PDF-ul nu a putut fi generat.",
+    "generate": "Creează PDF-ul semnat",
+    "download": "Descarcă {file}"
+  },
+  "pagePick": {
+    "badPdf": "Nu am putut citi acest PDF. Este deteriorat sau protejat cu parolă?",
+    "noneSelected": "Alege cel puțin o pagină.",
+    "cantRemoveAll": "Nu poți elimina toate paginile. Păstrează cel puțin una.",
+    "pickRemove": "Fă clic pe paginile de eliminat",
+    "pickExtract": "Fă clic pe paginile de extras",
+    "count": "{count, plural, one {# pagină} few {# pagini} other {# de pagini}}",
+    "all": "Toate",
+    "none": "Niciuna",
+    "invert": "Inversează",
+    "range": "Sau scrie paginile",
+    "rangeHint": "Exemplu: 1,3-5 (paginile 1–{total})",
+    "rangeBad": "Folosește numere de pagină de la 1 la {total}, ca 1,3-5.",
+    "page": "Pagina {n}",
+    "runRemove": "{count, plural, =0 {Elimină pagini} one {Elimină # pagină} few {Elimină # pagini} other {Elimină # de pagini}}",
+    "runExtract": "{count, plural, =0 {Extrage pagini} one {Extrage # pagină} few {Extrage # pagini} other {Extrage # de pagini}}"
+  },
+  "markdown": {
+    "noText": "Acest PDF nu are text selectabil. Rulează mai întâi OCR, apoi convertește din nou.",
+    "copy": "Copiază Markdown",
+    "copied": "Copiat!",
+    "view": "Vizualizare",
+    "preview": "Previzualizare",
+    "source": "Markdown",
+    "hint": "Funcționează cel mai bine cu PDF-uri text. Rulează în browser: fișierul nu părăsește dispozitivul."
+  },
+  "relay": {
+    "button": "Folosește telefonul",
+    "error": "Nu s-a putut crea linkul pentru telefon. Încearcă din nou.",
+    "title": "Scanează cu telefonul",
+    "close": "Închide linkul pentru telefon",
+    "expired": "Linkul a expirat. Creează unul nou pentru a continua.",
+    "renew": "Cod QR nou",
+    "qrAlt": "Cod QR care deschide pagina de trimitere pe telefon",
+    "step1": "Îndreaptă camera telefonului spre codul QR.",
+    "step2": "Scanează documentul sau alege un fișier.",
+    "step3": "Atinge Trimite: va apărea aici.",
+    "orOpen": "Sau deschide acest link pe telefon:",
+    "waiting": "Se așteaptă telefonul · expiră în {time}",
+    "received": "{count, plural, one {Primit: {name}} few {# fișiere primite, ultimul: {name}} other {# de fișiere primite, ultimul: {name}}}",
+    "privacy": "Fișierele trec doar prin memoria serverului, nu sunt salvate niciodată și se șterg la primire sau după 15 minute.",
+    "send": "Trimite la calculator",
+    "sent": "Trimis la calculator",
+    "sendError": "Nu s-a putut trimite. Linkul poate fi expirat: creează un cod QR nou pe calculator.",
+    "phoneTitle": "Trimite la calculator",
+    "phoneDesc": "Scanează documentul, apoi atinge Trimite la calculator. Ajunge pe celălalt ecran în câteva secunde.",
+    "phoneExpired": "Linkul a expirat",
+    "phoneExpiredDesc": "Linkurile sunt valabile 15 minute. Creează un cod QR nou pe calculator și scanează din nou.",
+    "fileInstead": "Ai deja PDF-ul sau fotografia pe telefon?",
+    "pickFile": "Trimite un fișier",
+    "sentCount": "{count, plural, one {# fișier trimis} few {# fișiere trimise} other {# de fișiere trimise}}"
+  }
+}

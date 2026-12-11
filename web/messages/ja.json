@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — 無料の PDF ツール",
+    "description": "ブラウザーで PDF の結合、分割、圧縮、変換、保護ができます。登録不要、ファイルは保存されません。"
+  },
+  "nav": {
+    "skip": "コンテンツへスキップ",
+    "tools": "ツール",
+    "about": "概要",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "theme": "ライト／ダークテーマを切り替え",
+    "language": "言語",
+    "home": "iloveyoupdf ホーム",
+    "languageSearch": "言語を検索",
+    "noLanguage": "言語が見つかりません"
+  },
+  "home": {
+    "headline": "あなたの PDF を、必要なかたちに。",
+    "sub": "文書のスキャン、結合、分割、変換、署名、保護ができる 33 のツール。ファイルは処理後すぐに破棄されます。",
+    "drop": "ファイルをここにドロップすると、できることが表示されます",
+    "dropButton": "またはファイルを選択",
+    "matching": "{count, plural, other {# 個のツールが {name} に対応}}",
+    "clear": "すべて表示",
+    "searchLabel": "ツールを検索",
+    "searchPlaceholder": "例：圧縮、Word、パスワード",
+    "noResults": "その名前のツールはありません。「変換」や「結合」など別の言葉でお試しください。",
+    "featuredTag": "新機能",
+    "featuredTitle": "スマホで紙をスキャン",
+    "featuredText": "端を自動検出、遠近を補正、文書フィルター。すべてブラウザーで完結。",
+    "featuredCta": "今すぐスキャン",
+    "how": {
+      "title": "使い方",
+      "s1t": "ツールを選ぶ",
+      "s1d": "名前で検索するか、ページにファイルをドロップして対応ツールを確認します。",
+      "s2t": "ファイルを追加",
+      "s2d": "多くのツールはブラウザー内で動作します。それ以外はサーバーで処理し、直後にファイルを削除します。",
+      "s3t": "結果をダウンロード",
+      "s3d": "登録なしで、数秒で PDF が完成します。"
+    },
+    "benefits": {
+      "title": "選ばれる理由",
+      "privacyT": "プライベート",
+      "privacyD": "何も保存しません。結果をお渡しした時点でファイルは削除されます。",
+      "freeT": "無料",
+      "freeD": "すべてのツールでアカウント不要、支払いも不要。",
+      "toolsT": "{n} 個のツール",
+      "toolsD": "結合、分割、変換、署名、保護、スキャン。",
+      "langsT": "{n} 言語",
+      "langsD": "アラビア語から日本語まで。右から左の表記にも対応し、ライト／ダークテーマ付き。"
+    },
+    "showcase": {
+      "title": "紙から PDF へ、スマホで",
+      "text": "文書にカメラを向けるだけ。スキャナーが端を見つけ、遠近を補正し、きれいな PDF に仕上げます。Android アプリならオフラインでも同じことができます。",
+      "scan": "スキャナーを開く",
+      "apk": "Android アプリをダウンロード",
+      "apkNote": "{tag} の APK を GitHub から直接。",
+      "apkNoteGeneric": "最新版の APK を GitHub から直接。"
+    },
+    "faq": {
+      "title": "よくある質問",
+      "q1": "ファイルは保存されますか？",
+      "a1": "いいえ。ブラウザー内の処理は端末の外に出ません。サーバーに送られたものは結果をお渡しした時点で削除されます。",
+      "q2": "アカウントは必要ですか？",
+      "a2": "いいえ。すべてのツールは登録なしで使えます。",
+      "q3": "サイズの上限はありますか？",
+      "a3": "各アップロードはツールページに表示された上限（通常は合計 100 MB）まで受け付けます。",
+      "q4": "スマホでも使えますか？",
+      "a4": "はい。サイトは画面に合わせて表示され、スキャナーはスマホのカメラを使います。Android アプリもあります。",
+      "q5": "本当に無料ですか？",
+      "a5": "はい。iloveyoupdf は無料で、コードは GitHub で公開されています。"
+    }
+  },
+  "groups": {
+    "organize": "整理",
+    "optimize": "最適化",
+    "toPdf": "PDF に変換",
+    "fromPdf": "PDF から変換",
+    "edit": "編集",
+    "security": "セキュリティ"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "PDF 結合",
+      "desc": "複数の PDF を好きな順番で 1 つにまとめます。"
+    },
+    "split-pdf": {
+      "name": "PDF 分割",
+      "desc": "選んだページで PDF を分割します。"
+    },
+    "organize-pdf": {
+      "name": "ページの整理",
+      "desc": "ページの並べ替え、逆順、削除ができます。"
+    },
+    "rotate-pdf": {
+      "name": "PDF 回転",
+      "desc": "すべてのページを 90°、180°、270° 回転します。"
+    },
+    "compare-pdf": {
+      "name": "PDF 比較",
+      "desc": "2 つの版のテキストの違いを表示します。"
+    },
+    "compress-pdf": {
+      "name": "PDF 圧縮",
+      "desc": "読みやすさを保ったままファイルを小さくします。"
+    },
+    "repair-pdf": {
+      "name": "PDF 修復",
+      "desc": "破損したファイルや開けないファイルを復元します。"
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "スキャンした PDF を検索・コピーできるようにします。"
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF を PDF/A に",
+      "desc": "長期保存用の形式に変換します。"
+    },
+    "compress-image": {
+      "name": "画像圧縮",
+      "desc": "ブラウザーで写真を小さく。アップロードは不要です。"
+    },
+    "word-to-pdf": {
+      "name": "Word を PDF に",
+      "desc": "DOC、DOCX、ODT を PDF に変換します。"
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint を PDF に",
+      "desc": "PPT、PPTX のスライドを PDF に変換します。"
+    },
+    "excel-to-pdf": {
+      "name": "Excel を PDF に",
+      "desc": "XLS、XLSX のスプレッドシートを PDF に変換します。"
+    },
+    "jpg-to-pdf": {
+      "name": "画像を PDF に",
+      "desc": "JPG、PNG、WebP の画像を PDF にします。"
+    },
+    "html-to-pdf": {
+      "name": "HTML を PDF に",
+      "desc": "HTML ページ（または ZIP）を PDF に変換します。"
+    },
+    "pdf-to-word": {
+      "name": "PDF を Word に",
+      "desc": "PDF から編集可能な DOCX を作成します。"
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF を PowerPoint に",
+      "desc": "PDF から PPTX プレゼンテーションを作成します。"
+    },
+    "pdf-to-excel": {
+      "name": "PDF を Excel に",
+      "desc": "表を XLSX スプレッドシートに抽出します。"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF を JPG に",
+      "desc": "各ページを JPG 画像として書き出します。"
+    },
+    "extract-text": {
+      "name": "テキスト抽出",
+      "desc": "PDF のテキストをすべて TXT ファイルにコピーします。"
+    },
+    "page-numbers": {
+      "name": "ページ番号",
+      "desc": "選んだ位置にページ番号を付けます。"
+    },
+    "watermark": {
+      "name": "透かし",
+      "desc": "各ページにテキストを入れます。"
+    },
+    "crop-pdf": {
+      "name": "PDF トリミング",
+      "desc": "余白を指定した範囲に切り取ります。"
+    },
+    "sign-pdf": {
+      "name": "PDF に署名",
+      "desc": "署名を手書き、入力、またはアップロードして好きな場所に配置します。"
+    },
+    "resize-image": {
+      "name": "画像サイズ変更",
+      "desc": "ブラウザー上で写真のサイズを変更します。"
+    },
+    "convert-to-jpg": {
+      "name": "JPG に変換",
+      "desc": "PNG、WebP などの画像をブラウザーで JPG にします。"
+    },
+    "protect-pdf": {
+      "name": "PDF 保護",
+      "desc": "ファイルを開くのにパスワードを要求します。"
+    },
+    "unlock-pdf": {
+      "name": "PDF ロック解除",
+      "desc": "開ける PDF からパスワードを削除します。"
+    },
+    "redact-pdf": {
+      "name": "PDF 墨消し",
+      "desc": "単語や機密データを完全に黒塗りします。"
+    },
+    "scan-to-pdf": {
+      "name": "スキャンして PDF",
+      "desc": "カメラで文書を撮影し、遠近を補正してきれいな PDF に。"
+    },
+    "remove-pages": {
+      "name": "ページ削除",
+      "desc": "不要なページを選び、それを除いた PDF を作成します。"
+    },
+    "extract-pages": {
+      "name": "ページ抽出",
+      "desc": "選んだページを新しい PDF に、または 1 ページずつ PDF にします。"
+    },
+    "pdf-to-markdown": {
+      "name": "PDF を Markdown に",
+      "desc": "見出し、リスト、表、リンクを含む Markdown に変換します。"
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "分割するページ",
+      "hint": "例：2,5 で 1–2、3–5、残りに分割"
+    },
+    "customMode": {
+      "label": "モード",
+      "CUSTOM": "カスタム順",
+      "REVERSE_ORDER": "逆順",
+      "ODD_EVEN_SPLIT": "奇数ページ、次に偶数ページ",
+      "REMOVE_FIRST": "最初のページを削除",
+      "REMOVE_LAST": "最後のページを削除"
+    },
+    "pageOrder": {
+      "label": "新しいページ順",
+      "hint": "例：3,1,2,4-10（カスタムモードのみ）"
+    },
+    "angle": {
+      "label": "角度",
+      "90": "時計回りに 90°",
+      "180": "180°",
+      "270": "反時計回りに 90°"
+    },
+    "optimizeLevel": {
+      "label": "圧縮レベル",
+      "2": "軽め — 最高画質",
+      "5": "おすすめ",
+      "8": "強め — 最小サイズ"
+    },
+    "languages": {
+      "label": "文書の言語",
+      "por": "ポルトガル語",
+      "spa": "スペイン語",
+      "eng": "英語"
+    },
+    "outputFormat": {
+      "label": "種類",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "画質",
+      "0_8": "高",
+      "0_6": "中",
+      "0_4": "低"
+    },
+    "fitOption": {
+      "label": "画像の配置",
+      "fillPage": "ページいっぱい",
+      "fitDocumentToImage": "画像サイズのページ",
+      "maintainAspectRatio": "縦横比を維持"
+    },
+    "dpi": {
+      "label": "解像度",
+      "72": "72 dpi（画面）",
+      "150": "150 dpi",
+      "300": "300 dpi（印刷）"
+    },
+    "position": {
+      "label": "位置",
+      "8": "下中央",
+      "2": "上中央",
+      "9": "右下",
+      "7": "左下"
+    },
+    "startingNumber": {
+      "label": "開始番号"
+    },
+    "customText": {
+      "label": "テキスト",
+      "hint": "'{n}' が番号になります。例：'{total}' ページ中 '{n}' ページ"
+    },
+    "watermarkText": {
+      "label": "透かしテキスト"
+    },
+    "fontSize": {
+      "label": "文字サイズ"
+    },
+    "rotation": {
+      "label": "傾き（度）"
+    },
+    "opacity": {
+      "label": "不透明度",
+      "0_2": "薄い",
+      "0_5": "普通",
+      "0_8": "濃い"
+    },
+    "x": {
+      "label": "X 位置（pt）"
+    },
+    "y": {
+      "label": "Y 位置（pt）"
+    },
+    "width": {
+      "label": "幅（pt）",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "高さ（pt）"
+    },
+    "password": {
+      "label": "パスワード"
+    },
+    "listOfText": {
+      "label": "削除するテキスト",
+      "hint": "1 行に 1 つ"
+    },
+    "scale": {
+      "label": "新しいサイズ",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "出力",
+      "single": "選択したページで 1 つの PDF",
+      "each": "1 ページごとに PDF（ZIP）"
+    }
+  },
+  "tool": {
+    "back": "すべてのツール",
+    "drop": "{what}をここにドラッグ",
+    "dropOne": "ファイル",
+    "dropMany": "ファイル",
+    "choose": "ファイルを選択",
+    "chooseMany": "ファイルを選択",
+    "accepted": "対応形式：{types}。合計 {mb} MB まで。",
+    "files": "選択したファイル",
+    "orderHint": "ドラッグまたは矢印で順番を決めます。",
+    "remove": "{name} を削除",
+    "moveUp": "{name} を上へ",
+    "moveDown": "{name} を下へ",
+    "options": "オプション",
+    "run": "{tool}",
+    "uploading": "アップロード中… {pct}%",
+    "processing": "処理中…",
+    "done": "完了しました。",
+    "download": "{file} をダウンロード",
+    "again": "最初から",
+    "needMore": "ファイルを {min} 個以上追加してください。",
+    "local": "ブラウザーで処理済み：ファイルは端末の外に出ません。",
+    "remote": "ファイルはサーバーで処理され、結果をお渡しした時点で削除されます。",
+    "signTitle": "あなたの署名",
+    "signHint": "マウスまたは指で書いてください。",
+    "signClear": "クリア",
+    "signEmpty": "続行する前に署名を書いてください。",
+    "compareSame": "2 つの文書のテキストは同じです。",
+    "compareLegend": "緑の行は 2 つ目のファイルのみ、赤の行は 1 つ目のファイルのみにあります。",
+    "added": "追加",
+    "removed": "削除"
+  },
+  "errors": {
+    "unknown_tool": "このツールは存在しません。",
+    "no_file": "続行するにはファイルを選択してください。",
+    "too_many_files": "このツールにはファイルが多すぎます。いくつか削除して再試行してください。",
+    "too_large": "ファイルが {mb} MB の上限を超えています。小さいファイルをアップロードしてください。",
+    "bad_type": "このファイルを処理できませんでした。形式とパスワードを確認してください。",
+    "missing_field": "必須項目を入力してください。",
+    "bad_request": "無効なオプションがあります。確認して再試行してください。",
+    "upstream": "処理に失敗しました。しばらくしてから再試行してください。",
+    "unavailable": "処理サービスが停止しています。数分後に再試行してください。",
+    "network": "アップロード中に接続が切れました。インターネット接続を確認して再試行してください。",
+    "wrong_type": "{name} はこのツールでは使えません。",
+    "no_tables": "この PDF に表が見つかりませんでした。「テキスト抽出」をお試しください。"
+  },
+  "pages": {
+    "about": {
+      "title": "iloveyoupdf について",
+      "body": [
+        "iloveyoupdf は日常的な PDF 作業を 1 か所にまとめました：結合、分割、変換、署名、保護。",
+        "登録不要でブラウザーで動作します。Android アプリも準備中です。",
+        "処理はオープンソースプロジェクト Stirling-PDF を自社サーバーで動かして行っています。"
+      ]
+    },
+    "privacy": {
+      "title": "プライバシー",
+      "body": [
+        "ファイルは保存しません。アップロードはメモリ上で処理され、結果をお渡しした後に破棄されます。",
+        "画像ツールはすべてブラウザー内で動作し、何もアップロードされません。",
+        "トラッキング Cookie は使用しません。保存されるのはテーマの設定のみで、あなたのブラウザー内です。",
+        "障害調査のため、サーバーの技術ログ（日時、ルート、応答コード）を最大 7 日間保持する場合があります。"
+      ]
+    },
+    "terms": {
+      "title": "利用規約",
+      "body": [
+        "本サービスは現状のまま提供され、可用性や結果は保証されません。",
+        "アップロードするファイルの責任はあなたにあり、処理する権利を持っている必要があります。",
+        "違法な目的やインフラに過剰な負荷をかける目的での利用は禁止です。",
+        "本規約は変更される場合があります。このページに掲載された版が有効です。"
+      ]
+    }
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "body": "アドレスが変更されたか、入力を間違えた可能性があります。",
+    "home": "すべてのツールを見る"
+  },
+  "footer": {
+    "made": "書類にまつわる毎日を、もっと楽に。"
+  },
+  "scan": {
+    "camera": "写真を撮る",
+    "upload": "写真を選ぶ",
+    "webcam": "Web カメラを使う",
+    "drop": "文書を撮影するか写真をドロップ",
+    "hint": "1 ページ以上。JPG、PNG、WebP。",
+    "local": "すべてブラウザー内で処理：写真は端末の外に出ません。",
+    "pages": "{count, plural, other {# ページ}}",
+    "page": "{n} ページ",
+    "edit": "{n} ページを編集",
+    "remove": "{n} ページを削除",
+    "moveLeft": "{n} ページを左へ",
+    "moveRight": "{n} ページを右へ",
+    "rotate": "90° 回転",
+    "detect": "端を検出",
+    "whole": "画像全体",
+    "cropMode": "トリミング",
+    "cropPerspective": "4 隅",
+    "cropRect": "長方形",
+    "cornersHint": "角を紙の端までドラッグしてください。",
+    "filter": "フィルター",
+    "filters": {
+      "original": "オリジナル",
+      "enhanced": "補正",
+      "gray": "グレースケール",
+      "bw": "白黒"
+    },
+    "applyAll": "すべてのページに適用",
+    "applied": "すべてに適用しました。",
+    "pageSize": "用紙サイズ",
+    "sizes": {
+      "a4": "A4",
+      "letter": "レター",
+      "fit": "画像に合わせる"
+    },
+    "quality": "画質",
+    "qualities": {
+      "high": "高",
+      "medium": "中（小さめのファイル）",
+      "low": "コンパクト"
+    },
+    "output": "出力",
+    "outputs": {
+      "single": "全ページで 1 つの PDF",
+      "batch": "画像ごとに PDF（ZIP）"
+    },
+    "make": "PDF を作成",
+    "makeBatch": "PDF を作成",
+    "working": "作成中… {n} / {total}",
+    "done": "完了しました。",
+    "download": "{file} をダウンロード",
+    "again": "別のものをスキャン",
+    "watermark": "各ページの隅に小さな iloveyoupdf.org のマークが入ります。",
+    "webcamTitle": "Web カメラ",
+    "shoot": "撮影",
+    "close": "閉じる",
+    "noCamera": "カメラを開けませんでした。",
+    "badImage": "{name} を開けませんでした。",
+    "preview": "プレビュー"
+  },
+  "sign": {
+    "drop": "署名する PDF または画像をドロップ",
+    "choose": "ファイルを選択",
+    "accepted": "PDF、JPG、PNG。画像は 1 ページの PDF になります。",
+    "local": "すべてブラウザー内で処理：文書は端末の外に出ません。",
+    "badFile": "{name} を開けませんでした。",
+    "document": "文書",
+    "pageOf": "{n} / {total} ページ",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "other": "ファイルを変更",
+    "pages": "ページ",
+    "goPage": "{n} ページへ移動",
+    "create": "署名を作成",
+    "tabs": {
+      "draw": "手書き",
+      "type": "入力",
+      "image": "画像"
+    },
+    "padLabel": "マウスまたは指で署名を書くエリア",
+    "thickness": "太さ",
+    "yourName": "お名前",
+    "font": "書体",
+    "imageFile": "署名の画像（PNG または JPG）",
+    "removeWhite": "白い背景を削除",
+    "color": "色",
+    "colors": {
+      "1b2539": "ネイビー",
+      "1d4ed8": "青",
+      "000000": "黒",
+      "d81f37": "赤"
+    },
+    "clear": "クリア",
+    "keep": "この端末に保存して再利用",
+    "place": "文書に配置",
+    "emptyDraw": "まず署名を書いてください。",
+    "emptyType": "お名前を入力してください。",
+    "emptyImage": "画像を選んでください。",
+    "badImage": "その画像は使用できませんでした。",
+    "saved": "保存した署名",
+    "useSaved": "保存した署名 {n} を配置",
+    "forget": "保存した署名 {n} を削除",
+    "textTitle": "テキストと日付",
+    "textLabel": "自由テキスト",
+    "addText": "追加",
+    "addDate": "今日の日付を追加",
+    "selected": "選択中のオブジェクト（{n} ページ）",
+    "hint": "ドラッグで移動、角のハンドルでサイズ変更できます。",
+    "rotateLeft": "左に 15° 回転",
+    "rotateRight": "右に 15° 回転",
+    "remove": "削除",
+    "allPages": "すべてのページに適用",
+    "choosePages": "ページにコピー",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "コピー",
+    "objSig": "署名 {n}",
+    "objText": "テキスト {n}",
+    "object": "移動可能なオブジェクト",
+    "keys": "矢印で移動、Shift+矢印または + と − でサイズ変更、R で回転、Delete で削除。",
+    "placed": "{n} ページに配置しました。",
+    "removed": "削除しました。",
+    "copied": "{count, plural, =0 {新しいページはありません。} other {# ページにコピーしました。}}",
+    "count": "{count, plural, =0 {まだ何も配置されていません。} other {文書上に # 個のオブジェクト。}}",
+    "nothing": "作成する前に文書に署名を配置してください。",
+    "failed": "PDF を作成できませんでした。",
+    "generate": "署名済み PDF を作成",
+    "download": "{file} をダウンロード"
+  },
+  "pagePick": {
+    "badPdf": "この PDF を読み込めませんでした。破損しているか、パスワードで保護されていませんか？",
+    "noneSelected": "少なくとも 1 ページを選んでください。",
+    "cantRemoveAll": "すべてのページは削除できません。少なくとも 1 ページ残してください。",
+    "pickRemove": "削除するページをクリック",
+    "pickExtract": "抽出するページをクリック",
+    "count": "{count, plural, other {# ページ}}",
+    "all": "すべて",
+    "none": "なし",
+    "invert": "反転",
+    "range": "またはページを入力",
+    "rangeHint": "例：1,3-5（1〜{total} ページ）",
+    "rangeBad": "1〜{total} のページ番号を 1,3-5 のように入力してください。",
+    "page": "{n} ページ",
+    "runRemove": "{count, plural, =0 {ページを削除} other {# ページを削除}}",
+    "runExtract": "{count, plural, =0 {ページを抽出} other {# ページを抽出}}"
+  },
+  "markdown": {
+    "noText": "この PDF には選択できるテキストがありません。先に OCR をかけてから再変換してください。",
+    "copy": "Markdown をコピー",
+    "copied": "コピーしました！",
+    "view": "表示",
+    "preview": "プレビュー",
+    "source": "Markdown",
+    "hint": "テキスト PDF で最もよく動作します。ブラウザー内で処理：ファイルは端末の外に出ません。"
+  },
+  "relay": {
+    "button": "スマホを使う",
+    "error": "スマホ用リンクを作成できませんでした。もう一度お試しください。",
+    "title": "スマホでスキャン",
+    "close": "スマホ用リンクを閉じる",
+    "expired": "このリンクは期限切れです。続けるには新しいリンクを作成してください。",
+    "renew": "新しい QR コード",
+    "qrAlt": "スマホで送信ページを開く QR コード",
+    "step1": "スマホのカメラを QR コードに向けます。",
+    "step2": "文書をスキャンするか、ファイルを選びます。",
+    "step3": "送信をタップすると、ここに表示されます。",
+    "orOpen": "またはこのリンクをスマホで開きます：",
+    "waiting": "スマホを待っています · 残り {time}",
+    "received": "{count, plural, one {受信：{name}} other {# 件受信、最新：{name}}}",
+    "privacy": "ファイルはサーバーのメモリを通過するだけで保存されず、受信時または 15 分後に削除されます。",
+    "send": "パソコンに送信",
+    "sent": "パソコンに送信しました",
+    "sendError": "送信できませんでした。リンクの期限が切れた可能性があります。パソコンで新しい QR コードを作成してください。",
+    "phoneTitle": "パソコンに送信",
+    "phoneDesc": "文書をスキャンして「パソコンに送信」をタップ。数秒でもう一方の画面に届きます。",
+    "phoneExpired": "このリンクは期限切れです",
+    "phoneExpiredDesc": "リンクの有効期間は 15 分です。パソコンで新しい QR コードを作成し、もう一度スキャンしてください。",
+    "fileInstead": "PDF や写真がすでにスマホにありますか？",
+    "pickFile": "ファイルを送信",
+    "sentCount": "{count, plural, other {# 件のファイルを送信しました}}"
+  }
+}

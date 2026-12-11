@@ -14,11 +14,11 @@ export async function Header() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo-dark.png" alt="iloveyoupdf" width={160} height={32} className="h-7 sm:h-8 w-auto hidden dark:block" />
         </Link>
-        <nav aria-label={t("tools")} className="ml-auto hidden md:flex gap-6 text-sm font-medium">
+        <nav aria-label={t("tools")} className="ms-auto hidden md:flex gap-6 text-sm font-medium">
           <Link href="/#tools" className="hover:text-heart-deep dark:hover:text-coral">{t("tools")}</Link>
           <Link href="/about" className="hover:text-heart-deep dark:hover:text-coral">{t("about")}</Link>
         </nav>
-        <div className="ml-auto md:ml-2 flex items-center gap-2">
+        <div className="ms-auto md:ms-2 flex items-center gap-2">
           <LocaleSwitcher />
           <ThemeToggle label={t("theme")} />
         </div>

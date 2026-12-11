@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — ilmaiset PDF-työkalut",
+    "description": "Yhdistä, jaa, pakkaa, muunna ja suojaa PDF-tiedostoja selaimessa. Ei rekisteröitymistä, ei tallennettuja tiedostoja."
+  },
+  "nav": {
+    "skip": "Siirry sisältöön",
+    "tools": "Työkalut",
+    "about": "Tietoa",
+    "privacy": "Tietosuoja",
+    "terms": "Ehdot",
+    "theme": "Vaihda vaalea/tumma teema",
+    "language": "Kieli",
+    "home": "iloveyoupdf-etusivu",
+    "languageSearch": "Hae kieltä",
+    "noLanguage": "Kieltä ei löytynyt"
+  },
+  "home": {
+    "headline": "PDF juuri sellaisena kuin tarvitset.",
+    "sub": "33 työkalua asiakirjojen skannaamiseen, yhdistämiseen, jakamiseen, muuntamiseen, allekirjoittamiseen ja suojaamiseen. Tiedostot käsitellään ja poistetaan heti.",
+    "drop": "Pudota tiedosto tähän nähdäksesi, mitä sillä voi tehdä",
+    "dropButton": "tai valitse tiedosto",
+    "matching": "{count, plural, one {# työkalu tukee} other {# työkalua tukee}} tiedostoa {name}",
+    "clear": "Näytä kaikki",
+    "searchLabel": "Hae työkaluja",
+    "searchPlaceholder": "Esim. pakkaa, Word, salasana",
+    "noResults": "Sen nimistä työkalua ei ole. Kokeile toista sanaa, kuten ”muunna” tai ”yhdistä”.",
+    "featuredTag": "Uusi",
+    "featuredTitle": "Skannaa paperit puhelimella",
+    "featuredText": "Reunat tunnistetaan automaattisesti, perspektiivi korjataan, asiakirjasuodattimet. Kaikki selaimessa.",
+    "featuredCta": "Skannaa nyt",
+    "how": {
+      "title": "Näin se toimii",
+      "s1t": "Valitse työkalu",
+      "s1d": "Hae nimellä tai pudota tiedosto sivulle nähdäksesi, mitkä työkalut tukevat sitä.",
+      "s2t": "Lisää tiedosto",
+      "s2d": "Moni työkalu toimii suoraan selaimessa. Muut käyttävät palvelintamme ja poistavat tiedoston heti sen jälkeen.",
+      "s3t": "Lataa tulos",
+      "s3d": "PDF on valmis sekunneissa, ilman rekisteröitymistä."
+    },
+    "benefits": {
+      "title": "Miksi käyttää tätä",
+      "privacyT": "Yksityinen",
+      "privacyD": "Mitään ei tallenneta: tiedostot poistetaan heti, kun tulos on toimitettu.",
+      "freeT": "Ilmainen",
+      "freeD": "Ei tiliä eikä maksuja, missään työkalussa.",
+      "toolsT": "{n} työkalua",
+      "toolsD": "Yhdistä, jaa, muunna, allekirjoita, suojaa ja skannaa.",
+      "langsT": "{n} kieltä",
+      "langsD": "Arabiasta japaniin, oikealta vasemmalle kirjoitettavien kielten tuella sekä vaalealla ja tummalla teemalla."
+    },
+    "showcase": {
+      "title": "Paperista PDF:ksi puhelimessa",
+      "text": "Osoita kameralla asiakirjaa: Skanneri löytää reunat, korjaa perspektiivin ja antaa siistin PDF:n. Androidilla sovellus tekee saman ilman verkkoyhteyttä.",
+      "scan": "Avaa Skanneri",
+      "apk": "Lataa Android-sovellus",
+      "apkNote": "APK versiolle {tag}, suoraan GitHubista.",
+      "apkNoteGeneric": "Uusimman version APK, suoraan GitHubista."
+    },
+    "faq": {
+      "title": "Usein kysytyt kysymykset",
+      "q1": "Tallennetaanko tiedostoni?",
+      "a1": "Ei. Selaimessa käsitelty ei koskaan poistu laitteeltasi; palvelimelle lähetetty poistetaan, kun tulos on toimitettu.",
+      "q2": "Tarvitsenko tilin?",
+      "a2": "Et. Kaikki työkalut toimivat ilman rekisteröitymistä.",
+      "q3": "Onko kokorajoitusta?",
+      "a3": "Jokainen lataus hyväksyy työkalusivulla näkyvän rajan verran, yleensä yhteensä 100 Mt.",
+      "q4": "Toimiiko se puhelimessa?",
+      "a4": "Kyllä. Sivusto mukautuu näyttöön ja Skanneri käyttää puhelimen kameraa. Tarjolla on myös Android-sovellus.",
+      "q5": "Onko se todella ilmainen?",
+      "a5": "Kyllä. iloveyoupdf on ilmainen ja sen koodi on avoimesti GitHubissa."
+    }
+  },
+  "groups": {
+    "organize": "Järjestä",
+    "optimize": "Optimoi",
+    "toPdf": "Muunna PDF:ksi",
+    "fromPdf": "Muunna PDF:stä",
+    "edit": "Muokkaa",
+    "security": "Turvallisuus"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "Yhdistä PDF",
+      "desc": "Yhdistä useita PDF-tiedostoja yhdeksi haluamassasi järjestyksessä."
+    },
+    "split-pdf": {
+      "name": "Jaa PDF",
+      "desc": "Jaa PDF osiin valitsemiesi sivujen kohdalta."
+    },
+    "organize-pdf": {
+      "name": "Järjestä sivut",
+      "desc": "Järjestä uudelleen, käännä järjestys tai poista sivuja."
+    },
+    "rotate-pdf": {
+      "name": "Kierrä PDF",
+      "desc": "Kierrä kaikkia sivuja 90°, 180° tai 270°."
+    },
+    "compare-pdf": {
+      "name": "Vertaa PDF-tiedostoja",
+      "desc": "Näe kahden version tekstierot."
+    },
+    "compress-pdf": {
+      "name": "Pakkaa PDF",
+      "desc": "Pienennä tiedostoa luettavuudesta tinkimättä."
+    },
+    "repair-pdf": {
+      "name": "Korjaa PDF",
+      "desc": "Palauta vioittuneet tai avautumattomat tiedostot."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Tee skannatuista PDF-tiedostoista haettavia ja kopioitavia."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF → PDF/A",
+      "desc": "Muunna pitkäaikaisarkistoinnin muotoon."
+    },
+    "compress-image": {
+      "name": "Pakkaa kuva",
+      "desc": "Pienennä kuvia selaimessa ilman latausta."
+    },
+    "word-to-pdf": {
+      "name": "Word → PDF",
+      "desc": "Muunna DOC-, DOCX- ja ODT-tiedostot PDF:ksi."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint → PDF",
+      "desc": "Muunna PPT- ja PPTX-diat PDF:ksi."
+    },
+    "excel-to-pdf": {
+      "name": "Excel → PDF",
+      "desc": "Muunna XLS- ja XLSX-laskentataulukot PDF:ksi."
+    },
+    "jpg-to-pdf": {
+      "name": "Kuva → PDF",
+      "desc": "Tee JPG-, PNG- ja WebP-kuvista PDF."
+    },
+    "html-to-pdf": {
+      "name": "HTML → PDF",
+      "desc": "Muunna HTML-sivu (tai ZIP) PDF:ksi."
+    },
+    "pdf-to-word": {
+      "name": "PDF → Word",
+      "desc": "Saat PDF:stä muokattavan DOCX-tiedoston."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF → PowerPoint",
+      "desc": "Saat PDF:stä PPTX-esityksen."
+    },
+    "pdf-to-excel": {
+      "name": "PDF → Excel",
+      "desc": "Poimi taulukot XLSX-laskentataulukkoon."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF → JPG",
+      "desc": "Vie jokainen sivu JPG-kuvaksi."
+    },
+    "extract-text": {
+      "name": "Poimi teksti",
+      "desc": "Kopioi PDF:n koko teksti TXT-tiedostoon."
+    },
+    "page-numbers": {
+      "name": "Sivunumerot",
+      "desc": "Numeroi sivut haluamaasi kohtaan."
+    },
+    "watermark": {
+      "name": "Vesileima",
+      "desc": "Leimaa teksti jokaiselle sivulle."
+    },
+    "crop-pdf": {
+      "name": "Rajaa PDF",
+      "desc": "Rajaa reunukset tiettyyn alueeseen."
+    },
+    "sign-pdf": {
+      "name": "Allekirjoita PDF",
+      "desc": "Piirrä, kirjoita tai lataa allekirjoituksesi ja sijoita se mihin tahansa."
+    },
+    "resize-image": {
+      "name": "Muuta kuvan kokoa",
+      "desc": "Muuta kuvan mittoja suoraan selaimessa."
+    },
+    "convert-to-jpg": {
+      "name": "Muunna JPG:ksi",
+      "desc": "Muunna PNG-, WebP- ja muut kuvat JPG:ksi selaimessa."
+    },
+    "protect-pdf": {
+      "name": "Suojaa PDF",
+      "desc": "Vaadi salasana tiedoston avaamiseen."
+    },
+    "unlock-pdf": {
+      "name": "Poista PDF:n suojaus",
+      "desc": "Poista salasana PDF:stä, jonka pystyt avaamaan."
+    },
+    "redact-pdf": {
+      "name": "Peitä PDF:n tietoja",
+      "desc": "Peitä sanat ja arkaluonteiset tiedot pysyvästi."
+    },
+    "scan-to-pdf": {
+      "name": "Skannaa PDF:ksi",
+      "desc": "Kuvaa asiakirjat kameralla, korjaa perspektiivi ja saat siistin PDF:n."
+    },
+    "remove-pages": {
+      "name": "Poista sivuja",
+      "desc": "Valitse sivut, joita et halua, ja saat PDF:n ilman niitä."
+    },
+    "extract-pages": {
+      "name": "Poimi sivuja",
+      "desc": "Siirrä valitut sivut uuteen PDF:ään tai jokainen sivu omaksi PDF:kseen."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF → Markdown",
+      "desc": "Muunna PDF Markdowniksi otsikoineen, luetteloineen, taulukoineen ja linkkeineen."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Jaa sivujen jälkeen",
+      "hint": "Esim. 2,5 tuottaa osat 1–2, 3–5 ja loput"
+    },
+    "customMode": {
+      "label": "Tila",
+      "CUSTOM": "Oma järjestys",
+      "REVERSE_ORDER": "Käänteinen järjestys",
+      "ODD_EVEN_SPLIT": "Parittomat, sitten parilliset",
+      "REMOVE_FIRST": "Poista ensimmäinen sivu",
+      "REMOVE_LAST": "Poista viimeinen sivu"
+    },
+    "pageOrder": {
+      "label": "Uusi sivujärjestys",
+      "hint": "Esim. 3,1,2,4-10 (vain oma tila)"
+    },
+    "angle": {
+      "label": "Kulma",
+      "90": "90° myötäpäivään",
+      "180": "180°",
+      "270": "90° vastapäivään"
+    },
+    "optimizeLevel": {
+      "label": "Pakkaustaso",
+      "2": "Kevyt — paras laatu",
+      "5": "Suositeltu",
+      "8": "Voimakas — pienin tiedosto"
+    },
+    "languages": {
+      "label": "Asiakirjan kieli",
+      "por": "Portugali",
+      "spa": "Espanja",
+      "eng": "Englanti"
+    },
+    "outputFormat": {
+      "label": "Muunnelma",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Laatu",
+      "0_8": "Korkea",
+      "0_6": "Keskitaso",
+      "0_4": "Matala"
+    },
+    "fitOption": {
+      "label": "Kuvan sovitus",
+      "fillPage": "Täytä sivu",
+      "fitDocumentToImage": "Sivu kuvan kokoiseksi",
+      "maintainAspectRatio": "Säilytä mittasuhteet"
+    },
+    "dpi": {
+      "label": "Tarkkuus",
+      "72": "72 dpi (näyttö)",
+      "150": "150 dpi",
+      "300": "300 dpi (tuloste)"
+    },
+    "position": {
+      "label": "Sijainti",
+      "8": "Alhaalla keskellä",
+      "2": "Ylhäällä keskellä",
+      "9": "Alhaalla oikealla",
+      "7": "Alhaalla vasemmalla"
+    },
+    "startingNumber": {
+      "label": "Aloita numerosta"
+    },
+    "customText": {
+      "label": "Teksti",
+      "hint": "'{n}' korvautuu numerolla; esim. Sivu '{n}' / '{total}'"
+    },
+    "watermarkText": {
+      "label": "Vesileiman teksti"
+    },
+    "fontSize": {
+      "label": "Fonttikoko"
+    },
+    "rotation": {
+      "label": "Kallistus (astetta)"
+    },
+    "opacity": {
+      "label": "Peittävyys",
+      "0_2": "Hienovarainen",
+      "0_5": "Keskitaso",
+      "0_8": "Voimakas"
+    },
+    "x": {
+      "label": "X-sijainti (pt)"
+    },
+    "y": {
+      "label": "Y-sijainti (pt)"
+    },
+    "width": {
+      "label": "Leveys (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Korkeus (pt)"
+    },
+    "password": {
+      "label": "Salasana"
+    },
+    "listOfText": {
+      "label": "Poistettava teksti",
+      "hint": "Yksi riviä kohden"
+    },
+    "scale": {
+      "label": "Uusi koko",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Tulos",
+      "single": "Yksi PDF valituista sivuista",
+      "each": "Yksi PDF sivua kohden (ZIP)"
+    }
+  },
+  "tool": {
+    "back": "Kaikki työkalut",
+    "drop": "Vedä {what} tähän",
+    "dropOne": "tiedosto",
+    "dropMany": "tiedostosi",
+    "choose": "Valitse tiedosto",
+    "chooseMany": "Valitse tiedostot",
+    "accepted": "Tuetut: {types}. Enintään {mb} Mt yhteensä.",
+    "files": "Valitut tiedostot",
+    "orderHint": "Vedä tai käytä nuolia järjestyksen asettamiseen.",
+    "remove": "Poista {name}",
+    "moveUp": "Siirrä {name} ylös",
+    "moveDown": "Siirrä {name} alas",
+    "options": "Asetukset",
+    "run": "{tool}",
+    "uploading": "Ladataan… {pct} %",
+    "processing": "Käsitellään…",
+    "done": "Valmis.",
+    "download": "Lataa {file}",
+    "again": "Aloita alusta",
+    "needMore": "Lisää vähintään {min} tiedostoa.",
+    "local": "Käsitelty selaimessa: tiedosto ei koskaan poistu laitteeltasi.",
+    "remote": "Tiedosto käsitellään palvelimellamme ja poistetaan heti, kun tulos on toimitettu.",
+    "signTitle": "Allekirjoituksesi",
+    "signHint": "Piirrä hiirellä tai sormella.",
+    "signClear": "Tyhjennä",
+    "signEmpty": "Piirrä allekirjoituksesi ennen jatkamista.",
+    "compareSame": "Molemmissa asiakirjoissa on sama teksti.",
+    "compareLegend": "Vihreät rivit ovat vain toisessa tiedostossa; punaiset vain ensimmäisessä.",
+    "added": "Lisätty",
+    "removed": "Poistettu"
+  },
+  "errors": {
+    "unknown_tool": "Tätä työkalua ei ole.",
+    "no_file": "Valitse tiedosto jatkaaksesi.",
+    "too_many_files": "Liian monta tiedostoa tälle työkalulle. Poista osa ja yritä uudelleen.",
+    "too_large": "Tiedostot ylittävät {mb} Mt:n rajan. Lataa pienempiä tiedostoja.",
+    "bad_type": "Tiedostoa ei voitu käsitellä. Tarkista tiedostotyyppi ja salasana.",
+    "missing_field": "Täytä pakolliset kentät.",
+    "bad_request": "Jokin asetus on virheellinen. Tarkista se ja yritä uudelleen.",
+    "upstream": "Käsittely epäonnistui. Yritä hetken päästä uudelleen.",
+    "unavailable": "Käsittelypalvelu ei ole käytettävissä. Yritä muutaman minuutin päästä.",
+    "network": "Yhteys katkesi latauksen aikana. Tarkista verkkoyhteys ja yritä uudelleen.",
+    "wrong_type": "Tämä työkalu ei tue tiedostoa {name}.",
+    "no_tables": "Tästä PDF:stä ei löytynyt taulukoita. Kokeile ”Poimi teksti”."
+  },
+  "pages": {
+    "about": {
+      "title": "Tietoa iloveyoupdf:stä",
+      "body": [
+        "iloveyoupdf kokoaa arkiset PDF-tehtävät yhteen paikkaan: yhdistä, jaa, muunna, allekirjoita, suojaa.",
+        "Se toimii selaimessa ilman rekisteröitymistä. Android-sovellus on tulossa.",
+        "Käsittelystä vastaa avoimen lähdekoodin Stirling-PDF omalla palvelimellamme."
+      ]
+    },
+    "privacy": {
+      "title": "Tietosuoja",
+      "body": [
+        "Emme säilytä tiedostojasi. Jokainen lataus käsitellään muistissa ja hävitetään, kun tulos on toimitettu.",
+        "Kuvatyökalut toimivat kokonaan selaimessa; mitään ei ladata palvelimelle.",
+        "Emme käytä seurantaevästeitä. Vain teemavalintasi tallennetaan omaan selaimeesi.",
+        "Palvelimen teknisiä lokeja (päivämäärä, reitti, vastauskoodi) voidaan säilyttää enintään 7 päivää vianmääritystä varten."
+      ]
+    },
+    "terms": {
+      "title": "Käyttöehdot",
+      "body": [
+        "Palvelu tarjotaan sellaisenaan, ilman takuuta saatavuudesta tai tuloksista.",
+        "Vastaat lataamistasi tiedostoista, ja sinulla on oltava oikeus käsitellä niitä.",
+        "Palvelun käyttö laittomiin tarkoituksiin tai infrastruktuurin kuormittamiseen on kielletty.",
+        "Ehdot voivat muuttua; tällä sivulla julkaistu versio on voimassa."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Sivua ei löytynyt",
+    "body": "Osoite on ehkä muuttunut tai kirjoitettu väärin.",
+    "home": "Näytä kaikki työkalut"
+  },
+  "footer": {
+    "made": "Tehty helpottamaan päivääsi asiakirjojen parissa."
+  },
+  "scan": {
+    "camera": "Ota kuva",
+    "upload": "Valitse kuvia",
+    "webcam": "Käytä verkkokameraa",
+    "drop": "Kuvaa asiakirja tai pudota kuvia",
+    "hint": "Yksi tai useampi sivu. JPG, PNG tai WebP.",
+    "local": "Kaikki tapahtuu selaimessa: kuvat eivät koskaan poistu laitteeltasi.",
+    "pages": "{count, plural, one {# sivu} other {# sivua}}",
+    "page": "Sivu {n}",
+    "edit": "Muokkaa sivua {n}",
+    "remove": "Poista sivu {n}",
+    "moveLeft": "Siirrä sivu {n} vasemmalle",
+    "moveRight": "Siirrä sivu {n} oikealle",
+    "rotate": "Kierrä 90°",
+    "detect": "Tunnista reunat",
+    "whole": "Koko kuva",
+    "cropMode": "Rajaus",
+    "cropPerspective": "4 kulmaa",
+    "cropRect": "Suorakulmio",
+    "cornersHint": "Vedä kulmat paperin reunoille.",
+    "filter": "Suodatin",
+    "filters": {
+      "original": "Alkuperäinen",
+      "enhanced": "Parannettu",
+      "gray": "Harmaasävy",
+      "bw": "Mustavalko"
+    },
+    "applyAll": "Käytä kaikkiin sivuihin",
+    "applied": "Käytetty kaikkiin.",
+    "pageSize": "Sivukoko",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "Sovita kuvaan"
+    },
+    "quality": "Kuvanlaatu",
+    "qualities": {
+      "high": "Korkea",
+      "medium": "Keskitaso (pienempi tiedosto)",
+      "low": "Tiivis"
+    },
+    "output": "Tulos",
+    "outputs": {
+      "single": "Yksi PDF kaikista sivuista",
+      "batch": "Yksi PDF kuvaa kohden (ZIP)"
+    },
+    "make": "Luo PDF",
+    "makeBatch": "Luo PDF:t",
+    "working": "Luodaan… {n}/{total}",
+    "done": "Valmis.",
+    "download": "Lataa {file}",
+    "again": "Skannaa toinen",
+    "watermark": "Jokaisen sivun kulmassa on pieni iloveyoupdf.org-merkintä.",
+    "webcamTitle": "Verkkokamera",
+    "shoot": "Ota kuva",
+    "close": "Sulje",
+    "noCamera": "Kameraa ei voitu avata.",
+    "badImage": "Tiedostoa {name} ei voitu avata.",
+    "preview": "Esikatselu"
+  },
+  "sign": {
+    "drop": "Pudota allekirjoitettava PDF tai kuva",
+    "choose": "Valitse tiedosto",
+    "accepted": "PDF, JPG tai PNG. Kuvasta tulee yksisivuinen PDF.",
+    "local": "Kaikki tapahtuu selaimessa: asiakirja ei koskaan poistu laitteeltasi.",
+    "badFile": "Tiedostoa {name} ei voitu avata.",
+    "document": "Asiakirja",
+    "pageOf": "Sivu {n}/{total}",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
+    "other": "Vaihda tiedosto",
+    "pages": "Sivut",
+    "goPage": "Siirry sivulle {n}",
+    "create": "Luo allekirjoitus",
+    "tabs": {
+      "draw": "Piirrä",
+      "type": "Kirjoita",
+      "image": "Kuva"
+    },
+    "padLabel": "Alue allekirjoituksen piirtämiseen hiirellä tai sormella",
+    "thickness": "Paksuus",
+    "yourName": "Nimesi",
+    "font": "Käsiala",
+    "imageFile": "Allekirjoituskuva (PNG tai JPG)",
+    "removeWhite": "Poista valkoinen tausta",
+    "color": "Väri",
+    "colors": {
+      "1b2539": "Laivastonsininen",
+      "1d4ed8": "Sininen",
+      "000000": "Musta",
+      "d81f37": "Punainen"
+    },
+    "clear": "Tyhjennä",
+    "keep": "Tallenna tälle laitteelle uudelleenkäyttöä varten",
+    "place": "Sijoita asiakirjaan",
+    "emptyDraw": "Piirrä ensin allekirjoituksesi.",
+    "emptyType": "Kirjoita nimesi.",
+    "emptyImage": "Valitse kuva.",
+    "badImage": "Kuvaa ei voitu käyttää.",
+    "saved": "Tallennetut allekirjoitukset",
+    "useSaved": "Sijoita tallennettu allekirjoitus {n}",
+    "forget": "Poista tallennettu allekirjoitus {n}",
+    "textTitle": "Teksti ja päivämäärä",
+    "textLabel": "Vapaa teksti",
+    "addText": "Lisää",
+    "addDate": "Lisää tämän päivän päivämäärä",
+    "selected": "Valittu kohde (sivu {n})",
+    "hint": "Vedä siirtääksesi ja muuta kokoa kulmakahvoista.",
+    "rotateLeft": "Kierrä 15° vasemmalle",
+    "rotateRight": "Kierrä 15° oikealle",
+    "remove": "Poista",
+    "allPages": "Käytä kaikkiin sivuihin",
+    "choosePages": "Kopioi sivuille",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "Kopioi",
+    "objSig": "Allekirjoitus {n}",
+    "objText": "Teksti {n}",
+    "object": "siirrettävä kohde",
+    "keys": "Nuolet siirtävät, Vaihto+nuolet tai + ja − muuttavat kokoa, R kiertää, Delete poistaa.",
+    "placed": "Sijoitettu sivulle {n}.",
+    "removed": "Poistettu.",
+    "copied": "{count, plural, =0 {Ei uusia sivuja.} one {Kopioitu # sivulle.} other {Kopioitu # sivulle.}}",
+    "count": "{count, plural, =0 {Mitään ei ole vielä sijoitettu.} one {# kohde asiakirjassa.} other {# kohdetta asiakirjassa.}}",
+    "nothing": "Sijoita allekirjoitus asiakirjaan ennen luomista.",
+    "failed": "PDF:n luonti epäonnistui.",
+    "generate": "Luo allekirjoitettu PDF",
+    "download": "Lataa {file}"
+  },
+  "pagePick": {
+    "badPdf": "Tätä PDF:ää ei voitu lukea. Onko se vioittunut tai salasanasuojattu?",
+    "noneSelected": "Valitse vähintään yksi sivu.",
+    "cantRemoveAll": "Kaikkia sivuja ei voi poistaa. Jätä vähintään yksi.",
+    "pickRemove": "Napsauta poistettavia sivuja",
+    "pickExtract": "Napsauta poimittavia sivuja",
+    "count": "{count, plural, one {# sivu} other {# sivua}}",
+    "all": "Kaikki",
+    "none": "Ei mitään",
+    "invert": "Käännä valinta",
+    "range": "Tai kirjoita sivut",
+    "rangeHint": "Esimerkki: 1,3-5 (sivut 1–{total})",
+    "rangeBad": "Käytä sivunumeroita 1–{total}, esim. 1,3-5.",
+    "page": "Sivu {n}",
+    "runRemove": "{count, plural, =0 {Poista sivuja} one {Poista # sivu} other {Poista # sivua}}",
+    "runExtract": "{count, plural, =0 {Poimi sivuja} one {Poimi # sivu} other {Poimi # sivua}}"
+  },
+  "markdown": {
+    "noText": "Tässä PDF:ssä ei ole valittavaa tekstiä. Suorita ensin OCR ja muunna sitten uudelleen.",
+    "copy": "Kopioi Markdown",
+    "copied": "Kopioitu!",
+    "view": "Näkymä",
+    "preview": "Esikatselu",
+    "source": "Markdown",
+    "hint": "Toimii parhaiten teksti-PDF:ien kanssa. Toimii selaimessa: tiedosto ei poistu laitteeltasi."
+  },
+  "relay": {
+    "button": "Käytä puhelinta",
+    "error": "Puhelinlinkkiä ei voitu luoda. Yritä uudelleen.",
+    "title": "Skannaa puhelimella",
+    "close": "Sulje puhelinlinkki",
+    "expired": "Linkki on vanhentunut. Luo uusi jatkaaksesi.",
+    "renew": "Uusi QR-koodi",
+    "qrAlt": "QR-koodi, joka avaa lähetyssivun puhelimessasi",
+    "step1": "Osoita puhelimen kameralla QR-koodia.",
+    "step2": "Skannaa asiakirja tai valitse tiedosto.",
+    "step3": "Napauta Lähetä: se ilmestyy tähän.",
+    "orOpen": "Tai avaa tämä linkki puhelimessa:",
+    "waiting": "Odotetaan puhelinta · vanhenee {time} kuluttua",
+    "received": "{count, plural, one {Vastaanotettu: {name}} other {# tiedostoa vastaanotettu, viimeisin: {name}}}",
+    "privacy": "Tiedostot kulkevat vain palvelimen muistin kautta, niitä ei koskaan tallenneta, ja ne poistetaan vastaanotettaessa tai 15 minuutin kuluttua.",
+    "send": "Lähetä tietokoneelle",
+    "sent": "Lähetetty tietokoneelle",
+    "sendError": "Lähetys epäonnistui. Linkki on ehkä vanhentunut: luo uusi QR-koodi tietokoneella.",
+    "phoneTitle": "Lähetä tietokoneelle",
+    "phoneDesc": "Skannaa asiakirja ja napauta Lähetä tietokoneelle. Se saapuu toiselle näytölle sekunneissa.",
+    "phoneExpired": "Linkki on vanhentunut",
+    "phoneExpiredDesc": "Linkit ovat voimassa 15 minuuttia. Luo uusi QR-koodi tietokoneella ja skannaa uudelleen.",
+    "fileInstead": "Onko PDF tai kuva jo puhelimessasi?",
+    "pickFile": "Lähetä tiedosto",
+    "sentCount": "{count, plural, one {# tiedosto lähetetty} other {# tiedostoa lähetetty}}"
+  }
+}

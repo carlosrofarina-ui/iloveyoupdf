@@ -11,11 +11,13 @@
     "terms": "Términos",
     "theme": "Cambiar tema claro/oscuro",
     "language": "Idioma",
-    "home": "Página de inicio de iloveyoupdf"
+    "home": "Página de inicio de iloveyoupdf",
+    "languageSearch": "Buscar idioma",
+    "noLanguage": "No se encontró ningún idioma"
   },
   "home": {
     "headline": "Tu PDF, tal como lo necesitas.",
-    "sub": "30 herramientas para escanear, unir, dividir, convertir, firmar y proteger documentos. Los archivos se procesan y se descartan al instante.",
+    "sub": "33 herramientas para escanear, unir, dividir, convertir, firmar y proteger documentos. Los archivos se procesan y se descartan al instante.",
     "drop": "Suelta un archivo aquí para ver qué puedes hacer con él",
     "dropButton": "o elige un archivo",
     "matching": "{count, plural, one {# herramienta acepta} other {# herramientas aceptan}} {name}",
@@ -45,7 +47,7 @@
       "toolsT": "{n} herramientas",
       "toolsD": "Unir, dividir, convertir, firmar, proteger y escanear.",
       "langsT": "{n} idiomas",
-      "langsD": "Portugués, español e inglés, con tema claro y oscuro."
+      "langsD": "Del árabe al japonés, con soporte de escritura de derecha a izquierda y tema claro y oscuro."
     },
     "showcase": {
       "title": "Del papel al PDF, en el móvil",
@@ -197,6 +199,18 @@
     "scan-to-pdf": {
       "name": "Escanear a PDF",
       "desc": "Fotografía documentos con la cámara, corrige la perspectiva y genera un PDF limpio."
+    },
+    "remove-pages": {
+      "name": "Eliminar páginas",
+      "desc": "Marca las páginas que no quieres y descarga el PDF sin ellas."
+    },
+    "extract-pages": {
+      "name": "Extraer páginas",
+      "desc": "Separa las páginas elegidas en un nuevo PDF, o un PDF por página."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF a Markdown",
+      "desc": "Convierte un PDF en Markdown con títulos, listas, tablas y enlaces."
     }
   },
   "fields": {
@@ -311,6 +325,11 @@
       "0_75": "75%",
       "0_5": "50%",
       "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Resultado",
+      "single": "Un PDF con las páginas seleccionadas",
+      "each": "Un PDF por página (ZIP)"
     }
   },
   "tool": {
@@ -522,5 +541,57 @@
     "failed": "No se pudo generar el PDF.",
     "generate": "Generar PDF firmado",
     "download": "Descargar {file}"
+  },
+  "pagePick": {
+    "badPdf": "No pudimos leer este PDF. ¿Está dañado o protegido con contraseña?",
+    "noneSelected": "Selecciona al menos una página.",
+    "cantRemoveAll": "No puedes eliminar todas las páginas. Deja al menos una.",
+    "pickRemove": "Haz clic en las páginas que quieres eliminar",
+    "pickExtract": "Haz clic en las páginas que quieres extraer",
+    "count": "{count, plural, one {# página} other {# páginas}}",
+    "all": "Todas",
+    "none": "Ninguna",
+    "invert": "Invertir",
+    "range": "O escribe las páginas",
+    "rangeHint": "Ejemplo: 1,3-5 (páginas 1 a {total})",
+    "rangeBad": "Usa números de página del 1 al {total}, como 1,3-5.",
+    "page": "Página {n}",
+    "runRemove": "{count, plural, =0 {Eliminar páginas} one {Eliminar # página} other {Eliminar # páginas}}",
+    "runExtract": "{count, plural, =0 {Extraer páginas} one {Extraer # página} other {Extraer # páginas}}"
+  },
+  "markdown": {
+    "noText": "Este PDF no tiene texto seleccionable. Aplícale OCR primero y vuelve a convertirlo.",
+    "copy": "Copiar Markdown",
+    "copied": "¡Copiado!",
+    "view": "Vista",
+    "preview": "Vista previa",
+    "source": "Markdown",
+    "hint": "Funciona mejor con PDF de texto. Se ejecuta en tu navegador: el archivo no sale de tu dispositivo."
+  },
+  "relay": {
+    "button": "Usar el móvil",
+    "error": "No se pudo crear el enlace del móvil. Inténtalo de nuevo.",
+    "title": "Escanea con el móvil",
+    "close": "Cerrar enlace del móvil",
+    "expired": "Este enlace caducó. Crea uno nuevo para continuar.",
+    "renew": "Nuevo código QR",
+    "qrAlt": "Código QR que abre la página de envío en el móvil",
+    "step1": "Apunta la cámara del móvil al código QR.",
+    "step2": "Escanea el documento o elige un archivo.",
+    "step3": "Toca Enviar: aparecerá aquí.",
+    "orOpen": "O abre este enlace en el móvil:",
+    "waiting": "Esperando al móvil · caduca en {time}",
+    "received": "{count, plural, one {Recibido: {name}} other {# archivos recibidos, último: {name}}}",
+    "privacy": "Los archivos solo pasan por la memoria del servidor, nunca se guardan y se borran al recibirlos o tras 15 minutos.",
+    "send": "Enviar al ordenador",
+    "sent": "Enviado al ordenador",
+    "sendError": "No se pudo enviar. Puede que el enlace haya caducado: crea un nuevo código QR en el ordenador.",
+    "phoneTitle": "Enviar al ordenador",
+    "phoneDesc": "Escanea el documento y toca Enviar al ordenador. Llega a la otra pantalla en segundos.",
+    "phoneExpired": "Este enlace caducó",
+    "phoneExpiredDesc": "Los enlaces duran 15 minutos. Crea un nuevo código QR en el ordenador y escanéalo de nuevo.",
+    "fileInstead": "¿Ya tienes el PDF o la foto en el móvil?",
+    "pickFile": "Enviar un archivo",
+    "sentCount": "{count, plural, one {# archivo enviado} other {# archivos enviados}}"
   }
 }

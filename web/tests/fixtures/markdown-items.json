@@ -1,0 +1,24 @@
+[
+  {
+    "items": [
+      { "str": "Guia rápido", "x": 72, "y": 70, "w": 150, "size": 20 },
+      { "str": "Passos", "x": 72, "y": 110, "w": 60, "size": 14 },
+      { "str": "1. Abra o arquivo", "x": 72, "y": 135, "w": 100, "size": 10 },
+      { "str": "2. Escolha as páginas", "x": 72, "y": 150, "w": 120, "size": 10 },
+      { "str": "Visite", "x": 72, "y": 180, "w": 30, "size": 10 },
+      { "str": "nosso site", "x": 104, "y": 180, "w": 50, "size": 10 },
+      { "str": "para mais infor-", "x": 72, "y": 193, "w": 80, "size": 10 },
+      { "str": "mações sobre *tudo*.", "x": 72, "y": 206, "w": 100, "size": 10 },
+      { "str": "# não é título", "x": 72, "y": 240, "w": 100, "size": 10 },
+      { "str": "• item com marcador", "x": 72, "y": 265, "w": 100, "size": 10 },
+      { "str": "continuação do item", "x": 82, "y": 278, "w": 100, "size": 10 }
+    ],
+    "links": [{ "x": 102, "y": 170, "w": 55, "h": 14, "url": "https://iloveyoupdf.org/sobre" }]
+  },
+  {
+    "items": [
+      { "str": "Passos", "x": 72, "y": 70, "w": 60, "size": 14 },
+      { "str": "Fim do documento.", "x": 72, "y": 95, "w": 100, "size": 10 }
+    ]
+  }
+]

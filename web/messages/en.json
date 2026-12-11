@@ -11,11 +11,13 @@
     "terms": "Terms",
     "theme": "Toggle light/dark theme",
     "language": "Language",
-    "home": "iloveyoupdf home"
+    "home": "iloveyoupdf home",
+    "languageSearch": "Search languages",
+    "noLanguage": "No language found"
   },
   "home": {
     "headline": "Your PDF, the way you need it.",
-    "sub": "30 tools to scan, merge, split, convert, sign and protect documents. Files are processed and discarded right away.",
+    "sub": "33 tools to scan, merge, split, convert, sign and protect documents. Files are processed and discarded right away.",
     "drop": "Drop a file here to see what you can do with it",
     "dropButton": "or choose a file",
     "matching": "{count, plural, one {# tool accepts} other {# tools accept}} {name}",
@@ -45,7 +47,7 @@
       "toolsT": "{n} tools",
       "toolsD": "Merge, split, convert, sign, protect and scan.",
       "langsT": "{n} languages",
-      "langsD": "Portuguese, Spanish and English, in light and dark themes."
+      "langsD": "From Arabic to Japanese, with right-to-left support and light and dark themes."
     },
     "showcase": {
       "title": "From paper to PDF, on your phone",
@@ -197,6 +199,18 @@
     "scan-to-pdf": {
       "name": "Scan to PDF",
       "desc": "Snap documents with your camera, fix the perspective and get a clean PDF."
+    },
+    "remove-pages": {
+      "name": "Remove pages",
+      "desc": "Pick the pages you don't want and get the PDF without them."
+    },
+    "extract-pages": {
+      "name": "Extract pages",
+      "desc": "Pull the pages you choose into a new PDF, or one PDF per page."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF to Markdown",
+      "desc": "Turn a PDF into Markdown with headings, lists, tables and links."
     }
   },
   "fields": {
@@ -311,6 +325,11 @@
       "0_75": "75%",
       "0_5": "50%",
       "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Output",
+      "single": "One PDF with the selected pages",
+      "each": "One PDF per page (ZIP)"
     }
   },
   "tool": {
@@ -522,5 +541,57 @@
     "failed": "Couldn't generate the PDF.",
     "generate": "Create signed PDF",
     "download": "Download {file}"
+  },
+  "pagePick": {
+    "badPdf": "We couldn't read this PDF. Is it damaged or password protected?",
+    "noneSelected": "Select at least one page.",
+    "cantRemoveAll": "You can't remove every page. Leave at least one.",
+    "pickRemove": "Click the pages to remove",
+    "pickExtract": "Click the pages to extract",
+    "count": "{count, plural, one {# page} other {# pages}}",
+    "all": "All",
+    "none": "None",
+    "invert": "Invert",
+    "range": "Or type the pages",
+    "rangeHint": "Example: 1,3-5 (pages 1 to {total})",
+    "rangeBad": "Use page numbers from 1 to {total}, like 1,3-5.",
+    "page": "Page {n}",
+    "runRemove": "{count, plural, =0 {Remove pages} one {Remove # page} other {Remove # pages}}",
+    "runExtract": "{count, plural, =0 {Extract pages} one {Extract # page} other {Extract # pages}}"
+  },
+  "markdown": {
+    "noText": "This PDF has no selectable text. Run OCR on it first, then convert again.",
+    "copy": "Copy Markdown",
+    "copied": "Copied!",
+    "view": "View",
+    "preview": "Preview",
+    "source": "Markdown",
+    "hint": "Works best with text PDFs. Runs in your browser: the file never leaves your device."
+  },
+  "relay": {
+    "button": "Use my phone",
+    "error": "Couldn't start the phone link. Try again.",
+    "title": "Scan with your phone",
+    "close": "Close phone link",
+    "expired": "This link expired. Create a new one to keep going.",
+    "renew": "New QR code",
+    "qrAlt": "QR code that opens the upload page on your phone",
+    "step1": "Point your phone's camera at the QR code.",
+    "step2": "Scan the document or pick a file.",
+    "step3": "Tap Send: it shows up here.",
+    "orOpen": "Or open this link on your phone:",
+    "waiting": "Waiting for your phone · expires in {time}",
+    "received": "{count, plural, one {Received: {name}} other {# files received, last: {name}}}",
+    "privacy": "Files pass through our server memory only, are never saved, and are deleted when you receive them or after 15 minutes.",
+    "send": "Send to computer",
+    "sent": "Sent to your computer",
+    "sendError": "Couldn't send. The link may have expired: create a new QR code on the computer.",
+    "phoneTitle": "Send to your computer",
+    "phoneDesc": "Scan the document, then tap Send to computer. It arrives on the other screen in seconds.",
+    "phoneExpired": "This link expired",
+    "phoneExpiredDesc": "Links last 15 minutes. Create a new QR code on the computer and scan it again.",
+    "fileInstead": "Already have the PDF or photo on your phone?",
+    "pickFile": "Send a file",
+    "sentCount": "{count, plural, one {# file sent} other {# files sent}}"
   }
 }
