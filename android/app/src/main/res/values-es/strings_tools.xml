@@ -73,6 +73,8 @@
     <string name="ilyp_tool_extract_pages_desc">Separa las páginas elegidas en un nuevo PDF, o un PDF por página.</string>
     <string name="ilyp_tool_pdf_to_markdown_name">PDF a Markdown</string>
     <string name="ilyp_tool_pdf_to_markdown_desc">Convierte un PDF en Markdown con títulos, listas, tablas y enlaces.</string>
+    <string name="ilyp_tool_translate_pdf_name">Traducir PDF</string>
+    <string name="ilyp_tool_translate_pdf_desc">Traduce el texto del PDF entre portugués, inglés y español manteniendo el diseño.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir después de las páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ej.: 2,5 crea partes 1–2, 3–5 y el resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>
@@ -140,6 +142,15 @@
     <string name="ilyp_field_extractMode_label">Resultado</string>
     <string name="ilyp_field_extractMode_single">Un PDF con las páginas seleccionadas</string>
     <string name="ilyp_field_extractMode_each">Un PDF por página (ZIP)</string>
+    <string name="ilyp_field_sourceLang_label">Idioma del documento</string>
+    <string name="ilyp_field_sourceLang_auto">Detectar automáticamente</string>
+    <string name="ilyp_field_sourceLang_pt">Portugués</string>
+    <string name="ilyp_field_sourceLang_en">Inglés</string>
+    <string name="ilyp_field_sourceLang_es">Español</string>
+    <string name="ilyp_field_targetLang_label">Traducir a</string>
+    <string name="ilyp_field_targetLang_pt">Portugués</string>
+    <string name="ilyp_field_targetLang_en">Inglés</string>
+    <string name="ilyp_field_targetLang_es">Español</string>
     <string name="ilyp_error_unknown_tool">Esta herramienta no existe.</string>
     <string name="ilyp_error_no_file">Elige un archivo para continuar.</string>
     <string name="ilyp_error_too_many_files">Demasiados archivos para esta herramienta. Quita algunos e inténtalo de nuevo.</string>

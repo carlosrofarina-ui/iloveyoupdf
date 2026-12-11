@@ -127,6 +127,11 @@ object ToolCatalog {
         pdf("pdf-to-jpg", ToolGroup.FROM_PDF, out = "zip", fields = listOf(Field.Select("dpi", listOf("72", "150", "300"), "150"))),
         pdf("extract-text", ToolGroup.FROM_PDF, out = "txt"),
         pdf("pdf-to-markdown", ToolGroup.FROM_PDF, Runner.Local(Routes.EXTRACT_TEXT), out = "md"),
+        // the site's own route (pdf.js + LibreTranslate), not Stirling
+        pdf("translate-pdf", ToolGroup.FROM_PDF, fields = listOf(
+            Field.Select("sourceLang", listOf("auto", "pt", "en", "es"), "auto"),
+            Field.Select("targetLang", listOf("en", "pt", "es"), "en"),
+        )),
         // Editar
         pdf("page-numbers", ToolGroup.EDIT, fields = listOf(
             Field.Select("position", listOf("8", "2", "9", "7"), "8"),

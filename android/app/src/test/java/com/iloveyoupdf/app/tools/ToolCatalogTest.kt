@@ -24,7 +24,7 @@ class ToolCatalogTest {
 
     @Test fun `every tool of the site is in the app, in the same group, with the same limits`() {
         assertNotNull("web/src/lib/tools.ts not found", webTools)
-        assertEquals(33, webEntries.size)
+        assertEquals(34, webEntries.size)
         for (w in webEntries) {
             val t = ToolCatalog.byId(w["id"]!!)
             assertNotNull("missing ${w["id"]}", t)
@@ -50,7 +50,7 @@ class ToolCatalogTest {
         assertEquals(setOf("scan-to-pdf", "sign-pdf", "merge-pdf", "split-pdf", "compress-pdf", "protect-pdf", "unlock-pdf", "jpg-to-pdf",
             "compress-image", "resize-image", "convert-to-jpg", "remove-pages", "extract-pages", "pdf-to-markdown"), local)
         for (id in listOf("word-to-pdf", "ocr-pdf", "pdf-to-pdfa", "watermark", "page-numbers", "redact-pdf",
-            "crop-pdf", "repair-pdf", "extract-text", "compare-pdf", "html-to-pdf", "pdf-to-jpg", "organize-pdf", "rotate-pdf")) {
+            "crop-pdf", "repair-pdf", "extract-text", "compare-pdf", "html-to-pdf", "pdf-to-jpg", "organize-pdf", "rotate-pdf", "translate-pdf")) {
             assertTrue(id, ToolCatalog.byId(id)!!.usesServer)
         }
         assertEquals(Runner.Local(ToolCatalog.Routes.SIGN), ToolCatalog.byId("sign-pdf")!!.runner)
