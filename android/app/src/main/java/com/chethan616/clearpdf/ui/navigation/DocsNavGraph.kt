@@ -81,6 +81,7 @@ private const val ROUTE_SETTINGS = "settings"
 private const val ROUTE_REMOTE_TOOL_BASE = "remote_tool"
 private const val ROUTE_API_SETTINGS = "api_settings"
 private const val ROUTE_SCAN = "scan_document"
+private const val ROUTE_PHOTO_TEXT = "photo_text"
 private const val ROUTE_VIEWER_BASE = "pdf_viewer"
 private const val ROUTE_MERGE = "merge_pdf"
 private const val ROUTE_SPLIT = "split_pdf"
@@ -411,6 +412,7 @@ fun DocsNavGraph(
                         navController.navigate(route) { launchSingleTop = true }
                     },
                     onScan = { navController.navigate(ROUTE_SCAN) { launchSingleTop = true } },
+                    onPhotoText = { navController.navigate(ROUTE_PHOTO_TEXT) { launchSingleTop = true } },
                     onOpenPdf = {
                         runCatching { openPdfLauncher.launch(OPEN_DOC_MIMES) }
                             .onFailure { navController.navigateToPdfViewer() }
@@ -500,6 +502,12 @@ fun DocsNavGraph(
         composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.SIGN) {
             com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
                 com.iloveyoupdf.app.ui.sign.SignScreen(onBack = { navController.popBackStack() })
+            }
+        }
+
+        composable(ROUTE_PHOTO_TEXT) {
+            com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                com.iloveyoupdf.app.ui.photo.PhotoTextScreen(onBack = { navController.popBackStack() })
             }
         }
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_photo_title">Foto → Word / Traduzir</string>
+    <string name="ilyp_photo_empty">Fotografe ou escolha fotos de um texto: uma ou várias páginas.</string>
+    <string name="ilyp_photo_mode_word">Word editável</string>
+    <string name="ilyp_photo_mode_translate">Traduzir texto</string>
+    <string name="ilyp_photo_ocr_language">Idioma do texto</string>
+    <string name="ilyp_photo_word_hint">As fotos viram PDF, o servidor reconhece o texto (OCR) e converte para Word (.docx).</string>
+    <string name="ilyp_photo_ocr_on_device">O texto é reconhecido no próprio aparelho.</string>
+    <string name="ilyp_photo_target">Traduzir para</string>
+    <string name="ilyp_photo_recognized">Texto reconhecido</string>
+    <string name="ilyp_photo_translated">Tradução</string>
+    <string name="ilyp_photo_soon_title">Tradução em breve</string>
+    <string name="ilyp_photo_soon_body">O servidor ainda não traduz. O texto reconhecido acima já pode ser copiado.</string>
+    <string name="ilyp_photo_run_word">Converter para Word</string>
+    <string name="ilyp_photo_run_translate">Reconhecer e traduzir</string>
+    <string name="ilyp_photo_word_done">Word pronto</string>
+    <string name="ilyp_photo_step_reading">Preparando as fotos…</string>
+    <string name="ilyp_photo_step_ocr">Reconhecendo o texto…</string>
+    <string name="ilyp_photo_step_converting">Convertendo para Word…</string>
+    <string name="ilyp_photo_step_translating">Traduzindo…</string>
+    <string name="ilyp_photo_copy">Copiar</string>
+    <string name="ilyp_photo_home_desc">Fotos viram Word editável ou texto traduzido.</string>
+</resources>

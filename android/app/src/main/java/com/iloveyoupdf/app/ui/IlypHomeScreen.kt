@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.FileOpen
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.Smartphone
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -54,6 +55,7 @@ import com.iloveyoupdf.app.tools.ToolGroup
 fun IlypHomeScreen(
     onOpenTool: (Tool) -> Unit,
     onScan: () -> Unit,
+    onPhotoText: () -> Unit = {},
     onOpenPdf: () -> Unit,
     onServerSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -83,6 +85,7 @@ fun IlypHomeScreen(
                 item(span = { GridItemSpan(maxLineSpan) }) { ScanHero(onScan) }
                 item(span = { GridItemSpan(maxLineSpan) }) { GroupTitle(stringResource(R.string.ilyp_ui_quick)) }
                 item { QuickCard(Icons.Rounded.FileOpen, stringResource(R.string.ilyp_ui_reader), stringResource(R.string.ilyp_ui_reader_desc), onOpenPdf) }
+                item { QuickCard(Icons.Rounded.Translate, stringResource(R.string.ilyp_photo_title), stringResource(R.string.ilyp_photo_home_desc), onPhotoText) }
             }
             var any = false
             for (group in ToolGroup.entries) {
