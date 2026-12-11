@@ -14,9 +14,19 @@ export const merge = (base: Tree, extra: Tree): Tree => {
   for (const [k, v] of Object.entries(extra)) out[k] = isTree(v) && isTree(out[k]) ? merge(out[k] as Tree, v) : v;
   return out;
 };
-/** messages/<l>.json + messages/v2/<l>.json (strings for the v2 server features live in their own files). */
-const load = async (l: string): Promise<Tree> =>
-  merge((await import(`../../messages/${l}.json`)).default as Tree, (await import(`../../messages/v2/${l}.json`)).default as Tree);
+/** Extra message folders merged over messages/<l>.json: each server feature keeps its strings in its own files. */
+export const OVERLAYS = ["v2", "accounts"];
+const load = async (l: string): Promise<Tree> => {
+  let out = (await import(`../../messages/${l}.json`)).default as Tree;
+  for (const dir of OVERLAYS) {
+    try {
+      out = merge(out, (await import(`../../messages/${dir}/${l}.json`)).default as Tree);
+    } catch {
+      // overlay not present for this build
+    }
+  }
+  return out;
+};
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;

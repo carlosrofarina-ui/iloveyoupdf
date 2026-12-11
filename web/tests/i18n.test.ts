@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { IntlMessageFormat } from "intl-messageformat";
-import { readFileSync } from "fs";
+import { existsSync, readFileSync } from "fs";
+import { OVERLAYS } from "@/i18n/request";
 import { TOOLS, GROUPS, choiceKey } from "@/lib/tools";
 import { routing } from "@/i18n/routing";
 import { LOCALES, isRtl } from "@/i18n/locales";
@@ -15,8 +16,9 @@ const deep = (a: Tree, b: Tree): Tree =>
     const x = a[k], y = b[k];
     return [k, x && y && typeof x === "object" && typeof y === "object" && !Array.isArray(x) ? deep(x as Tree, y as Tree) : y ?? x];
   }));
-// messages/v2/<l>.json is merged over messages/<l>.json at runtime (src/i18n/request.ts)
-const all = Object.fromEntries(routing.locales.map((l) => [l, deep(read(`messages/${l}.json`), read(`messages/v2/${l}.json`))])) as Record<string, Tree>;
+// overlay folders are merged over messages/<l>.json at runtime (src/i18n/request.ts)
+const withOverlays = (l: string) => OVERLAYS.filter((d) => existsSync(`messages/${d}/${l}.json`)).reduce((m, d) => deep(m, read(`messages/${d}/${l}.json`)), read(`messages/${l}.json`));
+const all = Object.fromEntries(routing.locales.map((l) => [l, withOverlays(l)])) as Record<string, Tree>;
 const pt = all["pt-BR"];
 
 describe("i18n", () => {
