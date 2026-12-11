@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_edit_title">Edit PDF</string>
+    <string name="ilyp_edit_home_desc">Text, images, shapes, drawing, highlight and forms</string>
+</resources>

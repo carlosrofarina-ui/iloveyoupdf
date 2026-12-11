@@ -415,6 +415,11 @@ fun DocsNavGraph(
                     onScan = { navController.navigate(ROUTE_SCAN) { launchSingleTop = true } },
                     onPhotoText = { navController.navigate(ROUTE_PHOTO_TEXT) { launchSingleTop = true } },
                     onHistory = { navController.navigate(ROUTE_HISTORY) { launchSingleTop = true } },
+                    // the reader is the editor: its toolbar has text, image, shapes, pen, highlight, forms, undo
+                    onEditPdf = {
+                        runCatching { openPdfLauncher.launch(arrayOf("application/pdf")) }
+                            .onFailure { navController.navigateToPdfViewer() }
+                    },
                     onOpenPdf = {
                         runCatching { openPdfLauncher.launch(OPEN_DOC_MIMES) }
                             .onFailure { navController.navigateToPdfViewer() }
