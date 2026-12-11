@@ -1,0 +1,47 @@
+# Proxy reverso do iloveyoupdf (serviço `caddy`, perfil `proxy` do docker-compose).
+# SITE_DOMAIN: domínio principal, ex. iloveyoupdf.org (www.<domínio> redireciona para ele).
+# HTTPS automático (Let's Encrypt/ZeroSSL) quando o DNS aponta para esta VPS.
+{
+	order rate_limit before reverse_proxy
+}
+
+(seguranca) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+		# Next.js injeta scripts inline; pdf.js usa worker (blob:) e WebAssembly.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+}
+
+{$SITE_DOMAIN:localhost} {
+	import seguranca
+	encode zstd gzip
+
+	request_body {
+		max_size {$UPLOAD_MAX_SIZE:105MB}
+	}
+
+	# Limite de uso por IP nas ferramentas (cada chamada processa um PDF no Stirling).
+	rate_limit {
+		zone ferramentas {
+			match {
+				path /api/tools/*
+			}
+			key {remote_host}
+			events {$RATE_LIMIT_EVENTS:30}
+			window {$RATE_LIMIT_WINDOW:1m}
+		}
+	}
+
+	reverse_proxy web:3000
+}
+
+www.{$SITE_DOMAIN:localhost} {
+	import seguranca
+	redir https://{$SITE_DOMAIN:localhost}{uri} permanent
+}

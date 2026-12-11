@@ -4,18 +4,55 @@ Tudo roda em Docker Compose (`docker-compose.yml` na raiz). Serviços:
 
 | Serviço | O quê | Rede/porta |
 |---|---|---|
-| `tessdata-init` | one-shot: garante idiomas de OCR `eng por spa` no volume de tessdata | interna |
+| `tessdata-init` | one-shot: garante os idiomas de OCR (`OCR_LANGS`) no volume de tessdata | interna |
 | `stirling` | motor PDF ([Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF)) | **só interna**, `http://stirling:8080` |
 | `web` | site (pasta `web/`, dono: worker de UI) | host `0.0.0.0:3080` → `3000` |
+| `caddy` | proxy reverso HTTPS + limite por IP (**perfil `proxy`, desligado por padrão**) | host 80/443 |
 
 ## Escolha da imagem
 
-`stirlingtools/stirling-pdf:latest` (variante **padrão**, 3.5.0 na verificação) — já traz LibreOffice
-(Word/PPT/Excel↔PDF), Tesseract + OCRmyPDF, qpdf e Ghostscript. Descartadas: `latest-ultra-lite`
-(sem LibreOffice/OCR) e `latest-fat` (fontes extras, imagem maior, sem ganho para pt/es/en).
-A imagem só inclui os dados de OCR `eng por deu fra chi_sim`; o `tessdata-init` baixa `spa`
-(tessdata_fast) para o volume `stirling-tessdata` na primeira subida. Para fixar versão, use
-`STIRLING_IMAGE=stirlingtools/stirling-pdf:3.5.0` no `.env`.
+`stirlingtools/stirling-pdf:3.5.0` (variante **padrão**, versão **fixa**) — traz LibreOffice
+(Word/PPT/Excel↔PDF), Tesseract + OCRmyPDF, qpdf e Ghostscript. Descartadas: `-ultra-lite`
+(sem LibreOffice/OCR) e `-fat` (imagem maior, sem ganho). A tag foi descoberta pelo digest da imagem
+que rodava como `:latest` em produção: `sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a`,
+label `org.opencontainers.image.version=3.5.0` (`docker pull ...:3.5.0` resolve ao mesmo digest).
+
+## OCR: idiomas
+
+`OCR_LANGS` (default no compose): `por eng spa fra deu ita nld rus ukr pol tur ara hin jpn kor chi_sim chi_tra`.
+A imagem já traz `eng por deu fra chi_sim` (+`osd`); o `tessdata-init` baixa o resto do
+[tessdata_fast](https://github.com/tesseract-ocr/tessdata_fast) (os modelos menores) para o volume
+`stirling-tessdata`, só se faltar (download atômico via `.tmp`). **Espaço medido: 24 MB → 57 MB (+33 MB)**.
+Para adicionar um idioma: inclua o código tesseract em `OCR_LANGS` e `docker compose up -d tessdata-init`.
+O smoke test faz OCR real em por/eng/spa, fra, deu e jpn (`tests/fixtures/scanned-*.pdf`, 300 dpi —
+em 150 dpi o modelo jpn falha porque os caracteres ficam grandes demais).
+
+## Atualizar o Stirling (versão fixa)
+
+```sh
+# 1. ver a versão nova: https://github.com/Stirling-Tools/Stirling-PDF/releases
+docker pull stirlingtools/stirling-pdf:X.Y.Z
+# 2. testar num projeto separado, sem porta pública
+STIRLING_IMAGE=stirlingtools/stirling-pdf:X.Y.Z STIRLING_MEM_LIMIT=1536m docker compose -p ilyp-test up -d stirling
+SMOKE_NETWORK=ilyp-test_internal STIRLING_IMAGE=stirlingtools/stirling-pdf:X.Y.Z scripts/smoke-api.sh
+docker compose -p ilyp-test down -v
+# 3. trocar 3.5.0 -> X.Y.Z em docker-compose.yml, .env.example e scripts/smoke-api.sh; abrir PR
+# 4. em produção, após o merge
+git pull && docker compose up -d stirling && scripts/smoke-api.sh
+docker image rm stirlingtools/stirling-pdf:3.5.0   # libera ~3.5 GB
+```
+
+Rollback: voltar a tag anterior (ou `STIRLING_IMAGE=...` no `.env`) e `docker compose up -d stirling`.
+
+## Higiene de disco
+
+- Logs do Docker: todos os serviços usam `json-file` com `max-size=10m`, `max-file=3`
+  (`LOG_MAX_SIZE`/`LOG_MAX_FILE`) — no máx. 30 MB por container. Vale ao recriar o container.
+- Temporários do Stirling (`/tmp/stirling-pdf`): limpeza interna a cada 15 min de arquivos com mais de 2 h
+  (`STIRLING_TMP_CLEANUP_MIN`, `STIRLING_TMP_MAX_AGE_HOURS`) e na inicialização.
+- `scripts/disk-report.sh`: mostra disco do host, imagens, volumes, logs/camada de cada container,
+  temporários do Stirling e `docker system df`.
+- Imagens antigas: `docker image prune -f` após atualizar. Build cache: `docker builder prune -f`.
 
 Segurança: `SECURITY_ENABLELOGIN=false`, `DISABLE_ADDITIONAL_FEATURES=true`. O Stirling não publica porta;
 só o `web` (mesma rede) o acessa. **Nunca** adicione `ports:` ao `stirling`.
@@ -33,19 +70,16 @@ scripts/smoke-api.sh          # testa todas as ferramentas; sai != 0 se algo fal
 ```
 
 Fixtures de teste (`tests/fixtures/`) são versionadas; para regenerar:
-`docker run --rm -v "$PWD/tests/fixtures:/f" --entrypoint sh stirlingtools/stirling-pdf:latest /f/generate.sh`
+`docker run --rm -v "$PWD/tests/fixtures:/f" --entrypoint sh stirlingtools/stirling-pdf:3.5.0 /f/generate.sh`
 
 ## Atualizar
 
 ```sh
 git pull
-docker compose pull stirling           # nova imagem do Stirling
-docker compose up -d --build           # recria o que mudou (web é rebuildado)
+docker compose up -d --build           # recria o que mudou (web é rebuildado; Stirling segue a tag fixa)
 scripts/smoke-api.sh                   # confirma que a API não mudou
 docker image prune -f
 ```
-
-Se uma versão nova quebrar endpoints, volte fixando `STIRLING_IMAGE` na tag anterior no `.env`.
 
 ## Backup
 
@@ -77,33 +111,37 @@ cp .env backup/ 2>/dev/null || true
    ```
 3. Apontar o DNS para o novo IP e desligar a VPS antiga.
 
-## Domínio + HTTPS (futuro — só documentado)
+## Domínio + HTTPS (proxy Caddy, perfil `proxy`)
 
-Colocar um proxy reverso na frente do `web` e fechar a 3080 para fora. Exemplo com **Caddy**
-(HTTPS automático via Let's Encrypt), adicionando ao compose:
+Arquivos: `infra/caddy/Dockerfile` (Caddy 2.10 + plugin [caddy-ratelimit](https://github.com/mholt/caddy-ratelimit),
+compilado com `xcaddy`; imagem final ~144 MB, o builder é descartado) e `infra/caddy/Caddyfile`:
 
-```yaml
-  caddy:
-    image: caddy:2
-    ports: ["80:80", "443:443"]
-    volumes:
-      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy-data:/data
-    networks: [internal]
-    restart: unless-stopped
-# volumes: caddy-data:
-```
+- `{$SITE_DOMAIN}` com HTTPS automático; `www.{$SITE_DOMAIN}` → 301 para o domínio principal.
+- `encode zstd gzip`; `request_body max_size` = `PROXY_UPLOAD_MAX_SIZE` (105MB, acima dos 100 MB do Stirling).
+- Headers: HSTS (1 ano), CSP (`'self'` + inline do Next.js, `blob:`/`wasm-unsafe-eval` para o pdf.js),
+  `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
+  `X-Frame-Options: DENY`, `Permissions-Policy`.
+- **Limite por IP** em `/api/tools/*`: `RATE_LIMIT_EVENTS` chamadas por `RATE_LIMIT_WINDOW` (30/min) → `429`.
 
-`infra/Caddyfile`:
+Validar: `docker compose --profile proxy build caddy && docker run --rm -e SITE_DOMAIN=iloveyoupdf.org
+-v $PWD/infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro iloveyoupdf-caddy:2.10-ratelimit caddy validate --config /etc/caddy/Caddyfile`.
+O build compila Go e precisa de ~3 GB livres temporariamente; depois `docker builder prune -af && docker rmi caddy:2.10-builder-alpine`.
 
-```
-iloveyoupdf.exemplo.com {
-    encode gzip
-    request_body { max_size 100MB }
-    reverse_proxy web:3000
-}
-```
+> **Atenção (VPS atual):** as portas 80/443 do host já são usadas por um **Caddy do sistema** (`caddy.service`).
+> Escolha **uma** das opções:
+> - **A — Caddy do compose** (recomendado numa VPS só do iloveyoupdf): migrar/desligar os sites do Caddy do
+>   sistema e usar o perfil `proxy` nas portas 80/443.
+> - **B — Caddy do sistema**: não suba o perfil; adicione no `/etc/caddy/Caddyfile` do host um bloco
+>   equivalente apontando para `reverse_proxy 127.0.0.1:3080` (o `rate_limit` exige o plugin; sem ele,
+>   use o resto do bloco e limite no app).
 
-Depois trocar o `web` para `127.0.0.1:3080:3000` (ou remover `ports`). Com **Traefik** o equivalente é
-usar labels `traefik.http.routers.web.rule=Host(...)` + `certresolver` no serviço `web`.
-Portas 80/443 precisam estar livres no host (hoje não estão em uso pelo projeto).
+### Passo a passo quando o domínio for apontado (opção A)
+
+1. DNS: registro **A** de `iloveyoupdf.org` e `www.iloveyoupdf.org` → `38.49.216.109` (TTL baixo). Conferir: `dig +short iloveyoupdf.org`.
+2. Liberar 80/443 do host (opção A) e no firewall (`ufw allow 80,443/tcp; ufw allow 443/udp`).
+3. Subir: `SITE_DOMAIN=iloveyoupdf.org docker compose --profile proxy up -d` (ou `SITE_DOMAIN` no `.env`).
+   Acompanhar o certificado: `docker compose logs -f caddy` (procure `certificate obtained successfully`).
+4. Testar: `curl -I https://iloveyoupdf.org` (HSTS/CSP presentes) e `curl -I http://www.iloveyoupdf.org` (redireciona).
+5. Fechar a 3080 pública: `WEB_BIND=127.0.0.1` no `.env` e `docker compose up -d web`
+   (o Caddy fala com o `web` pela rede interna, não precisa da porta do host).
+   Atenção: o Docker ignora o `ufw` para portas publicadas — a forma segura é o bind em `127.0.0.1`.

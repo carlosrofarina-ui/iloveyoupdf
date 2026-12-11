@@ -13,7 +13,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
 if [[ -z "${IN_CONTAINER:-}" ]]; then
   NET=${SMOKE_NETWORK:-iloveyoupdf_internal}
-  IMAGE=${STIRLING_IMAGE:-stirlingtools/stirling-pdf:latest}
+  IMAGE=${STIRLING_IMAGE:-stirlingtools/stirling-pdf:3.5.0}
   exec docker run --rm --network "$NET" -e IN_CONTAINER=1 \
     -e STIRLING_URL="${STIRLING_URL:-http://stirling:8080}" \
     -v "$ROOT:/w:ro" --entrypoint bash "$IMAGE" /w/scripts/smoke-api.sh
@@ -110,6 +110,13 @@ t assinar-imagem pdf misc/add-image -F "fileInput=@$PDF" -F "imageFile=@$FX/samp
 t extrair-texto txt convert/pdf/text -F "fileInput=@$PDF" -F outputFormat=txt && check extrair-texto grep -q iloveyoupdf "$LAST"
 t ocr pdf misc/ocr-pdf -F "fileInput=@$FX/scanned.pdf" -F languages=por -F languages=eng -F languages=spa -F ocrType=force-ocr -F ocrRenderType=sandwich \
   && check ocr has_text "$LAST" mundo
+# OCR em outros idiomas (modelos tessdata_fast do volume, ver OCR_LANGS)
+t ocr-fra pdf misc/ocr-pdf -F "fileInput=@$FX/scanned-fra.pdf" -F languages=fra -F ocrType=force-ocr -F ocrRenderType=sandwich \
+  && check ocr-fra has_text "$LAST" bonjour
+t ocr-deu pdf misc/ocr-pdf -F "fileInput=@$FX/scanned-deu.pdf" -F languages=deu -F ocrType=force-ocr -F ocrRenderType=sandwich \
+  && check ocr-deu has_text "$LAST" 'Straße'
+t ocr-jpn pdf misc/ocr-pdf -F "fileInput=@$FX/scanned-jpn.pdf" -F languages=jpn -F ocrType=force-ocr -F ocrRenderType=sandwich \
+  && check ocr-jpn bash -c "pdftotext '$LAST' - | tr -d ' ' | grep -q '世界'"
 t pdf-pdfa pdf convert/pdf/pdfa -F "fileInput=@$PDF" -F outputFormat=pdfa-2b && check pdf-pdfa grep -aq 'pdfaid' "$LAST"
 t recortar pdf general/crop -F "fileInput=@$PDF" -F x=0 -F y=400 -F width=595 -F height=442
 t redigir pdf security/auto-redact -F "fileInput=@$PDF" -F listOfText=teste@example.com -F useRegex=false -F wholeWordSearch=false \

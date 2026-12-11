@@ -1,31 +1,40 @@
 # iloveyoupdf — stack principal. Dono: worker backend. Ver infra/README.md.
 name: iloveyoupdf
 
+# Rotação de logs do Docker (json-file) aplicada a todos os serviços.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: ${LOG_MAX_SIZE:-10m}
+    max-file: ${LOG_MAX_FILE:-3}
+
 services:
-  # One-shot: garante os idiomas de OCR (eng/por/spa) no volume de tessdata.
-  # A imagem só traz eng/por/deu/fra/chi_sim; spa é baixado do tessdata_fast.
+  # One-shot: garante os idiomas de OCR (OCR_LANGS) no volume de tessdata.
+  # A imagem só traz eng/por/deu/fra/chi_sim; o resto vem do tessdata_fast (modelos menores).
   # Usa a própria imagem do Stirling para que o volume nomeado seja populado
   # com o conteúdo original da imagem no primeiro uso.
   tessdata-init:
-    image: ${STIRLING_IMAGE:-stirlingtools/stirling-pdf:latest}
+    image: ${STIRLING_IMAGE:-stirlingtools/stirling-pdf:3.5.0}
     entrypoint: ["sh", "-c"]
     command:
       - |
         set -e
         for l in $${OCR_LANGS}; do
           f=/usr/share/tesseract-ocr/5/tessdata/$$l.traineddata
-          [ -s "$$f" ] || curl -fsSL -o "$$f" "https://github.com/tesseract-ocr/tessdata_fast/raw/main/$$l.traineddata"
+          [ -s "$$f" ] || { curl -fsSL -o "$$f.tmp" "https://github.com/tesseract-ocr/tessdata_fast/raw/main/$$l.traineddata" && mv "$$f.tmp" "$$f"; }
         done
+        du -sh /usr/share/tesseract-ocr/5/tessdata
         ls /usr/share/tesseract-ocr/5/tessdata
     environment:
-      OCR_LANGS: ${OCR_LANGS:-eng por spa}
+      OCR_LANGS: ${OCR_LANGS:-por eng spa fra deu ita nld rus ukr pol tur ara hin jpn kor chi_sim chi_tra}
     volumes:
       - stirling-tessdata:/usr/share/tesseract-ocr/5/tessdata
     restart: "no"
+    logging: *logging
     networks: [internal]
 
   stirling:
-    image: ${STIRLING_IMAGE:-stirlingtools/stirling-pdf:latest}
+    image: ${STIRLING_IMAGE:-stirlingtools/stirling-pdf:3.5.0}
     depends_on:
       tessdata-init:
         condition: service_completed_successfully
@@ -41,6 +50,10 @@ services:
       SYSTEM_MAXFILESIZE: ${STIRLING_MAX_FILE_MB:-100}
       SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE: ${STIRLING_MAX_FILE_MB:-100}MB
       SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE: ${STIRLING_MAX_FILE_MB:-100}MB
+      # Limpeza de temporários do próprio Stirling (/tmp/stirling-pdf)
+      SYSTEM_TEMPFILEMANAGEMENT_MAXAGEHOURS: ${STIRLING_TMP_MAX_AGE_HOURS:-2}
+      SYSTEM_TEMPFILEMANAGEMENT_CLEANUPINTERVALMINUTES: ${STIRLING_TMP_CLEANUP_MIN:-15}
+      SYSTEM_TEMPFILEMANAGEMENT_STARTUPCLEANUP: "true"
       JAVA_TOOL_OPTIONS: ${STIRLING_JAVA_OPTS:--XX:MaxRAMPercentage=50 -XX:+UseSerialGC}
     volumes:
       - stirling-config:/configs
@@ -55,18 +68,44 @@ services:
       start_period: 180s
       retries: 5
     restart: unless-stopped
+    logging: *logging
     networks: [internal]
 
   web:
     build: ./web
     ports:
-      - "0.0.0.0:${WEB_PORT:-3080}:3000"
+      - "${WEB_BIND:-0.0.0.0}:${WEB_PORT:-3080}:3000"
     environment:
       STIRLING_URL: http://stirling:8080
     depends_on:
       stirling:
         condition: service_healthy
     restart: unless-stopped
+    logging: *logging
+    networks: [internal]
+
+  # Proxy reverso com HTTPS automático. Opcional: só sobe com --profile proxy.
+  # Ver infra/README.md ("Domínio + HTTPS").
+  caddy:
+    profiles: [proxy]
+    build: ./infra/caddy
+    image: iloveyoupdf-caddy:2.10-ratelimit
+    ports:
+      - "${PROXY_HTTP_PORT:-80}:80"
+      - "${PROXY_HTTPS_PORT:-443}:443"
+      - "${PROXY_HTTPS_PORT:-443}:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-localhost}
+      UPLOAD_MAX_SIZE: ${PROXY_UPLOAD_MAX_SIZE:-105MB}
+      RATE_LIMIT_EVENTS: ${RATE_LIMIT_EVENTS:-30}
+      RATE_LIMIT_WINDOW: ${RATE_LIMIT_WINDOW:-1m}
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [web]
+    restart: unless-stopped
+    logging: *logging
     networks: [internal]
 
 networks:
@@ -76,3 +115,5 @@ volumes:
   stirling-config:
   stirling-tessdata:
   stirling-logs:
+  caddy-data:
+  caddy-config:
