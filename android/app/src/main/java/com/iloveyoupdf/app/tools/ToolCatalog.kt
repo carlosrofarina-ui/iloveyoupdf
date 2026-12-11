@@ -83,6 +83,7 @@ object ToolCatalog {
         const val IMAGES_TO_PDF = "images_to_pdf"
         const val IMAGE_TOOLS = "image_tools"
         const val SCAN = "scan_document"
+        const val SIGN = "sign_pdf_visual"
         const val VIEWER = "pdf_viewer"
     }
 
@@ -135,7 +136,8 @@ object ToolCatalog {
             Field.Input("width", Field.Kind.NUMBER, "595", required = true),
             Field.Input("height", Field.Kind.NUMBER, "842", required = true),
         )),
-        pdf("sign-pdf", ToolGroup.EDIT, Runner.Sign, fields = listOf(
+        // Visual signing on the device (drag + resize); the site's x/y fields stay for reference.
+        pdf("sign-pdf", ToolGroup.EDIT, Runner.Local(Routes.SIGN), fields = listOf(
             Field.Input("x", Field.Kind.NUMBER, "50"), Field.Input("y", Field.Kind.NUMBER, "50"),
         )),
         Tool("resize-image", ToolGroup.EDIT, IMG_MIME, IMG_EXT, 1, 20, Runner.Local(Routes.IMAGE_TOOLS), out = "jpg"),

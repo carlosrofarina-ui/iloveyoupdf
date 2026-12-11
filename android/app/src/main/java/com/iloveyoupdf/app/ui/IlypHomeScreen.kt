@@ -76,8 +76,8 @@ fun IlypHomeScreen(
                 SearchField(query, { query = it })
             }
             if (!searching) {
+                item(span = { GridItemSpan(maxLineSpan) }) { ScanHero(onScan) }
                 item(span = { GridItemSpan(maxLineSpan) }) { GroupTitle(stringResource(R.string.ilyp_ui_quick)) }
-                item { QuickCard(Icons.Rounded.DocumentScanner, stringResource(R.string.ilyp_ui_scanner), stringResource(R.string.ilyp_ui_scanner_desc), onScan) }
                 item { QuickCard(Icons.Rounded.FileOpen, stringResource(R.string.ilyp_ui_reader), stringResource(R.string.ilyp_ui_reader_desc), onOpenPdf) }
             }
             var any = false
@@ -199,4 +199,36 @@ private fun RunBadge(local: Boolean) {
         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
         modifier = Modifier.size(16.dp),
     )
+}
+
+/** The scanner, featured at the top of the home: brand gradient, camera glyph inside crop brackets. */
+@Composable
+private fun ScanHero(onScan: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(22.dp))
+            .background(Brand.gradient).clickable(onClick = onScan).padding(18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                val l = 14.dp.toPx(); val sw = 3.dp.toPx(); val w = size.width; val h = size.height
+                for ((c, d) in listOf(
+                    androidx.compose.ui.geometry.Offset(0f, 0f) to androidx.compose.ui.geometry.Offset(1f, 1f),
+                    androidx.compose.ui.geometry.Offset(w, 0f) to androidx.compose.ui.geometry.Offset(-1f, 1f),
+                    androidx.compose.ui.geometry.Offset(w, h) to androidx.compose.ui.geometry.Offset(-1f, -1f),
+                    androidx.compose.ui.geometry.Offset(0f, h) to androidx.compose.ui.geometry.Offset(1f, -1f),
+                )) {
+                    drawLine(Color.White, c, c + androidx.compose.ui.geometry.Offset(l * d.x, 0f), sw, androidx.compose.ui.graphics.StrokeCap.Round)
+                    drawLine(Color.White, c, c + androidx.compose.ui.geometry.Offset(0f, l * d.y), sw, androidx.compose.ui.graphics.StrokeCap.Round)
+                }
+            }
+            Icon(Icons.Rounded.DocumentScanner, null, tint = Color.White, modifier = Modifier.size(28.dp))
+        }
+        Spacer(Modifier.width(16.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.ilyp_scan_title), color = Color.White, style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.height(2.dp))
+            Text(stringResource(R.string.ilyp_scan_home_badge), color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
 }

@@ -66,6 +66,17 @@ object ResultFiles {
         context.startActivity(Intent.createChooser(send, file.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
+    /** One share sheet for several files (batch scans). */
+    fun shareAll(context: Context, files: List<File>, mime: String) {
+        if (files.size == 1) return share(context, files[0], mime)
+        val send = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+            type = mime
+            putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(files.map { contentUri(context, it) }))
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
     fun open(context: Context, file: File, mime: String) {
         val view = Intent(Intent.ACTION_VIEW).apply {
             setDataAndType(contentUri(context, file), mime)

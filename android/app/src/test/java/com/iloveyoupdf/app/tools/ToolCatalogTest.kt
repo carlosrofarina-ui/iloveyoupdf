@@ -47,13 +47,13 @@ class ToolCatalogTest {
 
     @Test fun `light tools run on the device, the rest on the server`() {
         val local = ToolCatalog.tools.filter { it.isLocal }.map { it.id }.toSet()
-        assertEquals(setOf("scan-to-pdf", "merge-pdf", "split-pdf", "compress-pdf", "protect-pdf", "unlock-pdf", "jpg-to-pdf",
+        assertEquals(setOf("scan-to-pdf", "sign-pdf", "merge-pdf", "split-pdf", "compress-pdf", "protect-pdf", "unlock-pdf", "jpg-to-pdf",
             "compress-image", "resize-image", "convert-to-jpg"), local)
-        for (id in listOf("word-to-pdf", "ocr-pdf", "pdf-to-pdfa", "watermark", "page-numbers", "sign-pdf", "redact-pdf",
+        for (id in listOf("word-to-pdf", "ocr-pdf", "pdf-to-pdfa", "watermark", "page-numbers", "redact-pdf",
             "crop-pdf", "repair-pdf", "extract-text", "compare-pdf", "html-to-pdf", "pdf-to-jpg", "organize-pdf", "rotate-pdf")) {
             assertTrue(id, ToolCatalog.byId(id)!!.usesServer)
         }
-        assertEquals(Runner.Sign, ToolCatalog.byId("sign-pdf")!!.runner)
+        assertEquals(Runner.Local(ToolCatalog.Routes.SIGN), ToolCatalog.byId("sign-pdf")!!.runner)
         assertEquals(Runner.Compare, ToolCatalog.byId("compare-pdf")!!.runner)
     }
 

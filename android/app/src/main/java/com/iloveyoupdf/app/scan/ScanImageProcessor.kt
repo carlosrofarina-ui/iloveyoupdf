@@ -1,0 +1,91 @@
+package com.iloveyoupdf.app.scan
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.Matrix
+import android.graphics.Paint
+import android.net.Uri
+import kotlin.math.max
+import kotlin.math.roundToInt
+
+/**
+ * Turns a picked or scanned image into the page that goes in the PDF: crop (4 corners with
+ * perspective correction, or a plain rectangle) → rotate → filter → downscale. Plain
+ * android.graphics, so no OpenCV in the APK.
+ */
+object ScanImageProcessor {
+
+    /** Decodes [uri] at most [maxSide] px on the long side, honouring EXIF rotation. */
+    fun decode(context: Context, uri: Uri, maxSide: Int = 2400): Bitmap? {
+        val resolver = context.contentResolver
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return null
+        var sample = 1
+        while (max(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxSide) sample *= 2
+        val bmp = resolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
+        } ?: return null
+        val degrees = runCatching {
+            resolver.openInputStream(uri)?.use { androidx.exifinterface.media.ExifInterface(it).rotationDegrees }
+        }.getOrNull() ?: 0
+        return if (degrees == 0) bmp else rotate(bmp, degrees)
+    }
+
+    fun apply(src: Bitmap, edit: PageEdit, quality: ImageQuality = ImageQuality.HIGH): Bitmap {
+        var out = if (edit.crop.isFull) src else warp(src, edit.crop)
+        if (edit.rotation != 0) out = rotate(out, edit.rotation)
+        out = filter(out, edit.filter)
+        val scale = quality.scaleFor(out.width, out.height)
+        if (scale < 1f) {
+            out = Bitmap.createScaledBitmap(out, (out.width * scale).roundToInt(), (out.height * scale).roundToInt(), true)
+        }
+        return out
+    }
+
+    fun rotate(src: Bitmap, degrees: Int): Bitmap =
+        Bitmap.createBitmap(src, 0, 0, src.width, src.height, Matrix().apply { postRotate(degrees.toFloat()) }, true)
+
+    /** Maps the normalized [quad] of [src] onto an upright rectangle (perspective correction). */
+    fun warp(src: Bitmap, quad: Quad): Bitmap {
+        val q = quad.scaled(src.width.toFloat(), src.height.toFloat())
+        val (w, h) = q.outputSize()
+        val from = q.points.flatMap { listOf(it.x, it.y) }.toFloatArray()
+        val to = floatArrayOf(0f, 0f, w.toFloat(), 0f, w.toFloat(), h.toFloat(), 0f, h.toFloat())
+        val matrix = Matrix().apply { setPolyToPoly(from, 0, to, 0, 4) }
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        Canvas(out).apply {
+            drawColor(android.graphics.Color.WHITE)
+            drawBitmap(src, matrix, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+        }
+        return out
+    }
+
+    fun colorMatrix(filter: ScanFilter): ColorMatrix? = when (filter) {
+        ScanFilter.ORIGINAL -> null
+        ScanFilter.GRAYSCALE -> ColorMatrix().apply { setSaturation(0f) }
+        ScanFilter.ENHANCED -> ColorMatrix().apply {
+            setSaturation(1.45f)
+            postConcat(contrast(1.25f, 12f))
+        }
+        ScanFilter.BLACK_WHITE -> ColorMatrix().apply {
+            setSaturation(0f)
+            postConcat(contrast(2.6f, 40f))
+        }
+    }
+
+    private fun contrast(c: Float, brightness: Float): ColorMatrix {
+        val t = (1f - c) * 128f + brightness
+        return ColorMatrix(floatArrayOf(c, 0f, 0f, 0f, t, 0f, c, 0f, 0f, t, 0f, 0f, c, 0f, t, 0f, 0f, 0f, 1f, 0f))
+    }
+
+    fun filter(src: Bitmap, filter: ScanFilter): Bitmap {
+        val cm = colorMatrix(filter) ?: return src
+        val out = Bitmap.createBitmap(src.width, src.height, Bitmap.Config.ARGB_8888)
+        Canvas(out).drawBitmap(src, 0f, 0f, Paint().apply { colorFilter = ColorMatrixColorFilter(cm) })
+        return out
+    }
+}
