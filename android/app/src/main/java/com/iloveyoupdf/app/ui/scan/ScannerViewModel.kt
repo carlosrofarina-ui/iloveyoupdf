@@ -117,7 +117,8 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
             val files = withContext(Dispatchers.Default) {
                 runCatching {
                     val app = getApplication<Application>()
-                    val dir = File(app.cacheDir, "scans").apply { deleteRecursively() }
+                    // kept (not cache): the history lists every scan until the user deletes it
+                    val dir = File(app.filesDir, "scans")
                     ScanExporter(app, dir).export(
                         s.pages.map { page ->
                             {
@@ -136,6 +137,9 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
                         },
                     )
                 }.getOrNull()
+            }
+            files?.forEach { f ->
+                com.iloveyoupdf.app.history.HistoryRepository.record(getApplication(), android.net.Uri.fromFile(f), f.name, generated = true, sizeBytes = f.length())
             }
             _state.update { it.copy(busy = false, results = files.orEmpty(), error = files == null) }
         }
