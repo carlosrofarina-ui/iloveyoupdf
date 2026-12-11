@@ -322,7 +322,7 @@ private fun Progress(label: String, fraction: Float?, onCancel: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun FieldInput(field: Field, values: MutableMap<String, String>, enabled: Boolean) {
+internal fun FieldInput(field: Field, values: MutableMap<String, String>, enabled: Boolean) {
     when (field) {
         is Field.Select -> {
             val current = values[field.name] ?: field.default

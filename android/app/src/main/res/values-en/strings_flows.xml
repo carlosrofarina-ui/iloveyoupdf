@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_flow_title">Flows</string>
+    <string name="ilyp_flow_home_desc">Saved tool sequences, on one file or many</string>
+    <string name="ilyp_flow_back">Back</string>
+    <string name="ilyp_flow_new">New flow</string>
+    <string name="ilyp_flow_intro">Build a sequence of tools (e.g. OCR → compress → protect), save it and run it on one file or many at once.</string>
+    <string name="ilyp_flow_run">Run</string>
+    <string name="ilyp_flow_edit">Edit flow</string>
+    <string name="ilyp_flow_delete">Delete</string>
+    <string name="ilyp_flow_samples">Ideas to start with</string>
+    <string name="ilyp_flow_steps">steps</string>
+    <string name="ilyp_flow_use">Use this</string>
+    <string name="ilyp_flow_name">Flow name</string>
+    <string name="ilyp_flow_up">Move up</string>
+    <string name="ilyp_flow_remove">Remove step</string>
+    <string name="ilyp_flow_add_step">Add step</string>
+    <string name="ilyp_flow_cancel">Cancel</string>
+    <string name="ilyp_flow_save">Save flow</string>
+    <string name="ilyp_flow_err_empty">Add at least one step.</string>
+    <string name="ilyp_flow_err_missing">Fill in the required options of step %d.</string>
+    <string name="ilyp_flow_err_order">Step %d can\'t take the result of the previous step.</string>
+    <string name="ilyp_flow_together">All chosen files go into the first step together.</string>
+    <string name="ilyp_flow_each">Each chosen file goes through the whole flow on its own.</string>
+    <string name="ilyp_flow_pick_run">Choose files and run</string>
+    <string name="ilyp_flow_progress">File %1$d of %2$d, step %3$d of %4$d</string>
+    <string name="ilyp_flow_done">Done: %d file(s)</string>
+    <string name="ilyp_flow_share">Share results</string>
+    <string name="ilyp_flow_again">Run again</string>
+    <string name="ilyp_flow_failed">Failed at step %d.</string>
+</resources>
