@@ -67,15 +67,6 @@ android {
             vcsInfo.include = false
         }
     }
-    // One APK per ABI plus a universal one, so users download only their own native libs.
-    splits {
-        abi {
-            isEnable = true
-            reset()
-            include("arm64-v8a", "armeabi-v7a", "x86_64")
-            isUniversalApk = true
-        }
-    }
     buildFeatures {
         compose = true
         buildConfig = true

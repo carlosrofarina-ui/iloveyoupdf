@@ -74,8 +74,8 @@ jobs:
         run: |
           mkdir -p ../dist
           ver="${GITHUB_REF_NAME//\//-}"
-          for f in app/build/outputs/apk/release/*.apk; do
-            abi=$(basename "$f" .apk | sed -e 's/^app-//' -e 's/-release$//')
+          for f in app/build/outputs/apk/release/app-release.apk; do
+            abi=universal
             cp "$f" "../dist/iloveyoupdf-${ver}-${abi}.apk"
           done
           ls -l ../dist | tee -a "$GITHUB_STEP_SUMMARY"
