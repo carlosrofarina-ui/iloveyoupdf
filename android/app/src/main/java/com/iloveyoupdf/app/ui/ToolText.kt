@@ -28,7 +28,7 @@ fun toolKey(tool: Tool) = tool.id.replace('-', '_')
 @Composable fun fieldLabel(name: String) = msg("field_${name}_label")
 @Composable fun choiceLabel(field: String, choice: String) =
     if (field == "languages") com.iloveyoupdf.app.tools.OcrLanguages.label(
-        choice, androidx.compose.ui.platform.LocalConfiguration.current.locales[0],
+        choice, androidx.core.os.ConfigurationCompat.getLocales(androidx.compose.ui.platform.LocalConfiguration.current)[0] ?: java.util.Locale.getDefault(),
     )
     else msg("field_${field}_${ToolCatalog.choiceKey(choice).replace('-', '_')}")
 fun fieldHintKey(name: String) = "field_${name}_hint"
