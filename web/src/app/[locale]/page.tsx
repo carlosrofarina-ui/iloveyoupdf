@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ToolBrowser } from "@/components/ToolBrowser";
+import { Featured } from "@/components/Featured";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -13,6 +14,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </h1>
         <p className="mt-5 text-lg sm:text-xl leading-relaxed text-ink/80 dark:text-white/75 max-w-[60ch]">{t("sub")}</p>
       </section>
+      <Featured />
       <ToolBrowser />
     </div>
   );
