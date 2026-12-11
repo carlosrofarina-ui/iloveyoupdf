@@ -28,7 +28,10 @@ class ScanExporter(private val context: Context, private val outDir: File) {
         val arranged = arrange(pages, mode)
         fun writeFile(file: File, group: List<() -> Bitmap>) {
             val bitmaps = group.map { it() }
-            val words = if (ocr != null && settings.ocr) bitmaps.map { runCatching { ocr(it) }.getOrDefault(emptyList()) } else null
+            val recognize = ocr?.takeIf { settings.ocr }
+            val words: List<List<InvisibleWord>>? = recognize?.let { f ->
+                bitmaps.map { bmp -> runCatching { f(bmp) }.getOrElse { emptyList() } }
+            }
             file.outputStream().use { writer.write(bitmaps, settings.format, settings.quality, it, words) }
             val text = words?.joinToString("\n\n") { OcrText.plainText(it) }?.trim()
             if (!text.isNullOrEmpty()) File(file.parentFile, file.nameWithoutExtension + ".txt").writeText(text)
