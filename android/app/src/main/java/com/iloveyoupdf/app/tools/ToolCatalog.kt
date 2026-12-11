@@ -109,6 +109,7 @@ object ToolCatalog {
         Tool("word-to-pdf", ToolGroup.TO_PDF, WORD_MIME, listOf("doc", "docx", "odt", "rtf"), 1, 1, Runner.Server),
         Tool("powerpoint-to-pdf", ToolGroup.TO_PDF, PPT_MIME, listOf("ppt", "pptx", "odp"), 1, 1, Runner.Server),
         Tool("excel-to-pdf", ToolGroup.TO_PDF, XLS_MIME, listOf("xls", "xlsx", "ods", "csv"), 1, 1, Runner.Server),
+        Tool("scan-to-pdf", ToolGroup.TO_PDF, IMG_MIME, IMG_EXT, 1, 50, Runner.Local(Routes.SCAN)),
         Tool("jpg-to-pdf", ToolGroup.TO_PDF, IMG_MIME, IMG_EXT, 1, 50, Runner.Local(Routes.IMAGES_TO_PDF)),
         Tool("html-to-pdf", ToolGroup.TO_PDF, listOf("text/html", "application/zip"), listOf("html", "htm", "zip"), 1, 1, Runner.Server),
         // Converter de PDF

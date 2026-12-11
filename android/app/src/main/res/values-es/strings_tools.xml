@@ -65,6 +65,8 @@
     <string name="ilyp_tool_unlock_pdf_desc">Quita la contraseña de un PDF que puedes abrir.</string>
     <string name="ilyp_tool_redact_pdf_name">Censurar PDF</string>
     <string name="ilyp_tool_redact_pdf_desc">Borra para siempre palabras y datos sensibles.</string>
+    <string name="ilyp_tool_scan_to_pdf_name">Escanear a PDF</string>
+    <string name="ilyp_tool_scan_to_pdf_desc">Fotografía documentos con la cámara, corrige la perspectiva y genera un PDF limpio.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir después de las páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ej.: 2,5 crea partes 1–2, 3–5 y el resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>
