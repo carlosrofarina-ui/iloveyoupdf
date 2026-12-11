@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_scan_title">Escanear documento</string>
+    <string name="ilyp_scan_empty_title">Seu documento começa aqui</string>
+    <string name="ilyp_scan_empty_body">Fotografe páginas com a câmera (as bordas são detectadas sozinhas) ou importe imagens da galeria.</string>
+    <string name="ilyp_scan_camera">Câmera</string>
+    <string name="ilyp_scan_gallery">Galeria</string>
+    <string name="ilyp_scan_add">Adicionar</string>
+    <string name="ilyp_scan_pages" formatted="true">%d páginas</string>
+    <string name="ilyp_scan_page_n" formatted="true">Página %d</string>
+    <string name="ilyp_scan_edit">Editar</string>
+    <string name="ilyp_scan_retake">Refazer</string>
+    <string name="ilyp_scan_delete">Excluir</string>
+    <string name="ilyp_scan_move_up">Mover para cima</string>
+    <string name="ilyp_scan_move_down">Mover para baixo</string>
+    <string name="ilyp_scan_crop_corners">4 cantos</string>
+    <string name="ilyp_scan_crop_rect">Retângulo</string>
+    <string name="ilyp_scan_rotate">Girar 90°</string>
+    <string name="ilyp_scan_reset">Restaurar</string>
+    <string name="ilyp_scan_filter_original">Original</string>
+    <string name="ilyp_scan_filter_enhanced">Cores vivas</string>
+    <string name="ilyp_scan_filter_gray">Tons de cinza</string>
+    <string name="ilyp_scan_filter_bw">Preto e branco</string>
+    <string name="ilyp_scan_apply_one">Aplicar nesta</string>
+    <string name="ilyp_scan_apply_all">Aplicar em todas</string>
+    <string name="ilyp_scan_cancel">Cancelar</string>
+    <string name="ilyp_scan_page_size">Tamanho da página</string>
+    <string name="ilyp_scan_size_a4">A4</string>
+    <string name="ilyp_scan_size_letter">Carta</string>
+    <string name="ilyp_scan_size_fit">Ajustado</string>
+    <string name="ilyp_scan_quality">Qualidade da imagem</string>
+    <string name="ilyp_scan_q_high">Alta</string>
+    <string name="ilyp_scan_q_medium">Média</string>
+    <string name="ilyp_scan_q_low">Leve</string>
+    <string name="ilyp_scan_output">Saída</string>
+    <string name="ilyp_scan_out_single">Um PDF com tudo</string>
+    <string name="ilyp_scan_out_batch">Um PDF por imagem</string>
+    <string name="ilyp_scan_create">Gerar PDF</string>
+    <string name="ilyp_scan_creating">Gerando…</string>
+    <string name="ilyp_scan_done_title">Pronto</string>
+    <string name="ilyp_scan_save">Salvar em Downloads</string>
+    <string name="ilyp_scan_share">Compartilhar</string>
+    <string name="ilyp_scan_saved">Salvo em Downloads/iloveyoupdf</string>
+    <string name="ilyp_scan_error">Não foi possível abrir ou gerar as imagens. Tente outra imagem.</string>
+    <string name="ilyp_scan_scanner_unavailable">Scanner indisponível neste aparelho. Use a galeria.</string>
+    <string name="ilyp_scan_watermark_note">Cada página leva a marca iloveyoupdf.org no canto inferior direito.</string>
+    <string name="ilyp_scan_home_badge">Bordas automáticas, filtros e PDF</string>
+    <string name="ilyp_scan_filter">Filtro</string>
+    <string name="ilyp_scan_crop">Recorte</string>
+</resources>

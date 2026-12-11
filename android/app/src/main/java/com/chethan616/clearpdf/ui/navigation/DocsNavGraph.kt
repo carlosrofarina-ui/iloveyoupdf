@@ -50,7 +50,6 @@ import com.chethan616.clearpdf.ui.screen.FillFormScreen
 import com.chethan616.clearpdf.ui.screen.PdfViewerScreen
 import com.chethan616.clearpdf.ui.screen.SettingsScreen
 import com.chethan616.clearpdf.ui.screen.SplitPdfScreen
-import com.chethan616.clearpdf.ui.screen.ScanDocumentScreen
 import com.chethan616.clearpdf.ui.screen.ToolsScreen
 import com.chethan616.clearpdf.ui.viewmodel.CompressPdfViewModel
 import com.chethan616.clearpdf.ui.viewmodel.CreatePdfViewModel
@@ -68,7 +67,6 @@ import com.chethan616.clearpdf.ui.viewmodel.HtmlToPdfViewModel
 import com.chethan616.clearpdf.ui.viewmodel.FillFormViewModel
 import com.chethan616.clearpdf.ui.viewmodel.PdfViewerViewModel
 import com.chethan616.clearpdf.ui.viewmodel.SplitPdfViewModel
-import com.chethan616.clearpdf.ui.viewmodel.ScanViewModel
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.chethan616.clearpdf.ui.utils.DocumentOpenOrigin
 
@@ -495,12 +493,7 @@ fun DocsNavGraph(
         // ── Tool detail screens ──
 
         composable(ROUTE_SCAN) {
-            val vm: ScanViewModel = viewModel()
-            ScanDocumentScreen(
-                backdrop = backdrop,
-                viewModel = vm,
-                onBack = { navController.popBackStack() }
-            )
+            com.iloveyoupdf.app.ui.scan.ScannerScreen(onBack = { navController.popBackStack() })
         }
 
         composable(ROUTE_DECRYPT_PDF) {
