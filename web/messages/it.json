@@ -439,7 +439,8 @@
       "original": "Originale",
       "enhanced": "Migliorato",
       "gray": "Scala di grigi",
-      "bw": "Bianco e nero"
+      "bw": "Bianco e nero",
+      "whiteboard": "Lavagna"
     },
     "applyAll": "Applica a tutte le pagine",
     "applied": "Applicato a tutte.",
@@ -472,7 +473,28 @@
     "close": "Chiudi",
     "noCamera": "Impossibile aprire la fotocamera.",
     "badImage": "Impossibile aprire {name}.",
-    "preview": "Anteprima"
+    "preview": "Anteprima",
+    "modeLabel": "Modalità di scansione",
+    "modes": {
+      "document": "Documento",
+      "book": "Libro",
+      "id": "Documento d'identità",
+      "receipt": "Scontrino",
+      "whiteboard": "Lavagna"
+    },
+    "modeHints": {
+      "document": "Fogli sciolti, con correzione della prospettiva.",
+      "book": "Divide le 2 pagine aperte e riduce la curvatura.",
+      "id": "Fronte e retro sulla stessa pagina A4, a grandezza reale.",
+      "receipt": "Striscia lunga in bianco e nero ad alto contrasto.",
+      "whiteboard": "Sfondo bianco e colori dei pennarelli più vivi."
+    },
+    "deshadow": "Rimuovi ombre e dita",
+    "deshadowHint": "corregge l'illuminazione e cancella le dita sui bordi.",
+    "ocr": "Rendi ricercabile (OCR)",
+    "ocrHint": "Il PDF viene inviato al server per l'OCR e poi eliminato.",
+    "ocrWorking": "Riconoscimento del testo…",
+    "ocrFailed": "OCR non riuscito; il PDF qui sotto non è ricercabile."
   },
   "sign": {
     "drop": "Trascina il PDF o l’immagine da firmare",

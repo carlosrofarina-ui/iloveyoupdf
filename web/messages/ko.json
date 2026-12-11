@@ -439,7 +439,8 @@
       "original": "원본",
       "enhanced": "보정",
       "gray": "회색조",
-      "bw": "흑백"
+      "bw": "흑백",
+      "whiteboard": "화이트보드"
     },
     "applyAll": "모든 페이지에 적용",
     "applied": "모두에 적용했습니다.",
@@ -472,7 +473,28 @@
     "close": "닫기",
     "noCamera": "카메라를 열 수 없습니다.",
     "badImage": "{name}을(를) 열 수 없습니다.",
-    "preview": "미리 보기"
+    "preview": "미리 보기",
+    "modeLabel": "스캔 모드",
+    "modes": {
+      "document": "문서",
+      "book": "책",
+      "id": "신분증",
+      "receipt": "영수증",
+      "whiteboard": "화이트보드"
+    },
+    "modeHints": {
+      "document": "낱장 문서, 원근 보정 포함.",
+      "book": "펼친 2쪽을 나누고 휘어짐을 줄입니다.",
+      "id": "앞면과 뒷면을 A4 한 장에 실제 크기로.",
+      "receipt": "고대비 흑백의 긴 용지.",
+      "whiteboard": "흰 배경과 더 선명한 마커 색."
+    },
+    "deshadow": "그림자와 손가락 제거",
+    "deshadowHint": "조명을 보정하고 가장자리에 닿은 손가락을 지웁니다.",
+    "ocr": "검색 가능하게 (OCR)",
+    "ocrHint": "OCR을 위해 PDF를 서버로 보내고 바로 삭제합니다.",
+    "ocrWorking": "텍스트 인식 중…",
+    "ocrFailed": "OCR 실패: 아래 PDF는 검색할 수 없습니다."
   },
   "sign": {
     "drop": "서명할 PDF나 이미지를 놓으세요",

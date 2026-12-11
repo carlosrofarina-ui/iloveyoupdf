@@ -439,7 +439,8 @@
       "original": "原图",
       "enhanced": "增强",
       "gray": "灰度",
-      "bw": "黑白"
+      "bw": "黑白",
+      "whiteboard": "白板"
     },
     "applyAll": "应用到所有页面",
     "applied": "已应用到全部。",
@@ -472,7 +473,28 @@
     "close": "关闭",
     "noCamera": "无法打开相机。",
     "badImage": "无法打开 {name}。",
-    "preview": "预览"
+    "preview": "预览",
+    "modeLabel": "扫描模式",
+    "modes": {
+      "document": "文档",
+      "book": "书籍",
+      "id": "身份证件",
+      "receipt": "小票",
+      "whiteboard": "白板"
+    },
+    "modeHints": {
+      "document": "单页纸张，带透视校正。",
+      "book": "拆分摊开的 2 页并减少弯曲。",
+      "id": "正反面按实际尺寸放在同一页 A4 上。",
+      "receipt": "高对比度黑白长条。",
+      "whiteboard": "白色背景，马克笔颜色更鲜明。"
+    },
+    "deshadow": "去除阴影和手指",
+    "deshadowHint": "校正光照并擦除边缘处的手指。",
+    "ocr": "可搜索 (OCR)",
+    "ocrHint": "PDF 会发送到服务器进行 OCR，随后立即删除。",
+    "ocrWorking": "正在识别文字…",
+    "ocrFailed": "OCR 失败；下面的 PDF 不可搜索。"
   },
   "sign": {
     "drop": "拖入要签署的 PDF 或图片",

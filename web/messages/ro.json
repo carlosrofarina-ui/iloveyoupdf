@@ -439,7 +439,8 @@
       "original": "Original",
       "enhanced": "Îmbunătățit",
       "gray": "Tonuri de gri",
-      "bw": "Alb-negru"
+      "bw": "Alb-negru",
+      "whiteboard": "Tablă albă"
     },
     "applyAll": "Aplică tuturor paginilor",
     "applied": "Aplicat tuturor.",
@@ -472,7 +473,28 @@
     "close": "Închide",
     "noCamera": "Camera nu a putut fi deschisă.",
     "badImage": "Nu s-a putut deschide {name}.",
-    "preview": "Previzualizare"
+    "preview": "Previzualizare",
+    "modeLabel": "Mod de scanare",
+    "modes": {
+      "document": "Document",
+      "book": "Carte",
+      "id": "Act de identitate",
+      "receipt": "Bon",
+      "whiteboard": "Tablă albă"
+    },
+    "modeHints": {
+      "document": "Foi separate, cu corecție de perspectivă.",
+      "book": "Împarte cele 2 pagini deschise și reduce curbura.",
+      "id": "Față și verso pe aceeași pagină A4, la mărime reală.",
+      "receipt": "Bandă lungă alb-negru cu contrast mare.",
+      "whiteboard": "Fundal alb și culori de marker mai vii."
+    },
+    "deshadow": "Elimină umbrele și degetele",
+    "deshadowHint": "corectează iluminarea și șterge degetele de la margini.",
+    "ocr": "Fă-l căutabil (OCR)",
+    "ocrHint": "PDF-ul este trimis la server pentru OCR și șters imediat.",
+    "ocrWorking": "Se recunoaște textul…",
+    "ocrFailed": "OCR a eșuat; PDF-ul de mai jos nu este căutabil."
   },
   "sign": {
     "drop": "Plasează PDF-ul sau imaginea pe care vrei s-o semnezi",

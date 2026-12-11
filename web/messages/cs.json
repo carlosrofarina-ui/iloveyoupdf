@@ -439,7 +439,8 @@
       "original": "Původní",
       "enhanced": "Vylepšený",
       "gray": "Odstíny šedi",
-      "bw": "Černobílý"
+      "bw": "Černobílý",
+      "whiteboard": "Tabule"
     },
     "applyAll": "Použít na všechny stránky",
     "applied": "Použito na všechny.",
@@ -472,7 +473,28 @@
     "close": "Zavřít",
     "noCamera": "Fotoaparát nelze otevřít.",
     "badImage": "{name} nelze otevřít.",
-    "preview": "Náhled"
+    "preview": "Náhled",
+    "modeLabel": "Režim skenování",
+    "modes": {
+      "document": "Dokument",
+      "book": "Kniha",
+      "id": "Průkaz",
+      "receipt": "Účtenka",
+      "whiteboard": "Tabule"
+    },
+    "modeHints": {
+      "document": "Volné listy s korekcí perspektivy.",
+      "book": "Rozdělí 2 otevřené stránky a sníží zakřivení.",
+      "id": "Přední a zadní strana na jedné stránce A4 ve skutečné velikosti.",
+      "receipt": "Dlouhý pruh v kontrastní černobílé.",
+      "whiteboard": "Bílé pozadí a sytější barvy fixů."
+    },
+    "deshadow": "Odstranit stíny a prsty",
+    "deshadowHint": "vyrovná osvětlení a smaže prsty u okrajů.",
+    "ocr": "Umožnit hledání (OCR)",
+    "ocrHint": "PDF se odešle na server k OCR a hned se smaže.",
+    "ocrWorking": "Rozpoznávám text…",
+    "ocrFailed": "OCR selhalo; PDF níže není prohledávatelné."
   },
   "sign": {
     "drop": "Přetáhněte PDF nebo obrázek k podpisu",

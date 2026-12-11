@@ -439,7 +439,8 @@
       "original": "Original",
       "enhanced": "Mejorado",
       "gray": "Escala de grises",
-      "bw": "Blanco y negro"
+      "bw": "Blanco y negro",
+      "whiteboard": "Pizarra"
     },
     "applyAll": "Aplicar a todas las páginas",
     "applied": "Aplicado a todas.",
@@ -472,7 +473,28 @@
     "close": "Cerrar",
     "noCamera": "No se pudo abrir la cámara.",
     "badImage": "No se pudo abrir {name}.",
-    "preview": "Vista previa"
+    "preview": "Vista previa",
+    "modeLabel": "Modo de escaneo",
+    "modes": {
+      "document": "Documento",
+      "book": "Libro",
+      "id": "Identificación",
+      "receipt": "Recibo",
+      "whiteboard": "Pizarra"
+    },
+    "modeHints": {
+      "document": "Hojas sueltas, con corrección de perspectiva.",
+      "book": "Separa las 2 páginas abiertas y reduce la curvatura.",
+      "id": "Anverso y reverso en la misma página A4, a tamaño real.",
+      "receipt": "Tira larga en blanco y negro de alto contraste.",
+      "whiteboard": "Fondo blanco y colores de rotulador más vivos."
+    },
+    "deshadow": "Quitar sombras y dedos",
+    "deshadowHint": "corrige la iluminación y borra dedos que tocan los bordes.",
+    "ocr": "Hacer buscable (OCR)",
+    "ocrHint": "El PDF se envía al servidor para el OCR y se borra después.",
+    "ocrWorking": "Reconociendo el texto…",
+    "ocrFailed": "El OCR falló; el PDF de abajo no tiene búsqueda."
   },
   "sign": {
     "drop": "Arrastra el PDF o la imagen que vas a firmar",

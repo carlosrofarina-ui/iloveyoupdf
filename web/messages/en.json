@@ -439,7 +439,8 @@
       "original": "Original",
       "enhanced": "Enhanced",
       "gray": "Grayscale",
-      "bw": "Black & white"
+      "bw": "Black & white",
+      "whiteboard": "Whiteboard"
     },
     "applyAll": "Apply to all pages",
     "applied": "Applied to all.",
@@ -472,7 +473,28 @@
     "close": "Close",
     "noCamera": "Couldn't open the camera.",
     "badImage": "Couldn't open {name}.",
-    "preview": "Preview"
+    "preview": "Preview",
+    "modeLabel": "Scan mode",
+    "modes": {
+      "document": "Document",
+      "book": "Book",
+      "id": "ID card",
+      "receipt": "Receipt",
+      "whiteboard": "Whiteboard"
+    },
+    "modeHints": {
+      "document": "Loose sheets, with perspective correction.",
+      "book": "Splits the 2 open pages and reduces the curve.",
+      "id": "Front and back on one A4 page, at real size.",
+      "receipt": "Long strip in high-contrast black and white.",
+      "whiteboard": "White background and brighter marker colors."
+    },
+    "deshadow": "Remove shadows and fingers",
+    "deshadowHint": "fixes the lighting and erases fingers touching the edges.",
+    "ocr": "Make searchable (OCR)",
+    "ocrHint": "The PDF is sent to the server for OCR and deleted right after.",
+    "ocrWorking": "Recognizing text…",
+    "ocrFailed": "OCR failed; the PDF below isn't searchable."
   },
   "sign": {
     "drop": "Drop the PDF or image you want to sign",

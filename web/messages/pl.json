@@ -439,7 +439,8 @@
       "original": "Oryginał",
       "enhanced": "Ulepszony",
       "gray": "Skala szarości",
-      "bw": "Czarno-biały"
+      "bw": "Czarno-biały",
+      "whiteboard": "Tablica"
     },
     "applyAll": "Zastosuj do wszystkich stron",
     "applied": "Zastosowano do wszystkich.",
@@ -472,7 +473,28 @@
     "close": "Zamknij",
     "noCamera": "Nie udało się otworzyć aparatu.",
     "badImage": "Nie udało się otworzyć {name}.",
-    "preview": "Podgląd"
+    "preview": "Podgląd",
+    "modeLabel": "Tryb skanowania",
+    "modes": {
+      "document": "Dokument",
+      "book": "Książka",
+      "id": "Dowód osobisty",
+      "receipt": "Paragon",
+      "whiteboard": "Tablica"
+    },
+    "modeHints": {
+      "document": "Luźne kartki z korekcją perspektywy.",
+      "book": "Dzieli 2 otwarte strony i zmniejsza wygięcie.",
+      "id": "Przód i tył na jednej stronie A4, w rzeczywistym rozmiarze.",
+      "receipt": "Długi pasek w kontrastowej czerni i bieli.",
+      "whiteboard": "Białe tło i żywsze kolory markerów."
+    },
+    "deshadow": "Usuń cienie i palce",
+    "deshadowHint": "koryguje oświetlenie i usuwa palce przy krawędziach.",
+    "ocr": "Włącz wyszukiwanie (OCR)",
+    "ocrHint": "PDF trafia na serwer do OCR i zaraz potem jest usuwany.",
+    "ocrWorking": "Rozpoznawanie tekstu…",
+    "ocrFailed": "OCR nie powiódł się; poniższy PDF nie jest przeszukiwalny."
   },
   "sign": {
     "drop": "Upuść PDF lub obraz do podpisania",

@@ -439,7 +439,8 @@
       "original": "Original",
       "enhanced": "Verbessert",
       "gray": "Graustufen",
-      "bw": "Schwarzweiß"
+      "bw": "Schwarzweiß",
+      "whiteboard": "Whiteboard"
     },
     "applyAll": "Auf alle Seiten anwenden",
     "applied": "Auf alle angewendet.",
@@ -472,7 +473,28 @@
     "close": "Schließen",
     "noCamera": "Die Kamera konnte nicht geöffnet werden.",
     "badImage": "{name} konnte nicht geöffnet werden.",
-    "preview": "Vorschau"
+    "preview": "Vorschau",
+    "modeLabel": "Scanmodus",
+    "modes": {
+      "document": "Dokument",
+      "book": "Buch",
+      "id": "Ausweis",
+      "receipt": "Kassenbon",
+      "whiteboard": "Whiteboard"
+    },
+    "modeHints": {
+      "document": "Einzelblätter mit Perspektivkorrektur.",
+      "book": "Teilt die 2 offenen Seiten und verringert die Wölbung.",
+      "id": "Vorder- und Rückseite auf einer A4-Seite in Originalgröße.",
+      "receipt": "Langer Streifen in kontrastreichem Schwarzweiß.",
+      "whiteboard": "Weißer Hintergrund und kräftigere Stiftfarben."
+    },
+    "deshadow": "Schatten und Finger entfernen",
+    "deshadowHint": "gleicht die Beleuchtung aus und entfernt Finger an den Rändern.",
+    "ocr": "Durchsuchbar machen (OCR)",
+    "ocrHint": "Das PDF wird für die OCR an den Server gesendet und danach gelöscht.",
+    "ocrWorking": "Text wird erkannt…",
+    "ocrFailed": "OCR fehlgeschlagen; das PDF unten ist nicht durchsuchbar."
   },
   "sign": {
     "drop": "Lege das PDF oder Bild ab, das du signieren willst",

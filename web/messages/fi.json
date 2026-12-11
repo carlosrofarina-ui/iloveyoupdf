@@ -439,7 +439,8 @@
       "original": "Alkuperäinen",
       "enhanced": "Parannettu",
       "gray": "Harmaasävy",
-      "bw": "Mustavalko"
+      "bw": "Mustavalko",
+      "whiteboard": "Valkotaulu"
     },
     "applyAll": "Käytä kaikkiin sivuihin",
     "applied": "Käytetty kaikkiin.",
@@ -472,7 +473,28 @@
     "close": "Sulje",
     "noCamera": "Kameraa ei voitu avata.",
     "badImage": "Tiedostoa {name} ei voitu avata.",
-    "preview": "Esikatselu"
+    "preview": "Esikatselu",
+    "modeLabel": "Skannaustila",
+    "modes": {
+      "document": "Asiakirja",
+      "book": "Kirja",
+      "id": "Henkilökortti",
+      "receipt": "Kuitti",
+      "whiteboard": "Valkotaulu"
+    },
+    "modeHints": {
+      "document": "Irtoarkit, perspektiivikorjauksella.",
+      "book": "Jakaa 2 avointa sivua ja vähentää kaarevuutta.",
+      "id": "Etu- ja takapuoli samalle A4-sivulle oikeassa koossa.",
+      "receipt": "Pitkä nauha suurikontrastisena mustavalkoisena.",
+      "whiteboard": "Valkoinen tausta ja kirkkaammat tussivärit."
+    },
+    "deshadow": "Poista varjot ja sormet",
+    "deshadowHint": "korjaa valaistuksen ja poistaa reunoilla näkyvät sormet.",
+    "ocr": "Tee haettavaksi (OCR)",
+    "ocrHint": "PDF lähetetään palvelimelle OCR:ää varten ja poistetaan heti.",
+    "ocrWorking": "Tunnistetaan tekstiä…",
+    "ocrFailed": "OCR epäonnistui; alla oleva PDF ei ole haettava."
   },
   "sign": {
     "drop": "Pudota allekirjoitettava PDF tai kuva",

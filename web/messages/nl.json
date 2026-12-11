@@ -439,7 +439,8 @@
       "original": "Origineel",
       "enhanced": "Verbeterd",
       "gray": "Grijstinten",
-      "bw": "Zwart-wit"
+      "bw": "Zwart-wit",
+      "whiteboard": "Whiteboard"
     },
     "applyAll": "Op alle pagina’s toepassen",
     "applied": "Op alle toegepast.",
@@ -472,7 +473,28 @@
     "close": "Sluiten",
     "noCamera": "Kon de camera niet openen.",
     "badImage": "Kon {name} niet openen.",
-    "preview": "Voorbeeld"
+    "preview": "Voorbeeld",
+    "modeLabel": "Scanmodus",
+    "modes": {
+      "document": "Document",
+      "book": "Boek",
+      "id": "Identiteitsbewijs",
+      "receipt": "Bonnetje",
+      "whiteboard": "Whiteboard"
+    },
+    "modeHints": {
+      "document": "Losse vellen, met perspectiefcorrectie.",
+      "book": "Splitst de 2 open pagina's en vermindert de kromming.",
+      "id": "Voor- en achterkant op één A4-pagina, op ware grootte.",
+      "receipt": "Lange strook in zwart-wit met hoog contrast.",
+      "whiteboard": "Witte achtergrond en fellere stiftkleuren."
+    },
+    "deshadow": "Schaduw en vingers verwijderen",
+    "deshadowHint": "corrigeert de belichting en wist vingers aan de randen.",
+    "ocr": "Doorzoekbaar maken (OCR)",
+    "ocrHint": "De PDF gaat voor OCR naar de server en wordt daarna gewist.",
+    "ocrWorking": "Tekst herkennen…",
+    "ocrFailed": "OCR mislukt; de PDF hieronder is niet doorzoekbaar."
   },
   "sign": {
     "drop": "Sleep de PDF of afbeelding die je wilt ondertekenen",

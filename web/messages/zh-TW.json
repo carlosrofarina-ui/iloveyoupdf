@@ -439,7 +439,8 @@
       "original": "原圖",
       "enhanced": "增強",
       "gray": "灰度",
-      "bw": "黑白"
+      "bw": "黑白",
+      "whiteboard": "白板"
     },
     "applyAll": "套用到所有頁面",
     "applied": "已套用到全部。",
@@ -472,7 +473,28 @@
     "close": "關閉",
     "noCamera": "無法開啟相機。",
     "badImage": "無法開啟 {name}。",
-    "preview": "預覽"
+    "preview": "預覽",
+    "modeLabel": "掃描模式",
+    "modes": {
+      "document": "文件",
+      "book": "書籍",
+      "id": "身分證件",
+      "receipt": "收據",
+      "whiteboard": "白板"
+    },
+    "modeHints": {
+      "document": "單頁紙張，含透視校正。",
+      "book": "拆分攤開的 2 頁並減少彎曲。",
+      "id": "正反面以實際尺寸放在同一頁 A4。",
+      "receipt": "高對比黑白長條。",
+      "whiteboard": "白色背景，麥克筆顏色更鮮明。"
+    },
+    "deshadow": "移除陰影和手指",
+    "deshadowHint": "校正光線並擦除邊緣的手指。",
+    "ocr": "可搜尋 (OCR)",
+    "ocrHint": "PDF 會傳送到伺服器進行 OCR，隨即刪除。",
+    "ocrWorking": "正在辨識文字…",
+    "ocrFailed": "OCR 失敗；下方的 PDF 無法搜尋。"
   },
   "sign": {
     "drop": "拖入要簽署的 PDF 或圖片",

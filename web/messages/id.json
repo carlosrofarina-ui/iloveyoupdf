@@ -439,7 +439,8 @@
       "original": "Asli",
       "enhanced": "Ditingkatkan",
       "gray": "Skala abu-abu",
-      "bw": "Hitam putih"
+      "bw": "Hitam putih",
+      "whiteboard": "Papan tulis"
     },
     "applyAll": "Terapkan ke semua halaman",
     "applied": "Diterapkan ke semua.",
@@ -472,7 +473,28 @@
     "close": "Tutup",
     "noCamera": "Tidak dapat membuka kamera.",
     "badImage": "Tidak dapat membuka {name}.",
-    "preview": "Pratinjau"
+    "preview": "Pratinjau",
+    "modeLabel": "Mode pindai",
+    "modes": {
+      "document": "Dokumen",
+      "book": "Buku",
+      "id": "Kartu identitas",
+      "receipt": "Struk",
+      "whiteboard": "Papan tulis"
+    },
+    "modeHints": {
+      "document": "Lembar lepas, dengan koreksi perspektif.",
+      "book": "Memisahkan 2 halaman terbuka dan mengurangi lengkungan.",
+      "id": "Depan dan belakang di satu halaman A4, ukuran asli.",
+      "receipt": "Strip panjang hitam-putih kontras tinggi.",
+      "whiteboard": "Latar putih dan warna spidol lebih cerah."
+    },
+    "deshadow": "Hapus bayangan dan jari",
+    "deshadowHint": "memperbaiki pencahayaan dan menghapus jari di tepi.",
+    "ocr": "Jadikan bisa dicari (OCR)",
+    "ocrHint": "PDF dikirim ke server untuk OCR lalu langsung dihapus.",
+    "ocrWorking": "Mengenali teks…",
+    "ocrFailed": "OCR gagal; PDF di bawah tidak bisa dicari."
   },
   "sign": {
     "drop": "Letakkan PDF atau gambar yang ingin ditandatangani",
