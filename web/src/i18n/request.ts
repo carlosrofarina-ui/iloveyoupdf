@@ -2,10 +2,11 @@ import { getRequestConfig } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { routing } from "./routing";
 
-type Tree = { [k: string]: string | Tree };
+type Tree = { [k: string]: unknown };
+const isTree = (v: unknown): v is Tree => typeof v === "object" && v !== null && !Array.isArray(v);
 /** Missing keys (e.g. a newer tool not yet translated) fall back to English instead of breaking the page. */
 const withFallback = (base: Tree, own: Tree): Tree =>
-  Object.fromEntries(Object.entries(base).map(([k, v]) => [k, typeof v === "object" && typeof own[k] === "object" ? withFallback(v, own[k] as Tree) : own[k] ?? v]));
+  Object.fromEntries(Object.entries(base).map(([k, v]) => [k, isTree(v) && isTree(own[k]) ? withFallback(v, own[k]) : own[k] ?? v]));
 
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;

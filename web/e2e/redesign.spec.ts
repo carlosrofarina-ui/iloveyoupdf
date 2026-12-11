@@ -47,7 +47,7 @@ test("tool cards light up on hover", async ({ browser }) => {
 });
 
 for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height: 1000 }, mobile: { width: 390, height: 844 } }))
-  for (const path of ["/pt-BR", "/pt-BR/merge-pdf", "/en/sign-pdf"])
+  for (const path of ["/pt-BR", "/pt-BR/merge-pdf", "/en/sign-pdf", "/ar", "/he/remove-pages", "/de", "/ru/pdf-to-markdown", "/fi", "/el", "/ja", "/hu/extract-pages", "/vi", "/th"])
     test(`no horizontal overflow on ${path} (${device})`, async ({ browser }) => {
       const ctx = await browser.newContext({ viewport });
       const page = await ctx.newPage();
