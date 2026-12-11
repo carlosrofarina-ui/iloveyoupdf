@@ -80,7 +80,7 @@ object PdfEditExport {
             when (overlay) {
                 is ExportOverlay.Stroke -> {
                     if (overlay.points.size < 2) return
-                    val c = android.graphics.Color.valueOf(overlay.colorArgb)
+                    val c = Rgb(overlay.colorArgb)
                     cs.saveGraphicsState()
                     val gs = com.tom_roush.pdfbox.pdmodel.graphics.state.PDExtendedGraphicsState()
                     gs.strokingAlphaConstant = overlay.alpha
@@ -98,7 +98,7 @@ object PdfEditExport {
                 }
 
                 is ExportOverlay.RectShape -> {
-                    val c = android.graphics.Color.valueOf(overlay.colorArgb)
+                    val c = Rgb(overlay.colorArgb)
                     val x1 = nx(minOf(overlay.start.x, overlay.end.x))
                     val y1 = ny(maxOf(overlay.start.y, overlay.end.y))
                     val w = abs(nx(overlay.end.x) - nx(overlay.start.x))
@@ -122,7 +122,7 @@ object PdfEditExport {
                 }
 
                 is ExportOverlay.OvalShape -> {
-                    val c = android.graphics.Color.valueOf(overlay.colorArgb)
+                    val c = Rgb(overlay.colorArgb)
                     val cx = nx((overlay.start.x + overlay.end.x) / 2f)
                     val cy = ny((overlay.start.y + overlay.end.y) / 2f)
                     val rx = abs(nx(overlay.end.x) - nx(overlay.start.x)) / 2f
@@ -156,7 +156,7 @@ object PdfEditExport {
                 }
 
                 is ExportOverlay.LineShape -> {
-                    val c = android.graphics.Color.valueOf(overlay.colorArgb)
+                    val c = Rgb(overlay.colorArgb)
                     val x1 = nx(overlay.start.x); val y1 = ny(overlay.start.y)
                     val x2 = nx(overlay.end.x);   val y2 = ny(overlay.end.y)
                     cs.saveGraphicsState()
@@ -199,7 +199,7 @@ object PdfEditExport {
 
                 is ExportOverlay.TextStamp -> {
                     if (overlay.text.isBlank()) return
-                    val c = android.graphics.Color.valueOf(overlay.colorArgb)
+                    val c = Rgb(overlay.colorArgb)
                     val font = com.tom_roush.pdfbox.pdmodel.font.PDType1Font.HELVETICA
                     val size = (overlay.fontSizeNorm * pageH).coerceIn(4f, pageH)
                     val leading = size * 1.2f
@@ -226,7 +226,7 @@ object PdfEditExport {
 
                 is ExportOverlay.NoteStamp -> {
                     // A real, clickable PDF sticky-note annotation.
-                    val c = android.graphics.Color.valueOf(overlay.colorArgb)
+                    val c = Rgb(overlay.colorArgb)
                     val note = com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationText()
                     note.setContents(overlay.text)
                     note.name = com.tom_roush.pdfbox.pdmodel.interactive.annotation.PDAnnotationText.NAME_NOTE
@@ -245,4 +245,11 @@ object PdfEditExport {
             // Silently skip overlay that fails to render
         }
     }
+}
+
+/** Colour channels 0..1 of an ARGB int (Color.valueOf needs API 26; minSdk is 23). */
+private class Rgb(private val argb: Int) {
+    fun red() = ((argb shr 16) and 0xFF) / 255f
+    fun green() = ((argb shr 8) and 0xFF) / 255f
+    fun blue() = (argb and 0xFF) / 255f
 }
