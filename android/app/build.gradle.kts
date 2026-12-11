@@ -15,12 +15,30 @@ val keystorePropsFile = file(
 val keystoreProperties = Properties().apply {
     if (keystorePropsFile.isFile) keystorePropsFile.inputStream().use { load(it) }
 }
+// In CI the values come from env vars instead (ANDROID_KEYSTORE_FILE, ANDROID_KEYSTORE_PASSWORD,
+// ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD); they win over the file when set.
+mapOf(
+    "storeFile" to "ANDROID_KEYSTORE_FILE",
+    "storePassword" to "ANDROID_KEYSTORE_PASSWORD",
+    "keyAlias" to "ANDROID_KEY_ALIAS",
+    "keyPassword" to "ANDROID_KEY_PASSWORD",
+).forEach { (key, env) -> System.getenv(env)?.takeIf { it.isNotBlank() }?.let { keystoreProperties.setProperty(key, it) } }
 val hasReleaseSigning = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
     .all { !keystoreProperties.getProperty(it).isNullOrBlank() }
 
 // Base URL of the iloveyoupdf API (the site). Override with -PapiBaseUrl=https://... at build time;
 // users can also change it in Settings.
 val apiBaseUrl: String = (findProperty("apiBaseUrl") as String?) ?: "http://38.49.216.109:3080"
+
+// Robolectric's runtime for SDK 35, resolved by Gradle so CI never hits Maven Central's rate limit
+// from inside a test (HTTP 429); the copy goes where robolectric.offline looks for it.
+val robolectricRuntime: Configuration by configurations.creating
+dependencies { robolectricRuntime("org.robolectric:android-all-instrumented:15-robolectric-13954326-i7") }
+val robolectricDeps = layout.buildDirectory.dir("robolectric-deps")
+val copyRobolectricJars = tasks.register<Copy>("copyRobolectricJars") {
+    from(robolectricRuntime)
+    into(robolectricDeps)
+}
 
 android {
     namespace = "com.chethan616.clearpdf"
@@ -34,6 +52,8 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+        // One universal APK for phones (ARM 32/64) and x86_64 emulators; 32-bit x86 is dropped.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
     signingConfigs {
@@ -73,6 +93,10 @@ android {
             it.systemProperty("liveApi", (project.findProperty("liveApi") as String?) ?: "false")
             it.systemProperty("apiBaseUrl", apiBaseUrl)
             it.systemProperty("roborazzi.test.record", "true")
+            // Robolectric's Android jar comes through Gradle (cached in CI), not fetched at test time.
+            it.dependsOn(copyRobolectricJars)
+            it.systemProperty("robolectric.offline", "true")
+            it.systemProperty("robolectric.dependency.dir", robolectricDeps.get().asFile.absolutePath)
             it.systemProperty("roborazzi.output.dir", rootProject.file("docs/screenshots").absolutePath)
         }
     }
@@ -89,7 +113,10 @@ android {
                 "META-INF/LICENSE",
                 "META-INF/LICENSE.md",
                 "META-INF/NOTICE",
-                "META-INF/NOTICE.md"
+                "META-INF/NOTICE.md",
+                // Post-quantum tables of BouncyCastle (Picnic, SIKE): never used for PDF crypto.
+                "org/bouncycastle/pqc/crypto/picnic/**",
+                "org/bouncycastle/pqc/crypto/sike/**"
             )
         }
     }

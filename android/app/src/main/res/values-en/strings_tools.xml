@@ -65,6 +65,8 @@
     <string name="ilyp_tool_unlock_pdf_desc">Remove the password from a PDF you can open.</string>
     <string name="ilyp_tool_redact_pdf_name">Redact PDF</string>
     <string name="ilyp_tool_redact_pdf_desc">Permanently black out words and sensitive data.</string>
+    <string name="ilyp_tool_scan_to_pdf_name">Scan to PDF</string>
+    <string name="ilyp_tool_scan_to_pdf_desc">Snap documents with your camera, fix the perspective and get a clean PDF.</string>
     <string name="ilyp_field_pageNumbers_label">Split after pages</string>
     <string name="ilyp_field_pageNumbers_hint">E.g. 2,5 makes parts 1–2, 3–5 and the rest</string>
     <string name="ilyp_field_customMode_label">Mode</string>
