@@ -87,6 +87,8 @@ class SignScreenshotTest {
     @Test fun emptyDark() = shot("sign_empty_dark", true) { SignContent(SignState(), SignActions()) }
     @Test fun placingLight() = shot("sign_placing_light", false) { SignContent(state(), SignActions()) }
     @Test fun placingDark() = shot("sign_placing_dark", true) { SignContent(state(), SignActions()) }
+    @Test fun doneDark() = shot("sign_done_dark", true) { SignContent(state().copy(selectedId = null, result = File("contrato-locacao_assinado.pdf")), SignActions()) }
+    @Test fun processingLight() = shot("sign_processing_light", false) { SignContent(state().copy(selectedId = null, busy = true), SignActions()) }
     @Test fun doneLight() = shot("sign_done_light", false) { SignContent(state().copy(selectedId = null, result = File("contrato-locacao_assinado.pdf")), SignActions()) }
 
     private val drawn = listOf((0..40).map { t -> Offset(80f + t * 18f, 330f + 80f * kotlin.math.sin(t / 4.0).toFloat()) })

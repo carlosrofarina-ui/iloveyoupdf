@@ -100,6 +100,9 @@ import com.iloveyoupdf.app.scan.ScanImageProcessor
 import com.iloveyoupdf.app.ui.Brand
 import com.iloveyoupdf.app.ui.LocalIlypDark
 import com.iloveyoupdf.app.ui.ResultFiles
+import com.iloveyoupdf.app.ui.motion.DoneCheck
+import com.iloveyoupdf.app.ui.motion.SheetProcessing
+import com.iloveyoupdf.app.ui.motion.sharedHero
 
 /** "Escanear documento": camera (ML Kit, automatic edges) or gallery → edit → PDF with watermark. */
 @Composable
@@ -172,7 +175,8 @@ fun ScannerContent(
     Column(Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = ink) }
-            Text(stringResource(R.string.ilyp_scan_title), color = ink, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.ilyp_scan_title), color = ink, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f).sharedHero("scan-title"))
             if (state.pages.isNotEmpty()) {
                 IconButton(onClick = onGallery) { Icon(Icons.Rounded.PhotoLibrary, stringResource(R.string.ilyp_scan_gallery), tint = ink) }
                 IconButton(onClick = onCamera) { Icon(Icons.Rounded.CameraAlt, stringResource(R.string.ilyp_scan_camera), tint = Brand.Red) }
@@ -338,8 +342,14 @@ private fun ExportPanel(s: ExportSettings, card: Color, ink: Color, sub: Color, 
 @Composable
 private fun BottomAction(state: ScannerState, ink: Color, sub: Color, card: Color, onCreate: () -> Unit, onSave: () -> Unit, onShare: () -> Unit) {
     Column(Modifier.fillMaxWidth().background(card).navigationBarsPadding().padding(16.dp, 12.dp)) {
-        if (state.results.isNotEmpty()) {
-            Text(stringResource(R.string.ilyp_scan_done_title), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        if (state.busy) {
+            SheetProcessing(stringResource(R.string.ilyp_scan_creating), Modifier.fillMaxWidth().padding(vertical = 8.dp), size = 64.dp)
+        } else if (state.results.isNotEmpty()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                DoneCheck(size = 40.dp)
+                Spacer(Modifier.width(10.dp))
+                Text(stringResource(R.string.ilyp_scan_done_title), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            }
             state.results.take(3).forEach { Text(it.name, color = sub, fontSize = 12.sp, maxLines = 1) }
             if (state.results.size > 3) Text("+${state.results.size - 3}", color = sub, fontSize = 12.sp)
             Spacer(Modifier.height(8.dp))

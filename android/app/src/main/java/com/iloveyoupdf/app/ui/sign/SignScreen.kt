@@ -82,6 +82,8 @@ import com.iloveyoupdf.app.sign.Handle
 import com.iloveyoupdf.app.ui.Brand
 import com.iloveyoupdf.app.ui.LocalIlypDark
 import com.iloveyoupdf.app.ui.ResultFiles
+import com.iloveyoupdf.app.ui.motion.DoneCheck
+import com.iloveyoupdf.app.ui.motion.SheetProcessing
 import kotlin.math.roundToInt
 
 /** Callbacks of the stateless sign screen. */
@@ -331,8 +333,16 @@ private fun Chip(icon: ImageVector, label: String, onClick: () -> Unit) {
 @Composable
 private fun SignaturesBar(state: SignState, a: SignActions, ink: Color, sub: Color, card: Color) {
     Column(Modifier.fillMaxWidth().background(card).navigationBarsPadding().padding(16.dp, 10.dp)) {
+        if (state.busy) {
+            SheetProcessing(stringResource(R.string.ilyp_sign_creating), Modifier.fillMaxWidth().padding(vertical = 8.dp), size = 64.dp)
+            return@Column
+        }
         if (state.result != null) {
-            Text(stringResource(R.string.ilyp_sign_done), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                DoneCheck(size = 40.dp)
+                Spacer(Modifier.width(10.dp))
+                Text(stringResource(R.string.ilyp_sign_done), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            }
             Text(state.result.name, color = sub, fontSize = 12.sp, maxLines = 1)
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

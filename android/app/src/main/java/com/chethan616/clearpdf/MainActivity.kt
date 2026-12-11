@@ -30,7 +30,20 @@ open class MainActivity : ComponentActivity() {
         val savedLang = com.chethan616.clearpdf.data.repository.OnboardingManager.getSelectedLocale(this)
         com.chethan616.clearpdf.ui.utils.LocaleHelper.applyLocale(this, savedLang, recreate = false)
 
-        installSplashScreen()
+        installSplashScreen().setOnExitAnimationListener { splash ->
+            // The brand symbol grows a little and fades as the app appears; instant when the
+            // user removed animations.
+            if (com.iloveyoupdf.app.ui.motion.reduceMotion(this)) {
+                splash.remove()
+                return@setOnExitAnimationListener
+            }
+            val icon = splash.iconView
+            val view = splash.view
+            icon.animate().scaleX(1.25f).scaleY(1.25f).alpha(0f).setDuration(320L)
+                .setInterpolator(android.view.animation.AccelerateInterpolator()).start()
+            view.animate().alpha(0f).setStartDelay(120L).setDuration(260L)
+                .withEndAction { splash.remove() }.start()
+        }
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 

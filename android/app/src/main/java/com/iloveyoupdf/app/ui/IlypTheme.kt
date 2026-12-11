@@ -54,7 +54,8 @@ private val Type = Typography(
     headlineMedium = TextStyle(fontWeight = FontWeight.ExtraBold, fontSize = 27.sp, lineHeight = 32.sp, letterSpacing = (-0.6).sp),
     titleLarge = TextStyle(fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 26.sp, letterSpacing = (-0.3).sp),
     titleSmall = TextStyle(fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 19.sp),
-    labelMedium = TextStyle(fontWeight = FontWeight.Bold, fontSize = 12.sp, letterSpacing = 1.1.sp),
+    labelMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 13.sp, letterSpacing = 0.1.sp),
+    titleMedium = TextStyle(fontWeight = FontWeight.Bold, fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.2).sp),
     bodySmall = TextStyle(fontSize = 12.5.sp, lineHeight = 16.sp),
     bodyMedium = TextStyle(fontSize = 14.sp, lineHeight = 20.sp),
 )
@@ -63,7 +64,10 @@ val LocalIlypDark = staticCompositionLocalOf { false }
 
 @Composable
 fun IlypTheme(dark: Boolean, content: @Composable () -> Unit) {
-    androidx.compose.runtime.CompositionLocalProvider(LocalIlypDark provides dark) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalIlypDark provides dark,
+        com.iloveyoupdf.app.ui.motion.LocalReduceMotion provides com.iloveyoupdf.app.ui.motion.rememberReduceMotion(),
+    ) {
         MaterialTheme(colorScheme = if (dark) Dark else Light, typography = Type, content = content)
     }
 }
