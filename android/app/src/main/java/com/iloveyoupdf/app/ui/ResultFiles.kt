@@ -77,6 +77,10 @@ object ResultFiles {
         context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
+    /** Android's print screen for a generated PDF; false if printing isn't available. */
+    fun print(context: Context, file: File): Boolean =
+        com.chethan616.clearpdf.utils.PdfPrint.print(context, contentUri(context, file), file.nameWithoutExtension)
+
     fun open(context: Context, file: File, mime: String) {
         val view = Intent(Intent.ACTION_VIEW).apply {
             setDataAndType(contentUri(context, file), mime)

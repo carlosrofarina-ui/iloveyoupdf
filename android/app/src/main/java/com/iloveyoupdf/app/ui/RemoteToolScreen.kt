@@ -365,6 +365,10 @@ private fun DonePanel(
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(onClick = onOpen) { Text(stringResource(R.string.ilyp_ui_open)) }
+            if (d.mime == "application/pdf") {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                TextButton(onClick = { ResultFiles.print(context, d.file) }) { Text(stringResource(R.string.ilyp_ui_print)) }
+            }
             TextButton(onClick = onReset) { Text(stringResource(R.string.ilyp_ui_again)) }
         }
         if (savedMsg != null) Text(savedMsg, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)

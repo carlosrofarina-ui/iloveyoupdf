@@ -39,6 +39,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Draw
 import androidx.compose.material.icons.rounded.FileOpen
+import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
@@ -102,6 +103,7 @@ class SignActions(
     val onCreate: () -> Unit = {},
     val onSave: () -> Unit = {},
     val onShare: () -> Unit = {},
+    val onPrint: () -> Unit = {},
 )
 
 /** "Assinar PDF": render the pages, place signatures by drag and resize, sign on the device. */
@@ -137,6 +139,7 @@ fun SignScreen(onBack: () -> Unit, vm: SignViewModel = viewModel()) {
                 }
             },
             onShare = { state.result?.let { ResultFiles.share(context, it, "application/pdf") } },
+            onPrint = { state.result?.let { ResultFiles.print(context, it) } },
         ),
     )
 }
@@ -341,7 +344,8 @@ private fun SignaturesBar(state: SignState, a: SignActions, ink: Color, sub: Col
             Row(verticalAlignment = Alignment.CenterVertically) {
                 DoneCheck(size = 40.dp)
                 Spacer(Modifier.width(10.dp))
-                Text(stringResource(R.string.ilyp_sign_done), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text(stringResource(R.string.ilyp_sign_done), color = ink, fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.weight(1f))
+                IconButton(onClick = a.onPrint) { Icon(Icons.Rounded.Print, stringResource(R.string.ilyp_ui_print), tint = ink) }
             }
             Text(state.result.name, color = sub, fontSize = 12.sp, maxLines = 1)
             Spacer(Modifier.height(8.dp))

@@ -52,4 +52,5 @@
     <string name="ilyp_ui_compare_same">Los dos documentos tienen el mismo texto.</string>
     <string name="ilyp_ui_compare_legend">Las líneas en verde solo están en el segundo archivo; en rojo, solo en el primero.</string>
     <string name="ilyp_ui_error_cancelled">Envío cancelado.</string>
+    <string name="ilyp_ui_print">Imprimir</string>
 </resources>
