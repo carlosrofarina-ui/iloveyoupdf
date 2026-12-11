@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF를 Markdown으로",
       "desc": "제목, 목록, 표, 링크가 있는 Markdown으로 변환합니다."
+    },
+    "edit-pdf": {
+      "name": "PDF 편집",
+      "desc": "텍스트, 이미지, 도형, 손그림, 형광펜을 추가하고 양식을 채우세요. 모두 브라우저에서."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "PDF나 사진이 이미 휴대폰에 있나요?",
     "pickFile": "파일 보내기",
     "sentCount": "{count, plural, other {파일 #개를 보냈습니다}}"
+  },
+  "edit": {
+    "drop": "편집할 PDF를 끌어다 놓으세요",
+    "choose": "PDF 선택",
+    "local": "편집은 브라우저에서 이루어지며 파일은 어떤 서버로도 전송되지 않습니다.",
+    "badFile": "{name}을(를) 열 수 없습니다. PDF를 사용하세요.",
+    "badImage": "이 이미지를 사용할 수 없습니다.",
+    "document": "문서",
+    "toolbar": "편집 도구",
+    "pageOf": "{total}쪽 중 {n}쪽",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "other": "다른 파일",
+    "pages": "페이지",
+    "goPage": "{n}쪽으로 이동",
+    "tools": {
+      "select": "선택",
+      "text": "텍스트",
+      "image": "이미지",
+      "rect": "사각형",
+      "ellipse": "타원",
+      "line": "선",
+      "arrow": "화살표",
+      "ink": "자유 그리기",
+      "highlight": "형광펜",
+      "underline": "밑줄",
+      "strike": "취소선"
+    },
+    "hints": {
+      "select": "개체를 클릭해 이동, 크기 조정, 삭제하세요. Ctrl+Z로 실행 취소.",
+      "text": "텍스트가 시작될 위치를 클릭하세요.",
+      "image": "이미지를 고르면 페이지 가운데에 나타납니다.",
+      "ink": "마우스, 펜, 손가락으로 그리세요.",
+      "shape": "페이지에서 드래그해 그리세요.",
+      "mark": "표시할 텍스트 위로 드래그하세요."
+    },
+    "undo": "실행 취소",
+    "redo": "다시 실행",
+    "style": "스타일",
+    "selected": "{what} 선택됨",
+    "textContent": "텍스트",
+    "newText": "텍스트 입력",
+    "color": "색상",
+    "custom": "다른 색",
+    "font": "글꼴",
+    "fonts": {
+      "helvetica": "산세리프",
+      "times": "세리프",
+      "courier": "고정폭"
+    },
+    "size": "크기",
+    "bold": "굵게",
+    "width": "두께",
+    "fill": "채우기",
+    "delete": "삭제",
+    "form": "양식",
+    "formHint": "{count, plural, other {이 PDF에는 채울 수 있는 필드가 #개 있습니다.}}",
+    "flatten": "양식 평면화(필드를 더 이상 편집할 수 없음)",
+    "count": "{count, plural, =0 {추가된 개체가 없습니다.} other {문서에 개체 #개.}}",
+    "nothing": "만들기 전에 무언가를 추가하거나 양식을 채우세요.",
+    "failed": "PDF를 만들 수 없습니다. 다시 시도하세요.",
+    "generate": "편집한 PDF 만들기",
+    "download": "{file} 다운로드",
+    "added": "{n}쪽에 개체를 추가했습니다.",
+    "removed": "개체를 삭제했습니다."
   }
 }

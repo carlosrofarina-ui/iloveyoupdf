@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF を Markdown に",
       "desc": "見出し、リスト、表、リンクを含む Markdown に変換します。"
+    },
+    "edit-pdf": {
+      "name": "PDF を編集",
+      "desc": "テキスト・画像・図形・手書き・マーカーを追加し、フォームに入力。すべてブラウザ内で。"
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "PDF や写真がすでにスマホにありますか？",
     "pickFile": "ファイルを送信",
     "sentCount": "{count, plural, other {# 件のファイルを送信しました}}"
+  },
+  "edit": {
+    "drop": "編集する PDF をドロップ",
+    "choose": "PDF を選択",
+    "local": "編集はブラウザ内で行われ、ファイルはサーバーに送信されません。",
+    "badFile": "{name} を開けませんでした。PDF を使用してください。",
+    "badImage": "この画像は使用できません。",
+    "document": "文書",
+    "toolbar": "編集ツール",
+    "pageOf": "{n} / {total} ページ",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "other": "別のファイル",
+    "pages": "ページ",
+    "goPage": "{n} ページへ移動",
+    "tools": {
+      "select": "選択",
+      "text": "テキスト",
+      "image": "画像",
+      "rect": "四角形",
+      "ellipse": "楕円",
+      "line": "線",
+      "arrow": "矢印",
+      "ink": "手書き",
+      "highlight": "マーカー",
+      "underline": "下線",
+      "strike": "取り消し線"
+    },
+    "hints": {
+      "select": "オブジェクトをクリックして移動・サイズ変更・削除。Ctrl+Z で元に戻す。",
+      "text": "テキストを始めたい位置をクリックします。",
+      "image": "画像を選ぶとページ中央に表示されます。",
+      "ink": "マウス、ペン、指で描きます。",
+      "shape": "ページ上をドラッグして描きます。",
+      "mark": "マークしたいテキストの上をドラッグします。"
+    },
+    "undo": "元に戻す",
+    "redo": "やり直す",
+    "style": "スタイル",
+    "selected": "{what}を選択中",
+    "textContent": "テキスト",
+    "newText": "テキストを入力",
+    "color": "色",
+    "custom": "その他の色",
+    "font": "フォント",
+    "fonts": {
+      "helvetica": "ゴシック体（欧文）",
+      "times": "明朝体（欧文）",
+      "courier": "等幅"
+    },
+    "size": "サイズ",
+    "bold": "太字",
+    "width": "太さ",
+    "fill": "塗りつぶし",
+    "delete": "削除",
+    "form": "フォーム",
+    "formHint": "{count, plural, other {この PDF には入力できるフィールドが # 個あります。}}",
+    "flatten": "フォームを平坦化（フィールドは編集できなくなります）",
+    "count": "{count, plural, =0 {オブジェクトはまだありません。} other {文書上に # 個のオブジェクト。}}",
+    "nothing": "作成する前に何か追加するかフォームに入力してください。",
+    "failed": "PDF を作成できませんでした。もう一度お試しください。",
+    "generate": "編集した PDF を作成",
+    "download": "{file} をダウンロード",
+    "added": "{n} ページにオブジェクトを追加しました。",
+    "removed": "オブジェクトを削除しました。"
   }
 }

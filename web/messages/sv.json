@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF till Markdown",
       "desc": "Gör en PDF till Markdown med rubriker, listor, tabeller och länkar."
+    },
+    "edit-pdf": {
+      "name": "Redigera PDF",
+      "desc": "Lägg till text, bilder, former, teckningar och markeringar och fyll i formulär, direkt i webbläsaren."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Har du redan PDF:en eller fotot i mobilen?",
     "pickFile": "Skicka en fil",
     "sentCount": "{count, plural, one {# fil skickad} other {# filer skickade}}"
+  },
+  "edit": {
+    "drop": "Släpp PDF:en du vill redigera",
+    "choose": "Välj PDF",
+    "local": "Redigeringen sker i din webbläsare: filen skickas inte till någon server.",
+    "badFile": "Kunde inte öppna {name}. Använd en PDF.",
+    "badImage": "Bilden kunde inte användas.",
+    "document": "Dokument",
+    "toolbar": "Redigeringsverktyg",
+    "pageOf": "Sida {n} av {total}",
+    "zoomIn": "Zooma in",
+    "zoomOut": "Zooma ut",
+    "other": "Annan fil",
+    "pages": "Sidor",
+    "goPage": "Gå till sida {n}",
+    "tools": {
+      "select": "Markera",
+      "text": "Text",
+      "image": "Bild",
+      "rect": "Rektangel",
+      "ellipse": "Ellips",
+      "line": "Linje",
+      "arrow": "Pil",
+      "ink": "Frihand",
+      "highlight": "Överstrykningspenna",
+      "underline": "Understrykning",
+      "strike": "Genomstrykning"
+    },
+    "hints": {
+      "select": "Klicka på ett objekt för att flytta, ändra storlek eller ta bort det. Ctrl+Z ångrar.",
+      "text": "Klicka på sidan där texten ska börja.",
+      "image": "Välj en bild: den hamnar mitt på sidan.",
+      "ink": "Rita med mus, penna eller finger.",
+      "shape": "Dra på sidan för att rita.",
+      "mark": "Dra över texten du vill markera."
+    },
+    "undo": "Ångra",
+    "redo": "Gör om",
+    "style": "Stil",
+    "selected": "{what} markerad",
+    "textContent": "Text",
+    "newText": "Din text",
+    "color": "Färg",
+    "custom": "Annan färg",
+    "font": "Typsnitt",
+    "fonts": {
+      "helvetica": "Sans serif",
+      "times": "Serif",
+      "courier": "Fast bredd"
+    },
+    "size": "Storlek",
+    "bold": "Fet",
+    "width": "Tjocklek",
+    "fill": "Fyllning",
+    "delete": "Ta bort",
+    "form": "Formulär",
+    "formHint": "{count, plural, one {Den här PDF:en har # fält att fylla i.} other {Den här PDF:en har # fält att fylla i.}}",
+    "flatten": "Platta till formuläret (fälten går inte längre att redigera)",
+    "count": "{count, plural, =0 {Inga objekt tillagda.} one {# objekt i dokumentet.} other {# objekt i dokumentet.}}",
+    "nothing": "Lägg till något eller fyll i formuläret innan du skapar.",
+    "failed": "Kunde inte skapa PDF:en. Försök igen.",
+    "generate": "Skapa redigerad PDF",
+    "download": "Ladda ned {file}",
+    "added": "Objekt tillagt på sida {n}.",
+    "removed": "Objekt borttaget."
   }
 }

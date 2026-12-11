@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF ke Markdown",
       "desc": "Tukar PDF menjadi Markdown dengan tajuk, senarai, jadual dan pautan."
+    },
+    "edit-pdf": {
+      "name": "Sunting PDF",
+      "desc": "Tambah teks, imej, bentuk, lukisan dan serlahan, serta isi borang, terus dalam pelayar."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "PDF atau foto sudah ada dalam telefon anda?",
     "pickFile": "Hantar fail",
     "sentCount": "{count, plural, other {# fail dihantar}}"
+  },
+  "edit": {
+    "drop": "Lepaskan PDF yang hendak disunting",
+    "choose": "Pilih PDF",
+    "local": "Suntingan berlaku dalam pelayar anda: fail tidak dihantar ke mana-mana pelayan.",
+    "badFile": "Tidak dapat membuka {name}. Gunakan PDF.",
+    "badImage": "Imej itu tidak dapat digunakan.",
+    "document": "Dokumen",
+    "toolbar": "Alat suntingan",
+    "pageOf": "Halaman {n} daripada {total}",
+    "zoomIn": "Zum masuk",
+    "zoomOut": "Zum keluar",
+    "other": "Fail lain",
+    "pages": "Halaman",
+    "goPage": "Pergi ke halaman {n}",
+    "tools": {
+      "select": "Pilih",
+      "text": "Teks",
+      "image": "Imej",
+      "rect": "Segi empat tepat",
+      "ellipse": "Elips",
+      "line": "Garisan",
+      "arrow": "Anak panah",
+      "ink": "Lukisan bebas",
+      "highlight": "Penyerlah",
+      "underline": "Garis bawah",
+      "strike": "Garis lorek"
+    },
+    "hints": {
+      "select": "Klik objek untuk mengalih, mengubah saiz atau memadamnya. Ctrl+Z membuat asal.",
+      "text": "Klik pada halaman di tempat teks bermula.",
+      "image": "Pilih imej: ia muncul di tengah halaman.",
+      "ink": "Lukis dengan tetikus, pen atau jari.",
+      "shape": "Seret pada halaman untuk melukis.",
+      "mark": "Seret di atas teks yang hendak ditanda."
+    },
+    "undo": "Buat asal",
+    "redo": "Buat semula",
+    "style": "Gaya",
+    "selected": "{what} dipilih",
+    "textContent": "Teks",
+    "newText": "Teks anda",
+    "color": "Warna",
+    "custom": "Warna lain",
+    "font": "Fon",
+    "fonts": {
+      "helvetica": "Sans serif",
+      "times": "Serif",
+      "courier": "Monospace"
+    },
+    "size": "Saiz",
+    "bold": "Tebal",
+    "width": "Ketebalan",
+    "fill": "Isi",
+    "delete": "Padam",
+    "form": "Borang",
+    "formHint": "{count, plural, other {PDF ini ada # medan untuk diisi.}}",
+    "flatten": "Ratakan borang (medan tidak boleh disunting lagi)",
+    "count": "{count, plural, =0 {Belum ada objek.} other {# objek pada dokumen.}}",
+    "nothing": "Tambah sesuatu atau isi borang sebelum menjana.",
+    "failed": "Tidak dapat menjana PDF. Cuba lagi.",
+    "generate": "Jana PDF yang disunting",
+    "download": "Muat turun {file}",
+    "added": "Objek ditambah pada halaman {n}.",
+    "removed": "Objek dipadam."
   }
 }

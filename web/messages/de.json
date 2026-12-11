@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF zu Markdown",
       "desc": "Ein PDF in Markdown mit Überschriften, Listen, Tabellen und Links verwandeln."
+    },
+    "edit-pdf": {
+      "name": "PDF bearbeiten",
+      "desc": "Text, Bilder, Formen, Zeichnungen und Markierungen hinzufügen und Formulare ausfüllen – direkt im Browser."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Hast du das PDF oder Foto schon auf dem Handy?",
     "pickFile": "Datei senden",
     "sentCount": "{count, plural, one {# Datei gesendet} other {# Dateien gesendet}}"
+  },
+  "edit": {
+    "drop": "PDF zum Bearbeiten hier ablegen",
+    "choose": "PDF auswählen",
+    "local": "Die Bearbeitung läuft in deinem Browser: Die Datei wird an keinen Server gesendet.",
+    "badFile": "{name} konnte nicht geöffnet werden. Bitte ein PDF verwenden.",
+    "badImage": "Dieses Bild kann nicht verwendet werden.",
+    "document": "Dokument",
+    "toolbar": "Bearbeitungswerkzeuge",
+    "pageOf": "Seite {n} von {total}",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "other": "Andere Datei",
+    "pages": "Seiten",
+    "goPage": "Zu Seite {n}",
+    "tools": {
+      "select": "Auswählen",
+      "text": "Text",
+      "image": "Bild",
+      "rect": "Rechteck",
+      "ellipse": "Ellipse",
+      "line": "Linie",
+      "arrow": "Pfeil",
+      "ink": "Freihand",
+      "highlight": "Textmarker",
+      "underline": "Unterstreichen",
+      "strike": "Durchstreichen"
+    },
+    "hints": {
+      "select": "Klicke auf ein Objekt, um es zu verschieben, zu skalieren oder zu löschen. Strg+Z macht rückgängig.",
+      "text": "Klicke auf die Stelle, an der der Text beginnen soll.",
+      "image": "Wähle ein Bild: Es erscheint in der Seitenmitte.",
+      "ink": "Zeichne mit Maus, Stift oder Finger.",
+      "shape": "Ziehe auf der Seite, um zu zeichnen.",
+      "mark": "Ziehe über den Text, den du markieren willst."
+    },
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "style": "Stil",
+    "selected": "{what} ausgewählt",
+    "textContent": "Text",
+    "newText": "Dein Text",
+    "color": "Farbe",
+    "custom": "Andere Farbe",
+    "font": "Schrift",
+    "fonts": {
+      "helvetica": "Serifenlos",
+      "times": "Mit Serifen",
+      "courier": "Monospace"
+    },
+    "size": "Größe",
+    "bold": "Fett",
+    "width": "Stärke",
+    "fill": "Füllen",
+    "delete": "Löschen",
+    "form": "Formular",
+    "formHint": "{count, plural, one {Dieses PDF hat # Feld zum Ausfüllen.} other {Dieses PDF hat # Felder zum Ausfüllen.}}",
+    "flatten": "Formular reduzieren (Felder sind danach nicht mehr bearbeitbar)",
+    "count": "{count, plural, =0 {Noch keine Objekte.} one {# Objekt im Dokument.} other {# Objekte im Dokument.}}",
+    "nothing": "Füge etwas hinzu oder fülle das Formular aus, bevor du erzeugst.",
+    "failed": "Das PDF konnte nicht erzeugt werden. Bitte erneut versuchen.",
+    "generate": "Bearbeitetes PDF erzeugen",
+    "download": "{file} herunterladen",
+    "added": "Objekt auf Seite {n} hinzugefügt.",
+    "removed": "Objekt gelöscht."
   }
 }

@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF to Markdown",
       "desc": "Turn a PDF into Markdown with headings, lists, tables and links."
+    },
+    "edit-pdf": {
+      "name": "Edit PDF",
+      "desc": "Add text, images, shapes, drawings and highlights, and fill in forms, right in your browser."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Already have the PDF or photo on your phone?",
     "pickFile": "Send a file",
     "sentCount": "{count, plural, one {# file sent} other {# files sent}}"
+  },
+  "edit": {
+    "drop": "Drop the PDF you want to edit",
+    "choose": "Choose PDF",
+    "local": "Editing happens in your browser: the file is never uploaded to a server.",
+    "badFile": "Couldn't open {name}. Please use a PDF.",
+    "badImage": "Couldn't use that image.",
+    "document": "Document",
+    "toolbar": "Editing tools",
+    "pageOf": "Page {n} of {total}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "other": "Another file",
+    "pages": "Pages",
+    "goPage": "Go to page {n}",
+    "tools": {
+      "select": "Select",
+      "text": "Text",
+      "image": "Image",
+      "rect": "Rectangle",
+      "ellipse": "Ellipse",
+      "line": "Line",
+      "arrow": "Arrow",
+      "ink": "Freehand",
+      "highlight": "Highlighter",
+      "underline": "Underline",
+      "strike": "Strikethrough"
+    },
+    "hints": {
+      "select": "Click an object to move, resize or delete it. Ctrl+Z undoes.",
+      "text": "Click on the page where the text should start.",
+      "image": "Pick an image: it appears in the middle of the page.",
+      "ink": "Draw with your mouse, pen or finger.",
+      "shape": "Drag on the page to draw.",
+      "mark": "Drag over the text you want to mark."
+    },
+    "undo": "Undo",
+    "redo": "Redo",
+    "style": "Style",
+    "selected": "{what} selected",
+    "textContent": "Text",
+    "newText": "Your text",
+    "color": "Color",
+    "custom": "Other color",
+    "font": "Font",
+    "fonts": {
+      "helvetica": "Sans serif",
+      "times": "Serif",
+      "courier": "Monospace"
+    },
+    "size": "Size",
+    "bold": "Bold",
+    "width": "Thickness",
+    "fill": "Fill",
+    "delete": "Delete",
+    "form": "Form",
+    "formHint": "{count, plural, one {This PDF has # field to fill in.} other {This PDF has # fields to fill in.}}",
+    "flatten": "Flatten the form (fields stop being editable)",
+    "count": "{count, plural, =0 {No objects added.} one {# object on the document.} other {# objects on the document.}}",
+    "nothing": "Add something or fill in the form before generating.",
+    "failed": "Couldn't generate the PDF. Please try again.",
+    "generate": "Generate edited PDF",
+    "download": "Download {file}",
+    "added": "Object added on page {n}.",
+    "removed": "Object deleted."
   }
 }

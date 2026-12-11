@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF naar Markdown",
       "desc": "Zet een PDF om in Markdown met koppen, lijsten, tabellen en links."
+    },
+    "edit-pdf": {
+      "name": "PDF bewerken",
+      "desc": "Voeg tekst, afbeeldingen, vormen, tekeningen en markeringen toe en vul formulieren in, in je browser."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Heb je de PDF of foto al op je telefoon?",
     "pickFile": "Bestand versturen",
     "sentCount": "{count, plural, one {# bestand verstuurd} other {# bestanden verstuurd}}"
+  },
+  "edit": {
+    "drop": "Sleep de PDF die je wilt bewerken hierheen",
+    "choose": "PDF kiezen",
+    "local": "Bewerken gebeurt in je browser: het bestand wordt naar geen enkele server gestuurd.",
+    "badFile": "Kan {name} niet openen. Gebruik een PDF.",
+    "badImage": "Deze afbeelding kan niet worden gebruikt.",
+    "document": "Document",
+    "toolbar": "Bewerkingsgereedschap",
+    "pageOf": "Pagina {n} van {total}",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen",
+    "other": "Ander bestand",
+    "pages": "Pagina's",
+    "goPage": "Naar pagina {n}",
+    "tools": {
+      "select": "Selecteren",
+      "text": "Tekst",
+      "image": "Afbeelding",
+      "rect": "Rechthoek",
+      "ellipse": "Ellips",
+      "line": "Lijn",
+      "arrow": "Pijl",
+      "ink": "Uit de hand",
+      "highlight": "Markeerstift",
+      "underline": "Onderstrepen",
+      "strike": "Doorhalen"
+    },
+    "hints": {
+      "select": "Klik op een object om het te verplaatsen, te schalen of te verwijderen. Ctrl+Z maakt ongedaan.",
+      "text": "Klik op de pagina waar de tekst moet beginnen.",
+      "image": "Kies een afbeelding: die verschijnt midden op de pagina.",
+      "ink": "Teken met muis, pen of vinger.",
+      "shape": "Sleep op de pagina om te tekenen.",
+      "mark": "Sleep over de tekst die je wilt markeren."
+    },
+    "undo": "Ongedaan maken",
+    "redo": "Opnieuw",
+    "style": "Stijl",
+    "selected": "{what} geselecteerd",
+    "textContent": "Tekst",
+    "newText": "Jouw tekst",
+    "color": "Kleur",
+    "custom": "Andere kleur",
+    "font": "Lettertype",
+    "fonts": {
+      "helvetica": "Schreefloos",
+      "times": "Schreef",
+      "courier": "Monospace"
+    },
+    "size": "Grootte",
+    "bold": "Vet",
+    "width": "Dikte",
+    "fill": "Vullen",
+    "delete": "Verwijderen",
+    "form": "Formulier",
+    "formHint": "{count, plural, one {Deze PDF heeft # veld om in te vullen.} other {Deze PDF heeft # velden om in te vullen.}}",
+    "flatten": "Formulier platmaken (velden zijn daarna niet meer bewerkbaar)",
+    "count": "{count, plural, =0 {Nog geen objecten.} one {# object in het document.} other {# objecten in het document.}}",
+    "nothing": "Voeg iets toe of vul het formulier in voordat je genereert.",
+    "failed": "Kan de PDF niet maken. Probeer het opnieuw.",
+    "generate": "Bewerkte PDF maken",
+    "download": "{file} downloaden",
+    "added": "Object toegevoegd op pagina {n}.",
+    "removed": "Object verwijderd."
   }
 }

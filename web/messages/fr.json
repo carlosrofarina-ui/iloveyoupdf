@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF en Markdown",
       "desc": "Transformez un PDF en Markdown avec titres, listes, tableaux et liens."
+    },
+    "edit-pdf": {
+      "name": "Modifier un PDF",
+      "desc": "Ajoutez texte, images, formes, dessins et surlignages, et remplissez des formulaires, dans le navigateur."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Vous avez déjà le PDF ou la photo sur votre téléphone ?",
     "pickFile": "Envoyer un fichier",
     "sentCount": "{count, plural, one {# fichier envoyé} other {# fichiers envoyés}}"
+  },
+  "edit": {
+    "drop": "Déposez le PDF à modifier",
+    "choose": "Choisir un PDF",
+    "local": "La modification se fait dans votre navigateur : le fichier n'est envoyé à aucun serveur.",
+    "badFile": "Impossible d'ouvrir {name}. Utilisez un PDF.",
+    "badImage": "Impossible d'utiliser cette image.",
+    "document": "Document",
+    "toolbar": "Outils d'édition",
+    "pageOf": "Page {n} sur {total}",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "other": "Autre fichier",
+    "pages": "Pages",
+    "goPage": "Aller à la page {n}",
+    "tools": {
+      "select": "Sélectionner",
+      "text": "Texte",
+      "image": "Image",
+      "rect": "Rectangle",
+      "ellipse": "Ellipse",
+      "line": "Ligne",
+      "arrow": "Flèche",
+      "ink": "Dessin libre",
+      "highlight": "Surligneur",
+      "underline": "Souligné",
+      "strike": "Barré"
+    },
+    "hints": {
+      "select": "Cliquez sur un objet pour le déplacer, le redimensionner ou le supprimer. Ctrl+Z annule.",
+      "text": "Cliquez sur la page là où le texte doit commencer.",
+      "image": "Choisissez une image : elle apparaît au milieu de la page.",
+      "ink": "Dessinez à la souris, au stylet ou au doigt.",
+      "shape": "Faites glisser sur la page pour dessiner.",
+      "mark": "Faites glisser sur le texte à marquer."
+    },
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "style": "Style",
+    "selected": "{what} sélectionné",
+    "textContent": "Texte",
+    "newText": "Votre texte",
+    "color": "Couleur",
+    "custom": "Autre couleur",
+    "font": "Police",
+    "fonts": {
+      "helvetica": "Sans empattement",
+      "times": "Avec empattement",
+      "courier": "Chasse fixe"
+    },
+    "size": "Taille",
+    "bold": "Gras",
+    "width": "Épaisseur",
+    "fill": "Remplir",
+    "delete": "Supprimer",
+    "form": "Formulaire",
+    "formHint": "{count, plural, one {Ce PDF a # champ à remplir.} other {Ce PDF a # champs à remplir.}}",
+    "flatten": "Aplatir le formulaire (les champs ne seront plus modifiables)",
+    "count": "{count, plural, =0 {Aucun objet ajouté.} one {# objet sur le document.} other {# objets sur le document.}}",
+    "nothing": "Ajoutez quelque chose ou remplissez le formulaire avant de générer.",
+    "failed": "Impossible de générer le PDF. Réessayez.",
+    "generate": "Générer le PDF modifié",
+    "download": "Télécharger {file}",
+    "added": "Objet ajouté à la page {n}.",
+    "removed": "Objet supprimé."
   }
 }

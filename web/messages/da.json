@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF til Markdown",
       "desc": "Lav en PDF om til Markdown med overskrifter, lister, tabeller og links."
+    },
+    "edit-pdf": {
+      "name": "Rediger PDF",
+      "desc": "Tilføj tekst, billeder, figurer, tegninger og markeringer, og udfyld formularer, direkte i browseren."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Har du allerede PDF’en eller fotoet på mobilen?",
     "pickFile": "Send en fil",
     "sentCount": "{count, plural, one {# fil sendt} other {# filer sendt}}"
+  },
+  "edit": {
+    "drop": "Slip den PDF, du vil redigere",
+    "choose": "Vælg PDF",
+    "local": "Redigeringen sker i din browser: filen sendes ikke til nogen server.",
+    "badFile": "Kunne ikke åbne {name}. Brug en PDF.",
+    "badImage": "Billedet kunne ikke bruges.",
+    "document": "Dokument",
+    "toolbar": "Redigeringsværktøjer",
+    "pageOf": "Side {n} af {total}",
+    "zoomIn": "Zoom ind",
+    "zoomOut": "Zoom ud",
+    "other": "Anden fil",
+    "pages": "Sider",
+    "goPage": "Gå til side {n}",
+    "tools": {
+      "select": "Vælg",
+      "text": "Tekst",
+      "image": "Billede",
+      "rect": "Rektangel",
+      "ellipse": "Ellipse",
+      "line": "Linje",
+      "arrow": "Pil",
+      "ink": "Frihånd",
+      "highlight": "Overstregningspen",
+      "underline": "Understregning",
+      "strike": "Gennemstregning"
+    },
+    "hints": {
+      "select": "Klik på et objekt for at flytte, ændre størrelse eller slette det. Ctrl+Z fortryder.",
+      "text": "Klik på siden, hvor teksten skal begynde.",
+      "image": "Vælg et billede: det vises midt på siden.",
+      "ink": "Tegn med mus, pen eller finger.",
+      "shape": "Træk på siden for at tegne.",
+      "mark": "Træk hen over den tekst, du vil markere."
+    },
+    "undo": "Fortryd",
+    "redo": "Annuller fortryd",
+    "style": "Stil",
+    "selected": "{what} valgt",
+    "textContent": "Tekst",
+    "newText": "Din tekst",
+    "color": "Farve",
+    "custom": "Anden farve",
+    "font": "Skrifttype",
+    "fonts": {
+      "helvetica": "Sans serif",
+      "times": "Serif",
+      "courier": "Fast bredde"
+    },
+    "size": "Størrelse",
+    "bold": "Fed",
+    "width": "Tykkelse",
+    "fill": "Udfyldning",
+    "delete": "Slet",
+    "form": "Formular",
+    "formHint": "{count, plural, one {Denne PDF har # felt at udfylde.} other {Denne PDF har # felter at udfylde.}}",
+    "flatten": "Flad formularen ud (felterne kan ikke længere redigeres)",
+    "count": "{count, plural, =0 {Ingen objekter tilføjet.} one {# objekt i dokumentet.} other {# objekter i dokumentet.}}",
+    "nothing": "Tilføj noget eller udfyld formularen, før du opretter.",
+    "failed": "Kunne ikke oprette PDF'en. Prøv igen.",
+    "generate": "Opret redigeret PDF",
+    "download": "Download {file}",
+    "added": "Objekt tilføjet på side {n}.",
+    "removed": "Objekt slettet."
   }
 }

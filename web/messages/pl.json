@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF do Markdown",
       "desc": "Zamień PDF w Markdown z nagłówkami, listami, tabelami i linkami."
+    },
+    "edit-pdf": {
+      "name": "Edytuj PDF",
+      "desc": "Dodawaj tekst, obrazy, kształty, rysunki i zakreślenia oraz wypełniaj formularze w przeglądarce."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Masz już PDF lub zdjęcie na telefonie?",
     "pickFile": "Wyślij plik",
     "sentCount": "{count, plural, one {Wysłano # plik} few {Wysłano # pliki} many {Wysłano # plików} other {Wysłano # pliku}}"
+  },
+  "edit": {
+    "drop": "Upuść PDF do edycji",
+    "choose": "Wybierz PDF",
+    "local": "Edycja odbywa się w przeglądarce: plik nie jest wysyłany na żaden serwer.",
+    "badFile": "Nie można otworzyć {name}. Użyj pliku PDF.",
+    "badImage": "Nie można użyć tego obrazu.",
+    "document": "Dokument",
+    "toolbar": "Narzędzia edycji",
+    "pageOf": "Strona {n} z {total}",
+    "zoomIn": "Powiększ",
+    "zoomOut": "Pomniejsz",
+    "other": "Inny plik",
+    "pages": "Strony",
+    "goPage": "Przejdź do strony {n}",
+    "tools": {
+      "select": "Zaznacz",
+      "text": "Tekst",
+      "image": "Obraz",
+      "rect": "Prostokąt",
+      "ellipse": "Elipsa",
+      "line": "Linia",
+      "arrow": "Strzałka",
+      "ink": "Odręczny rysunek",
+      "highlight": "Zakreślacz",
+      "underline": "Podkreślenie",
+      "strike": "Przekreślenie"
+    },
+    "hints": {
+      "select": "Kliknij obiekt, aby go przesunąć, zmienić rozmiar lub usunąć. Ctrl+Z cofa.",
+      "text": "Kliknij na stronie tam, gdzie ma zaczynać się tekst.",
+      "image": "Wybierz obraz: pojawi się na środku strony.",
+      "ink": "Rysuj myszą, rysikiem lub palcem.",
+      "shape": "Przeciągnij po stronie, aby narysować.",
+      "mark": "Przeciągnij po tekście, który chcesz oznaczyć."
+    },
+    "undo": "Cofnij",
+    "redo": "Ponów",
+    "style": "Styl",
+    "selected": "Zaznaczono: {what}",
+    "textContent": "Tekst",
+    "newText": "Twój tekst",
+    "color": "Kolor",
+    "custom": "Inny kolor",
+    "font": "Czcionka",
+    "fonts": {
+      "helvetica": "Bezszeryfowa",
+      "times": "Szeryfowa",
+      "courier": "Stałej szerokości"
+    },
+    "size": "Rozmiar",
+    "bold": "Pogrubienie",
+    "width": "Grubość",
+    "fill": "Wypełnienie",
+    "delete": "Usuń",
+    "form": "Formularz",
+    "formHint": "{count, plural, one {Ten PDF ma # pole do wypełnienia.} few {Ten PDF ma # pola do wypełnienia.} other {Ten PDF ma # pól do wypełnienia.}}",
+    "flatten": "Spłaszcz formularz (pola nie będą już edytowalne)",
+    "count": "{count, plural, =0 {Brak obiektów.} one {# obiekt w dokumencie.} few {# obiekty w dokumencie.} other {# obiektów w dokumencie.}}",
+    "nothing": "Dodaj coś lub wypełnij formularz przed wygenerowaniem.",
+    "failed": "Nie udało się wygenerować PDF. Spróbuj ponownie.",
+    "generate": "Generuj edytowany PDF",
+    "download": "Pobierz {file}",
+    "added": "Dodano obiekt na stronie {n}.",
+    "removed": "Usunięto obiekt."
   }
 }

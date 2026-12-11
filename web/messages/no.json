@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF til Markdown",
       "desc": "Gjør en PDF om til Markdown med overskrifter, lister, tabeller og lenker."
+    },
+    "edit-pdf": {
+      "name": "Rediger PDF",
+      "desc": "Legg til tekst, bilder, figurer, tegninger og markeringer, og fyll ut skjemaer, rett i nettleseren."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Har du allerede PDF-en eller bildet på mobilen?",
     "pickFile": "Send en fil",
     "sentCount": "{count, plural, one {# fil sendt} other {# filer sendt}}"
+  },
+  "edit": {
+    "drop": "Slipp PDF-en du vil redigere",
+    "choose": "Velg PDF",
+    "local": "Redigeringen skjer i nettleseren: filen sendes ikke til noen server.",
+    "badFile": "Kunne ikke åpne {name}. Bruk en PDF.",
+    "badImage": "Bildet kunne ikke brukes.",
+    "document": "Dokument",
+    "toolbar": "Redigeringsverktøy",
+    "pageOf": "Side {n} av {total}",
+    "zoomIn": "Zoom inn",
+    "zoomOut": "Zoom ut",
+    "other": "Annen fil",
+    "pages": "Sider",
+    "goPage": "Gå til side {n}",
+    "tools": {
+      "select": "Velg",
+      "text": "Tekst",
+      "image": "Bilde",
+      "rect": "Rektangel",
+      "ellipse": "Ellipse",
+      "line": "Linje",
+      "arrow": "Pil",
+      "ink": "Frihånd",
+      "highlight": "Merkepenn",
+      "underline": "Understreking",
+      "strike": "Gjennomstreking"
+    },
+    "hints": {
+      "select": "Klikk på et objekt for å flytte, endre størrelse på eller slette det. Ctrl+Z angrer.",
+      "text": "Klikk på siden der teksten skal begynne.",
+      "image": "Velg et bilde: det vises midt på siden.",
+      "ink": "Tegn med mus, penn eller finger.",
+      "shape": "Dra på siden for å tegne.",
+      "mark": "Dra over teksten du vil merke."
+    },
+    "undo": "Angre",
+    "redo": "Gjør om",
+    "style": "Stil",
+    "selected": "{what} valgt",
+    "textContent": "Tekst",
+    "newText": "Din tekst",
+    "color": "Farge",
+    "custom": "Annen farge",
+    "font": "Skrift",
+    "fonts": {
+      "helvetica": "Sans serif",
+      "times": "Serif",
+      "courier": "Fast bredde"
+    },
+    "size": "Størrelse",
+    "bold": "Fet",
+    "width": "Tykkelse",
+    "fill": "Fyll",
+    "delete": "Slett",
+    "form": "Skjema",
+    "formHint": "{count, plural, one {Denne PDF-en har # felt å fylle ut.} other {Denne PDF-en har # felt å fylle ut.}}",
+    "flatten": "Flat ut skjemaet (feltene kan ikke lenger redigeres)",
+    "count": "{count, plural, =0 {Ingen objekter lagt til.} one {# objekt i dokumentet.} other {# objekter i dokumentet.}}",
+    "nothing": "Legg til noe eller fyll ut skjemaet før du lager.",
+    "failed": "Kunne ikke lage PDF-en. Prøv igjen.",
+    "generate": "Lag redigert PDF",
+    "download": "Last ned {file}",
+    "added": "Objekt lagt til på side {n}.",
+    "removed": "Objekt slettet."
   }
 }
