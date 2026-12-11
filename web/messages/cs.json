@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Upravit PDF",
       "desc": "Přidejte text, obrázky, tvary, kresby a zvýraznění a vyplňte formuláře přímo v prohlížeči."
+    },
+    "workflows": {
+      "name": "Řetězené postupy",
+      "desc": "Sestavte řadu nástrojů, třeba Skenovat → OCR → Komprimovat → Zabezpečit, a spusťte ji na jeden soubor nebo hromadně."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Stáhnout {file}",
     "added": "Objekt přidán na stranu {n}.",
     "removed": "Objekt smazán."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Skenovat, OCR, komprimovat a zabezpečit",
+      "photos-searchable": "Fotky do prohledávatelného PDF",
+      "office-archive": "Word do archivního PDF/A",
+      "share-ready": "Připraveno ke sdílení"
+    },
+    "state": {
+      "waiting": "Čeká",
+      "running": "Probíhá",
+      "done": "Hotovo",
+      "error": "Selhalo"
+    },
+    "invalid": {
+      "empty": "Přidejte aspoň jeden krok.",
+      "unknown": "Tento krok nemůže být součástí postupu.",
+      "chain": "Tento krok nepřijme výsledek předchozího: po převodu do jiného formátu se na začátek hodí jen kroky vytvářející PDF.",
+      "missing_field": "Vyplňte povinná pole tohoto kroku."
+    },
+    "ready": "Hotové postupy",
+    "mine": "Moje postupy",
+    "none": "Zatím žádné uložené postupy. Sestavte jeden a uložte ho pod názvem.",
+    "stepsCount": "{count, plural, one {# krok} few {# kroky} other {# kroků}}",
+    "forget": "Zapomenout {name}",
+    "loaded": "Postup {name} načten.",
+    "needName": "Pojmenujte postup, abyste ho mohli uložit.",
+    "savedOk": "Postup {name} uložen v tomto prohlížeči.",
+    "build": "Sestavte postup",
+    "name": "Název postupu",
+    "namePlaceholder": "Např. Podepsané smlouvy",
+    "save": "Uložit",
+    "scanStep": "Skenovat (fotky → PDF)",
+    "up": "Posunout krok {n} nahoru",
+    "down": "Posunout krok {n} dolů",
+    "removeStep": "Odebrat krok {n}",
+    "addStep": "Přidat krok",
+    "pickStep": "Vyberte nástroj…",
+    "run": "Spustit postup",
+    "drop": "Přetáhněte soubory sem",
+    "choose": "Vybrat soubory",
+    "filesChosen": "{count, plural, one {Vybrán # soubor} few {Vybrány # soubory} other {Vybráno # souborů}}",
+    "mode": "Jak použít více souborů",
+    "together": "Spojit vše do jednoho výsledku",
+    "batch": "Hromadně: výsledek pro každý soubor",
+    "batchHint": "{count, plural, one {Hromadně: postup proběhne # krát.} other {Hromadně: postup proběhne #krát, jednou pro každý soubor.}}",
+    "start": "{count, plural, one {Spustit # krok} few {Spustit # kroky} other {Spustit # kroků}}",
+    "progress": "Průběh po krocích",
+    "file": "Soubor",
+    "downloadAll": "{count, plural, one {Stáhnout # výsledek (ZIP)} few {Stáhnout # výsledky (ZIP)} other {Stáhnout # výsledků (ZIP)}}",
+    "download": "Stáhnout {file}",
+    "finished": "Hotovo: {ok} z {total}.",
+    "privacy": "Postupy zůstávají jen v tomto prohlížeči, bez hesel. Serverové kroky soubor smažou hned po předání výsledku."
   }
 }

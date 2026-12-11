@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Edit PDF",
       "desc": "Tambahkan teks, gambar, bentuk, coretan, dan sorotan, serta isi formulir, langsung di browser."
+    },
+    "workflows": {
+      "name": "Alur kerja berantai",
+      "desc": "Susun rangkaian alat, seperti Pindai → OCR → Kompres → Lindungi, lalu jalankan pada satu file atau secara massal."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Unduh {file}",
     "added": "Objek ditambahkan di halaman {n}.",
     "removed": "Objek dihapus."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Pindai, OCR, kompres, dan lindungi",
+      "photos-searchable": "Foto ke PDF yang bisa dicari",
+      "office-archive": "Word ke PDF/A arsip",
+      "share-ready": "Siap dibagikan"
+    },
+    "state": {
+      "waiting": "Menunggu",
+      "running": "Berjalan",
+      "done": "Selesai",
+      "error": "Gagal"
+    },
+    "invalid": {
+      "empty": "Tambahkan minimal satu langkah.",
+      "unknown": "Langkah ini tidak bisa menjadi bagian alur.",
+      "chain": "Langkah ini tidak bisa menerima hasil sebelumnya: setelah konversi ke format lain, hanya langkah penghasil PDF yang cocok di awal.",
+      "missing_field": "Isi kolom wajib langkah ini."
+    },
+    "ready": "Alur siap pakai",
+    "mine": "Alur saya",
+    "none": "Belum ada alur tersimpan. Susun satu dan simpan dengan nama.",
+    "stepsCount": "{count, plural, other {# langkah}}",
+    "forget": "Lupakan {name}",
+    "loaded": "Alur {name} dimuat.",
+    "needName": "Beri nama alur untuk menyimpannya.",
+    "savedOk": "Alur {name} disimpan di browser ini.",
+    "build": "Susun alur",
+    "name": "Nama alur",
+    "namePlaceholder": "Mis.: Kontrak bertanda tangan",
+    "save": "Simpan",
+    "scanStep": "Pindai (foto → PDF)",
+    "up": "Naikkan langkah {n}",
+    "down": "Turunkan langkah {n}",
+    "removeStep": "Hapus langkah {n}",
+    "addStep": "Tambah langkah",
+    "pickStep": "Pilih alat…",
+    "run": "Jalankan alur",
+    "drop": "Letakkan file di sini",
+    "choose": "Pilih file",
+    "filesChosen": "{count, plural, other {# file dipilih}}",
+    "mode": "Cara memakai beberapa file",
+    "together": "Gabungkan semua jadi satu hasil",
+    "batch": "Massal: satu hasil per file",
+    "batchHint": "{count, plural, other {Massal: alur berjalan # kali, sekali per file.}}",
+    "start": "{count, plural, other {Jalankan # langkah}}",
+    "progress": "Kemajuan per langkah",
+    "file": "File",
+    "downloadAll": "{count, plural, other {Unduh # hasil (ZIP)}}",
+    "download": "Unduh {file}",
+    "finished": "Selesai: {ok} dari {total}.",
+    "privacy": "Alur Anda hanya tersimpan di browser ini, tanpa kata sandi. Langkah server menghapus file begitu hasilnya diserahkan."
   }
 }

@@ -8,7 +8,7 @@ import { TOOL_ICONS } from "@/components/icons";
 import { ToolRunner } from "@/components/ToolRunner";
 import { ScanLoader } from "@/components/ScanLoader";
 import { SignLoader } from "@/components/SignLoader";
-import { EditLoader, MarkdownLoader, PageToolLoader } from "@/components/ToolLoaders";
+import { EditLoader, FlowLoader, MarkdownLoader, PageToolLoader } from "@/components/ToolLoaders";
 
 // Rendered per request so MAX_UPLOAD_MB can change at runtime
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations();
   const Icon = TOOL_ICONS[tool.id];
   return (
-    <div className={`mx-auto ${tool.runner === "scan" || tool.runner === "sign" || tool.runner === "pages" || tool.runner === "edit" ? "max-w-6xl" : tool.runner === "markdown" ? "max-w-4xl" : "max-w-3xl"} px-4 sm:px-6 pt-8`}>
+    <div className={`mx-auto ${tool.runner === "scan" || tool.runner === "sign" || tool.runner === "pages" || tool.runner === "edit" || tool.runner === "flow" ? "max-w-6xl" : tool.runner === "markdown" ? "max-w-4xl" : "max-w-3xl"} px-4 sm:px-6 pt-8`}>
       <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-ink/75 dark:text-white/70 hover:text-heart-deep dark:hover:text-coral">
         <ArrowLeft className="size-4" aria-hidden /> {t("tool.back")}
       </Link>
@@ -41,7 +41,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
       </div>
       {tool.runner === "scan" ? <ScanLoader /> : tool.runner === "sign" ? <SignLoader />
         : tool.runner === "pages" ? <PageToolLoader toolId={tool.id as "remove-pages" | "extract-pages"} />
-        : tool.runner === "markdown" ? <MarkdownLoader /> : tool.runner === "edit" ? <EditLoader /> : <ToolRunner toolId={tool.id} maxMb={Number(process.env.MAX_UPLOAD_MB ?? 100)} />}
+        : tool.runner === "markdown" ? <MarkdownLoader /> : tool.runner === "edit" ? <EditLoader /> : tool.runner === "flow" ? <FlowLoader /> : <ToolRunner toolId={tool.id} maxMb={Number(process.env.MAX_UPLOAD_MB ?? 100)} />}
     </div>
   );
 }

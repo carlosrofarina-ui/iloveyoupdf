@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "PDF bewerken",
       "desc": "Voeg tekst, afbeeldingen, vormen, tekeningen en markeringen toe en vul formulieren in, in je browser."
+    },
+    "workflows": {
+      "name": "Gekoppelde workflows",
+      "desc": "Stel een reeks tools samen, zoals Scannen → OCR → Comprimeren → Beveiligen, en voer die uit op één bestand of in batch."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "{file} downloaden",
     "added": "Object toegevoegd op pagina {n}.",
     "removed": "Object verwijderd."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Scannen, OCR, comprimeren en beveiligen",
+      "photos-searchable": "Foto's naar doorzoekbare PDF",
+      "office-archive": "Word naar archief-PDF/A",
+      "share-ready": "Klaar om te delen"
+    },
+    "state": {
+      "waiting": "Wacht",
+      "running": "Bezig",
+      "done": "Klaar",
+      "error": "Mislukt"
+    },
+    "invalid": {
+      "empty": "Voeg minstens één stap toe.",
+      "unknown": "Deze stap kan geen deel uitmaken van een workflow.",
+      "chain": "Deze stap kan het resultaat van de vorige niet verwerken: na een conversie naar een ander formaat passen alleen PDF-makende stappen aan het begin.",
+      "missing_field": "Vul de verplichte velden van deze stap in."
+    },
+    "ready": "Kant-en-klare workflows",
+    "mine": "Mijn workflows",
+    "none": "Nog geen opgeslagen workflows. Stel er een samen en sla die op met een naam.",
+    "stepsCount": "{count, plural, one {# stap} other {# stappen}}",
+    "forget": "{name} vergeten",
+    "loaded": "Workflow {name} geladen.",
+    "needName": "Geef de workflow een naam om op te slaan.",
+    "savedOk": "Workflow {name} opgeslagen in deze browser.",
+    "build": "Workflow samenstellen",
+    "name": "Naam van de workflow",
+    "namePlaceholder": "Bijv. Ondertekende contracten",
+    "save": "Opslaan",
+    "scanStep": "Scannen (foto's → PDF)",
+    "up": "Stap {n} omhoog",
+    "down": "Stap {n} omlaag",
+    "removeStep": "Stap {n} verwijderen",
+    "addStep": "Stap toevoegen",
+    "pickStep": "Kies een tool…",
+    "run": "Workflow uitvoeren",
+    "drop": "Sleep je bestanden hierheen",
+    "choose": "Bestanden kiezen",
+    "filesChosen": "{count, plural, one {# bestand gekozen} other {# bestanden gekozen}}",
+    "mode": "Meerdere bestanden gebruiken",
+    "together": "Alles samenvoegen tot één resultaat",
+    "batch": "Batch: één resultaat per bestand",
+    "batchHint": "{count, plural, one {Batch: de workflow draait # keer, één keer per bestand.} other {Batch: de workflow draait # keer, één keer per bestand.}}",
+    "start": "{count, plural, one {# stap uitvoeren} other {# stappen uitvoeren}}",
+    "progress": "Voortgang per stap",
+    "file": "Bestand",
+    "downloadAll": "{count, plural, one {# resultaat downloaden (ZIP)} other {Alle # resultaten downloaden (ZIP)}}",
+    "download": "{file} downloaden",
+    "finished": "Klaar: {ok} van {total} voltooid.",
+    "privacy": "Je workflows blijven alleen in deze browser, zonder wachtwoorden. Serverstappen wissen het bestand zodra het resultaat is geleverd."
   }
 }

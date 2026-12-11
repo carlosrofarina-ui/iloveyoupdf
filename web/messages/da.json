@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Rediger PDF",
       "desc": "Tilføj tekst, billeder, figurer, tegninger og markeringer, og udfyld formularer, direkte i browseren."
+    },
+    "workflows": {
+      "name": "Kædede arbejdsgange",
+      "desc": "Byg en række værktøjer, som Scan → OCR → Komprimer → Beskyt, og kør den på én fil eller i batch."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Download {file}",
     "added": "Objekt tilføjet på side {n}.",
     "removed": "Objekt slettet."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Scan, OCR, komprimer og beskyt",
+      "photos-searchable": "Fotos til søgbar PDF",
+      "office-archive": "Word til arkiv-PDF/A",
+      "share-ready": "Klar til deling"
+    },
+    "state": {
+      "waiting": "Venter",
+      "running": "I gang",
+      "done": "Færdig",
+      "error": "Mislykkedes"
+    },
+    "invalid": {
+      "empty": "Tilføj mindst ét trin.",
+      "unknown": "Dette trin kan ikke indgå i en arbejdsgang.",
+      "chain": "Dette trin kan ikke modtage det forrige resultat: efter konvertering til et andet format passer kun PDF-dannende trin i starten.",
+      "missing_field": "Udfyld trinnets obligatoriske felter."
+    },
+    "ready": "Færdige arbejdsgange",
+    "mine": "Mine arbejdsgange",
+    "none": "Ingen gemte arbejdsgange endnu. Byg en og gem den med et navn.",
+    "stepsCount": "{count, plural, one {# trin} other {# trin}}",
+    "forget": "Glem {name}",
+    "loaded": "Arbejdsgangen {name} er indlæst.",
+    "needName": "Giv arbejdsgangen et navn for at gemme den.",
+    "savedOk": "Arbejdsgangen {name} er gemt i denne browser.",
+    "build": "Byg arbejdsgangen",
+    "name": "Arbejdsgangens navn",
+    "namePlaceholder": "F.eks. Underskrevne kontrakter",
+    "save": "Gem",
+    "scanStep": "Scan (fotos → PDF)",
+    "up": "Flyt trin {n} op",
+    "down": "Flyt trin {n} ned",
+    "removeStep": "Fjern trin {n}",
+    "addStep": "Tilføj trin",
+    "pickStep": "Vælg et værktøj…",
+    "run": "Kør arbejdsgangen",
+    "drop": "Slip filerne her",
+    "choose": "Vælg filer",
+    "filesChosen": "{count, plural, one {# fil valgt} other {# filer valgt}}",
+    "mode": "Sådan bruges flere filer",
+    "together": "Saml alt i ét resultat",
+    "batch": "Batch: ét resultat pr. fil",
+    "batchHint": "{count, plural, one {Batch: arbejdsgangen kører # gang.} other {Batch: arbejdsgangen kører # gange, én pr. fil.}}",
+    "start": "{count, plural, one {Kør # trin} other {Kør # trin}}",
+    "progress": "Forløb pr. trin",
+    "file": "Fil",
+    "downloadAll": "{count, plural, one {Download # resultat (ZIP)} other {Download alle # resultater (ZIP)}}",
+    "download": "Download {file}",
+    "finished": "Færdig: {ok} af {total}.",
+    "privacy": "Dine arbejdsgange bliver kun i denne browser, uden adgangskoder. Servertrin sletter filen, så snart resultatet er leveret."
   }
 }

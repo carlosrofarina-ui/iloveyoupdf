@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "PDF bearbeiten",
       "desc": "Text, Bilder, Formen, Zeichnungen und Markierungen hinzufügen und Formulare ausfüllen – direkt im Browser."
+    },
+    "workflows": {
+      "name": "Verkettete Abläufe",
+      "desc": "Stelle eine Folge von Werkzeugen zusammen, etwa Scannen → OCR → Komprimieren → Schützen, und wende sie auf eine Datei oder im Stapel an."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "{file} herunterladen",
     "added": "Objekt auf Seite {n} hinzugefügt.",
     "removed": "Objekt gelöscht."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Scannen, OCR, komprimieren und schützen",
+      "photos-searchable": "Fotos zu durchsuchbarem PDF",
+      "office-archive": "Word zu Archiv-PDF/A",
+      "share-ready": "Bereit zum Teilen"
+    },
+    "state": {
+      "waiting": "Wartet",
+      "running": "Läuft",
+      "done": "Fertig",
+      "error": "Fehlgeschlagen"
+    },
+    "invalid": {
+      "empty": "Füge mindestens einen Schritt hinzu.",
+      "unknown": "Dieser Schritt kann nicht Teil eines Ablaufs sein.",
+      "chain": "Dieser Schritt kann das Ergebnis des vorherigen nicht übernehmen: Nach einer Umwandlung in ein anderes Format passen nur PDF-erzeugende Schritte an den Anfang.",
+      "missing_field": "Fülle die Pflichtfelder dieses Schritts aus."
+    },
+    "ready": "Fertige Abläufe",
+    "mine": "Meine Abläufe",
+    "none": "Noch keine gespeicherten Abläufe. Stelle einen zusammen und speichere ihn mit Namen.",
+    "stepsCount": "{count, plural, one {# Schritt} other {# Schritte}}",
+    "forget": "{name} vergessen",
+    "loaded": "Ablauf {name} geladen.",
+    "needName": "Gib dem Ablauf einen Namen, um ihn zu speichern.",
+    "savedOk": "Ablauf {name} in diesem Browser gespeichert.",
+    "build": "Ablauf zusammenstellen",
+    "name": "Name des Ablaufs",
+    "namePlaceholder": "z. B. Unterschriebene Verträge",
+    "save": "Speichern",
+    "scanStep": "Scannen (Fotos → PDF)",
+    "up": "Schritt {n} nach oben",
+    "down": "Schritt {n} nach unten",
+    "removeStep": "Schritt {n} entfernen",
+    "addStep": "Schritt hinzufügen",
+    "pickStep": "Werkzeug wählen…",
+    "run": "Ablauf starten",
+    "drop": "Dateien hier ablegen",
+    "choose": "Dateien auswählen",
+    "filesChosen": "{count, plural, one {# Datei ausgewählt} other {# Dateien ausgewählt}}",
+    "mode": "Umgang mit mehreren Dateien",
+    "together": "Alle zu einem Ergebnis zusammenführen",
+    "batch": "Stapel: ein Ergebnis pro Datei",
+    "batchHint": "{count, plural, one {Stapel: Der Ablauf läuft # Mal, einmal pro Datei.} other {Stapel: Der Ablauf läuft # Mal, einmal pro Datei.}}",
+    "start": "{count, plural, one {# Schritt ausführen} other {# Schritte ausführen}}",
+    "progress": "Fortschritt pro Schritt",
+    "file": "Datei",
+    "downloadAll": "{count, plural, one {# Ergebnis herunterladen (ZIP)} other {Alle # Ergebnisse herunterladen (ZIP)}}",
+    "download": "{file} herunterladen",
+    "finished": "Fertig: {ok} von {total} abgeschlossen.",
+    "privacy": "Deine Abläufe bleiben nur in diesem Browser, ohne Passwörter. Server-Schritte löschen die Datei, sobald das Ergebnis geliefert ist."
   }
 }

@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Modifier un PDF",
       "desc": "Ajoutez texte, images, formes, dessins et surlignages, et remplissez des formulaires, dans le navigateur."
+    },
+    "workflows": {
+      "name": "Flux enchaînés",
+      "desc": "Composez une suite d'outils, comme Numériser → OCR → Compresser → Protéger, et lancez-la sur un fichier ou par lot."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Télécharger {file}",
     "added": "Objet ajouté à la page {n}.",
     "removed": "Objet supprimé."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Numériser, OCR, compresser et protéger",
+      "photos-searchable": "Photos en PDF consultable",
+      "office-archive": "Word en PDF/A d'archivage",
+      "share-ready": "Prêt à partager"
+    },
+    "state": {
+      "waiting": "En attente",
+      "running": "En cours",
+      "done": "Terminée",
+      "error": "Échec"
+    },
+    "invalid": {
+      "empty": "Ajoutez au moins une étape.",
+      "unknown": "Cette étape ne peut pas faire partie d'un flux.",
+      "chain": "Cette étape ne peut pas recevoir le résultat précédent : après une conversion vers un autre format, seules les étapes qui produisent un PDF vont au début.",
+      "missing_field": "Remplissez les champs obligatoires de cette étape."
+    },
+    "ready": "Flux prêts à l'emploi",
+    "mine": "Mes flux",
+    "none": "Aucun flux enregistré. Composez-en un et enregistrez-le avec un nom.",
+    "stepsCount": "{count, plural, one {# étape} other {# étapes}}",
+    "forget": "Oublier {name}",
+    "loaded": "Flux {name} chargé.",
+    "needName": "Donnez un nom au flux pour l'enregistrer.",
+    "savedOk": "Flux {name} enregistré dans ce navigateur.",
+    "build": "Composer le flux",
+    "name": "Nom du flux",
+    "namePlaceholder": "Ex. : Contrats signés",
+    "save": "Enregistrer",
+    "scanStep": "Numériser (photos → PDF)",
+    "up": "Monter l'étape {n}",
+    "down": "Descendre l'étape {n}",
+    "removeStep": "Retirer l'étape {n}",
+    "addStep": "Ajouter une étape",
+    "pickStep": "Choisissez un outil…",
+    "run": "Lancer le flux",
+    "drop": "Déposez vos fichiers ici",
+    "choose": "Choisir des fichiers",
+    "filesChosen": "{count, plural, one {# fichier choisi} other {# fichiers choisis}}",
+    "mode": "Utilisation de plusieurs fichiers",
+    "together": "Tout réunir en un résultat",
+    "batch": "Lot : un résultat par fichier",
+    "batchHint": "{count, plural, one {Lot : le flux s'exécute # fois, une par fichier.} other {Lot : le flux s'exécute # fois, une par fichier.}}",
+    "start": "{count, plural, one {Lancer # étape} other {Lancer # étapes}}",
+    "progress": "Progression par étape",
+    "file": "Fichier",
+    "downloadAll": "{count, plural, one {Télécharger # résultat (ZIP)} other {Télécharger les # résultats (ZIP)}}",
+    "download": "Télécharger {file}",
+    "finished": "Terminé : {ok} sur {total}.",
+    "privacy": "Vos flux restent uniquement dans ce navigateur, sans mots de passe. Les étapes serveur suppriment le fichier dès que le résultat est livré."
   }
 }

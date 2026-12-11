@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Muokkaa PDF:ää",
       "desc": "Lisää tekstiä, kuvia, muotoja, piirroksia ja korostuksia ja täytä lomakkeita suoraan selaimessa."
+    },
+    "workflows": {
+      "name": "Ketjutetut työnkulut",
+      "desc": "Kokoa työkalujen sarja, kuten Skannaa → OCR → Pakkaa → Suojaa, ja suorita se yhdelle tiedostolle tai erissä."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Lataa {file}",
     "added": "Objekti lisätty sivulle {n}.",
     "removed": "Objekti poistettu."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Skannaa, OCR, pakkaa ja suojaa",
+      "photos-searchable": "Kuvat haettavaksi PDF:ksi",
+      "office-archive": "Word arkisto-PDF/A:ksi",
+      "share-ready": "Valmiina jaettavaksi"
+    },
+    "state": {
+      "waiting": "Odottaa",
+      "running": "Käynnissä",
+      "done": "Valmis",
+      "error": "Epäonnistui"
+    },
+    "invalid": {
+      "empty": "Lisää vähintään yksi vaihe.",
+      "unknown": "Tämä vaihe ei voi olla osa työnkulkua.",
+      "chain": "Tämä vaihe ei voi ottaa edellisen tulosta: muuhun muotoon muuntamisen jälkeen alkuun sopivat vain PDF:n tuottavat vaiheet.",
+      "missing_field": "Täytä tämän vaiheen pakolliset kentät."
+    },
+    "ready": "Valmiit työnkulut",
+    "mine": "Omat työnkulut",
+    "none": "Tallennettuja työnkulkuja ei vielä ole. Kokoa yksi ja tallenna nimellä.",
+    "stepsCount": "{count, plural, one {# vaihe} other {# vaihetta}}",
+    "forget": "Unohda {name}",
+    "loaded": "Työnkulku {name} ladattu.",
+    "needName": "Anna työnkululle nimi tallentaaksesi sen.",
+    "savedOk": "Työnkulku {name} tallennettiin tähän selaimeen.",
+    "build": "Kokoa työnkulku",
+    "name": "Työnkulun nimi",
+    "namePlaceholder": "Esim. Allekirjoitetut sopimukset",
+    "save": "Tallenna",
+    "scanStep": "Skannaa (kuvat → PDF)",
+    "up": "Siirrä vaihe {n} ylös",
+    "down": "Siirrä vaihe {n} alas",
+    "removeStep": "Poista vaihe {n}",
+    "addStep": "Lisää vaihe",
+    "pickStep": "Valitse työkalu…",
+    "run": "Suorita työnkulku",
+    "drop": "Pudota tiedostot tähän",
+    "choose": "Valitse tiedostot",
+    "filesChosen": "{count, plural, one {# tiedosto valittu} other {# tiedostoa valittu}}",
+    "mode": "Useiden tiedostojen käyttö",
+    "together": "Yhdistä kaikki yhdeksi tulokseksi",
+    "batch": "Erä: yksi tulos tiedostoa kohden",
+    "batchHint": "{count, plural, one {Erä: työnkulku suoritetaan # kerran.} other {Erä: työnkulku suoritetaan # kertaa, kerran tiedostoa kohden.}}",
+    "start": "{count, plural, one {Suorita # vaihe} other {Suorita # vaihetta}}",
+    "progress": "Edistyminen vaiheittain",
+    "file": "Tiedosto",
+    "downloadAll": "{count, plural, one {Lataa # tulos (ZIP)} other {Lataa kaikki # tulosta (ZIP)}}",
+    "download": "Lataa {file}",
+    "finished": "Valmis: {ok}/{total}.",
+    "privacy": "Työnkulut pysyvät vain tässä selaimessa ilman salasanoja. Palvelinvaiheet poistavat tiedoston heti, kun tulos on toimitettu."
   }
 }

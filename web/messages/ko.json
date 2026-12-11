@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "PDF 편집",
       "desc": "텍스트, 이미지, 도형, 손그림, 형광펜을 추가하고 양식을 채우세요. 모두 브라우저에서."
+    },
+    "workflows": {
+      "name": "연결 워크플로",
+      "desc": "스캔 → OCR → 압축 → 보호처럼 도구를 순서대로 묶어 파일 하나 또는 일괄로 실행하세요."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "{file} 다운로드",
     "added": "{n}쪽에 개체를 추가했습니다.",
     "removed": "개체를 삭제했습니다."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "스캔, OCR, 압축, 보호",
+      "photos-searchable": "사진을 검색 가능한 PDF로",
+      "office-archive": "Word를 보관용 PDF/A로",
+      "share-ready": "공유 준비"
+    },
+    "state": {
+      "waiting": "대기 중",
+      "running": "진행 중",
+      "done": "완료",
+      "error": "실패"
+    },
+    "invalid": {
+      "empty": "단계를 하나 이상 추가하세요.",
+      "unknown": "이 단계는 워크플로에 넣을 수 없습니다.",
+      "chain": "이 단계는 이전 결과를 받을 수 없습니다. 다른 형식으로 변환한 뒤에는 PDF를 만드는 단계만 맨 앞에 둘 수 있습니다.",
+      "missing_field": "이 단계의 필수 항목을 채우세요."
+    },
+    "ready": "준비된 워크플로",
+    "mine": "내 워크플로",
+    "none": "저장된 워크플로가 아직 없습니다. 만들고 이름을 붙여 저장하세요.",
+    "stepsCount": "{count, plural, other {#단계}}",
+    "forget": "{name} 삭제",
+    "loaded": "{name}을(를) 불러왔습니다.",
+    "needName": "저장하려면 워크플로 이름을 입력하세요.",
+    "savedOk": "{name}을(를) 이 브라우저에 저장했습니다.",
+    "build": "워크플로 만들기",
+    "name": "워크플로 이름",
+    "namePlaceholder": "예: 서명된 계약서",
+    "save": "저장",
+    "scanStep": "스캔(사진 → PDF)",
+    "up": "{n}단계 위로",
+    "down": "{n}단계 아래로",
+    "removeStep": "{n}단계 삭제",
+    "addStep": "단계 추가",
+    "pickStep": "도구 선택…",
+    "run": "워크플로 실행",
+    "drop": "여기에 파일을 놓으세요",
+    "choose": "파일 선택",
+    "filesChosen": "{count, plural, other {파일 #개 선택됨}}",
+    "mode": "여러 파일 사용 방법",
+    "together": "모두 하나의 결과로 합치기",
+    "batch": "일괄: 파일마다 결과 하나",
+    "batchHint": "{count, plural, other {일괄: 파일마다 한 번씩 총 #번 실행합니다.}}",
+    "start": "{count, plural, other {#단계 실행}}",
+    "progress": "단계별 진행 상황",
+    "file": "파일",
+    "downloadAll": "{count, plural, other {결과 #개 다운로드(ZIP)}}",
+    "download": "{file} 다운로드",
+    "finished": "완료: {total}개 중 {ok}개.",
+    "privacy": "워크플로는 비밀번호 없이 이 브라우저에만 저장됩니다. 서버 단계는 결과를 전달하자마자 파일을 삭제합니다."
   }
 }

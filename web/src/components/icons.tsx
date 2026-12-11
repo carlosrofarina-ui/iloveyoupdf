@@ -1,11 +1,11 @@
 import {
   Combine, Scissors, LayoutList, RotateCw, GitCompare, Minimize2, Wrench, ScanText, Archive, ImageDown,
   FileText, Presentation, Sheet, ImagePlus, Code, FileType, Images, TextSelect, Hash, Stamp, Crop, PenLine,
-  Scaling, FileImage, Lock, LockOpen, EyeOff, ScanLine, FileMinus2, FileOutput, FileCode2, Languages, FilePen, type LucideIcon,
+  Scaling, FileImage, Lock, LockOpen, EyeOff, ScanLine, FileMinus2, FileOutput, FileCode2, Languages, FilePen, Workflow, type LucideIcon,
 } from "lucide-react";
 
 export const TOOL_ICONS: Record<string, LucideIcon> = {
-  "merge-pdf": Combine, "split-pdf": Scissors, "organize-pdf": LayoutList, "rotate-pdf": RotateCw, "compare-pdf": GitCompare, "remove-pages": FileMinus2, "extract-pages": FileOutput, "pdf-to-markdown": FileCode2,
+  "merge-pdf": Combine, "split-pdf": Scissors, "organize-pdf": LayoutList, "rotate-pdf": RotateCw, workflows: Workflow, "compare-pdf": GitCompare, "remove-pages": FileMinus2, "extract-pages": FileOutput, "pdf-to-markdown": FileCode2,
   "compress-pdf": Minimize2, "repair-pdf": Wrench, "ocr-pdf": ScanText, "pdf-to-pdfa": Archive, "compress-image": ImageDown,
   "word-to-pdf": FileText, "powerpoint-to-pdf": Presentation, "excel-to-pdf": Sheet, "jpg-to-pdf": ImagePlus, "html-to-pdf": Code,
   "pdf-to-word": FileType, "pdf-to-powerpoint": Presentation, "pdf-to-excel": Sheet, "pdf-to-jpg": Images, "extract-text": TextSelect,

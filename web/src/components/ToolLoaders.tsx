@@ -8,3 +8,4 @@ const loading = () => <div className="mt-10 grid place-items-center h-48"><Loade
 export const PageToolLoader = dynamic(() => import("./PageTool"), { ssr: false, loading });
 export const MarkdownLoader = dynamic(() => import("./MarkdownTool"), { ssr: false, loading });
 export const EditLoader = dynamic(() => import("./PdfEditor"), { ssr: false, loading });
+export const FlowLoader = dynamic(() => import("./FlowRunner"), { ssr: false, loading });

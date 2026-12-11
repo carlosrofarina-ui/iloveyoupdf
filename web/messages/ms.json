@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Sunting PDF",
       "desc": "Tambah teks, imej, bentuk, lukisan dan serlahan, serta isi borang, terus dalam pelayar."
+    },
+    "workflows": {
+      "name": "Aliran kerja berantai",
+      "desc": "Susun jujukan alat, seperti Imbas → OCR → Mampat → Lindungi, dan jalankan pada satu fail atau secara kelompok."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Muat turun {file}",
     "added": "Objek ditambah pada halaman {n}.",
     "removed": "Objek dipadam."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Imbas, OCR, mampat dan lindungi",
+      "photos-searchable": "Foto ke PDF boleh dicari",
+      "office-archive": "Word ke PDF/A arkib",
+      "share-ready": "Sedia untuk dikongsi"
+    },
+    "state": {
+      "waiting": "Menunggu",
+      "running": "Sedang berjalan",
+      "done": "Selesai",
+      "error": "Gagal"
+    },
+    "invalid": {
+      "empty": "Tambah sekurang-kurangnya satu langkah.",
+      "unknown": "Langkah ini tidak boleh menjadi sebahagian aliran.",
+      "chain": "Langkah ini tidak boleh menerima hasil sebelumnya: selepas ditukar ke format lain, hanya langkah yang menghasilkan PDF sesuai di permulaan.",
+      "missing_field": "Isi medan wajib langkah ini."
+    },
+    "ready": "Aliran sedia ada",
+    "mine": "Aliran saya",
+    "none": "Belum ada aliran disimpan. Susun satu dan simpan dengan nama.",
+    "stepsCount": "{count, plural, other {# langkah}}",
+    "forget": "Lupakan {name}",
+    "loaded": "Aliran {name} dimuatkan.",
+    "needName": "Namakan aliran untuk menyimpannya.",
+    "savedOk": "Aliran {name} disimpan dalam pelayar ini.",
+    "build": "Susun aliran",
+    "name": "Nama aliran",
+    "namePlaceholder": "Cth.: Kontrak bertandatangan",
+    "save": "Simpan",
+    "scanStep": "Imbas (foto → PDF)",
+    "up": "Naikkan langkah {n}",
+    "down": "Turunkan langkah {n}",
+    "removeStep": "Buang langkah {n}",
+    "addStep": "Tambah langkah",
+    "pickStep": "Pilih alat…",
+    "run": "Jalankan aliran",
+    "drop": "Lepaskan fail di sini",
+    "choose": "Pilih fail",
+    "filesChosen": "{count, plural, other {# fail dipilih}}",
+    "mode": "Cara menggunakan beberapa fail",
+    "together": "Gabungkan semua menjadi satu hasil",
+    "batch": "Kelompok: satu hasil setiap fail",
+    "batchHint": "{count, plural, other {Kelompok: aliran berjalan # kali, sekali setiap fail.}}",
+    "start": "{count, plural, other {Jalankan # langkah}}",
+    "progress": "Kemajuan setiap langkah",
+    "file": "Fail",
+    "downloadAll": "{count, plural, other {Muat turun # hasil (ZIP)}}",
+    "download": "Muat turun {file}",
+    "finished": "Siap: {ok} daripada {total}.",
+    "privacy": "Aliran anda kekal dalam pelayar ini sahaja, tanpa kata laluan. Langkah pelayan memadam fail sebaik hasil diserahkan."
   }
 }

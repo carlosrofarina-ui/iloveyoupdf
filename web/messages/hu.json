@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "PDF szerkesztése",
       "desc": "Adjon hozzá szöveget, képeket, alakzatokat, rajzokat és kiemeléseket, és töltsön ki űrlapokat a böngészőben."
+    },
+    "workflows": {
+      "name": "Láncolt munkafolyamatok",
+      "desc": "Állítson össze eszközsort, például Szkennelés → OCR → Tömörítés → Védelem, és futtassa egy fájlon vagy kötegben."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "{file} letöltése",
     "added": "Objektum hozzáadva a(z) {n}. oldalhoz.",
     "removed": "Objektum törölve."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Szkennelés, OCR, tömörítés és védelem",
+      "photos-searchable": "Fotókból kereshető PDF",
+      "office-archive": "Wordből archív PDF/A",
+      "share-ready": "Megosztásra kész"
+    },
+    "state": {
+      "waiting": "Várakozik",
+      "running": "Folyamatban",
+      "done": "Kész",
+      "error": "Sikertelen"
+    },
+    "invalid": {
+      "empty": "Adjon hozzá legalább egy lépést.",
+      "unknown": "Ez a lépés nem lehet munkafolyamat része.",
+      "chain": "Ez a lépés nem fogadja az előző eredményét: más formátumra alakítás után csak PDF-et készítő lépések kerülhetnek az elejére.",
+      "missing_field": "Töltse ki a lépés kötelező mezőit."
+    },
+    "ready": "Kész munkafolyamatok",
+    "mine": "Munkafolyamataim",
+    "none": "Még nincs mentett munkafolyamat. Állítson össze egyet, és mentse névvel.",
+    "stepsCount": "{count, plural, one {# lépés} other {# lépés}}",
+    "forget": "{name} elfelejtése",
+    "loaded": "{name} betöltve.",
+    "needName": "Adjon nevet a munkafolyamatnak a mentéshez.",
+    "savedOk": "{name} mentve ebbe a böngészőbe.",
+    "build": "Munkafolyamat összeállítása",
+    "name": "Munkafolyamat neve",
+    "namePlaceholder": "Pl. Aláírt szerződések",
+    "save": "Mentés",
+    "scanStep": "Szkennelés (fotók → PDF)",
+    "up": "{n}. lépés feljebb",
+    "down": "{n}. lépés lejjebb",
+    "removeStep": "{n}. lépés eltávolítása",
+    "addStep": "Lépés hozzáadása",
+    "pickStep": "Válasszon eszközt…",
+    "run": "Munkafolyamat futtatása",
+    "drop": "Húzza ide a fájlokat",
+    "choose": "Fájlok kiválasztása",
+    "filesChosen": "{count, plural, one {# fájl kiválasztva} other {# fájl kiválasztva}}",
+    "mode": "Több fájl használata",
+    "together": "Mindent egy eredménybe",
+    "batch": "Köteg: fájlonként egy eredmény",
+    "batchHint": "{count, plural, one {Köteg: a munkafolyamat # alkalommal fut.} other {Köteg: a munkafolyamat # alkalommal fut, fájlonként egyszer.}}",
+    "start": "{count, plural, one {# lépés futtatása} other {# lépés futtatása}}",
+    "progress": "Előrehaladás lépésenként",
+    "file": "Fájl",
+    "downloadAll": "{count, plural, one {# eredmény letöltése (ZIP)} other {Mind a # eredmény letöltése (ZIP)}}",
+    "download": "{file} letöltése",
+    "finished": "Kész: {total}-ból {ok} sikerült.",
+    "privacy": "A munkafolyamatok csak ebben a böngészőben maradnak, jelszavak nélkül. A szerverlépések az eredmény átadása után azonnal törlik a fájlt."
   }
 }

@@ -5,7 +5,7 @@ export type Field =
   | { name: string; kind: "select"; choices: string[]; default: string }
   | { name: string; kind: "text" | "password" | "number"; default?: string; required?: boolean; send?: string };
 
-export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit";
+export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow";
 
 export interface Tool {
   id: string;
@@ -45,6 +45,7 @@ export const TOOLS: Tool[] = [
   { id: "remove-pages", group: "organize", accept: PDF, min: 1, max: 1, runner: "pages", out: "pdf", fields: [] },
   { id: "extract-pages", group: "organize", accept: PDF, min: 1, max: 1, runner: "pages", out: "pdf",
     fields: [{ name: "extractMode", kind: "select", choices: ["single", "each"], default: "single" }] },
+  { id: "workflows", group: "organize", accept: PDF, min: 1, max: 50, runner: "flow", out: "pdf", fields: [] },
   { id: "compare-pdf", group: "organize", accept: PDF, min: 2, max: 2, runner: "compare", out: "txt", fields: [] },
   // Otimizar
   { id: "compress-pdf", group: "optimize", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",

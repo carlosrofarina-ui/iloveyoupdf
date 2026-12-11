@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "Edit PDF",
       "desc": "Add text, images, shapes, drawings and highlights, and fill in forms, right in your browser."
+    },
+    "workflows": {
+      "name": "Chained workflows",
+      "desc": "Build a sequence of tools, like Scan → OCR → Compress → Protect, and run it on one file or in batch."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "Download {file}",
     "added": "Object added on page {n}.",
     "removed": "Object deleted."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Scan, OCR, compress and protect",
+      "photos-searchable": "Photos to searchable PDF",
+      "office-archive": "Word to archival PDF/A",
+      "share-ready": "Ready to share"
+    },
+    "state": {
+      "waiting": "Waiting",
+      "running": "Running",
+      "done": "Done",
+      "error": "Failed"
+    },
+    "invalid": {
+      "empty": "Add at least one step.",
+      "unknown": "This step can't be part of a workflow.",
+      "chain": "This step can't take the previous step's output: after converting to another format, only PDF-producing steps fit at the start.",
+      "missing_field": "Fill in the required fields of this step."
+    },
+    "ready": "Ready-made workflows",
+    "mine": "My workflows",
+    "none": "No saved workflows yet. Build one and save it with a name.",
+    "stepsCount": "{count, plural, one {# step} other {# steps}}",
+    "forget": "Forget {name}",
+    "loaded": "Workflow {name} loaded.",
+    "needName": "Give the workflow a name to save it.",
+    "savedOk": "Workflow {name} saved in this browser.",
+    "build": "Build the workflow",
+    "name": "Workflow name",
+    "namePlaceholder": "E.g. Signed contracts",
+    "save": "Save",
+    "scanStep": "Scan (photos → PDF)",
+    "up": "Move step {n} up",
+    "down": "Move step {n} down",
+    "removeStep": "Remove step {n}",
+    "addStep": "Add step",
+    "pickStep": "Pick a tool…",
+    "run": "Run the workflow",
+    "drop": "Drop your files here",
+    "choose": "Choose files",
+    "filesChosen": "{count, plural, one {# file chosen} other {# files chosen}}",
+    "mode": "How to use several files",
+    "together": "Combine all into one result",
+    "batch": "Batch: one result per file",
+    "batchHint": "{count, plural, one {Batch: the workflow runs # time, once per file.} other {Batch: the workflow runs # times, once per file.}}",
+    "start": "{count, plural, one {Run # step} other {Run # steps}}",
+    "progress": "Progress per step",
+    "file": "File",
+    "downloadAll": "{count, plural, one {Download # result (ZIP)} other {Download all # results (ZIP)}}",
+    "download": "Download {file}",
+    "finished": "Done: {ok} of {total} finished.",
+    "privacy": "Your workflows stay in this browser only, without passwords. Server steps delete the file as soon as they return the result."
   }
 }

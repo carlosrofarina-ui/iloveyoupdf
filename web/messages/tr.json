@@ -215,6 +215,10 @@
     "edit-pdf": {
       "name": "PDF düzenle",
       "desc": "Metin, görsel, şekil, çizim ve vurgu ekleyin, formları doldurun; hepsi tarayıcıda."
+    },
+    "workflows": {
+      "name": "Zincirleme akışlar",
+      "desc": "Tara → OCR → Sıkıştır → Koru gibi bir araç dizisi kurun ve tek dosyada ya da toplu çalıştırın."
     }
   },
   "fields": {
@@ -684,5 +688,58 @@
     "download": "{file} indir",
     "added": "{n}. sayfaya nesne eklendi.",
     "removed": "Nesne silindi."
+  },
+  "flows": {
+    "presets": {
+      "scan-secure": "Tara, OCR, sıkıştır ve koru",
+      "photos-searchable": "Fotoğraflardan aranabilir PDF",
+      "office-archive": "Word'den arşiv PDF/A",
+      "share-ready": "Paylaşıma hazır"
+    },
+    "state": {
+      "waiting": "Sırada",
+      "running": "Çalışıyor",
+      "done": "Tamamlandı",
+      "error": "Başarısız"
+    },
+    "invalid": {
+      "empty": "En az bir adım ekleyin.",
+      "unknown": "Bu adım bir akışın parçası olamaz.",
+      "chain": "Bu adım önceki adımın çıktısını alamaz: başka bir biçime dönüştürdükten sonra başa yalnızca PDF üreten adımlar gelebilir.",
+      "missing_field": "Bu adımın zorunlu alanlarını doldurun."
+    },
+    "ready": "Hazır akışlar",
+    "mine": "Akışlarım",
+    "none": "Henüz kayıtlı akış yok. Bir tane kurup adıyla kaydedin.",
+    "stepsCount": "{count, plural, one {# adım} other {# adım}}",
+    "forget": "{name} unut",
+    "loaded": "{name} akışı yüklendi.",
+    "needName": "Kaydetmek için akışa bir ad verin.",
+    "savedOk": "{name} akışı bu tarayıcıya kaydedildi.",
+    "build": "Akışı kurun",
+    "name": "Akış adı",
+    "namePlaceholder": "Örn.: İmzalı sözleşmeler",
+    "save": "Kaydet",
+    "scanStep": "Tara (fotoğraflar → PDF)",
+    "up": "{n}. adımı yukarı taşı",
+    "down": "{n}. adımı aşağı taşı",
+    "removeStep": "{n}. adımı kaldır",
+    "addStep": "Adım ekle",
+    "pickStep": "Bir araç seçin…",
+    "run": "Akışı çalıştır",
+    "drop": "Dosyaları buraya bırakın",
+    "choose": "Dosya seç",
+    "filesChosen": "{count, plural, one {# dosya seçildi} other {# dosya seçildi}}",
+    "mode": "Birden çok dosya nasıl kullanılsın",
+    "together": "Hepsini tek sonuçta birleştir",
+    "batch": "Toplu: dosya başına bir sonuç",
+    "batchHint": "{count, plural, one {Toplu: akış # kez, dosya başına bir kez çalışır.} other {Toplu: akış # kez, dosya başına bir kez çalışır.}}",
+    "start": "{count, plural, one {# adımı çalıştır} other {# adımı çalıştır}}",
+    "progress": "Adım adım ilerleme",
+    "file": "Dosya",
+    "downloadAll": "{count, plural, one {# sonucu indir (ZIP)} other {# sonucun tümünü indir (ZIP)}}",
+    "download": "{file} indir",
+    "finished": "Bitti: {total} işten {ok} tamamlandı.",
+    "privacy": "Akışlarınız yalnızca bu tarayıcıda, parolasız kalır. Sunucu adımları sonucu teslim eder etmez dosyayı siler."
   }
 }
