@@ -31,8 +31,8 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
       <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-ink/75 dark:text-white/70 hover:text-heart-deep dark:hover:text-coral">
         <ArrowLeft className="size-4" aria-hidden /> {t("tool.back")}
       </Link>
-      <div className="mt-6 flex items-start gap-5">
-        <span className="size-14 shrink-0 grid place-items-center rounded-2xl hero-wash text-white"><Icon className="size-7" aria-hidden /></span>
+      <div className="mt-6 flex items-start gap-5 reveal-in">
+        <span className="size-14 shrink-0 grid place-items-center rounded-2xl hero-wash text-white drop-glow"><Icon className="size-7" aria-hidden /></span>
         <div>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight">{t(`tools.${tool.id}.name`)}</h1>
           <p className="mt-2 text-lg text-ink/80 dark:text-white/75">{t(`tools.${tool.id}.desc`)}</p>

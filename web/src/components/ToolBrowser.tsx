@@ -6,6 +6,12 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { GROUPS, TOOLS, accepts } from "@/lib/tools";
 import { setHandoff } from "@/lib/handoff";
 import { TOOL_ICONS } from "./icons";
+import { useTilt } from "./fx";
+
+function TiltLink(props: React.ComponentProps<typeof Link>) {
+  const ref = useTilt<HTMLAnchorElement>();
+  return <Link ref={ref} {...props} />;
+}
 
 const norm = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
@@ -38,7 +44,7 @@ export function ToolBrowser() {
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); pick(e.dataTransfer.files[0]); }}
-        className={`fold hero-wash text-white rounded-[28px] px-6 py-10 sm:px-12 sm:py-14 flex flex-col sm:flex-row sm:items-center gap-6 transition-transform ${over ? "scale-[1.01]" : ""}`}
+        className={`fold hero-wash drop-glow text-white rounded-[28px] px-6 py-10 sm:px-12 sm:py-14 flex flex-col sm:flex-row sm:items-center gap-6 transition-transform ${over ? "scale-[1.01]" : ""}`}
       >
         <Upload className="size-12 shrink-0" strokeWidth={1.6} aria-hidden />
         <div className="flex-1">
@@ -70,7 +76,7 @@ export function ToolBrowser() {
           <span className="sr-only">{t("home.searchLabel")}</span>
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-ink/50 dark:text-white/50" aria-hidden />
           <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("home.searchPlaceholder")}
-            className="w-full h-12 rounded-full border-2 border-ink/15 dark:border-white/20 bg-transparent pl-12 pr-4 text-base placeholder:text-ink/55 dark:placeholder:text-white/50 focus:border-heart outline-none" />
+            className="glass w-full h-12 rounded-full border-2 border-ink/15 dark:border-white/20 bg-transparent pl-12 pr-4 text-base placeholder:text-ink/55 dark:placeholder:text-white/50 focus:border-heart outline-none" />
         </label>
 
         {visible.length === 0 && <p className="mt-10 text-lg" role="status">{t("home.noResults")}</p>}
@@ -87,8 +93,8 @@ export function ToolBrowser() {
                     const Icon = TOOL_ICONS[tool.id];
                     return (
                       <li key={tool.id}>
-                        <Link href={`/${tool.id}`} onClick={() => { if (file) router.prefetch(`/${tool.id}`); }}
-                          className="group flex gap-4 py-3 -mx-3 px-3 rounded-2xl hover:bg-blush dark:hover:bg-night-2">
+                        <TiltLink href={`/${tool.id}`} onClick={() => { if (file) router.prefetch(`/${tool.id}`); }}
+                          className="tilt tool-card group flex gap-4 py-3 -mx-3 px-3 rounded-2xl">
                           <span className="size-11 shrink-0 grid place-items-center rounded-xl bg-blush text-heart-deep dark:bg-night-2 dark:text-coral group-hover:bg-white dark:group-hover:bg-night">
                             <Icon className="size-5" aria-hidden />
                           </span>
@@ -96,7 +102,7 @@ export function ToolBrowser() {
                             <span className="block font-semibold">{t(`tools.${tool.id}.name`)}</span>
                             <span className="block text-sm text-ink/70 dark:text-white/65 leading-snug">{t(`tools.${tool.id}.desc`)}</span>
                           </span>
-                        </Link>
+                        </TiltLink>
                       </li>
                     );
                   })}

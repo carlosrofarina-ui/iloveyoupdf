@@ -26,7 +26,48 @@
     "featuredTag": "New",
     "featuredTitle": "Scan paper with your phone",
     "featuredText": "Edges found automatically, perspective corrected, document filter. All in your browser.",
-    "featuredCta": "Scan now"
+    "featuredCta": "Scan now",
+    "how": {
+      "title": "How it works",
+      "s1t": "Pick a tool",
+      "s1d": "Search by name, or drop a file on the page to see which tools accept it.",
+      "s2t": "Add your file",
+      "s2d": "Many tools run right in your browser. The rest use our server and delete the file straight after.",
+      "s3t": "Download the result",
+      "s3d": "Your finished PDF is ready in seconds, with no sign-up."
+    },
+    "benefits": {
+      "title": "Why use it",
+      "privacyT": "Private",
+      "privacyD": "Nothing is kept: files are deleted as soon as the result is delivered.",
+      "freeT": "Free",
+      "freeD": "No account and nothing to pay, on every tool.",
+      "toolsT": "{n} tools",
+      "toolsD": "Merge, split, convert, sign, protect and scan.",
+      "langsT": "{n} languages",
+      "langsD": "Portuguese, Spanish and English, in light and dark themes."
+    },
+    "showcase": {
+      "title": "From paper to PDF, on your phone",
+      "text": "Point the camera at a document: the Scanner finds the edges, fixes the perspective and hands you a clean PDF. On Android, the app does the same offline.",
+      "scan": "Open the Scanner",
+      "apk": "Download the Android app",
+      "apkNote": "APK for {tag}, straight from GitHub.",
+      "apkNoteGeneric": "APK for the latest version, straight from GitHub."
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "Are my files stored?",
+      "a1": "No. What runs in the browser never leaves your device; what goes to the server is deleted once the result is delivered.",
+      "q2": "Do I need an account?",
+      "a2": "No. Every tool works without signing up.",
+      "q3": "Is there a size limit?",
+      "a3": "Each upload accepts up to the limit shown on the tool page, usually 100 MB in total.",
+      "q4": "Does it work on phones?",
+      "a4": "Yes. The site adapts to your screen and the Scanner uses your phone's camera. There is also an Android app.",
+      "q5": "Is it really free?",
+      "a5": "Yes. iloveyoupdf is free and its code is open on GitHub."
+    }
   },
   "groups": {
     "organize": "Organize",

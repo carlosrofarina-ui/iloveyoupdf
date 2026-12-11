@@ -26,7 +26,48 @@
     "featuredTag": "Nuevo",
     "featuredTitle": "Escanea papeles con el móvil",
     "featuredText": "Bordes detectados solos, perspectiva corregida y filtro de documento. Todo en tu navegador.",
-    "featuredCta": "Escanear ahora"
+    "featuredCta": "Escanear ahora",
+    "how": {
+      "title": "Cómo funciona",
+      "s1t": "Elige la herramienta",
+      "s1d": "Búscala por nombre o suelta el archivo en la página para ver cuáles le sirven.",
+      "s2t": "Sube el archivo",
+      "s2d": "Muchas herramientas funcionan en el propio navegador. Las demás usan nuestro servidor y borran el archivo enseguida.",
+      "s3t": "Descarga el resultado",
+      "s3d": "El PDF listo aparece en segundos, sin registro."
+    },
+    "benefits": {
+      "title": "Por qué usarlo",
+      "privacyT": "Privado",
+      "privacyD": "No guardamos nada: los archivos se borran en cuanto sale el resultado.",
+      "freeT": "Gratis",
+      "freeD": "Sin cuenta y sin pagar nada, en cualquier herramienta.",
+      "toolsT": "{n} herramientas",
+      "toolsD": "Unir, dividir, convertir, firmar, proteger y escanear.",
+      "langsT": "{n} idiomas",
+      "langsD": "Portugués, español e inglés, con tema claro y oscuro."
+    },
+    "showcase": {
+      "title": "Del papel al PDF, en el móvil",
+      "text": "Apunta la cámara al documento: el Escáner detecta los bordes, corrige la perspectiva y entrega un PDF limpio. En Android, la app hace lo mismo sin internet.",
+      "scan": "Abrir el Escáner",
+      "apk": "Descargar la app Android",
+      "apkNote": "APK de la versión {tag}, directo de GitHub.",
+      "apkNoteGeneric": "APK de la versión más reciente, directo de GitHub."
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "q1": "¿Se guardan mis archivos?",
+      "a1": "No. Lo que se procesa en el navegador nunca sale de tu dispositivo; lo que va al servidor se borra en cuanto se entrega el resultado.",
+      "q2": "¿Necesito una cuenta?",
+      "a2": "No. Todas las herramientas funcionan sin registro.",
+      "q3": "¿Hay límite de tamaño?",
+      "a3": "Cada envío acepta hasta el límite indicado en la página de la herramienta, normalmente 100 MB en total.",
+      "q4": "¿Funciona en el móvil?",
+      "a4": "Sí. El sitio se adapta a la pantalla y el Escáner usa la cámara del móvil. También hay una app para Android.",
+      "q5": "¿De verdad es gratis?",
+      "a5": "Sí. iloveyoupdf es gratuito y su código es abierto en GitHub."
+    }
   },
   "groups": {
     "organize": "Organizar",

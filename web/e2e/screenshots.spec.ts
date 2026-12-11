@@ -17,6 +17,9 @@ for (const locale of locales)
           await expect(p.locator("h1")).toBeVisible();
           if (theme === "dark") await expect(p.locator("html")).toHaveClass(/dark/);
           await p.evaluate(() => document.fonts.ready);
+          // Scroll through once so scroll-revealed sections are in their final state
+          await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
+          await p.waitForTimeout(800);
           await p.screenshot({ path: `screenshots/${locale}_${page || "home"}_${theme}_${device}.png`, fullPage: device === "desktop" || page === "" });
           await ctx.close();
         });

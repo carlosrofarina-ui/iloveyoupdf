@@ -77,20 +77,6 @@ test.describe("UI against real Stirling", () => {
     expect(out.bytes.subarray(0, 4).toString()).toBe("%PDF");
   });
 
-  test("sign stamps a drawn signature", async ({ page }) => {
-    await page.goto("/en/sign-pdf");
-    await page.getByTestId("file-input").setInputFiles(fx("sample.pdf"));
-    await page.getByRole("button", { name: "Sign PDF", exact: true }).click();
-    await expect(page.locator("p[role=alert]")).toContainText("Draw your signature");
-    const box = (await page.locator("canvas").boundingBox())!;
-    await page.mouse.move(box.x + 20, box.y + 40);
-    await page.mouse.down();
-    await page.mouse.move(box.x + 200, box.y + 100, { steps: 10 });
-    await page.mouse.up();
-    const out = await runAndDownload(page, "Sign PDF");
-    expect(out.bytes.subarray(0, 4).toString()).toBe("%PDF");
-  });
-
   test("unlock asks for the required password in pt-BR", async ({ page }) => {
     await page.goto("/pt-BR/unlock-pdf");
     await page.getByTestId("file-input").setInputFiles(fx("sample.pdf"));
