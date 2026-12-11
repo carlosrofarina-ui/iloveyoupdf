@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — free PDF tools",
+    "description": "Merge, split, compress, convert and protect PDFs in your browser. No sign-up, no stored files."
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "tools": "Tools",
+    "about": "About",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "theme": "Toggle light/dark theme",
+    "language": "Language",
+    "home": "iloveyoupdf home"
+  },
+  "home": {
+    "headline": "Your PDF, the way you need it.",
+    "sub": "28 tools to merge, split, convert, sign and protect documents. Files are processed and discarded right away.",
+    "drop": "Drop a file here to see what you can do with it",
+    "dropButton": "or choose a file",
+    "matching": "{count, plural, one {# tool accepts} other {# tools accept}} {name}",
+    "clear": "Show all",
+    "searchLabel": "Search tools",
+    "searchPlaceholder": "E.g. compress, Word, password",
+    "noResults": "No tool with that name. Try another word, like “convert” or “merge”."
+  },
+  "groups": {
+    "organize": "Organize",
+    "optimize": "Optimize",
+    "toPdf": "Convert to PDF",
+    "fromPdf": "Convert from PDF",
+    "edit": "Edit",
+    "security": "Security"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "Merge PDF",
+      "desc": "Combine several PDFs into one, in any order."
+    },
+    "split-pdf": {
+      "name": "Split PDF",
+      "desc": "Break a PDF into parts at the pages you choose."
+    },
+    "organize-pdf": {
+      "name": "Organize pages",
+      "desc": "Reorder, reverse or remove pages."
+    },
+    "rotate-pdf": {
+      "name": "Rotate PDF",
+      "desc": "Turn every page by 90°, 180° or 270°."
+    },
+    "compare-pdf": {
+      "name": "Compare PDFs",
+      "desc": "See the text differences between two versions."
+    },
+    "compress-pdf": {
+      "name": "Compress PDF",
+      "desc": "Shrink the file while keeping it readable."
+    },
+    "repair-pdf": {
+      "name": "Repair PDF",
+      "desc": "Recover damaged files or ones that won’t open."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Make scanned PDFs searchable and copyable."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF to PDF/A",
+      "desc": "Convert to the long-term archiving format."
+    },
+    "compress-image": {
+      "name": "Compress image",
+      "desc": "Shrink photos in your browser, nothing uploaded."
+    },
+    "word-to-pdf": {
+      "name": "Word to PDF",
+      "desc": "Convert DOC, DOCX and ODT to PDF."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint to PDF",
+      "desc": "Convert PPT and PPTX slides to PDF."
+    },
+    "excel-to-pdf": {
+      "name": "Excel to PDF",
+      "desc": "Convert XLS and XLSX spreadsheets to PDF."
+    },
+    "jpg-to-pdf": {
+      "name": "Image to PDF",
+      "desc": "Turn JPG, PNG and WebP images into a PDF."
+    },
+    "html-to-pdf": {
+      "name": "HTML to PDF",
+      "desc": "Convert an HTML page (or ZIP) to PDF."
+    },
+    "pdf-to-word": {
+      "name": "PDF to Word",
+      "desc": "Get an editable DOCX from your PDF."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF to PowerPoint",
+      "desc": "Get a PPTX presentation from your PDF."
+    },
+    "pdf-to-excel": {
+      "name": "PDF to Excel",
+      "desc": "Extract tables into an XLSX spreadsheet."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF to JPG",
+      "desc": "Export every page as a JPG image."
+    },
+    "extract-text": {
+      "name": "Extract text",
+      "desc": "Copy all the PDF’s text into a TXT file."
+    },
+    "page-numbers": {
+      "name": "Page numbers",
+      "desc": "Number pages in the position you pick."
+    },
+    "watermark": {
+      "name": "Watermark",
+      "desc": "Stamp text across every page."
+    },
+    "crop-pdf": {
+      "name": "Crop PDF",
+      "desc": "Trim the margins to a set area."
+    },
+    "sign-pdf": {
+      "name": "Sign PDF",
+      "desc": "Draw your signature and place it on the document."
+    },
+    "resize-image": {
+      "name": "Resize image",
+      "desc": "Change photo dimensions right in the browser."
+    },
+    "convert-to-jpg": {
+      "name": "Convert to JPG",
+      "desc": "Turn PNG, WebP and other images into JPG in the browser."
+    },
+    "protect-pdf": {
+      "name": "Protect PDF",
+      "desc": "Require a password to open the file."
+    },
+    "unlock-pdf": {
+      "name": "Unlock PDF",
+      "desc": "Remove the password from a PDF you can open."
+    },
+    "redact-pdf": {
+      "name": "Redact PDF",
+      "desc": "Permanently black out words and sensitive data."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Split after pages",
+      "hint": "E.g. 2,5 makes parts 1–2, 3–5 and the rest"
+    },
+    "customMode": {
+      "label": "Mode",
+      "CUSTOM": "Custom order",
+      "REVERSE_ORDER": "Reverse order",
+      "ODD_EVEN_SPLIT": "Odd, then even",
+      "REMOVE_FIRST": "Remove the first page",
+      "REMOVE_LAST": "Remove the last page"
+    },
+    "pageOrder": {
+      "label": "New page order",
+      "hint": "E.g. 3,1,2,4-10 (custom mode only)"
+    },
+    "angle": {
+      "label": "Angle",
+      "90": "90° clockwise",
+      "180": "180°",
+      "270": "90° counter-clockwise"
+    },
+    "optimizeLevel": {
+      "label": "Compression level",
+      "2": "Light — best quality",
+      "5": "Recommended",
+      "8": "Strong — smallest file"
+    },
+    "languages": {
+      "label": "Document language",
+      "por": "Portuguese",
+      "spa": "Spanish",
+      "eng": "English"
+    },
+    "outputFormat": {
+      "label": "Variant",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Quality",
+      "0_8": "High",
+      "0_6": "Medium",
+      "0_4": "Low"
+    },
+    "fitOption": {
+      "label": "Image fit",
+      "fillPage": "Fill the page",
+      "fitDocumentToImage": "Page sized to the image",
+      "maintainAspectRatio": "Keep aspect ratio"
+    },
+    "dpi": {
+      "label": "Resolution",
+      "72": "72 dpi (screen)",
+      "150": "150 dpi",
+      "300": "300 dpi (print)"
+    },
+    "position": {
+      "label": "Position",
+      "8": "Bottom center",
+      "2": "Top center",
+      "9": "Bottom right",
+      "7": "Bottom left"
+    },
+    "startingNumber": {
+      "label": "Start at"
+    },
+    "customText": {
+      "label": "Text",
+      "hint": "'{n}' becomes the number; e.g. Page '{n}' of '{total}'"
+    },
+    "watermarkText": {
+      "label": "Watermark text"
+    },
+    "fontSize": {
+      "label": "Font size"
+    },
+    "rotation": {
+      "label": "Tilt (degrees)"
+    },
+    "opacity": {
+      "label": "Opacity",
+      "0_2": "Subtle",
+      "0_5": "Medium",
+      "0_8": "Strong"
+    },
+    "x": {
+      "label": "X position (pt)"
+    },
+    "y": {
+      "label": "Y position (pt)"
+    },
+    "width": {
+      "label": "Width (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Height (pt)"
+    },
+    "password": {
+      "label": "Password"
+    },
+    "listOfText": {
+      "label": "Text to remove",
+      "hint": "One per line"
+    },
+    "scale": {
+      "label": "New size",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    }
+  },
+  "tool": {
+    "back": "All tools",
+    "drop": "Drag {what} here",
+    "dropOne": "a file",
+    "dropMany": "your files",
+    "choose": "Choose file",
+    "chooseMany": "Choose files",
+    "accepted": "Accepts: {types}. Up to {mb} MB in total.",
+    "files": "Selected files",
+    "orderHint": "Drag or use the arrows to set the order.",
+    "remove": "Remove {name}",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "options": "Options",
+    "run": "{tool}",
+    "uploading": "Uploading… {pct}%",
+    "processing": "Processing…",
+    "done": "Done.",
+    "download": "Download {file}",
+    "again": "Start over",
+    "needMore": "Add at least {min} files.",
+    "local": "Done in your browser: the file never leaves your device.",
+    "remote": "The file is processed on our server and deleted as soon as the result is delivered.",
+    "signTitle": "Your signature",
+    "signHint": "Draw with your mouse or finger.",
+    "signClear": "Clear",
+    "signEmpty": "Draw your signature before continuing.",
+    "compareSame": "Both documents have the same text.",
+    "compareLegend": "Green lines exist only in the second file; red lines only in the first.",
+    "added": "Added",
+    "removed": "Removed"
+  },
+  "errors": {
+    "unknown_tool": "This tool doesn’t exist.",
+    "no_file": "Choose a file to continue.",
+    "too_many_files": "Too many files for this tool. Remove some and try again.",
+    "too_large": "The files exceed the {mb} MB limit. Upload smaller files.",
+    "bad_type": "This file couldn’t be processed. Check that it’s the right type and the password is correct.",
+    "missing_field": "Fill in the required fields.",
+    "bad_request": "An option is invalid. Review it and try again.",
+    "upstream": "Processing failed. Try again in a moment.",
+    "unavailable": "The processing service is down. Try again in a few minutes.",
+    "network": "The connection dropped during upload. Check your internet and try again.",
+    "wrong_type": "{name} isn’t supported by this tool.",
+    "no_tables": "We found no tables in this PDF. Try “Extract text”."
+  },
+  "pages": {
+    "about": {
+      "title": "About iloveyoupdf",
+      "body": [
+        "iloveyoupdf brings everyday PDF jobs into one place: merge, split, convert, sign, protect.",
+        "It runs in your browser with no sign-up. An Android app is on the way.",
+        "Processing is powered by Stirling-PDF, an open-source project, running on our own server."
+      ]
+    },
+    "privacy": {
+      "title": "Privacy",
+      "body": [
+        "We don’t keep your files. Each upload is processed in memory and discarded once the result is delivered.",
+        "Image tools run entirely in your browser; nothing is uploaded.",
+        "We use no tracking cookies. Only your theme preference is stored, in your own browser.",
+        "Technical server logs (date, route, response code) may be kept for up to 7 days to diagnose failures."
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "body": [
+        "The service is provided as is, with no guarantee of availability or results.",
+        "You are responsible for the files you upload and must have the right to process them.",
+        "Using the service for illegal purposes or to overload the infrastructure is prohibited.",
+        "These terms may change; the version published on this page is the one in force."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address may have changed or been mistyped.",
+    "home": "See all tools"
+  },
+  "footer": {
+    "made": "Made to make your day with documents easier."
+  }
+}

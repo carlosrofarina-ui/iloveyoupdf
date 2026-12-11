@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — herramientas PDF gratis",
+    "description": "Une, divide, comprime, convierte y protege PDF desde el navegador. Sin registro y sin guardar archivos."
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "tools": "Herramientas",
+    "about": "Acerca de",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "theme": "Cambiar tema claro/oscuro",
+    "language": "Idioma",
+    "home": "Página de inicio de iloveyoupdf"
+  },
+  "home": {
+    "headline": "Tu PDF, tal como lo necesitas.",
+    "sub": "28 herramientas para unir, dividir, convertir, firmar y proteger documentos. Los archivos se procesan y se descartan al instante.",
+    "drop": "Suelta un archivo aquí para ver qué puedes hacer con él",
+    "dropButton": "o elige un archivo",
+    "matching": "{count, plural, one {# herramienta acepta} other {# herramientas aceptan}} {name}",
+    "clear": "Mostrar todas",
+    "searchLabel": "Buscar herramienta",
+    "searchPlaceholder": "Ej.: comprimir, Word, contraseña",
+    "noResults": "Ninguna herramienta con ese nombre. Prueba otra palabra, como «convertir» o «unir»."
+  },
+  "groups": {
+    "organize": "Organizar",
+    "optimize": "Optimizar",
+    "toPdf": "Convertir a PDF",
+    "fromPdf": "Convertir desde PDF",
+    "edit": "Editar",
+    "security": "Seguridad"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "Unir PDF",
+      "desc": "Combina varios PDF en uno, en el orden que quieras."
+    },
+    "split-pdf": {
+      "name": "Dividir PDF",
+      "desc": "Separa un PDF en partes según las páginas elegidas."
+    },
+    "organize-pdf": {
+      "name": "Organizar páginas",
+      "desc": "Reordena, invierte o elimina páginas."
+    },
+    "rotate-pdf": {
+      "name": "Girar PDF",
+      "desc": "Gira todas las páginas 90°, 180° o 270°."
+    },
+    "compare-pdf": {
+      "name": "Comparar PDF",
+      "desc": "Mira las diferencias de texto entre dos versiones."
+    },
+    "compress-pdf": {
+      "name": "Comprimir PDF",
+      "desc": "Reduce el tamaño sin perder legibilidad."
+    },
+    "repair-pdf": {
+      "name": "Reparar PDF",
+      "desc": "Recupera archivos dañados o que no abren."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Haz que los PDF escaneados se puedan buscar y copiar."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF a PDF/A",
+      "desc": "Convierte al formato de archivo a largo plazo."
+    },
+    "compress-image": {
+      "name": "Comprimir imagen",
+      "desc": "Reduce fotos en tu navegador, sin subir nada."
+    },
+    "word-to-pdf": {
+      "name": "Word a PDF",
+      "desc": "Convierte DOC, DOCX y ODT en PDF."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint a PDF",
+      "desc": "Convierte presentaciones PPT y PPTX en PDF."
+    },
+    "excel-to-pdf": {
+      "name": "Excel a PDF",
+      "desc": "Convierte hojas XLS y XLSX en PDF."
+    },
+    "jpg-to-pdf": {
+      "name": "Imagen a PDF",
+      "desc": "Convierte JPG, PNG y WebP en un PDF."
+    },
+    "html-to-pdf": {
+      "name": "HTML a PDF",
+      "desc": "Convierte una página HTML (o ZIP) en PDF."
+    },
+    "pdf-to-word": {
+      "name": "PDF a Word",
+      "desc": "Obtén un DOCX editable a partir del PDF."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF a PowerPoint",
+      "desc": "Obtén una presentación PPTX a partir del PDF."
+    },
+    "pdf-to-excel": {
+      "name": "PDF a Excel",
+      "desc": "Extrae tablas a una hoja XLSX."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF a JPG",
+      "desc": "Exporta cada página como imagen JPG."
+    },
+    "extract-text": {
+      "name": "Extraer texto",
+      "desc": "Copia todo el texto del PDF a un archivo TXT."
+    },
+    "page-numbers": {
+      "name": "Números de página",
+      "desc": "Numera las páginas en la posición elegida."
+    },
+    "watermark": {
+      "name": "Marca de agua",
+      "desc": "Estampa un texto sobre todas las páginas."
+    },
+    "crop-pdf": {
+      "name": "Recortar PDF",
+      "desc": "Recorta los márgenes a un área definida."
+    },
+    "sign-pdf": {
+      "name": "Firmar PDF",
+      "desc": "Dibuja tu firma y aplícala al documento."
+    },
+    "resize-image": {
+      "name": "Redimensionar imagen",
+      "desc": "Cambia el tamaño de fotos en el navegador."
+    },
+    "convert-to-jpg": {
+      "name": "Convertir a JPG",
+      "desc": "Convierte PNG, WebP y otras imágenes a JPG en el navegador."
+    },
+    "protect-pdf": {
+      "name": "Proteger PDF",
+      "desc": "Exige una contraseña para abrir el archivo."
+    },
+    "unlock-pdf": {
+      "name": "Desbloquear PDF",
+      "desc": "Quita la contraseña de un PDF que puedes abrir."
+    },
+    "redact-pdf": {
+      "name": "Censurar PDF",
+      "desc": "Borra para siempre palabras y datos sensibles."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Dividir después de las páginas",
+      "hint": "Ej.: 2,5 crea partes 1–2, 3–5 y el resto"
+    },
+    "customMode": {
+      "label": "Modo",
+      "CUSTOM": "Orden personalizado",
+      "REVERSE_ORDER": "Invertir orden",
+      "ODD_EVEN_SPLIT": "Impares, luego pares",
+      "REMOVE_FIRST": "Quitar la primera",
+      "REMOVE_LAST": "Quitar la última"
+    },
+    "pageOrder": {
+      "label": "Nuevo orden de páginas",
+      "hint": "Ej.: 3,1,2,4-10 (solo en modo personalizado)"
+    },
+    "angle": {
+      "label": "Ángulo",
+      "90": "90° horario",
+      "180": "180°",
+      "270": "90° antihorario"
+    },
+    "optimizeLevel": {
+      "label": "Nivel de compresión",
+      "2": "Ligera — mejor calidad",
+      "5": "Recomendado",
+      "8": "Fuerte — archivo más pequeño"
+    },
+    "languages": {
+      "label": "Idioma del documento",
+      "por": "Portugués",
+      "spa": "Español",
+      "eng": "Inglés"
+    },
+    "outputFormat": {
+      "label": "Variante",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Calidad",
+      "0_8": "Alta",
+      "0_6": "Media",
+      "0_4": "Baja"
+    },
+    "fitOption": {
+      "label": "Ajuste de imagen",
+      "fillPage": "Llenar la página",
+      "fitDocumentToImage": "Página del tamaño de la imagen",
+      "maintainAspectRatio": "Mantener proporción"
+    },
+    "dpi": {
+      "label": "Resolución",
+      "72": "72 ppp (pantalla)",
+      "150": "150 ppp",
+      "300": "300 ppp (impresión)"
+    },
+    "position": {
+      "label": "Posición",
+      "8": "Pie, centro",
+      "2": "Arriba, centro",
+      "9": "Pie, derecha",
+      "7": "Pie, izquierda"
+    },
+    "startingNumber": {
+      "label": "Empezar en"
+    },
+    "customText": {
+      "label": "Texto",
+      "hint": "'{n}' es el número; ej.: Página '{n}' de '{total}'"
+    },
+    "watermarkText": {
+      "label": "Texto de la marca de agua"
+    },
+    "fontSize": {
+      "label": "Tamaño de fuente"
+    },
+    "rotation": {
+      "label": "Inclinación (grados)"
+    },
+    "opacity": {
+      "label": "Opacidad",
+      "0_2": "Sutil",
+      "0_5": "Media",
+      "0_8": "Fuerte"
+    },
+    "x": {
+      "label": "Posición X (pt)"
+    },
+    "y": {
+      "label": "Posición Y (pt)"
+    },
+    "width": {
+      "label": "Ancho (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Alto (pt)"
+    },
+    "password": {
+      "label": "Contraseña"
+    },
+    "listOfText": {
+      "label": "Textos a borrar",
+      "hint": "Uno por línea"
+    },
+    "scale": {
+      "label": "Nuevo tamaño",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    }
+  },
+  "tool": {
+    "back": "Todas las herramientas",
+    "drop": "Arrastra {what} aquí",
+    "dropOne": "un archivo",
+    "dropMany": "los archivos",
+    "choose": "Elegir archivo",
+    "chooseMany": "Elegir archivos",
+    "accepted": "Acepta: {types}. Hasta {mb} MB en total.",
+    "files": "Archivos seleccionados",
+    "orderHint": "Arrastra o usa las flechas para definir el orden.",
+    "remove": "Quitar {name}",
+    "moveUp": "Subir {name}",
+    "moveDown": "Bajar {name}",
+    "options": "Opciones",
+    "run": "{tool}",
+    "uploading": "Subiendo… {pct}%",
+    "processing": "Procesando…",
+    "done": "Listo.",
+    "download": "Descargar {file}",
+    "again": "Empezar de nuevo",
+    "needMore": "Añade al menos {min} archivos.",
+    "local": "Se hace en tu navegador: el archivo no sale de tu dispositivo.",
+    "remote": "El archivo se procesa en nuestro servidor y se borra en cuanto se entrega el resultado.",
+    "signTitle": "Tu firma",
+    "signHint": "Dibuja con el ratón o el dedo.",
+    "signClear": "Borrar",
+    "signEmpty": "Dibuja la firma antes de continuar.",
+    "compareSame": "Los dos documentos tienen el mismo texto.",
+    "compareLegend": "Las líneas en verde solo están en el segundo archivo; en rojo, solo en el primero.",
+    "added": "Añadido",
+    "removed": "Eliminado"
+  },
+  "errors": {
+    "unknown_tool": "Esta herramienta no existe.",
+    "no_file": "Elige un archivo para continuar.",
+    "too_many_files": "Demasiados archivos para esta herramienta. Quita algunos e inténtalo de nuevo.",
+    "too_large": "Los archivos superan el límite de {mb} MB. Sube archivos más pequeños.",
+    "bad_type": "No se pudo procesar este archivo. Comprueba que sea del tipo correcto y que la contraseña sea válida.",
+    "missing_field": "Completa los campos obligatorios.",
+    "bad_request": "Alguna opción no es válida. Revísala e inténtalo de nuevo.",
+    "upstream": "El procesamiento falló. Inténtalo de nuevo en un momento.",
+    "unavailable": "El servicio de procesamiento no está disponible. Inténtalo en unos minutos.",
+    "network": "Se cortó la conexión durante la subida. Revisa internet e inténtalo de nuevo.",
+    "wrong_type": "{name} no es compatible con esta herramienta.",
+    "no_tables": "No encontramos tablas en este PDF. Prueba «Extraer texto»."
+  },
+  "pages": {
+    "about": {
+      "title": "Acerca de iloveyoupdf",
+      "body": [
+        "iloveyoupdf reúne las tareas de PDF de todos los días en un solo lugar: unir, dividir, convertir, firmar, proteger.",
+        "Funciona en el navegador, sin registro. Pronto habrá una app para Android.",
+        "El procesamiento usa Stirling-PDF, un proyecto de código abierto, en nuestro propio servidor."
+      ]
+    },
+    "privacy": {
+      "title": "Privacidad",
+      "body": [
+        "No guardamos tus archivos. Cada envío se procesa en memoria y se descarta al entregar el resultado.",
+        "Las herramientas de imagen funcionan por completo en tu navegador; no se sube nada.",
+        "No usamos cookies de seguimiento. Solo guardamos tu preferencia de tema en tu navegador.",
+        "Los registros técnicos del servidor (fecha, ruta, código de respuesta) pueden conservarse hasta 7 días para diagnosticar fallos."
+      ]
+    },
+    "terms": {
+      "title": "Términos de uso",
+      "body": [
+        "El servicio se ofrece tal cual, sin garantías de disponibilidad ni de resultado.",
+        "Eres responsable de los archivos que envías y debes tener derecho a procesarlos.",
+        "Está prohibido usar el servicio con fines ilegales o para sobrecargar la infraestructura.",
+        "Estos términos pueden cambiar; la versión publicada en esta página es la vigente."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "Puede que la dirección haya cambiado o esté mal escrita.",
+    "home": "Ver todas las herramientas"
+  },
+  "footer": {
+    "made": "Hecho para facilitar tu día con documentos."
+  }
+}

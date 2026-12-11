@@ -1,0 +1,28 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { ThemeToggle } from "./ThemeToggle";
+import { LocaleSwitcher } from "./LocaleSwitcher";
+
+export async function Header() {
+  const t = await getTranslations("nav");
+  return (
+    <header className="border-b border-ink/10 dark:border-white/10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center gap-4">
+        <Link href="/" aria-label={t("home")} className="shrink-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-light.png" alt="iloveyoupdf" width={160} height={32} className="h-7 sm:h-8 w-auto dark:hidden" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-dark.png" alt="iloveyoupdf" width={160} height={32} className="h-7 sm:h-8 w-auto hidden dark:block" />
+        </Link>
+        <nav aria-label={t("tools")} className="ml-auto hidden md:flex gap-6 text-sm font-medium">
+          <Link href="/#tools" className="hover:text-heart-deep dark:hover:text-coral">{t("tools")}</Link>
+          <Link href="/about" className="hover:text-heart-deep dark:hover:text-coral">{t("about")}</Link>
+        </nav>
+        <div className="ml-auto md:ml-2 flex items-center gap-2">
+          <LocaleSwitcher />
+          <ThemeToggle label={t("theme")} />
+        </div>
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,130 @@
+export type GroupId = "organize" | "optimize" | "toPdf" | "fromPdf" | "edit" | "security";
+export const GROUPS: GroupId[] = ["organize", "optimize", "toPdf", "fromPdf", "edit", "security"];
+
+export type Field =
+  | { name: string; kind: "select"; choices: string[]; default: string }
+  | { name: string; kind: "text" | "password" | "number"; default?: string; required?: boolean; send?: string };
+
+export type Runner = "server" | "browser" | "compare" | "sign";
+
+export interface Tool {
+  id: string;
+  group: GroupId;
+  /** accept attribute for the file input */
+  accept: string;
+  /** min/max files */
+  min: number;
+  max: number;
+  runner: Runner;
+  fields: Field[];
+  /** Stirling-PDF endpoint (server runner only) */
+  endpoint?: string;
+  /** fixed fields sent to Stirling */
+  fixed?: Record<string, string>;
+  /** extension of the result when upstream gives no file name */
+  out: string;
+}
+
+const PDF = "application/pdf,.pdf";
+const IMG = "image/jpeg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp";
+
+export const TOOLS: Tool[] = [
+  // Organizar
+  { id: "merge-pdf", group: "organize", accept: PDF, min: 2, max: 50, runner: "server", out: "pdf",
+    endpoint: "/api/v1/general/merge-pdfs", fixed: { sortType: "orderProvided" }, fields: [] },
+  { id: "split-pdf", group: "organize", accept: PDF, min: 1, max: 1, runner: "server", out: "zip",
+    endpoint: "/api/v1/general/split-pages", fields: [{ name: "pageNumbers", kind: "text", default: "1", required: true }] },
+  { id: "organize-pdf", group: "organize", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/general/rearrange-pages",
+    fields: [
+      { name: "customMode", kind: "select", choices: ["CUSTOM", "REVERSE_ORDER", "ODD_EVEN_SPLIT", "REMOVE_FIRST", "REMOVE_LAST"], default: "CUSTOM" },
+      { name: "pageOrder", kind: "text", default: "", send: "pageNumbers" },
+    ] },
+  { id: "rotate-pdf", group: "organize", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/general/rotate-pdf", fields: [{ name: "angle", kind: "select", choices: ["90", "180", "270"], default: "90" }] },
+  { id: "compare-pdf", group: "organize", accept: PDF, min: 2, max: 2, runner: "compare", out: "txt", fields: [] },
+  // Otimizar
+  { id: "compress-pdf", group: "optimize", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/misc/compress-pdf", fixed: { linearize: "false", normalize: "false", grayscale: "false" }, fields: [{ name: "optimizeLevel", kind: "select", choices: ["2", "5", "8"], default: "5" }] },
+  { id: "repair-pdf", group: "optimize", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/misc/repair", fields: [] },
+  { id: "ocr-pdf", group: "optimize", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/misc/ocr-pdf", fixed: { ocrType: "skip-text", ocrRenderType: "hocr" },
+    fields: [{ name: "languages", kind: "select", choices: ["por", "spa", "eng"], default: "por" }] },
+  { id: "pdf-to-pdfa", group: "optimize", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/convert/pdf/pdfa", fields: [{ name: "outputFormat", kind: "select", choices: ["pdfa-2b", "pdfa-1"], default: "pdfa-2b" }] },
+  { id: "compress-image", group: "optimize", accept: IMG, min: 1, max: 20, runner: "browser", out: "jpg",
+    fields: [{ name: "quality", kind: "select", choices: ["0.8", "0.6", "0.4"], default: "0.6" }] },
+  // Converter para PDF
+  { id: "word-to-pdf", group: "toPdf", accept: ".doc,.docx,.odt,.rtf", min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/convert/file/pdf", fields: [] },
+  { id: "powerpoint-to-pdf", group: "toPdf", accept: ".ppt,.pptx,.odp", min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/convert/file/pdf", fields: [] },
+  { id: "excel-to-pdf", group: "toPdf", accept: ".xls,.xlsx,.ods,.csv", min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/convert/file/pdf", fields: [] },
+  { id: "jpg-to-pdf", group: "toPdf", accept: IMG, min: 1, max: 50, runner: "server", out: "pdf",
+    endpoint: "/api/v1/convert/img/pdf", fixed: { colorType: "color", autoRotate: "false" },
+    fields: [{ name: "fitOption", kind: "select", choices: ["fillPage", "fitDocumentToImage", "maintainAspectRatio"], default: "maintainAspectRatio" }] },
+  { id: "html-to-pdf", group: "toPdf", accept: ".html,.htm,.zip", min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/convert/html/pdf", fixed: { zoom: "1" }, fields: [] },
+  // Converter de PDF
+  { id: "pdf-to-word", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "docx",
+    endpoint: "/api/v1/convert/pdf/word", fixed: { outputFormat: "docx" }, fields: [] },
+  { id: "pdf-to-powerpoint", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "pptx",
+    endpoint: "/api/v1/convert/pdf/presentation", fixed: { outputFormat: "pptx" }, fields: [] },
+  { id: "pdf-to-excel", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "xlsx",
+    endpoint: "/api/v1/convert/pdf/xlsx", fixed: { pageNumbers: "all" }, fields: [] },
+  { id: "pdf-to-jpg", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "zip",
+    endpoint: "/api/v1/convert/pdf/img", fixed: { imageFormat: "jpg", singleOrMultiple: "multiple", colorType: "color" },
+    fields: [{ name: "dpi", kind: "select", choices: ["72", "150", "300"], default: "150" }] },
+  { id: "extract-text", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "txt",
+    endpoint: "/api/v1/convert/pdf/text", fixed: { outputFormat: "txt" }, fields: [] },
+  // Editar
+  { id: "page-numbers", group: "edit", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/misc/add-page-numbers", fixed: { customMargin: "medium", fontType: "helvetica" },
+    fields: [
+      { name: "position", kind: "select", choices: ["8", "2", "9", "7"], default: "8" },
+      { name: "startingNumber", kind: "number", default: "1" },
+      { name: "customText", kind: "text", default: "{n}" },
+    ] },
+  { id: "watermark", group: "edit", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/security/add-watermark", fixed: { watermarkType: "text", widthSpacer: "50", heightSpacer: "50" },
+    fields: [
+      { name: "watermarkText", kind: "text", default: "", required: true },
+      { name: "fontSize", kind: "number", default: "30" },
+      { name: "rotation", kind: "number", default: "45" },
+      { name: "opacity", kind: "select", choices: ["0.2", "0.5", "0.8"], default: "0.5" },
+    ] },
+  { id: "crop-pdf", group: "edit", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/general/crop",
+    fields: [
+      { name: "x", kind: "number", default: "0" }, { name: "y", kind: "number", default: "0" },
+      { name: "width", kind: "number", default: "595", required: true }, { name: "height", kind: "number", default: "842", required: true },
+    ] },
+  { id: "sign-pdf", group: "edit", accept: PDF, min: 1, max: 1, runner: "sign", out: "pdf",
+    endpoint: "/api/v1/misc/add-image", fixed: { everyPage: "false" },
+    fields: [{ name: "x", kind: "number", default: "50" }, { name: "y", kind: "number", default: "50" }] },
+  { id: "resize-image", group: "edit", accept: IMG, min: 1, max: 20, runner: "browser", out: "jpg",
+    fields: [{ name: "scale", kind: "select", choices: ["0.75", "0.5", "0.25"], default: "0.5" }] },
+  { id: "convert-to-jpg", group: "edit", accept: IMG, min: 1, max: 20, runner: "browser", out: "jpg", fields: [] },
+  // Segurança
+  { id: "protect-pdf", group: "security", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/security/add-password", fixed: { keyLength: "256" },
+    fields: [{ name: "password", kind: "password", required: true }] },
+  { id: "unlock-pdf", group: "security", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/security/remove-password", fields: [{ name: "password", kind: "password", required: true }] },
+  { id: "redact-pdf", group: "security", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
+    endpoint: "/api/v1/security/auto-redact", fixed: { useRegex: "false", wholeWordSearch: "false", convertPDFToImage: "true", customPadding: "0", redactColor: "#000000" },
+    fields: [{ name: "listOfText", kind: "text", required: true }] },
+];
+
+export const getTool = (id: string) => TOOLS.find((t) => t.id === id);
+
+/** Does a file (name + mime) match a tool's accept list? */
+export function accepts(tool: Tool, name: string, type: string): boolean {
+  const ext = "." + (name.split(".").pop() ?? "").toLowerCase();
+  return tool.accept.split(",").some((a) => (a.startsWith(".") ? a === ext : a === type));
+}
+
+/** Message key for a select choice (next-intl keys can't contain dots). */
+export const choiceKey = (c: string) => c.replace(/\./g, "_");
