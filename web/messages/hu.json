@@ -1,0 +1,597 @@
+{
+  "meta": {
+    "title": "iloveyoupdf — ingyenes PDF-eszközök",
+    "description": "PDF-ek egyesítése, felosztása, tömörítése, konvertálása és védelme a böngészőben. Regisztráció nélkül, tárolt fájlok nélkül."
+  },
+  "nav": {
+    "skip": "Ugrás a tartalomra",
+    "tools": "Eszközök",
+    "about": "Rólunk",
+    "privacy": "Adatvédelem",
+    "terms": "Feltételek",
+    "theme": "Világos/sötét téma váltása",
+    "language": "Nyelv",
+    "home": "iloveyoupdf kezdőlap",
+    "languageSearch": "Nyelv keresése",
+    "noLanguage": "Nincs ilyen nyelv"
+  },
+  "home": {
+    "headline": "A PDF-ed, pont úgy, ahogy kell.",
+    "sub": "33 eszköz dokumentumok szkenneléséhez, egyesítéséhez, felosztásához, konvertálásához, aláírásához és védelméhez. A fájlokat feldolgozzuk, majd azonnal töröljük.",
+    "drop": "Húzz ide egy fájlt, és megmutatjuk, mit kezdhetsz vele",
+    "dropButton": "vagy válassz fájlt",
+    "matching": "{count, plural, other {# eszköz fogadja ezt: {name}}}",
+    "clear": "Összes mutatása",
+    "searchLabel": "Eszközök keresése",
+    "searchPlaceholder": "Pl. tömörítés, Word, jelszó",
+    "noResults": "Nincs ilyen nevű eszköz. Próbálj más szót, például „konvertálás” vagy „egyesítés”.",
+    "featuredTag": "Új",
+    "featuredTitle": "Szkennelj papírt a telefonoddal",
+    "featuredText": "Automatikus szélfelismerés, perspektívajavítás, dokumentumszűrők. Mindez a böngészőben.",
+    "featuredCta": "Szkennelés most",
+    "how": {
+      "title": "Így működik",
+      "s1t": "Válassz eszközt",
+      "s1d": "Keress név szerint, vagy húzz egy fájlt az oldalra, és látod, mely eszközök fogadják.",
+      "s2t": "Add hozzá a fájlt",
+      "s2d": "Sok eszköz közvetlenül a böngészőben fut. A többi a szerverünket használja, és utána rögtön törli a fájlt.",
+      "s3t": "Töltsd le az eredményt",
+      "s3d": "A PDF pár másodperc alatt kész, regisztráció nélkül."
+    },
+    "benefits": {
+      "title": "Miért érdemes használni",
+      "privacyT": "Privát",
+      "privacyD": "Semmit nem tárolunk: a fájlokat az eredmény átadása után azonnal töröljük.",
+      "freeT": "Ingyenes",
+      "freeD": "Fiók és fizetés nélkül, minden eszköznél.",
+      "toolsT": "{n} eszköz",
+      "toolsD": "Egyesítés, felosztás, konvertálás, aláírás, védelem és szkennelés.",
+      "langsT": "{n} nyelv",
+      "langsD": "Az araboktól a japánig, jobbról balra írás támogatásával, világos és sötét témával."
+    },
+    "showcase": {
+      "title": "Papírról PDF-be, a telefonodon",
+      "text": "Irányítsd a kamerát egy dokumentumra: a Szkenner megtalálja a széleket, javítja a perspektívát, és tiszta PDF-et ad. Androidon az alkalmazás ugyanezt offline is tudja.",
+      "scan": "Szkenner megnyitása",
+      "apk": "Android-alkalmazás letöltése",
+      "apkNote": "APK a(z) {tag} verzióhoz, közvetlenül a GitHubról.",
+      "apkNoteGeneric": "A legújabb verzió APK-ja, közvetlenül a GitHubról."
+    },
+    "faq": {
+      "title": "Gyakori kérdések",
+      "q1": "Tároljátok a fájljaimat?",
+      "a1": "Nem. Ami a böngészőben fut, sosem hagyja el az eszközödet; amit a szerverre küldesz, azt az eredmény átadása után töröljük.",
+      "q2": "Kell fiók?",
+      "a2": "Nem. Minden eszköz működik regisztráció nélkül.",
+      "q3": "Van méretkorlát?",
+      "a3": "Minden feltöltés az eszköz oldalán jelzett korlátig fogad fájlt, általában összesen 100 MB-ig.",
+      "q4": "Működik telefonon?",
+      "a4": "Igen. Az oldal alkalmazkodik a képernyőhöz, a Szkenner pedig a telefon kameráját használja. Android-alkalmazás is van.",
+      "q5": "Tényleg ingyenes?",
+      "a5": "Igen. Az iloveyoupdf ingyenes, a kódja nyílt a GitHubon."
+    }
+  },
+  "groups": {
+    "organize": "Rendezés",
+    "optimize": "Optimalizálás",
+    "toPdf": "Konvertálás PDF-be",
+    "fromPdf": "Konvertálás PDF-ből",
+    "edit": "Szerkesztés",
+    "security": "Biztonság"
+  },
+  "tools": {
+    "merge-pdf": {
+      "name": "PDF egyesítése",
+      "desc": "Több PDF összefűzése egybe, tetszőleges sorrendben."
+    },
+    "split-pdf": {
+      "name": "PDF felosztása",
+      "desc": "PDF szétvágása részekre a kiválasztott oldalaknál."
+    },
+    "organize-pdf": {
+      "name": "Oldalak rendezése",
+      "desc": "Oldalak átrendezése, megfordítása vagy törlése."
+    },
+    "rotate-pdf": {
+      "name": "PDF forgatása",
+      "desc": "Minden oldal elforgatása 90°, 180° vagy 270°-kal."
+    },
+    "compare-pdf": {
+      "name": "PDF-ek összehasonlítása",
+      "desc": "Két változat szövegbeli különbségeinek megjelenítése."
+    },
+    "compress-pdf": {
+      "name": "PDF tömörítése",
+      "desc": "Kisebb fájl, megőrzött olvashatóság."
+    },
+    "repair-pdf": {
+      "name": "PDF javítása",
+      "desc": "Sérült vagy meg nem nyíló fájlok helyreállítása."
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "desc": "Szkennelt PDF-ek kereshetővé és másolhatóvá tétele."
+    },
+    "pdf-to-pdfa": {
+      "name": "PDF → PDF/A",
+      "desc": "Konvertálás hosszú távú archiválási formátumba."
+    },
+    "compress-image": {
+      "name": "Kép tömörítése",
+      "desc": "Fotók kicsinyítése a böngészőben, feltöltés nélkül."
+    },
+    "word-to-pdf": {
+      "name": "Word → PDF",
+      "desc": "DOC, DOCX és ODT konvertálása PDF-be."
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint → PDF",
+      "desc": "PPT és PPTX diák konvertálása PDF-be."
+    },
+    "excel-to-pdf": {
+      "name": "Excel → PDF",
+      "desc": "XLS és XLSX táblázatok konvertálása PDF-be."
+    },
+    "jpg-to-pdf": {
+      "name": "Kép → PDF",
+      "desc": "JPG, PNG és WebP képekből PDF."
+    },
+    "html-to-pdf": {
+      "name": "HTML → PDF",
+      "desc": "HTML-oldal (vagy ZIP) konvertálása PDF-be."
+    },
+    "pdf-to-word": {
+      "name": "PDF → Word",
+      "desc": "Szerkeszthető DOCX a PDF-edből."
+    },
+    "pdf-to-powerpoint": {
+      "name": "PDF → PowerPoint",
+      "desc": "PPTX-bemutató a PDF-edből."
+    },
+    "pdf-to-excel": {
+      "name": "PDF → Excel",
+      "desc": "Táblázatok kinyerése XLSX-munkafüzetbe."
+    },
+    "pdf-to-jpg": {
+      "name": "PDF → JPG",
+      "desc": "Minden oldal exportálása JPG-képként."
+    },
+    "extract-text": {
+      "name": "Szöveg kinyerése",
+      "desc": "A PDF teljes szövegének másolása TXT-fájlba."
+    },
+    "page-numbers": {
+      "name": "Oldalszámok",
+      "desc": "Oldalszámozás a választott helyen."
+    },
+    "watermark": {
+      "name": "Vízjel",
+      "desc": "Szöveg pecsételése minden oldalra."
+    },
+    "crop-pdf": {
+      "name": "PDF körbevágása",
+      "desc": "Margók levágása egy megadott területre."
+    },
+    "sign-pdf": {
+      "name": "PDF aláírása",
+      "desc": "Rajzold, gépeld vagy töltsd fel az aláírásod, és tedd bárhová."
+    },
+    "resize-image": {
+      "name": "Kép átméretezése",
+      "desc": "Fotó méretének módosítása közvetlenül a böngészőben."
+    },
+    "convert-to-jpg": {
+      "name": "Konvertálás JPG-be",
+      "desc": "PNG, WebP és más képek JPG-vé alakítása a böngészőben."
+    },
+    "protect-pdf": {
+      "name": "PDF védelme",
+      "desc": "Jelszó megkövetelése a fájl megnyitásához."
+    },
+    "unlock-pdf": {
+      "name": "PDF feloldása",
+      "desc": "Jelszó eltávolítása egy általad megnyitható PDF-ből."
+    },
+    "redact-pdf": {
+      "name": "PDF kitakarása",
+      "desc": "Szavak és érzékeny adatok végleges kitakarása."
+    },
+    "scan-to-pdf": {
+      "name": "Szkennelés PDF-be",
+      "desc": "Fotózz le dokumentumokat, javítsd a perspektívát, és kapj tiszta PDF-et."
+    },
+    "remove-pages": {
+      "name": "Oldalak törlése",
+      "desc": "Válaszd ki a felesleges oldalakat, és kapd meg a PDF-et nélkülük."
+    },
+    "extract-pages": {
+      "name": "Oldalak kinyerése",
+      "desc": "A kiválasztott oldalak új PDF-be, vagy oldalanként külön PDF-be."
+    },
+    "pdf-to-markdown": {
+      "name": "PDF → Markdown",
+      "desc": "PDF átalakítása Markdownná címsorokkal, listákkal, táblázatokkal és hivatkozásokkal."
+    }
+  },
+  "fields": {
+    "pageNumbers": {
+      "label": "Felosztás az oldalak után",
+      "hint": "Pl. a 2,5 az 1–2., 3–5. részt és a maradékot adja"
+    },
+    "customMode": {
+      "label": "Mód",
+      "CUSTOM": "Egyéni sorrend",
+      "REVERSE_ORDER": "Fordított sorrend",
+      "ODD_EVEN_SPLIT": "Páratlanok, majd párosak",
+      "REMOVE_FIRST": "Első oldal törlése",
+      "REMOVE_LAST": "Utolsó oldal törlése"
+    },
+    "pageOrder": {
+      "label": "Új oldalsorrend",
+      "hint": "Pl. 3,1,2,4-10 (csak egyéni módban)"
+    },
+    "angle": {
+      "label": "Szög",
+      "90": "90° az óramutató irányában",
+      "180": "180°",
+      "270": "90° az óramutatóval szemben"
+    },
+    "optimizeLevel": {
+      "label": "Tömörítési szint",
+      "2": "Enyhe — legjobb minőség",
+      "5": "Ajánlott",
+      "8": "Erős — legkisebb fájl"
+    },
+    "languages": {
+      "label": "A dokumentum nyelve",
+      "por": "Portugál",
+      "spa": "Spanyol",
+      "eng": "Angol"
+    },
+    "outputFormat": {
+      "label": "Változat",
+      "pdfa-1": "PDF/A-1b",
+      "pdfa-2b": "PDF/A-2b"
+    },
+    "quality": {
+      "label": "Minőség",
+      "0_8": "Magas",
+      "0_6": "Közepes",
+      "0_4": "Alacsony"
+    },
+    "fitOption": {
+      "label": "Kép illesztése",
+      "fillPage": "Oldal kitöltése",
+      "fitDocumentToImage": "Oldal a kép méretében",
+      "maintainAspectRatio": "Arányok megtartása"
+    },
+    "dpi": {
+      "label": "Felbontás",
+      "72": "72 dpi (képernyő)",
+      "150": "150 dpi",
+      "300": "300 dpi (nyomtatás)"
+    },
+    "position": {
+      "label": "Pozíció",
+      "8": "Lent középen",
+      "2": "Fent középen",
+      "9": "Jobbra lent",
+      "7": "Balra lent"
+    },
+    "startingNumber": {
+      "label": "Kezdőszám"
+    },
+    "customText": {
+      "label": "Szöveg",
+      "hint": "A '{n}' helyére a szám kerül; pl. '{n}'. oldal / '{total}'"
+    },
+    "watermarkText": {
+      "label": "Vízjel szövege"
+    },
+    "fontSize": {
+      "label": "Betűméret"
+    },
+    "rotation": {
+      "label": "Dőlés (fok)"
+    },
+    "opacity": {
+      "label": "Átlátszatlanság",
+      "0_2": "Halvány",
+      "0_5": "Közepes",
+      "0_8": "Erős"
+    },
+    "x": {
+      "label": "X pozíció (pt)"
+    },
+    "y": {
+      "label": "Y pozíció (pt)"
+    },
+    "width": {
+      "label": "Szélesség (pt)",
+      "hint": "A4 = 595 × 842 pt"
+    },
+    "height": {
+      "label": "Magasság (pt)"
+    },
+    "password": {
+      "label": "Jelszó"
+    },
+    "listOfText": {
+      "label": "Eltávolítandó szöveg",
+      "hint": "Soronként egy"
+    },
+    "scale": {
+      "label": "Új méret",
+      "0_75": "75%",
+      "0_5": "50%",
+      "0_25": "25%"
+    },
+    "extractMode": {
+      "label": "Eredmény",
+      "single": "Egy PDF a kiválasztott oldalakkal",
+      "each": "Oldalanként egy PDF (ZIP)"
+    }
+  },
+  "tool": {
+    "back": "Összes eszköz",
+    "drop": "Húzd ide: {what}",
+    "dropOne": "egy fájl",
+    "dropMany": "a fájljaid",
+    "choose": "Fájl kiválasztása",
+    "chooseMany": "Fájlok kiválasztása",
+    "accepted": "Elfogadott: {types}. Összesen legfeljebb {mb} MB.",
+    "files": "Kiválasztott fájlok",
+    "orderHint": "Húzással vagy a nyilakkal állítsd be a sorrendet.",
+    "remove": "{name} eltávolítása",
+    "moveUp": "{name} feljebb",
+    "moveDown": "{name} lejjebb",
+    "options": "Beállítások",
+    "run": "{tool}",
+    "uploading": "Feltöltés… {pct}%",
+    "processing": "Feldolgozás…",
+    "done": "Kész.",
+    "download": "{file} letöltése",
+    "again": "Újrakezdés",
+    "needMore": "Adj hozzá legalább {min} fájlt.",
+    "local": "A böngésződben készült: a fájl sosem hagyja el az eszközödet.",
+    "remote": "A fájlt a szerverünkön dolgozzuk fel, és az eredmény átadása után azonnal töröljük.",
+    "signTitle": "Az aláírásod",
+    "signHint": "Rajzolj egérrel vagy ujjal.",
+    "signClear": "Törlés",
+    "signEmpty": "Folytatás előtt rajzold meg az aláírásod.",
+    "compareSame": "A két dokumentum szövege azonos.",
+    "compareLegend": "A zöld sorok csak a második fájlban vannak; a pirosak csak az elsőben.",
+    "added": "Hozzáadva",
+    "removed": "Eltávolítva"
+  },
+  "errors": {
+    "unknown_tool": "Ez az eszköz nem létezik.",
+    "no_file": "A folytatáshoz válassz fájlt.",
+    "too_many_files": "Túl sok fájl ehhez az eszközhöz. Távolíts el néhányat, és próbáld újra.",
+    "too_large": "A fájlok túllépik a(z) {mb} MB-os korlátot. Tölts fel kisebb fájlokat.",
+    "bad_type": "A fájlt nem sikerült feldolgozni. Ellenőrizd a típusát és a jelszót.",
+    "missing_field": "Töltsd ki a kötelező mezőket.",
+    "bad_request": "Egy beállítás érvénytelen. Ellenőrizd, és próbáld újra.",
+    "upstream": "A feldolgozás nem sikerült. Próbáld újra kicsit később.",
+    "unavailable": "A feldolgozó szolgáltatás nem érhető el. Próbáld újra pár perc múlva.",
+    "network": "A kapcsolat megszakadt feltöltés közben. Ellenőrizd az internetet, és próbáld újra.",
+    "wrong_type": "Ez az eszköz nem támogatja ezt: {name}.",
+    "no_tables": "Ebben a PDF-ben nincs táblázat. Próbáld a „Szöveg kinyerése” eszközt."
+  },
+  "pages": {
+    "about": {
+      "title": "Az iloveyoupdf-ről",
+      "body": [
+        "Az iloveyoupdf egy helyre gyűjti a mindennapi PDF-feladatokat: egyesítés, felosztás, konvertálás, aláírás, védelem.",
+        "A böngészőben fut, regisztráció nélkül. Android-alkalmazás is készül.",
+        "A feldolgozást a nyílt forráskódú Stirling-PDF végzi, a saját szerverünkön."
+      ]
+    },
+    "privacy": {
+      "title": "Adatvédelem",
+      "body": [
+        "Nem őrizzük meg a fájljaidat. Minden feltöltést memóriában dolgozunk fel, és az eredmény átadása után eldobunk.",
+        "A képeszközök teljesen a böngészőben futnak; semmi nem kerül feltöltésre.",
+        "Nem használunk követő sütiket. Csak a választott téma kerül mentésre, a saját böngésződben.",
+        "A szerver technikai naplói (dátum, útvonal, válaszkód) hibakeresés céljából legfeljebb 7 napig megőrizhetők."
+      ]
+    },
+    "terms": {
+      "title": "Felhasználási feltételek",
+      "body": [
+        "A szolgáltatást jelenlegi állapotában nyújtjuk, a rendelkezésre állás vagy az eredmények garantálása nélkül.",
+        "A feltöltött fájlokért te felelsz, és jogosultnak kell lenned a feldolgozásukra.",
+        "Tilos a szolgáltatást jogellenes célra vagy az infrastruktúra túlterhelésére használni.",
+        "A feltételek változhatnak; az ezen az oldalon közzétett változat érvényes."
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Az oldal nem található",
+    "body": "A cím megváltozhatott, vagy elírás történt.",
+    "home": "Összes eszköz megtekintése"
+  },
+  "footer": {
+    "made": "Azért készült, hogy könnyebb legyen a napod a dokumentumokkal."
+  },
+  "scan": {
+    "camera": "Fotó készítése",
+    "upload": "Fotók kiválasztása",
+    "webcam": "Webkamera használata",
+    "drop": "Fotózd le a dokumentumot, vagy húzz ide fotókat",
+    "hint": "Egy vagy több oldal. JPG, PNG vagy WebP.",
+    "local": "Minden a böngészőben történik: a fotók sosem hagyják el az eszközödet.",
+    "pages": "{count, plural, other {# oldal}}",
+    "page": "{n}. oldal",
+    "edit": "{n}. oldal szerkesztése",
+    "remove": "{n}. oldal törlése",
+    "moveLeft": "{n}. oldal mozgatása balra",
+    "moveRight": "{n}. oldal mozgatása jobbra",
+    "rotate": "Forgatás 90°-kal",
+    "detect": "Szélek felismerése",
+    "whole": "Teljes kép",
+    "cropMode": "Vágás",
+    "cropPerspective": "4 sarok",
+    "cropRect": "Téglalap",
+    "cornersHint": "Húzd a sarkokat a papír széléhez.",
+    "filter": "Szűrő",
+    "filters": {
+      "original": "Eredeti",
+      "enhanced": "Javított",
+      "gray": "Szürkeárnyalatos",
+      "bw": "Fekete-fehér"
+    },
+    "applyAll": "Alkalmazás minden oldalra",
+    "applied": "Mindenre alkalmazva.",
+    "pageSize": "Oldalméret",
+    "sizes": {
+      "a4": "A4",
+      "letter": "Letter",
+      "fit": "Kép méretéhez"
+    },
+    "quality": "Képminőség",
+    "qualities": {
+      "high": "Magas",
+      "medium": "Közepes (kisebb fájl)",
+      "low": "Tömör"
+    },
+    "output": "Eredmény",
+    "outputs": {
+      "single": "Egy PDF az összes oldallal",
+      "batch": "Képenként egy PDF (ZIP)"
+    },
+    "make": "PDF készítése",
+    "makeBatch": "PDF-ek készítése",
+    "working": "Készítés… {n}/{total}",
+    "done": "Kész.",
+    "download": "{file} letöltése",
+    "again": "Újabb szkennelés",
+    "watermark": "Minden oldal sarkában egy kis iloveyoupdf.org jelölés van.",
+    "webcamTitle": "Webkamera",
+    "shoot": "Fotó",
+    "close": "Bezárás",
+    "noCamera": "Nem sikerült megnyitni a kamerát.",
+    "badImage": "Nem sikerült megnyitni: {name}.",
+    "preview": "Előnézet"
+  },
+  "sign": {
+    "drop": "Húzd ide az aláírandó PDF-et vagy képet",
+    "choose": "Fájl kiválasztása",
+    "accepted": "PDF, JPG vagy PNG. A képből egyoldalas PDF lesz.",
+    "local": "Minden a böngészőben történik: a dokumentum sosem hagyja el az eszközödet.",
+    "badFile": "Nem sikerült megnyitni: {name}.",
+    "document": "Dokumentum",
+    "pageOf": "{n}. oldal / {total}",
+    "zoomIn": "Nagyítás",
+    "zoomOut": "Kicsinyítés",
+    "other": "Fájl cseréje",
+    "pages": "Oldalak",
+    "goPage": "Ugrás a(z) {n}. oldalra",
+    "create": "Aláírás létrehozása",
+    "tabs": {
+      "draw": "Rajzolás",
+      "type": "Gépelés",
+      "image": "Kép"
+    },
+    "padLabel": "Terület az aláírás egérrel vagy ujjal való megrajzolásához",
+    "thickness": "Vastagság",
+    "yourName": "A neved",
+    "font": "Kézírás stílusa",
+    "imageFile": "Aláírás képe (PNG vagy JPG)",
+    "removeWhite": "Fehér háttér eltávolítása",
+    "color": "Szín",
+    "colors": {
+      "1b2539": "Sötétkék",
+      "1d4ed8": "Kék",
+      "000000": "Fekete",
+      "d81f37": "Piros"
+    },
+    "clear": "Törlés",
+    "keep": "Mentés ezen az eszközön későbbi használatra",
+    "place": "Elhelyezés a dokumentumon",
+    "emptyDraw": "Előbb rajzold meg az aláírásod.",
+    "emptyType": "Írd be a neved.",
+    "emptyImage": "Válassz egy képet.",
+    "badImage": "Ezt a képet nem lehet használni.",
+    "saved": "Mentett aláírások",
+    "useSaved": "{n}. mentett aláírás elhelyezése",
+    "forget": "{n}. mentett aláírás törlése",
+    "textTitle": "Szöveg és dátum",
+    "textLabel": "Szabad szöveg",
+    "addText": "Hozzáadás",
+    "addDate": "Mai dátum hozzáadása",
+    "selected": "Kijelölt objektum ({n}. oldal)",
+    "hint": "Húzással mozgathatod, a sarokfogantyúkkal átméretezheted.",
+    "rotateLeft": "Forgatás 15°-kal balra",
+    "rotateRight": "Forgatás 15°-kal jobbra",
+    "remove": "Eltávolítás",
+    "allPages": "Alkalmazás minden oldalra",
+    "choosePages": "Másolás oldalakra",
+    "pagesPlaceholder": "e.g. 1, 3-5",
+    "copyTo": "Másolás",
+    "objSig": "{n}. aláírás",
+    "objText": "{n}. szöveg",
+    "object": "mozgatható objektum",
+    "keys": "Nyilak: mozgatás, Shift+nyilak vagy + és −: átméretezés, R: forgatás, Delete: eltávolítás.",
+    "placed": "Elhelyezve a(z) {n}. oldalon.",
+    "removed": "Eltávolítva.",
+    "copied": "{count, plural, =0 {Nincs új oldal.} other {Átmásolva # oldalra.}}",
+    "count": "{count, plural, =0 {Még semmi nincs elhelyezve.} other {# objektum a dokumentumon.}}",
+    "nothing": "Generálás előtt helyezz el egy aláírást a dokumentumon.",
+    "failed": "Nem sikerült létrehozni a PDF-et.",
+    "generate": "Aláírt PDF létrehozása",
+    "download": "{file} letöltése"
+  },
+  "pagePick": {
+    "badPdf": "Nem sikerült beolvasni ezt a PDF-et. Sérült vagy jelszóval védett?",
+    "noneSelected": "Válassz legalább egy oldalt.",
+    "cantRemoveAll": "Nem törölheted az összes oldalt. Legalább egy maradjon.",
+    "pickRemove": "Kattints a törlendő oldalakra",
+    "pickExtract": "Kattints a kinyerendő oldalakra",
+    "count": "{count, plural, other {# oldal}}",
+    "all": "Mind",
+    "none": "Egyik sem",
+    "invert": "Kijelölés megfordítása",
+    "range": "Vagy írd be az oldalakat",
+    "rangeHint": "Példa: 1,3-5 (1–{total}. oldal)",
+    "rangeBad": "1 és {total} közötti oldalszámokat használj, pl. 1,3-5.",
+    "page": "{n}. oldal",
+    "runRemove": "{count, plural, =0 {Oldalak törlése} other {# oldal törlése}}",
+    "runExtract": "{count, plural, =0 {Oldalak kinyerése} other {# oldal kinyerése}}"
+  },
+  "markdown": {
+    "noText": "Ebben a PDF-ben nincs kijelölhető szöveg. Előbb futtass OCR-t, majd konvertáld újra.",
+    "copy": "Markdown másolása",
+    "copied": "Kimásolva!",
+    "view": "Nézet",
+    "preview": "Előnézet",
+    "source": "Markdown",
+    "hint": "Szöveges PDF-ekkel működik a legjobban. A böngészőben fut: a fájl nem hagyja el az eszközödet."
+  },
+  "relay": {
+    "button": "Telefon használata",
+    "error": "Nem sikerült létrehozni a telefonos hivatkozást. Próbáld újra.",
+    "title": "Szkennelés telefonnal",
+    "close": "Telefonos hivatkozás bezárása",
+    "expired": "A hivatkozás lejárt. A folytatáshoz hozz létre újat.",
+    "renew": "Új QR-kód",
+    "qrAlt": "QR-kód, amely megnyitja a küldőoldalt a telefonodon",
+    "step1": "Irányítsd a telefon kameráját a QR-kódra.",
+    "step2": "Szkenneld be a dokumentumot, vagy válassz fájlt.",
+    "step3": "Koppints a Küldésre: itt fog megjelenni.",
+    "orOpen": "Vagy nyisd meg ezt a hivatkozást a telefonon:",
+    "waiting": "Várakozás a telefonra · lejár: {time}",
+    "received": "{count, plural, one {Megérkezett: {name}} other {# fájl érkezett, legutóbbi: {name}}}",
+    "privacy": "A fájlok csak a szerver memóriáján haladnak át, sosem mentjük őket, és átvételkor vagy 15 perc után törlődnek.",
+    "send": "Küldés a számítógépre",
+    "sent": "Elküldve a számítógépre",
+    "sendError": "A küldés nem sikerült. Lehet, hogy lejárt a hivatkozás: hozz létre új QR-kódot a számítógépen.",
+    "phoneTitle": "Küldés a számítógépre",
+    "phoneDesc": "Szkenneld be a dokumentumot, majd koppints a Küldés a számítógépre gombra. Pár másodperc alatt megérkezik a másik képernyőre.",
+    "phoneExpired": "A hivatkozás lejárt",
+    "phoneExpiredDesc": "A hivatkozások 15 percig érvényesek. Hozz létre új QR-kódot a számítógépen, és szkenneld be újra.",
+    "fileInstead": "Már a telefonodon van a PDF vagy a fotó?",
+    "pickFile": "Fájl küldése",
+    "sentCount": "{count, plural, other {# fájl elküldve}}"
+  }
+}
