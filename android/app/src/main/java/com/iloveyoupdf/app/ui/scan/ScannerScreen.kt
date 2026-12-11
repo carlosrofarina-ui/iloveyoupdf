@@ -64,6 +64,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -410,7 +412,7 @@ fun PageEditor(
     }
 }
 
-private fun android.graphics.Bitmap.asImage(): ImageBitmap = androidx.compose.ui.graphics.asImageBitmap(this)
+private fun android.graphics.Bitmap.asImage(): ImageBitmap = asImageBitmap()
 
 private fun Quad.boundingRect(): Quad {
     val xs = points.map { it.x }; val ys = points.map { it.y }
@@ -445,7 +447,7 @@ private fun CropView(image: ImageBitmap, w: Int, h: Int, crop: Quad, rotation: I
                 scaleX = s; scaleY = s
             }
             .pointerInput(Unit) {
-                androidx.compose.foundation.gestures.detectDragGestures(
+                detectDragGestures(
                     onDragStart = { o ->
                         val pts = current.points.map { Offset(it.x * box.width, it.y * box.height) }
                         dragging = pts.indices.minBy { (pts[it] - o).getDistance() }
