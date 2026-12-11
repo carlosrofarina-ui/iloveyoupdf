@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_share_title">Compartido con la app</string>
+    <string name="ilyp_share_back">Volver</string>
+    <string name="ilyp_share_open">Abrir</string>
+    <string name="ilyp_share_open_desc">Leer, anotar y firmar en la app</string>
+    <string name="ilyp_share_none">Ninguna herramienta acepta estos archivos juntos. Prueba compartir un tipo de archivo a la vez.</string>
+    <plurals name="ilyp_share_received">
+        <item quantity="one">%d archivo recibido</item>
+        <item quantity="many">%d archivos recibidos</item>
+        <item quantity="other">%d archivos recibidos</item>
+    </plurals>
+</resources>

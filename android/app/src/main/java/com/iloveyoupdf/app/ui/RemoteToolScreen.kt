@@ -71,11 +71,14 @@ data class PickedFile(val name: String, val size: Long, val uri: Uri?)
 
 /** A server tool: pick files, set the site's options, upload, then save/share the result. */
 @Composable
-fun RemoteToolScreen(tool: Tool, onBack: () -> Unit) {
+fun RemoteToolScreen(tool: Tool, onBack: () -> Unit, initial: List<Uri> = emptyList()) {
     val context = LocalContext.current
     val res = androidx.compose.ui.platform.LocalResources.current
     val scope = rememberCoroutineScope()
-    var files by remember { mutableStateOf(listOf<PickedFile>()) }
+    // files shared from another app (Share sheet) come in already picked
+    var files by remember {
+        mutableStateOf(initial.take(tool.max).map { uri -> ResultFiles.upload(context, uri).let { PickedFile(it.name, it.size, uri) } })
+    }
     val values = remember { mutableStateMapOf<String, String>() }
     var state by remember { mutableStateOf<RunState>(RunState.Idle) }
     var strokes by remember { mutableStateOf(listOf<List<Offset>>()) }

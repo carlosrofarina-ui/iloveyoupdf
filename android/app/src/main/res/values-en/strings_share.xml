@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_share_title">Shared with the app</string>
+    <string name="ilyp_share_back">Back</string>
+    <string name="ilyp_share_open">Open</string>
+    <string name="ilyp_share_open_desc">Read, annotate and sign in the app</string>
+    <string name="ilyp_share_none">No tool accepts these files together. Try sharing one file type at a time.</string>
+    <plurals name="ilyp_share_received">
+        <item quantity="one">%d file received</item>
+        <item quantity="other">%d files received</item>
+    </plurals>
+</resources>

@@ -86,6 +86,19 @@ open class MainActivity : ComponentActivity() {
             }
         }
 
+        // Share sheet (SEND / SEND_MULTIPLE of PDFs or images): remember the files and ask which
+        // tool to use. "Abrir com" (VIEW) keeps opening the document directly, below.
+        val shared = if (intent?.action == Intent.ACTION_SEND || intent?.action == Intent.ACTION_SEND_MULTIPLE) {
+            com.iloveyoupdf.app.share.ShareRouting.urisOf(intent).map { uri ->
+                com.iloveyoupdf.app.share.SharedFile(queryDisplayName(uri) ?: "file", contentResolver.getType(uri) ?: intent.type, uri.toString())
+            }
+        } else emptyList()
+        if (shared.isNotEmpty()) {
+            com.iloveyoupdf.app.share.SharedInbox.files = shared
+            setContent { DocsApp(shortcutRoute = com.iloveyoupdf.app.share.SHARE_ROUTE, incomingPdfUri = null, documentWindow = isDocumentWindow) }
+            return
+        }
+
         // Handle supported documents opened from other apps (VIEW/SEND).
         // The viewer converts office/text/image sources into a local PDF preview.
         val incomingPdfUri: Uri? = when (intent?.action) {
@@ -134,7 +147,7 @@ open class MainActivity : ComponentActivity() {
         return when (intent.action) {
             Intent.ACTION_VIEW -> intent.data?.scheme.let { it == "content" || it == "file" } &&
                 isSupportedDocumentIntent(intent.type, intent.data.toString())
-            Intent.ACTION_SEND -> true
+            // shared files stay in this window and get the "choose a tool" screen
             else -> false
         }
     }
