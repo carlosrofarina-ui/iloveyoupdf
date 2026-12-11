@@ -81,7 +81,7 @@ class ScreenshotTest {
     private fun OcrLanguages() {
         RemoteToolContent(
             ToolCatalog.byId("ocr-pdf")!!, listOf(PickedFile("contrato-escaneado.pdf", 2_310_000, null)),
-            mutableStateMapOf("languages" to "jpn"), RunState.Idle,
+            androidx.compose.runtime.remember { mutableStateMapOf("languages" to "jpn") }, RunState.Idle,
         )
     }
 
