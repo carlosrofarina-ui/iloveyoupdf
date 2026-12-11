@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  HTTPS everywhere, except the current iloveyoupdf API host, which has no domain/TLS yet.
+  TODO: remove this domain-config once the API is served over HTTPS (see android/README.md).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">38.49.216.109</domain>
+    </domain-config>
+</network-security-config>
