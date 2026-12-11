@@ -15,6 +15,14 @@ val keystorePropsFile = file(
 val keystoreProperties = Properties().apply {
     if (keystorePropsFile.isFile) keystorePropsFile.inputStream().use { load(it) }
 }
+// In CI the values come from env vars instead (ANDROID_KEYSTORE_FILE, ANDROID_KEYSTORE_PASSWORD,
+// ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD); they win over the file when set.
+mapOf(
+    "storeFile" to "ANDROID_KEYSTORE_FILE",
+    "storePassword" to "ANDROID_KEYSTORE_PASSWORD",
+    "keyAlias" to "ANDROID_KEY_ALIAS",
+    "keyPassword" to "ANDROID_KEY_PASSWORD",
+).forEach { (key, env) -> System.getenv(env)?.takeIf { it.isNotBlank() }?.let { keystoreProperties.setProperty(key, it) } }
 val hasReleaseSigning = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
     .all { !keystoreProperties.getProperty(it).isNullOrBlank() }
 
@@ -57,6 +65,15 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             vcsInfo.include = false
+        }
+    }
+    // One APK per ABI plus a universal one, so users download only their own native libs.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64")
+            isUniversalApk = true
         }
     }
     buildFeatures {
