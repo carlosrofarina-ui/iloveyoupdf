@@ -127,21 +127,28 @@ Validar: `docker compose --profile proxy build caddy && docker run --rm -e SITE_
 -v $PWD/infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro iloveyoupdf-caddy:2.10-ratelimit caddy validate --config /etc/caddy/Caddyfile`.
 O build compila Go e precisa de ~3 GB livres temporariamente; depois `docker builder prune -af && docker rmi caddy:2.10-builder-alpine`.
 
-> **Atenção (VPS atual):** as portas 80/443 do host já são usadas por um **Caddy do sistema** (`caddy.service`).
-> Escolha **uma** das opções:
-> - **A — Caddy do compose** (recomendado numa VPS só do iloveyoupdf): migrar/desligar os sites do Caddy do
->   sistema e usar o perfil `proxy` nas portas 80/443.
-> - **B — Caddy do sistema**: não suba o perfil; adicione no `/etc/caddy/Caddyfile` do host um bloco
->   equivalente apontando para `reverse_proxy 127.0.0.1:3080` (o `rate_limit` exige o plugin; sem ele,
->   use o resto do bloco e limite no app).
+> **Atenção (VPS atual):** as portas 80/443 do host já são usadas por um **Caddy do sistema**
+> (v2.11.9, `caddy.service`, já com o plugin `rate_limit`). Por isso:
+> - **Recomendado — Caddy do sistema:** não suba o perfil `proxy`. Adicione o site block
+>   `infra/caddy/host-site.caddy` (mesmos headers, compressão, limite de upload e 30 req/min por IP em
+>   `/api/tools/*`) ao `/etc/caddy/Caddyfile`, apontando para `127.0.0.1:3080`.
+>   Validado: `caddy validate --config infra/caddy/host-site.caddy --adapter caddyfile` → `Valid configuration`.
+> - **Alternativa — perfil `proxy` do compose:** para uma VPS dedicada (ou após migrar os sites do Caddy do sistema).
 
-### Passo a passo quando o domínio for apontado (opção A)
+### Passo a passo quando o domínio for apontado (recomendado: Caddy do sistema)
 
-1. DNS: registro **A** de `iloveyoupdf.org` e `www.iloveyoupdf.org` → `38.49.216.109` (TTL baixo). Conferir: `dig +short iloveyoupdf.org`.
-2. Liberar 80/443 do host (opção A) e no firewall (`ufw allow 80,443/tcp; ufw allow 443/udp`).
-3. Subir: `SITE_DOMAIN=iloveyoupdf.org docker compose --profile proxy up -d` (ou `SITE_DOMAIN` no `.env`).
-   Acompanhar o certificado: `docker compose logs -f caddy` (procure `certificate obtained successfully`).
-4. Testar: `curl -I https://iloveyoupdf.org` (HSTS/CSP presentes) e `curl -I http://www.iloveyoupdf.org` (redireciona).
+1. DNS: registro **A** de `iloveyoupdf.org` e `www.iloveyoupdf.org` → `38.49.216.109`. Conferir: `dig +short iloveyoupdf.org`.
+2. Copiar o bloco: `sudo cp infra/caddy/host-site.caddy /etc/caddy/iloveyoupdf.caddy` e adicionar
+   `import /etc/caddy/iloveyoupdf.caddy` ao final de `/etc/caddy/Caddyfile`.
+3. `sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy`; acompanhar o certificado em
+   `journalctl -u caddy -f` (`certificate obtained successfully`).
+4. Testar: `curl -I https://iloveyoupdf.org` (HSTS/CSP) e `curl -I https://www.iloveyoupdf.org` (301).
 5. Fechar a 3080 pública: `WEB_BIND=127.0.0.1` no `.env` e `docker compose up -d web`
-   (o Caddy fala com o `web` pela rede interna, não precisa da porta do host).
-   Atenção: o Docker ignora o `ufw` para portas publicadas — a forma segura é o bind em `127.0.0.1`.
+   (o Caddy do sistema acessa `127.0.0.1:3080`). O Docker ignora o `ufw` para portas publicadas, por isso o bind em loopback.
+
+### Alternativa: perfil `proxy` do compose
+
+1. DNS como acima; liberar 80/443 (parar/migrar o Caddy do sistema) e no firewall (`ufw allow 80,443/tcp; ufw allow 443/udp`).
+2. `SITE_DOMAIN=iloveyoupdf.org docker compose --profile proxy up -d`; certificado em `docker compose logs -f caddy`.
+3. Testes do passo 4 acima; fechar a 3080 com `WEB_BIND=127.0.0.1` e `docker compose up -d web`
+   (o Caddy do compose fala com o `web` pela rede interna).
