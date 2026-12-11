@@ -5,7 +5,7 @@ import {
   ArrowLeft, ArrowRight, Camera, Check, Crop, Download, ImagePlus, Loader2, Maximize, RotateCcw, RotateCw, ScanLine, Send, SquareDashed, Trash2, Video, X,
 } from "lucide-react";
 import { FILTERS, boundingRect, fullQuad, moveCorner, rotateQuad90, type Filter, type Quad } from "@/lib/scan/geometry";
-import { PAGE_SIZES, buildIdPdf, buildPdf, type PageSize, type ScanPage } from "@/lib/scan/pdf";
+import { PAGE_SIZES, buildIdPdf, buildPdf, watermarkPdf, type PageSize, type ScanPage } from "@/lib/scan/pdf";
 import { MODE, MODES, type Mode } from "@/lib/scan/modes";
 import { postTool } from "@/lib/upload";
 import { getTool } from "@/lib/tools";
@@ -198,8 +198,8 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
     const pairs = MODE[mode].pair;
     const docs: ScanPage[][] = pairs || output !== "batch" ? [out] : out.map((x) => [x]);
     const build = (d: ScanPage[]) => (pairs
-      ? buildIdPdf(Array.from({ length: Math.ceil(d.length / 2) }, (_, k) => [d[2 * k], d[2 * k + 1]] as [ScanPage, ScanPage | undefined]), symbol)
-      : buildPdf(d, size, symbol));
+      ? buildIdPdf(Array.from({ length: Math.ceil(d.length / 2) }, (_, k) => [d[2 * k], d[2 * k + 1]] as [ScanPage, ScanPage | undefined]), symbol, !ocr)
+      : buildPdf(d, size, symbol, !ocr));
     const names = outputNames(new Date(), docs.length, docs.length > 1);
     let pdfs = await Promise.all(docs.map(build));
     if (ocr) {
@@ -213,7 +213,8 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
         if (!res.ok) { setError(t("ocrFailed")); done.length = 0; break; }
         done.push(new Uint8Array(await res.blob.arrayBuffer()));
       }
-      if (done.length === pdfs.length) pdfs = done;
+      // OCR runs on the clean scan (it skips pages that already have text); the watermark goes on afterwards
+      pdfs = await Promise.all((done.length === pdfs.length ? done : pdfs).map((b) => watermarkPdf(b, symbol)));
       setOcrBusy(false);
     }
     if (!names.zip) setResults([{ url: download(pdfs[0], "application/pdf"), name: names.files[0] }]);
