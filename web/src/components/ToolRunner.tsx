@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowDown, ArrowUp, Download, FileUp, Loader2, RotateCcw, X } from "lucide-react";
 import { getTool, accepts, choiceKey, type Field } from "@/lib/tools";
@@ -118,8 +119,14 @@ export function ToolRunner({ toolId, maxMb }: { toolId: string; maxMb: number })
 
   if (phase === "done") {
     return (
-      <section className="mt-10" aria-live="polite">
-        <p className="font-display text-3xl font-extrabold">{t("tool.done")}</p>
+      <section className="mt-10 glass rounded-[28px] p-6 sm:p-8 reveal-in" aria-live="polite">
+        <div className="flex items-center gap-4">
+          <span className="done-check" aria-hidden>
+            <svg viewBox="0 0 52 52" className="size-14"><circle cx="26" cy="26" r="24" /><path d="M15 27l7 7 15-16" /></svg>
+            {Array.from({ length: 10 }, (_, i) => <i key={i} style={{ "--i": i } as CSSProperties} />)}
+          </span>
+          <p className="font-display text-3xl font-extrabold">{t("tool.done")}</p>
+        </div>
         {diff && <CompareView diff={diff} />}
         <ul className="mt-6 flex flex-col gap-3">
           {results.map((r) => (
@@ -144,8 +151,8 @@ export function ToolRunner({ toolId, maxMb }: { toolId: string; maxMb: number })
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); if (dragIdx === null) add(e.dataTransfer.files); }}
-        className={`rounded-[24px] border-2 border-dashed px-6 py-10 text-center transition-colors ${
-          over ? "border-heart bg-blush dark:bg-night-2" : "border-ink/25 dark:border-white/25"}`}
+        className={`glass rounded-[24px] border-2 border-dashed px-6 py-10 text-center transition-[colors,transform] ${
+          over ? "border-heart bg-blush dark:bg-night-2 scale-[1.01]" : "border-ink/25 dark:border-white/25"}`}
       >
         <FileUp className="mx-auto size-10 text-heart-deep dark:text-coral" strokeWidth={1.6} aria-hidden />
         <p className="mt-3 font-display text-2xl font-semibold">{t("tool.drop", { what: multi ? t("tool.dropMany") : t("tool.dropOne") })}</p>
@@ -204,17 +211,20 @@ export function ToolRunner({ toolId, maxMb }: { toolId: string; maxMb: number })
 
       <div className="flex flex-col gap-4">
         <button type="button" onClick={run} disabled={busy}
-          className="self-start inline-flex items-center gap-3 rounded-full hero-wash text-white px-8 py-4 text-lg font-bold shadow-[0_8px_24px_-8px_rgba(255,45,70,0.6)] disabled:opacity-70">
+          className="btn-glow self-start inline-flex items-center gap-3 rounded-full hero-wash text-white px-8 py-4 text-lg font-bold shadow-[0_8px_24px_-8px_rgba(255,45,70,0.6)] disabled:opacity-70">
           {busy && <Loader2 className="size-5 animate-spin" aria-hidden />}
           {t(`tools.${tool.id}.name`)}
         </button>
         {busy && (
-          <div role="status" aria-live="polite">
+          <div role="status" aria-live="polite" className="flex items-center gap-4">
+            <span className="sheet-run" aria-hidden><i /><i /><b /></span>
+            <div className="flex-1">
             <p className="text-sm font-medium">{phase === "uploading" ? t("tool.uploading", { pct }) : t("tool.processing")}</p>
             <div className="mt-2 h-2 rounded-full bg-blush dark:bg-night-2 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100}
               aria-valuenow={phase === "uploading" ? pct : undefined} aria-label={t("tool.processing")}>
-              <div className={`h-full hero-wash ${phase === "processing" ? "w-1/3 animate-[slide_1.2s_ease-in-out_infinite]" : ""}`}
+              <div className={`h-full hero-wash bar-shine transition-[width] duration-300 ${phase === "processing" ? "w-1/3 animate-[slide_1.2s_ease-in-out_infinite]" : ""}`}
                 style={phase === "uploading" ? { width: `${pct}%` } : undefined} />
+            </div>
             </div>
           </div>
         )}

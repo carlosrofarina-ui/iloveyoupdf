@@ -6,7 +6,7 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 export async function Header() {
   const t = await getTranslations("nav");
   return (
-    <header className="border-b border-ink/10 dark:border-white/10">
+    <header className="sticky top-0 z-40 border-b border-ink/10 dark:border-white/10 bg-paper/70 dark:bg-night/70 backdrop-blur-xl">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center gap-4">
         <Link href="/" aria-label={t("home")} className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}

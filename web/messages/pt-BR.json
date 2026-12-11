@@ -26,7 +26,48 @@
     "featuredTag": "Novo",
     "featuredTitle": "Escaneie papéis com o celular",
     "featuredText": "Bordas detectadas sozinhas, perspectiva corrigida e filtro de documento. Tudo no seu navegador.",
-    "featuredCta": "Escanear agora"
+    "featuredCta": "Escanear agora",
+    "how": {
+      "title": "Como funciona",
+      "s1t": "Escolha a ferramenta",
+      "s1d": "Busque pelo nome ou solte o arquivo na página para ver o que combina com ele.",
+      "s2t": "Envie o arquivo",
+      "s2d": "Muitas ferramentas rodam no próprio navegador. As outras usam nosso servidor e apagam o arquivo em seguida.",
+      "s3t": "Baixe o resultado",
+      "s3d": "O PDF pronto aparece em segundos, sem cadastro."
+    },
+    "benefits": {
+      "title": "Por que usar",
+      "privacyT": "Privado",
+      "privacyD": "Nada fica guardado: os arquivos são apagados assim que o resultado sai.",
+      "freeT": "Grátis",
+      "freeD": "Sem conta e sem pagar nada, em qualquer ferramenta.",
+      "toolsT": "{n} ferramentas",
+      "toolsD": "Juntar, dividir, converter, assinar, proteger e escanear.",
+      "langsT": "{n} idiomas",
+      "langsD": "Português, espanhol e inglês, com tema claro e escuro."
+    },
+    "showcase": {
+      "title": "Do papel ao PDF, no celular",
+      "text": "Aponte a câmera para o documento: o Scanner acha as bordas, corrige a perspectiva e entrega um PDF limpo. No Android, o app faz o mesmo sem internet.",
+      "scan": "Abrir o Scanner",
+      "apk": "Baixar o app Android",
+      "apkNote": "APK da versão {tag}, direto do GitHub.",
+      "apkNoteGeneric": "APK da versão mais recente, direto do GitHub."
+    },
+    "faq": {
+      "title": "Perguntas frequentes",
+      "q1": "Meus arquivos ficam guardados?",
+      "a1": "Não. O que roda no navegador nunca sai do seu aparelho; o que vai ao servidor é apagado assim que o resultado é entregue.",
+      "q2": "Preciso criar conta?",
+      "a2": "Não. Todas as ferramentas funcionam sem cadastro.",
+      "q3": "Tem limite de tamanho?",
+      "a3": "Cada envio aceita até o limite mostrado na página da ferramenta, normalmente 100 MB no total.",
+      "q4": "Funciona no celular?",
+      "a4": "Sim. O site se adapta à tela e o Scanner usa a câmera do celular. Há também um app para Android.",
+      "q5": "É grátis mesmo?",
+      "a5": "Sim. O iloveyoupdf é gratuito e o código é aberto no GitHub."
+    }
   },
   "groups": {
     "organize": "Organizar",
