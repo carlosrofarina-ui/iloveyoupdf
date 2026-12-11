@@ -70,6 +70,8 @@ internal object ToolStrings {
         "tool_unlock_pdf_desc" to R.string.ilyp_tool_unlock_pdf_desc,
         "tool_redact_pdf_name" to R.string.ilyp_tool_redact_pdf_name,
         "tool_redact_pdf_desc" to R.string.ilyp_tool_redact_pdf_desc,
+        "tool_scan_to_pdf_name" to R.string.ilyp_tool_scan_to_pdf_name,
+        "tool_scan_to_pdf_desc" to R.string.ilyp_tool_scan_to_pdf_desc,
         "field_pageNumbers_label" to R.string.ilyp_field_pageNumbers_label,
         "field_pageNumbers_hint" to R.string.ilyp_field_pageNumbers_hint,
         "field_customMode_label" to R.string.ilyp_field_customMode_label,

@@ -24,7 +24,7 @@ class ToolCatalogTest {
 
     @Test fun `every tool of the site is in the app, in the same group, with the same limits`() {
         assertNotNull("web/src/lib/tools.ts not found", webTools)
-        assertEquals(29, webEntries.size)
+        assertEquals(30, webEntries.size)
         for (w in webEntries) {
             val t = ToolCatalog.byId(w["id"]!!)
             assertNotNull("missing ${w["id"]}", t)
@@ -47,7 +47,7 @@ class ToolCatalogTest {
 
     @Test fun `light tools run on the device, the rest on the server`() {
         val local = ToolCatalog.tools.filter { it.isLocal }.map { it.id }.toSet()
-        assertEquals(setOf("merge-pdf", "split-pdf", "compress-pdf", "protect-pdf", "unlock-pdf", "jpg-to-pdf",
+        assertEquals(setOf("scan-to-pdf", "merge-pdf", "split-pdf", "compress-pdf", "protect-pdf", "unlock-pdf", "jpg-to-pdf",
             "compress-image", "resize-image", "convert-to-jpg"), local)
         for (id in listOf("word-to-pdf", "ocr-pdf", "pdf-to-pdfa", "watermark", "page-numbers", "sign-pdf", "redact-pdf",
             "crop-pdf", "repair-pdf", "extract-text", "compare-pdf", "html-to-pdf", "pdf-to-jpg", "organize-pdf", "rotate-pdf")) {

@@ -65,6 +65,8 @@
     <string name="ilyp_tool_unlock_pdf_desc">Remova a senha de um PDF que você pode abrir.</string>
     <string name="ilyp_tool_redact_pdf_name">Redigir PDF</string>
     <string name="ilyp_tool_redact_pdf_desc">Apague de vez palavras e dados sensíveis.</string>
+    <string name="ilyp_tool_scan_to_pdf_name">Escanear para PDF</string>
+    <string name="ilyp_tool_scan_to_pdf_desc">Fotografe documentos com a câmera, corrija a perspectiva e gere um PDF limpo.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir depois das páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ex.: 2,5 cria partes 1–2, 3–5 e o resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>
