@@ -54,7 +54,7 @@
     <string name="ilyp_tool_crop_pdf_name">Recortar PDF</string>
     <string name="ilyp_tool_crop_pdf_desc">Corte as margens para uma área definida.</string>
     <string name="ilyp_tool_sign_pdf_name">Assinar PDF</string>
-    <string name="ilyp_tool_sign_pdf_desc">Desenhe sua assinatura e aplique no documento.</string>
+    <string name="ilyp_tool_sign_pdf_desc">Desenhe, digite ou envie sua assinatura e posicione onde quiser.</string>
     <string name="ilyp_tool_resize_image_name">Redimensionar imagem</string>
     <string name="ilyp_tool_resize_image_desc">Mude a dimensão de fotos direto no navegador.</string>
     <string name="ilyp_tool_convert_to_jpg_name">Converter para JPG</string>
@@ -67,6 +67,12 @@
     <string name="ilyp_tool_redact_pdf_desc">Apague de vez palavras e dados sensíveis.</string>
     <string name="ilyp_tool_scan_to_pdf_name">Escanear para PDF</string>
     <string name="ilyp_tool_scan_to_pdf_desc">Fotografe documentos com a câmera, corrija a perspectiva e gere um PDF limpo.</string>
+    <string name="ilyp_tool_remove_pages_name">Remover páginas</string>
+    <string name="ilyp_tool_remove_pages_desc">Marque as páginas que não quer e baixe o PDF sem elas.</string>
+    <string name="ilyp_tool_extract_pages_name">Extrair páginas</string>
+    <string name="ilyp_tool_extract_pages_desc">Separe as páginas escolhidas em um novo PDF, ou um PDF por página.</string>
+    <string name="ilyp_tool_pdf_to_markdown_name">PDF para Markdown</string>
+    <string name="ilyp_tool_pdf_to_markdown_desc">Transforme um PDF em Markdown com títulos, listas, tabelas e links.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir depois das páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ex.: 2,5 cria partes 1–2, 3–5 e o resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>
@@ -131,6 +137,9 @@
     <string name="ilyp_field_scale_0_75" formatted="false">75%</string>
     <string name="ilyp_field_scale_0_5" formatted="false">50%</string>
     <string name="ilyp_field_scale_0_25" formatted="false">25%</string>
+    <string name="ilyp_field_extractMode_label">Resultado</string>
+    <string name="ilyp_field_extractMode_single">Um PDF com as páginas selecionadas</string>
+    <string name="ilyp_field_extractMode_each">Um PDF por página (ZIP)</string>
     <string name="ilyp_error_unknown_tool">Essa ferramenta não existe.</string>
     <string name="ilyp_error_no_file">Escolha um arquivo para continuar.</string>
     <string name="ilyp_error_too_many_files">Arquivos demais para esta ferramenta. Remova alguns e tente de novo.</string>

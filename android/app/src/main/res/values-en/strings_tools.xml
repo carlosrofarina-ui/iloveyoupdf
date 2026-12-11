@@ -54,7 +54,7 @@
     <string name="ilyp_tool_crop_pdf_name">Crop PDF</string>
     <string name="ilyp_tool_crop_pdf_desc">Trim the margins to a set area.</string>
     <string name="ilyp_tool_sign_pdf_name">Sign PDF</string>
-    <string name="ilyp_tool_sign_pdf_desc">Draw your signature and place it on the document.</string>
+    <string name="ilyp_tool_sign_pdf_desc">Draw, type or upload your signature and place it anywhere.</string>
     <string name="ilyp_tool_resize_image_name">Resize image</string>
     <string name="ilyp_tool_resize_image_desc">Change photo dimensions right in the browser.</string>
     <string name="ilyp_tool_convert_to_jpg_name">Convert to JPG</string>
@@ -67,6 +67,12 @@
     <string name="ilyp_tool_redact_pdf_desc">Permanently black out words and sensitive data.</string>
     <string name="ilyp_tool_scan_to_pdf_name">Scan to PDF</string>
     <string name="ilyp_tool_scan_to_pdf_desc">Snap documents with your camera, fix the perspective and get a clean PDF.</string>
+    <string name="ilyp_tool_remove_pages_name">Remove pages</string>
+    <string name="ilyp_tool_remove_pages_desc">Pick the pages you don\'t want and get the PDF without them.</string>
+    <string name="ilyp_tool_extract_pages_name">Extract pages</string>
+    <string name="ilyp_tool_extract_pages_desc">Pull the pages you choose into a new PDF, or one PDF per page.</string>
+    <string name="ilyp_tool_pdf_to_markdown_name">PDF to Markdown</string>
+    <string name="ilyp_tool_pdf_to_markdown_desc">Turn a PDF into Markdown with headings, lists, tables and links.</string>
     <string name="ilyp_field_pageNumbers_label">Split after pages</string>
     <string name="ilyp_field_pageNumbers_hint">E.g. 2,5 makes parts 1–2, 3–5 and the rest</string>
     <string name="ilyp_field_customMode_label">Mode</string>
@@ -131,6 +137,9 @@
     <string name="ilyp_field_scale_0_75" formatted="false">75%</string>
     <string name="ilyp_field_scale_0_5" formatted="false">50%</string>
     <string name="ilyp_field_scale_0_25" formatted="false">25%</string>
+    <string name="ilyp_field_extractMode_label">Output</string>
+    <string name="ilyp_field_extractMode_single">One PDF with the selected pages</string>
+    <string name="ilyp_field_extractMode_each">One PDF per page (ZIP)</string>
     <string name="ilyp_error_unknown_tool">This tool doesn’t exist.</string>
     <string name="ilyp_error_no_file">Choose a file to continue.</string>
     <string name="ilyp_error_too_many_files">Too many files for this tool. Remove some and try again.</string>
