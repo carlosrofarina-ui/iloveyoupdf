@@ -96,11 +96,11 @@ class ScreenshotTest {
     @Test fun offlineToolLight() = shot("tool_offline_light", false) {
         RemoteToolContent(
             ToolCatalog.byId("pdf-to-word")!!, listOf(PickedFile("relatorio.pdf", 820_000, null)),
-            mutableStateMapOf(), RunState.Idle, online = false,
+            androidx.compose.runtime.remember { mutableStateMapOf() }, RunState.Idle, online = false,
         )
     }
 
     @Test fun offlineQueuedDark() = shot("tool_offline_queued_dark", true) {
-        RemoteToolContent(ToolCatalog.byId("pdf-to-word")!!, emptyList(), mutableStateMapOf(), RunState.Idle, online = false, queued = true)
+        RemoteToolContent(ToolCatalog.byId("pdf-to-word")!!, emptyList(), androidx.compose.runtime.remember { mutableStateMapOf() }, RunState.Idle, online = false, queued = true)
     }
 }
