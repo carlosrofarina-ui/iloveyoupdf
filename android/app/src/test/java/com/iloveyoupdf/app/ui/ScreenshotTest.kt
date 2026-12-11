@@ -77,6 +77,17 @@ class ScreenshotTest {
         )
     }
 
+    @Composable
+    private fun OcrLanguages() {
+        RemoteToolContent(
+            ToolCatalog.byId("ocr-pdf")!!, listOf(PickedFile("contrato-escaneado.pdf", 2_310_000, null)),
+            androidx.compose.runtime.remember { mutableStateMapOf("languages" to "jpn") }, RunState.Idle,
+        )
+    }
+
+    @Test fun ocrLanguagesLight() = shot("tool_ocr_languages_light", false) { OcrLanguages() }
+    @Test fun ocrLanguagesDark() = shot("tool_ocr_languages_dark", true) { OcrLanguages() }
+
     @Test fun ocrLight() = shot("tool_ocr_done_light", false) { OcrDone() }
     @Test fun ocrDark() = shot("tool_ocr_done_dark", true) { OcrDone() }
 

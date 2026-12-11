@@ -109,7 +109,8 @@ object ToolCatalog {
         // Otimizar
         pdf("compress-pdf", ToolGroup.OPTIMIZE, Runner.Local(Routes.COMPRESS)),
         pdf("repair-pdf", ToolGroup.OPTIMIZE),
-        pdf("ocr-pdf", ToolGroup.OPTIMIZE, fields = listOf(Field.Select("languages", listOf("por", "spa", "eng"), "por"))),
+        // All 17 languages the server has (OcrLanguages); the site still lists por/spa/eng.
+        pdf("ocr-pdf", ToolGroup.OPTIMIZE, fields = listOf(Field.Select("languages", OcrLanguages.CODES, OcrLanguages.DEFAULT))),
         pdf("pdf-to-pdfa", ToolGroup.OPTIMIZE, fields = listOf(Field.Select("outputFormat", listOf("pdfa-2b", "pdfa-1"), "pdfa-2b"))),
         Tool("compress-image", ToolGroup.OPTIMIZE, IMG_MIME, IMG_EXT, 1, 20, Runner.Local(Routes.IMAGE_TOOLS), out = "jpg"),
         // Converter para PDF
