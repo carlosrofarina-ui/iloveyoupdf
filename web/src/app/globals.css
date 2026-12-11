@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-heart: #ff2d46;
+  --color-heart-deep: #d81f37; /* AA on white for text */
+  --color-coral: #ff6b5b;
+  --color-ink: #1b2539;
+  --color-blush: #ffe3e7;
+  --color-paper: #ffffff;
+  --color-night: #0f1626;
+  --color-night-2: #18223a;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+/* Linux Chromium hints glyph advances at small sizes ("f erramentas"); keep exact metrics */
+html { text-rendering: geometricPrecision; }
+
+body { @apply bg-paper text-ink font-sans antialiased dark:bg-night dark:text-[#eef1f7]; }
+
+:focus-visible { outline: 3px solid var(--color-heart); outline-offset: 3px; border-radius: 6px; }
+
+/* The page-fold corner from the logo, reused as the brand's one graphic device */
+.fold { position: relative; }
+.fold::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 28px; height: 28px;
+  background: linear-gradient(225deg, var(--color-paper) 50%, var(--color-heart) 50%);
+  border-bottom-left-radius: 8px;
+}
+.dark .fold::after { background: linear-gradient(225deg, var(--color-night) 50%, var(--color-heart) 50%); }
+
+.hero-wash { background: linear-gradient(120deg, #f45a4b, var(--color-heart)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
