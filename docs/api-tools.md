@@ -1,0 +1,52 @@
+# Ferramentas iloveyoupdf → API Stirling-PDF
+
+Base (rede interna do compose): `STIRLING_URL=http://stirling:8080`, prefixo `/api/v1`.
+Versão verificada: **Stirling-PDF 3.5.0** (`stirlingtools/stirling-pdf:latest`, 2026-12-11).
+Todas as chamadas são `POST` `multipart/form-data`; o arquivo vai no campo `fileInput`
+(repetido quando aceita vários). Sem autenticação (login desativado; só a rede interna acessa).
+Erros voltam como JSON (`400/413/422/500`).
+
+Status = verificado com `curl` real contra o container (ver `scripts/smoke-api.sh`, que também
+confere o conteúdo: nº de páginas, texto presente/ausente, tipo do arquivo).
+
+| # | Ferramenta | Endpoint | Campos do form (exemplo testado) | Retorno | Status |
+|---|---|---|---|---|---|
+| 1 | Mesclar | `/api/v1/general/merge-pdfs` | `fileInput` (N×), `sortType=orderProvided`, `removeCertSign=true`, `generateToc=false` | `application/pdf` | ✅ |
+| 2 | Dividir | `/api/v1/general/split-pages` | `fileInput`, `pageNumbers=1,2` (divide **após** as páginas listadas; aceita `all`, intervalos `1-3`, `2n+1`) | `application/zip` (um PDF por parte) | ✅ |
+| 3 | Comprimir | `/api/v1/misc/compress-pdf` | `fileInput`, `optimizeLevel=1..9` (5), `linearize`, `normalize`, `grayscale` (bools obrig.), opc. `expectedOutputSize=2MB` | `application/pdf` | ✅ |
+| 4 | PDF→Word | `/api/v1/convert/pdf/word` | `fileInput`, `outputFormat=docx\|odt` | `.docx` (zip OOXML) | ✅ |
+| 5 | PDF→PowerPoint | `/api/v1/convert/pdf/presentation` | `fileInput`, `outputFormat=pptx\|ppt\|odp` | `.pptx` | ✅ |
+| 6 | PDF→Excel | `/api/v1/convert/pdf/xlsx` | `fileInput`, `pageNumbers=all` | `.xlsx`; **204 sem corpo se o PDF não tem tabelas** (extração tabular) — UI deve tratar | ✅ |
+| 7 | Word→PDF | `/api/v1/convert/file/pdf` | `fileInput` (.docx/.doc/.odt/.rtf/.txt) | `application/pdf` | ✅ |
+| 8 | PowerPoint→PDF | `/api/v1/convert/file/pdf` | `fileInput` (.pptx/.ppt/.odp) | `application/pdf` | ✅ |
+| 9 | Excel→PDF | `/api/v1/convert/file/pdf` | `fileInput` (.xlsx/.xls/.ods/.csv) | `application/pdf` | ✅ |
+| 10 | PDF→JPG | `/api/v1/convert/pdf/img` | `fileInput`, `imageFormat=jpg`, `singleOrMultiple=multiple\|single`, `colorType=color`, `dpi=100..300`, opc. `pageNumbers` | `multiple` → `application/zip` de JPGs (1 página → `image/jpeg`); `single` → uma imagem alta | ✅ |
+| 11 | Imagem→PDF | `/api/v1/convert/img/pdf` | `fileInput` (N× jpg/png/…), `fitOption=maintainAspectRatio\|fillPage\|fitDocumentToImage`, `colorType=color`, `autoRotate=false` | `application/pdf` (1 página por imagem) | ✅ |
+| 12 | HTML→PDF | `/api/v1/convert/html/pdf` | `fileInput` (.html ou .zip com assets), `zoom=1` | `application/pdf` | ✅ |
+| 13 | Números de página | `/api/v1/misc/add-page-numbers` | `fileInput`, `fontType=helvetica`, `position=1..9` (8=rodapé centro), `customText={n}/{total}`, opc. `startingNumber`, `pagesToNumber`, `fontSize`, `customMargin` | `application/pdf` | ✅ |
+| 14 | Marca d'água | `/api/v1/security/add-watermark` | `fileInput`, `watermarkType=text\|image`, `watermarkText` ou `watermarkImage` (arquivo), `opacity=0.3`, `fontSize`, `rotation`, `customColor` | `application/pdf` | ✅ |
+| 15 | Girar | `/api/v1/general/rotate-pdf` | `fileInput`, `angle=0\|90\|180\|270` | `application/pdf` | ✅ |
+| 16 | Desbloquear | `/api/v1/security/remove-password` | `fileInput`, `password` | `application/pdf` | ✅ |
+| 17 | Proteger | `/api/v1/security/add-password` | `fileInput`, `password` (abertura), `ownerPassword`, `keyLength=256`, opc. `prevent*` (bools) | `application/pdf` (AES-256) | ✅ |
+| 18a | Organizar páginas | `/api/v1/general/rearrange-pages` | `fileInput`, `customMode=CUSTOM` + `pageNumbers=3,1,2` (ou `REVERSE_ORDER`, `DUPLEX_SORT`, …) | `application/pdf` | ✅ |
+| 18b | Remover páginas | `/api/v1/general/remove-pages` | `fileInput`, `pageNumbers=2` (lista/intervalos) | `application/pdf` | ✅ |
+| 19 | Reparar | `/api/v1/misc/repair` | `fileInput` | `application/pdf` | ✅ |
+| 20a | Assinar (digital) | `/api/v1/security/cert-sign` | `fileInput`, `certType=PKCS12`, `p12File`, `password`, `showSignature=true`, `showLogo=false`, `name`, `reason`, `location`, `pageNumber` (também `PEM`: `privateKeyFile`+`certFile`) | `application/pdf` assinado (PAdES, `/ByteRange`) | ✅ |
+| 20b | Assinar (visual: desenho/imagem) | `/api/v1/misc/add-image` | `fileInput`, `imageFile` (PNG da assinatura), `x`, `y`, `everyPage=false` | `application/pdf` | ✅ |
+| 21 | Extrair texto | `/api/v1/convert/pdf/text` | `fileInput`, `outputFormat=txt\|rtf` | `text/plain` / RTF | ✅ |
+| 22 | OCR | `/api/v1/misc/ocr-pdf` | `fileInput`, `languages` (N×: `por`,`eng`,`spa`), `ocrType=skip-text\|force-ocr\|Normal`, `ocrRenderType=sandwich\|hocr`, opc. `deskew`, `rotatePages`, `sidecar` | `application/pdf` pesquisável (zip se `sidecar=true`) | ✅ |
+| 23 | PDF→PDF/A | `/api/v1/convert/pdf/pdfa` | `fileInput`, `outputFormat=pdfa-2b` (também `pdfa-1`, `pdfa-3b`, `pdfa-2a`…) | `application/pdf` (com `pdfaid`) | ✅ |
+| 24 | Recortar | `/api/v1/general/crop` | `fileInput`, `x`, `y`, `width`, `height` (pontos PDF, origem canto inf. esq.), opc. `autoCrop=true`, `removeDataOutsideCrop`, `pageNumbers` | `application/pdf` | ✅ |
+| 25 | Comparar | — **não existe endpoint** no Stirling 3.5 (a comparação do Stirling roda no navegador). Alternativa: o `web` extrai texto dos dois PDFs com `/api/v1/convert/pdf/text` e faz o diff no servidor/cliente | `text/plain` ×2 → diff no app | ❌ (endpoint) / ✅ (base de texto testada) |
+| 26 | Redigir (tarjar) | `/api/v1/security/auto-redact` | `fileInput`, `listOfText` (um termo por linha), `useRegex`, `wholeWordSearch`, `redactColor=#000000`, `customPadding=0`, `convertPDFToImage=true` (recomendado: remove o texto de fato) | `application/pdf` | ✅ |
+|    | Redigir manual (áreas) | `/api/v1/security/redact` | `fileInput`, `redactions` (lista de `{x,y,width,height,page}`), `convertPDFToImage`, `pageRedactionColor` | `application/pdf` | não testado (UI de seleção ainda não existe) |
+
+## Notas para o `web`
+
+- Download: o nome do arquivo vem em `Content-Disposition`; propague-o.
+- Uploads: limite configurado por `STIRLING_MAX_FILE_MB` (default 100 MB).
+- Conversões LibreOffice (Word/PPT/Excel) e OCR são as mais lentas (segundos); timeouts ≥ 120 s.
+- O Stirling processa uma conversão LibreOffice por vez por padrão; enfileire no `web` se houver carga.
+- Ferramentas extra disponíveis sem custo: `misc/auto-rotate-pdf`, `misc/remove-blanks`, `misc/flatten`,
+  `general/scale-pages`, `misc/extract-images`, `misc/update-metadata`, `security/sanitize-pdf`,
+  `convert/pdf/markdown`, `convert/markdown/pdf`. Spec OpenAPI completa: `GET /v1/api-docs`.

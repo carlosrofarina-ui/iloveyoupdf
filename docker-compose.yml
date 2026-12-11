@@ -1,0 +1,78 @@
+# iloveyoupdf — stack principal. Dono: worker backend. Ver infra/README.md.
+name: iloveyoupdf
+
+services:
+  # One-shot: garante os idiomas de OCR (eng/por/spa) no volume de tessdata.
+  # A imagem só traz eng/por/deu/fra/chi_sim; spa é baixado do tessdata_fast.
+  # Usa a própria imagem do Stirling para que o volume nomeado seja populado
+  # com o conteúdo original da imagem no primeiro uso.
+  tessdata-init:
+    image: ${STIRLING_IMAGE:-stirlingtools/stirling-pdf:latest}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        for l in $${OCR_LANGS}; do
+          f=/usr/share/tesseract-ocr/5/tessdata/$$l.traineddata
+          [ -s "$$f" ] || curl -fsSL -o "$$f" "https://github.com/tesseract-ocr/tessdata_fast/raw/main/$$l.traineddata"
+        done
+        ls /usr/share/tesseract-ocr/5/tessdata
+    environment:
+      OCR_LANGS: ${OCR_LANGS:-eng por spa}
+    volumes:
+      - stirling-tessdata:/usr/share/tesseract-ocr/5/tessdata
+    restart: "no"
+    networks: [internal]
+
+  stirling:
+    image: ${STIRLING_IMAGE:-stirlingtools/stirling-pdf:latest}
+    depends_on:
+      tessdata-init:
+        condition: service_completed_successfully
+    # Sem "ports": só acessível pela rede interna (http://stirling:8080).
+    expose:
+      - "8080"
+    environment:
+      DISABLE_ADDITIONAL_FEATURES: "true"
+      SECURITY_ENABLELOGIN: "false"
+      SECURITY_CSRFDISABLED: "true"
+      SYSTEM_DEFAULTLOCALE: pt-BR
+      SYSTEM_ENABLEANALYTICS: "false"
+      SYSTEM_MAXFILESIZE: ${STIRLING_MAX_FILE_MB:-100}
+      SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE: ${STIRLING_MAX_FILE_MB:-100}MB
+      SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE: ${STIRLING_MAX_FILE_MB:-100}MB
+      JAVA_TOOL_OPTIONS: ${STIRLING_JAVA_OPTS:--XX:MaxRAMPercentage=50 -XX:+UseSerialGC}
+    volumes:
+      - stirling-config:/configs
+      - stirling-tessdata:/usr/share/tesseract-ocr/5/tessdata
+      - stirling-logs:/logs
+    mem_limit: ${STIRLING_MEM_LIMIT:-2560m}
+    cpus: ${STIRLING_CPUS:-3}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs --max-time 10 http://localhost:8080/api/v1/info/status || exit 1"]
+      interval: 30s
+      timeout: 15s
+      start_period: 180s
+      retries: 5
+    restart: unless-stopped
+    networks: [internal]
+
+  web:
+    build: ./web
+    ports:
+      - "0.0.0.0:${WEB_PORT:-3080}:3000"
+    environment:
+      STIRLING_URL: http://stirling:8080
+    depends_on:
+      stirling:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [internal]
+
+networks:
+  internal: {}
+
+volumes:
+  stirling-config:
+  stirling-tessdata:
+  stirling-logs:
