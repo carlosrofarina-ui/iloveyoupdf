@@ -1,0 +1,43 @@
+# Site block para o Caddy DO SISTEMA (opção recomendada nesta VPS: ele já ocupa 80/443
+# e já tem o plugin rate_limit). Copie para o /etc/caddy/Caddyfile do host (ou `import` este
+# arquivo) e rode `sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy`.
+# Se o Caddyfile global não tiver `order rate_limit before reverse_proxy`, o `route` abaixo garante a ordem.
+
+(iloveyoupdf_seguranca) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+}
+
+iloveyoupdf.org {
+	import iloveyoupdf_seguranca
+	encode zstd gzip
+	request_body {
+		max_size 105MB
+	}
+	route {
+		# 30 chamadas/min por IP nas ferramentas -> 429
+		rate_limit {
+			zone iloveyoupdf_ferramentas {
+				match {
+					path /api/tools/*
+				}
+				key {remote_host}
+				events 30
+				window 1m
+			}
+		}
+		reverse_proxy 127.0.0.1:3080
+	}
+}
+
+www.iloveyoupdf.org {
+	import iloveyoupdf_seguranca
+	redir https://iloveyoupdf.org{uri} permanent
+}

@@ -1,12 +1,27 @@
 #!/bin/sh
 # Gera os arquivos de teste usados por scripts/smoke-api.sh.
 # Roda dentro da imagem do Stirling (tem LibreOffice + ImageMagick), sem dependências no host:
-#   docker run --rm -v "$PWD/tests/fixtures:/f" --entrypoint sh stirlingtools/stirling-pdf:latest /f/generate.sh
+#   docker run --rm -v "$PWD/tests/fixtures:/f" --entrypoint sh stirlingtools/stirling-pdf:3.5.0 /f/generate.sh
 set -eu
 export HOME=/tmp
 out=$(cd "$(dirname "$0")" && pwd)
 tmp=$(mktemp -d)
 cd "$tmp"
+# PDFs "escaneados" multilíngues para o OCR (fra/deu/jpn). Também roda sozinho:
+#   ... --entrypoint sh stirlingtools/stirling-pdf:3.5.0 /f/generate.sh ocr
+ocr_fixtures() {
+  dj=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+  jp=/usr/share/fonts/truetype/NotoSansJP-Regular.ttf
+  scan() { # scan <saida> <fonte> <linha1> <linha2>
+    magick -size 1400x400 xc:white -font "$2" -pointsize 72 -fill black \
+      -annotate +50+150 "$3" -annotate +50+300 "$4" -density 300 -units PixelsPerInch "$out/$1"
+  }
+  scan scanned-fra.pdf "$dj" 'Bonjour le monde' 'Ceci est un essai'
+  scan scanned-deu.pdf "$dj" 'Guten Morgen Welt' 'Straße und Brücke'
+  scan scanned-jpn.pdf "$jp" 'こんにちは世界' '日本語の文書'
+}
+if [ "${1:-}" = ocr ]; then ocr_fixtures; ls -la "$out"/scanned-*; exit 0; fi
+
 so() { soffice --headless "$@" >/dev/null 2>&1; }
 
 cat > "$out/sample.html" <<'EOF'
@@ -45,6 +60,8 @@ magick -size 1200x400 xc:white -font /usr/share/fonts/truetype/dejavu/DejaVuSans
   -annotate +50+150 'Ola mundo OCR' -annotate +50+280 'iloveyoupdf 2026' "$out/sample.png"
 magick "$out/sample.png" -quality 90 "$out/sample.jpg"
 magick "$out/sample.png" -density 150 -units PixelsPerInch "$out/scanned.pdf"
+
+ocr_fixtures
 
 cd / && rm -rf "$tmp"
 ls -la "$out"
