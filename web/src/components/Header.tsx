@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { AccountMenu } from "./account/AccountMenu";
 
 export async function Header() {
   const t = await getTranslations("nav");
@@ -19,6 +20,7 @@ export async function Header() {
           <Link href="/about" className="hover:text-heart-deep dark:hover:text-coral">{t("about")}</Link>
         </nav>
         <div className="ms-auto md:ms-2 flex items-center gap-2">
+          <AccountMenu />
           <LocaleSwitcher />
           <ThemeToggle label={t("theme")} />
         </div>

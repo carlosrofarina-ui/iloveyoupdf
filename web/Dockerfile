@@ -20,6 +20,9 @@ RUN addgroup -S app && adduser -S app -G app
 COPY --from=build --chown=app:app /app/.next/standalone ./
 COPY --from=build --chown=app:app /app/.next/static ./.next/static
 COPY --from=build --chown=app:app /app/public ./public
+# Migrações do banco (aplicadas no start por src/instrumentation.ts) e volume de dados do usuário
+COPY --from=build --chown=app:app /app/drizzle ./drizzle
+RUN mkdir -p /data && chown app:app /data
 USER app
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD wget -qO- http://127.0.0.1:3000/pt-BR >/dev/null || exit 1
