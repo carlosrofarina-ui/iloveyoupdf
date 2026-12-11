@@ -22,6 +22,12 @@ object ScanNaming {
 
 enum class ScanFilter { ORIGINAL, ENHANCED, GRAYSCALE, BLACK_WHITE }
 
+/** What is being scanned: paper, a projected slide / screen, or a test whose pen answers are removed. */
+enum class ScanMode { DOCUMENT, SLIDES, EXAM }
+
+/** Optional cleanups, any combination, applied before the colour filter. */
+enum class Cleanup { CREASES, BLEED_THROUGH, MOIRE }
+
 enum class OutputMode { SINGLE_PDF, PDF_PER_IMAGE }
 
 /** Downscale for smaller PDFs: longest image side and JPEG quality. */
@@ -65,7 +71,11 @@ data class PageEdit(
     val crop: Quad = Quad.FULL,
     val rotation: Int = 0,
     val filter: ScanFilter = ScanFilter.ORIGINAL,
+    val mode: ScanMode = ScanMode.DOCUMENT,
+    val cleanups: Set<Cleanup> = emptySet(),
 ) {
+    fun toggled(c: Cleanup) = copy(cleanups = if (c in cleanups) cleanups - c else cleanups + c)
+
     fun rotated() = copy(rotation = (rotation + 90) % 360)
 }
 

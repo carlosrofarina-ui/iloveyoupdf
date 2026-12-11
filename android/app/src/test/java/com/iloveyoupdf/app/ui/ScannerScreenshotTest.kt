@@ -98,4 +98,49 @@ class ScannerScreenshotTest {
 
     @Test fun processingLight() = shot("scanner_processing_light", false) { ScannerContent(ScannerState(pages, busy = true)) }
     @Test fun processingDark() = shot("scanner_processing_dark", true) { ScannerContent(ScannerState(pages, busy = true)) }
+
+    /** A printed test with blue-pen answers and a crease shadow. */
+    private fun exam(): Bitmap = Bitmap.createBitmap(600, 800, Bitmap.Config.ARGB_8888).apply {
+        val c = Canvas(this); c.drawColor(0xFFF6F4EE.toInt())
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        p.color = 0xFF1C1C1E.toInt()
+        for (i in 0 until 9) c.drawRect(60f, 80f + i * 76f, 520f - (i * 41) % 180, 92f + i * 76f, p)
+        p.color = 0xFF2A4FB0.toInt(); p.strokeWidth = 6f; p.style = Paint.Style.STROKE
+        for (i in 0 until 8) c.drawLine(80f, 120f + i * 76f, 420f - (i * 29) % 140, 112f + i * 76f, p)
+        p.style = Paint.Style.FILL; p.color = 0x22000000; c.drawRect(290f, 0f, 320f, 800f, p) // crease
+    }
+
+    /** A projected slide in a dark room, at an angle. */
+    private fun slide(): Bitmap = Bitmap.createBitmap(800, 600, Bitmap.Config.ARGB_8888).apply {
+        val c = Canvas(this); c.drawColor(0xFF221F27.toInt())
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFB9BCC4.toInt() }
+        val path = android.graphics.Path().apply { moveTo(120f, 90f); lineTo(690f, 130f); lineTo(710f, 500f); lineTo(90f, 470f); close() }
+        c.drawPath(path, p)
+        p.color = 0xFF6B6F7A.toInt()
+        for (i in 0 until 5) c.drawRect(200f, 180f + i * 55f, 600f - i * 40f, 200f + i * 55f, p)
+    }
+
+    private val examPages by lazy {
+        val e = exam()
+        listOf(ScanPage(1, null, e, PageEdit(mode = com.iloveyoupdf.app.scan.ScanMode.EXAM, cleanups = setOf(com.iloveyoupdf.app.scan.Cleanup.CREASES))))
+    }
+
+    @Test fun examModeLight() = shot("scanner_mode_exam_light", false) {
+        ScannerContent(ScannerState(examPages, mode = com.iloveyoupdf.app.scan.ScanMode.EXAM))
+    }
+
+    @Test fun examEditorDark() = shot("scanner_exam_editor_dark", true) {
+        PageEditor(exam(), examPages[0].edit, pageCount = 1, onCancel = {}, onApply = { _, _ -> })
+    }
+
+    @Test fun slidesModeLight() = shot("scanner_mode_slides_light", false) {
+        val src = slide()
+        val crop = com.iloveyoupdf.app.scan.ScanImageProcessor.detectScreen(src)!!
+        ScannerContent(ScannerState(listOf(ScanPage(1, null, src, PageEdit(crop = crop, mode = com.iloveyoupdf.app.scan.ScanMode.SLIDES))), mode = com.iloveyoupdf.app.scan.ScanMode.SLIDES))
+    }
+
+    @Test fun slidesEditorLight() = shot("scanner_slides_editor_light", false) {
+        val src = slide()
+        PageEditor(src, PageEdit(crop = com.iloveyoupdf.app.scan.ScanImageProcessor.detectScreen(src)!!, mode = com.iloveyoupdf.app.scan.ScanMode.SLIDES), 1, {}, { _, _ -> })
+    }
 }

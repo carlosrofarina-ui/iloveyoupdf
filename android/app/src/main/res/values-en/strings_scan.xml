@@ -47,4 +47,15 @@
     <string name="ilyp_scan_home_badge">Auto edges, filters and PDF</string>
     <string name="ilyp_scan_filter">Filter</string>
     <string name="ilyp_scan_crop">Crop</string>
+    <string name="ilyp_scan_mode">Mode</string>
+    <string name="ilyp_scan_mode_document">Document</string>
+    <string name="ilyp_scan_mode_slides">Slides</string>
+    <string name="ilyp_scan_mode_exam">Exam without writing</string>
+    <string name="ilyp_scan_mode_document_hint">Plain paper: edges and perspective fixed.</string>
+    <string name="ilyp_scan_mode_slides_hint">Screen or projection: finds the slide in the photo, crops it, fixes perspective and contrast.</string>
+    <string name="ilyp_scan_mode_exam_hint">Removes blue (and blue-black) pen handwriting and keeps the print. Pure black pen and pencil stay.</string>
+    <string name="ilyp_scan_cleanup">Clean up</string>
+    <string name="ilyp_scan_cleanup_creases">Folds and creases</string>
+    <string name="ilyp_scan_cleanup_bleed">Show-through</string>
+    <string name="ilyp_scan_cleanup_moire">Screen moiré</string>
 </resources>
