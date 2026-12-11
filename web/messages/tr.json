@@ -443,7 +443,8 @@
       "original": "Orijinal",
       "enhanced": "İyileştirilmiş",
       "gray": "Gri tonlama",
-      "bw": "Siyah beyaz"
+      "bw": "Siyah beyaz",
+      "whiteboard": "Beyaz tahta"
     },
     "applyAll": "Tüm sayfalara uygula",
     "applied": "Tümüne uygulandı.",
@@ -476,7 +477,28 @@
     "close": "Kapat",
     "noCamera": "Kamera açılamadı.",
     "badImage": "{name} açılamadı.",
-    "preview": "Önizleme"
+    "preview": "Önizleme",
+    "modeLabel": "Tarama modu",
+    "modes": {
+      "document": "Belge",
+      "book": "Kitap",
+      "id": "Kimlik",
+      "receipt": "Fiş",
+      "whiteboard": "Beyaz tahta"
+    },
+    "modeHints": {
+      "document": "Tek sayfalar, perspektif düzeltmeli.",
+      "book": "Açık 2 sayfayı ayırır ve kavisi azaltır.",
+      "id": "Ön ve arka yüz tek A4 sayfada, gerçek boyutta.",
+      "receipt": "Yüksek kontrastlı siyah beyaz uzun şerit.",
+      "whiteboard": "Beyaz arka plan ve daha canlı kalem renkleri."
+    },
+    "deshadow": "Gölge ve parmakları kaldır",
+    "deshadowHint": "ışığı düzeltir ve kenarlara değen parmakları siler.",
+    "ocr": "Aranabilir yap (OCR)",
+    "ocrHint": "PDF, OCR için sunucuya gönderilir ve hemen silinir.",
+    "ocrWorking": "Metin tanınıyor…",
+    "ocrFailed": "OCR başarısız; aşağıdaki PDF aranabilir değil."
   },
   "sign": {
     "drop": "İmzalamak istediğiniz PDF’i veya görseli bırakın",

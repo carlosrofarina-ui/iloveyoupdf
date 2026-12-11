@@ -443,7 +443,8 @@
       "original": "Original",
       "enhanced": "Forbedret",
       "gray": "Gråtoner",
-      "bw": "Svart-hvitt"
+      "bw": "Svart-hvitt",
+      "whiteboard": "Tavle"
     },
     "applyAll": "Bruk på alle sider",
     "applied": "Brukt på alle.",
@@ -476,7 +477,28 @@
     "close": "Lukk",
     "noCamera": "Kunne ikke åpne kameraet.",
     "badImage": "Kunne ikke åpne {name}.",
-    "preview": "Forhåndsvisning"
+    "preview": "Forhåndsvisning",
+    "modeLabel": "Skannemodus",
+    "modes": {
+      "document": "Dokument",
+      "book": "Bok",
+      "id": "ID-kort",
+      "receipt": "Kvittering",
+      "whiteboard": "Tavle"
+    },
+    "modeHints": {
+      "document": "Løse ark, med perspektivkorrigering.",
+      "book": "Deler de 2 oppslåtte sidene og reduserer buen.",
+      "id": "For- og bakside på én A4-side i ekte størrelse.",
+      "receipt": "Lang stripe i svart-hvitt med høy kontrast.",
+      "whiteboard": "Hvit bakgrunn og klarere tusjfarger."
+    },
+    "deshadow": "Fjern skygger og fingre",
+    "deshadowHint": "retter lyset og visker ut fingre ved kantene.",
+    "ocr": "Gjør søkbar (OCR)",
+    "ocrHint": "PDF-en sendes til serveren for OCR og slettes rett etterpå.",
+    "ocrWorking": "Gjenkjenner tekst…",
+    "ocrFailed": "OCR mislyktes; PDF-en nedenfor er ikke søkbar."
   },
   "sign": {
     "drop": "Slipp PDF-en eller bildet du vil signere",

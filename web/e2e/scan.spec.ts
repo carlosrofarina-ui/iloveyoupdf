@@ -42,6 +42,7 @@ test("scan flow: detect, edit, reorder, single PDF and batch ZIP", async ({ page
   // manual corner drag
   const c0 = page.getByTestId("corner-0");
   const before = await c0.getAttribute("style");
+  await c0.scrollIntoViewIfNeeded();
   const b = (await c0.boundingBox())!;
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
   await page.mouse.down();
@@ -64,11 +65,11 @@ test("scan flow: detect, edit, reorder, single PDF and batch ZIP", async ({ page
   await page.getByRole("button", { name: "Girar 90°" }).click();
   await page.getByRole("button", { name: "Girar 90°" }).click();
   await page.getByRole("button", { name: "Girar 90°" }).click();
-  await page.getByText("Preto e branco").click();
+  await page.getByText("Preto e branco", { exact: true }).click();
   await page.getByRole("button", { name: "Aplicar a todas as páginas" }).click();
   await expect(page.getByText("Aplicado a todas.")).toBeVisible();
   await page.getByRole("button", { name: "Editar página 2" }).click();
-  await expect(page.getByRole("radio", { name: "Preto e branco" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Preto e branco", exact: true })).toBeChecked();
 
   // reorder and delete (add a third page, then remove it)
   await page.getByRole("button", { name: "Mover página 1 para a direita" }).click();

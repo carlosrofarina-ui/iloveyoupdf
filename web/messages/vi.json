@@ -443,7 +443,8 @@
       "original": "Gốc",
       "enhanced": "Tăng cường",
       "gray": "Thang xám",
-      "bw": "Đen trắng"
+      "bw": "Đen trắng",
+      "whiteboard": "Bảng trắng"
     },
     "applyAll": "Áp dụng cho mọi trang",
     "applied": "Đã áp dụng cho tất cả.",
@@ -476,7 +477,28 @@
     "close": "Đóng",
     "noCamera": "Không mở được camera.",
     "badImage": "Không mở được {name}.",
-    "preview": "Xem trước"
+    "preview": "Xem trước",
+    "modeLabel": "Chế độ quét",
+    "modes": {
+      "document": "Tài liệu",
+      "book": "Sách",
+      "id": "Giấy tờ tùy thân",
+      "receipt": "Hóa đơn",
+      "whiteboard": "Bảng trắng"
+    },
+    "modeHints": {
+      "document": "Tờ rời, có chỉnh phối cảnh.",
+      "book": "Tách 2 trang đang mở và giảm độ cong.",
+      "id": "Mặt trước và sau trên một trang A4, đúng kích thước.",
+      "receipt": "Dải dài đen trắng tương phản cao.",
+      "whiteboard": "Nền trắng, màu bút dạ tươi hơn."
+    },
+    "deshadow": "Xóa bóng và ngón tay",
+    "deshadowHint": "chỉnh ánh sáng và xóa ngón tay chạm mép.",
+    "ocr": "Cho phép tìm kiếm (OCR)",
+    "ocrHint": "PDF được gửi lên máy chủ để OCR rồi xóa ngay.",
+    "ocrWorking": "Đang nhận dạng chữ…",
+    "ocrFailed": "OCR thất bại; PDF bên dưới không tìm kiếm được."
   },
   "sign": {
     "drop": "Thả PDF hoặc ảnh bạn muốn ký",

@@ -1,5 +1,6 @@
 "use client";
-import { applyFilter, detectQuad, insetQuad, quadSize, scaleQuad, toGray, warp, type Filter, type Quad, type Rgba } from "./geometry";
+import { detectQuad, insetQuad, quadSize, scaleQuad, toGray, warp, type Filter, type Quad, type Rgba } from "./geometry";
+import { MODE, finish, flattenCurve, splitSpread, type Mode } from "./modes";
 
 export const MAX_SIDE = 2400;
 export type Quality = "high" | "medium" | "low";
@@ -42,15 +43,30 @@ export function autoQuad(src: HTMLCanvasElement): Quad {
   return q ? scaleQuad(q, 1 / k) : insetQuad(src.width, src.height);
 }
 
-/** Rectifies + filters a page into a canvas whose long side is at most `maxSide`. */
-export function render(src: HTMLCanvasElement, quad: Quad, filter: Filter, maxSide: number): HTMLCanvasElement {
+const toCanvas = (img: Rgba) => {
+  const c = canvas(img.width, img.height);
+  c.getContext("2d")!.putImageData(new ImageData(img.data as Uint8ClampedArray<ArrayBuffer>, img.width, img.height), 0, 0);
+  return c;
+};
+
+const rectified = (src: HTMLCanvasElement, quad: Quad, maxSide: number) => {
   const size = quadSize(quad);
   const k = Math.min(1, maxSide / Math.max(size.width, size.height));
   const w = Math.max(1, Math.round(size.width * k)), h = Math.max(1, Math.round(size.height * k));
-  const out = applyFilter(warp(pixels(src), quad, w, h), filter);
-  const c = canvas(w, h);
-  c.getContext("2d")!.putImageData(new ImageData(out.data as Uint8ClampedArray<ArrayBuffer>, w, h), 0, 0);
-  return c;
+  return warp(pixels(src), quad, w, h);
+};
+
+/** Rectifies + filters a page into a canvas whose long side is at most `maxSide`. */
+export function render(src: HTMLCanvasElement, quad: Quad, filter: Filter, maxSide: number, opts: { deshadow?: boolean } = {}): HTMLCanvasElement {
+  return toCanvas(finish(rectified(src, quad, maxSide), filter, opts));
+}
+
+/** Like `render`, but applies the mode: a book spread becomes two flattened pages. */
+export function renderMode(src: HTMLCanvasElement, quad: Quad, filter: Filter, maxSide: number, mode: Mode, opts: { deshadow?: boolean } = {}): HTMLCanvasElement[] {
+  let img = rectified(src, quad, maxSide);
+  if (!MODE[mode].split) return [toCanvas(finish(img, filter, opts))];
+  if (MODE[mode].flatten) img = flattenCurve(img);
+  return splitSpread(img).map((half) => toCanvas(finish(half, filter, opts)));
 }
 
 export const toJpeg = (c: HTMLCanvasElement, q: number) =>

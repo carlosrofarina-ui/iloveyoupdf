@@ -4,8 +4,8 @@ export type Pt = { x: number; y: number };
 export type Quad = [Pt, Pt, Pt, Pt];
 export type Gray = { data: Uint8ClampedArray | Uint8Array; width: number; height: number };
 export type Rgba = { data: Uint8ClampedArray; width: number; height: number };
-export type Filter = "original" | "enhanced" | "gray" | "bw";
-export const FILTERS: Filter[] = ["original", "enhanced", "gray", "bw"];
+export type Filter = "original" | "enhanced" | "gray" | "bw" | "whiteboard";
+export const FILTERS: Filter[] = ["original", "enhanced", "gray", "bw", "whiteboard"];
 
 export const fullQuad = (w: number, h: number): Quad => [
   { x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h },
@@ -147,10 +147,10 @@ export function warp(src: Rgba, quad: Quad, outW: number, outH: number): Rgba {
   return { data: out, width: outW, height: outH };
 }
 
-/** Applies a filter in place. */
+/** Applies a filter in place ("whiteboard" lives in modes.ts: see `finish`). */
 export function applyFilter(img: Rgba, f: Filter): Rgba {
   const d = img.data;
-  if (f === "original") return img;
+  if (f === "original" || f === "whiteboard") return img;
   if (f === "gray") {
     for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
     return img;

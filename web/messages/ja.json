@@ -443,7 +443,8 @@
       "original": "オリジナル",
       "enhanced": "補正",
       "gray": "グレースケール",
-      "bw": "白黒"
+      "bw": "白黒",
+      "whiteboard": "ホワイトボード"
     },
     "applyAll": "すべてのページに適用",
     "applied": "すべてに適用しました。",
@@ -476,7 +477,28 @@
     "close": "閉じる",
     "noCamera": "カメラを開けませんでした。",
     "badImage": "{name} を開けませんでした。",
-    "preview": "プレビュー"
+    "preview": "プレビュー",
+    "modeLabel": "スキャンモード",
+    "modes": {
+      "document": "書類",
+      "book": "本",
+      "id": "身分証",
+      "receipt": "レシート",
+      "whiteboard": "ホワイトボード"
+    },
+    "modeHints": {
+      "document": "1 枚ずつの紙。遠近補正つき。",
+      "book": "見開き 2 ページを分割し、湾曲を軽減。",
+      "id": "表と裏を A4 1 ページに実寸で配置。",
+      "receipt": "高コントラストの白黒で長い紙に対応。",
+      "whiteboard": "背景を白くし、マーカーの色を鮮やかに。"
+    },
+    "deshadow": "影と指を除去",
+    "deshadowHint": "照明ムラを補正し、端に写った指を消します。",
+    "ocr": "検索可能にする (OCR)",
+    "ocrHint": "OCR のため PDF をサーバーに送り、すぐに削除します。",
+    "ocrWorking": "文字を認識中…",
+    "ocrFailed": "OCR に失敗しました。下の PDF は検索できません。"
   },
   "sign": {
     "drop": "署名する PDF または画像をドロップ",

@@ -54,8 +54,30 @@ export function pageSizeFor(size: PageSize, imgW: number, imgH: number): [number
 
 export interface ScanPage { jpeg: Uint8Array; width: number; height: number }
 
+/** Front/back pairs of an ID card: one A4 page per pair, each side at real ID-1 size. */
+export async function buildIdPdf(pairs: [ScanPage, ScanPage | undefined][], symbolPng: Uint8Array, watermark = true): Promise<Uint8Array> {
+  const { idLayout } = await import("./modes");
+  const doc = await PDFDocument.create();
+  doc.setProducer(WATERMARK_TEXT);
+  doc.setCreator(WATERMARK_TEXT);
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const symbol = await doc.embedPng(symbolPng);
+  for (const [front, back] of pairs) {
+    const [pw, ph] = SIZES.a4;
+    const page = doc.addPage([pw, ph]);
+    const l = idLayout(pw, ph, front.width / front.height);
+    page.drawImage(await doc.embedJpg(front.jpeg), l.front);
+    if (back) {
+      const lb = idLayout(pw, ph, back.width / back.height);
+      page.drawImage(await doc.embedJpg(back.jpeg), lb.back);
+    }
+    if (watermark) drawWatermark(page, font, symbol);
+  }
+  return doc.save();
+}
+
 /** Builds one PDF with the given pages, all watermarked. */
-export async function buildPdf(pages: ScanPage[], size: PageSize, symbolPng: Uint8Array): Promise<Uint8Array> {
+export async function buildPdf(pages: ScanPage[], size: PageSize, symbolPng: Uint8Array, watermark = true): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.setProducer(WATERMARK_TEXT);
   doc.setCreator(WATERMARK_TEXT);
@@ -69,7 +91,17 @@ export async function buildPdf(pages: ScanPage[], size: PageSize, symbolPng: Uin
     const k = Math.min((pw - 2 * pad) / p.width, (ph - 2 * pad) / p.height);
     const w = p.width * k, h = p.height * k;
     page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
-    drawWatermark(page, font, symbol);
+    if (watermark) drawWatermark(page, font, symbol);
   }
+  return doc.save();
+}
+
+/** Watermarks every page of an existing PDF (used after OCR, which skips pages that already have text). */
+export async function watermarkPdf(bytes: Uint8Array, symbolPng: Uint8Array): Promise<Uint8Array> {
+  const doc = await PDFDocument.load(bytes);
+  doc.setCreator(WATERMARK_TEXT);
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const symbol = await doc.embedPng(symbolPng);
+  for (const page of doc.getPages()) drawWatermark(page, font, symbol);
   return doc.save();
 }

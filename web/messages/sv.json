@@ -443,7 +443,8 @@
       "original": "Original",
       "enhanced": "Förbättrad",
       "gray": "Gråskala",
-      "bw": "Svartvit"
+      "bw": "Svartvit",
+      "whiteboard": "Whiteboard"
     },
     "applyAll": "Använd på alla sidor",
     "applied": "Använt på alla.",
@@ -476,7 +477,28 @@
     "close": "Stäng",
     "noCamera": "Kunde inte öppna kameran.",
     "badImage": "Kunde inte öppna {name}.",
-    "preview": "Förhandsvisning"
+    "preview": "Förhandsvisning",
+    "modeLabel": "Skanningsläge",
+    "modes": {
+      "document": "Dokument",
+      "book": "Bok",
+      "id": "ID-kort",
+      "receipt": "Kvitto",
+      "whiteboard": "Whiteboard"
+    },
+    "modeHints": {
+      "document": "Lösa ark, med perspektivkorrigering.",
+      "book": "Delar de 2 uppslagna sidorna och minskar bågen.",
+      "id": "Fram- och baksida på en A4-sida i verklig storlek.",
+      "receipt": "Lång remsa i svartvitt med hög kontrast.",
+      "whiteboard": "Vit bakgrund och klarare pennfärger."
+    },
+    "deshadow": "Ta bort skuggor och fingrar",
+    "deshadowHint": "rättar ljuset och suddar fingrar vid kanterna.",
+    "ocr": "Gör sökbar (OCR)",
+    "ocrHint": "PDF:en skickas till servern för OCR och raderas direkt.",
+    "ocrWorking": "Känner igen text…",
+    "ocrFailed": "OCR misslyckades; PDF:en nedan är inte sökbar."
   },
   "sign": {
     "drop": "Släpp PDF:en eller bilden du vill signera",

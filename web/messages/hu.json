@@ -443,7 +443,8 @@
       "original": "Eredeti",
       "enhanced": "Javított",
       "gray": "Szürkeárnyalatos",
-      "bw": "Fekete-fehér"
+      "bw": "Fekete-fehér",
+      "whiteboard": "Tábla"
     },
     "applyAll": "Alkalmazás minden oldalra",
     "applied": "Mindenre alkalmazva.",
@@ -476,7 +477,28 @@
     "close": "Bezárás",
     "noCamera": "Nem sikerült megnyitni a kamerát.",
     "badImage": "Nem sikerült megnyitni: {name}.",
-    "preview": "Előnézet"
+    "preview": "Előnézet",
+    "modeLabel": "Szkennelési mód",
+    "modes": {
+      "document": "Dokumentum",
+      "book": "Könyv",
+      "id": "Igazolvány",
+      "receipt": "Blokk",
+      "whiteboard": "Tábla"
+    },
+    "modeHints": {
+      "document": "Különálló lapok perspektívajavítással.",
+      "book": "Szétválasztja a 2 nyitott oldalt és csökkenti a görbületet.",
+      "id": "Elő- és hátoldal egy A4-es oldalon, valós méretben.",
+      "receipt": "Hosszú csík nagy kontrasztú fekete-fehérben.",
+      "whiteboard": "Fehér háttér és élénkebb filcszínek."
+    },
+    "deshadow": "Árnyékok és ujjak eltávolítása",
+    "deshadowHint": "kiegyenlíti a megvilágítást és kitörli a széleken lévő ujjakat.",
+    "ocr": "Kereshetővé tétel (OCR)",
+    "ocrHint": "A PDF az OCR-hez a szerverre kerül, majd azonnal törlődik.",
+    "ocrWorking": "Szöveg felismerése…",
+    "ocrFailed": "Az OCR nem sikerült; a lenti PDF nem kereshető."
   },
   "sign": {
     "drop": "Húzd ide az aláírandó PDF-et vagy képet",

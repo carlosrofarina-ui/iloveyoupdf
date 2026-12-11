@@ -443,7 +443,8 @@
       "original": "Original",
       "enhanced": "Melhorado",
       "gray": "Tons de cinza",
-      "bw": "Preto e branco"
+      "bw": "Preto e branco",
+      "whiteboard": "Quadro branco"
     },
     "applyAll": "Aplicar a todas as páginas",
     "applied": "Aplicado a todas.",
@@ -476,7 +477,28 @@
     "close": "Fechar",
     "noCamera": "Não foi possível abrir a câmera.",
     "badImage": "Não foi possível abrir {name}.",
-    "preview": "Prévia"
+    "preview": "Prévia",
+    "modeLabel": "Modo de digitalização",
+    "modes": {
+      "document": "Documento",
+      "book": "Livro",
+      "id": "Identidade",
+      "receipt": "Recibo",
+      "whiteboard": "Quadro branco"
+    },
+    "modeHints": {
+      "document": "Folhas soltas, com correção de perspectiva.",
+      "book": "Divide as 2 páginas abertas e reduz a curvatura.",
+      "id": "Frente e verso na mesma página A4, em tamanho real.",
+      "receipt": "Tira longa em preto e branco de alto contraste.",
+      "whiteboard": "Fundo branco e cores das canetas mais vivas."
+    },
+    "deshadow": "Remover sombra e dedos",
+    "deshadowHint": "corrige a iluminação e apaga dedos encostados nas bordas.",
+    "ocr": "Tornar pesquisável (OCR)",
+    "ocrHint": "O PDF é enviado ao servidor para o OCR e apagado em seguida.",
+    "ocrWorking": "Reconhecendo o texto…",
+    "ocrFailed": "O OCR falhou; o PDF abaixo não é pesquisável."
   },
   "sign": {
     "drop": "Arraste o PDF ou a imagem que você vai assinar",

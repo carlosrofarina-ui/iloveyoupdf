@@ -443,7 +443,8 @@
       "original": "Original",
       "enhanced": "Amélioré",
       "gray": "Niveaux de gris",
-      "bw": "Noir et blanc"
+      "bw": "Noir et blanc",
+      "whiteboard": "Tableau blanc"
     },
     "applyAll": "Appliquer à toutes les pages",
     "applied": "Appliqué à toutes.",
@@ -476,7 +477,28 @@
     "close": "Fermer",
     "noCamera": "Impossible d’ouvrir la caméra.",
     "badImage": "Impossible d’ouvrir {name}.",
-    "preview": "Aperçu"
+    "preview": "Aperçu",
+    "modeLabel": "Mode de numérisation",
+    "modes": {
+      "document": "Document",
+      "book": "Livre",
+      "id": "Pièce d'identité",
+      "receipt": "Ticket",
+      "whiteboard": "Tableau blanc"
+    },
+    "modeHints": {
+      "document": "Feuilles volantes, avec correction de perspective.",
+      "book": "Sépare les 2 pages ouvertes et réduit la courbure.",
+      "id": "Recto et verso sur une page A4, en taille réelle.",
+      "receipt": "Bande longue en noir et blanc très contrasté.",
+      "whiteboard": "Fond blanc et couleurs de feutre plus vives."
+    },
+    "deshadow": "Supprimer ombres et doigts",
+    "deshadowHint": "corrige l'éclairage et efface les doigts posés sur les bords.",
+    "ocr": "Rendre consultable (OCR)",
+    "ocrHint": "Le PDF est envoyé au serveur pour l'OCR puis supprimé.",
+    "ocrWorking": "Reconnaissance du texte…",
+    "ocrFailed": "L'OCR a échoué ; le PDF ci-dessous n'est pas consultable."
   },
   "sign": {
     "drop": "Déposez le PDF ou l’image à signer",

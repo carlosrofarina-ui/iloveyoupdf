@@ -5,8 +5,13 @@ import {
   ArrowLeft, ArrowRight, Camera, Check, Crop, Download, ImagePlus, Loader2, Maximize, RotateCcw, RotateCw, ScanLine, Send, SquareDashed, Trash2, Video, X,
 } from "lucide-react";
 import { FILTERS, boundingRect, fullQuad, moveCorner, rotateQuad90, type Filter, type Quad } from "@/lib/scan/geometry";
-import { PAGE_SIZES, buildPdf, type PageSize, type ScanPage } from "@/lib/scan/pdf";
-import { MAX_SIDE, QUALITIES, QUALITY, autoQuad, loadImage, render, rotate90, toJpeg, type Quality } from "@/lib/scan/browser";
+import { PAGE_SIZES, buildIdPdf, buildPdf, watermarkPdf, type PageSize, type ScanPage } from "@/lib/scan/pdf";
+import { MODE, MODES, type Mode } from "@/lib/scan/modes";
+import { postTool } from "@/lib/upload";
+import { getTool } from "@/lib/tools";
+import { MAX_SIDE, QUALITIES, QUALITY, autoQuad, loadImage, render, renderMode, rotate90, toJpeg, type Quality } from "@/lib/scan/browser";
+
+const OCR_LANGS = (getTool("ocr-pdf")!.fields[0] as { choices: string[] }).choices;
 import { zip } from "@/lib/scan/zip";
 import { outputNames } from "@/lib/scan/names";
 import { takeHandoff } from "@/lib/handoff";
@@ -61,7 +66,13 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
   const [size, setSize] = useState<PageSize>("a4");
   const [quality, setQuality] = useState<Quality>("high");
   const [output, setOutput] = useState<Output>("single");
+  const [mode, setMode] = useState<Mode>("document");
+  const [clean, setClean] = useState(false);
+  const [ocr, setOcr] = useState(false);
+  const [ocrLang, setOcrLang] = useState(OCR_LANGS[0]);
+  const tf = useTranslations("fields");
   const [busy, setBusy] = useState<{ n: number; total: number } | null>(null);
+  const [ocrBusy, setOcrBusy] = useState(false);
   const [results, setResults] = useState<Result[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -73,6 +84,14 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
   const fileInput = useRef<HTMLInputElement>(null);
 
   const page = pages[sel];
+  const modeRef = useRef<Mode>("document");
+  const chooseMode = (m: Mode) => {
+    modeRef.current = m;
+    setMode(m);
+    setSize(MODE[m].size);
+    if (MODE[m].pair) setOutput("single");
+    setPages((cur) => cur.map((p) => ({ ...p, filter: MODE[m].filter })));
+  };
 
   const add = useCallback(async (files: Blob[] | FileList) => {
     setError(null);
@@ -81,7 +100,7 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
       const name = f instanceof File ? f.name : `scan-${seq + 1}.jpg`;
       try {
         const src = await loadImage(f);
-        const p: Page = { id: ++seq, name, src, url: await blobUrl(src), quad: autoQuad(src), rect: false, filter: "enhanced" };
+        const p: Page = { id: ++seq, name, src, url: await blobUrl(src), quad: autoQuad(src), rect: false, filter: MODE[modeRef.current].filter };
         setPages((cur) => {
           setSel(cur.length);
           return [...cur, p].slice(0, 50);
@@ -101,17 +120,17 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
   }, [add]);
 
   // previews: re-render the selected/changed pages after a short pause
-  const previewKey = pages.map((p) => `${p.id}:${p.filter}:${p.src.width}:${p.quad.map((c) => `${c.x | 0},${c.y | 0}`).join(";")}`).join("|");
+  const previewKey = `${clean}|` + pages.map((p) => `${p.id}:${p.filter}:${p.src.width}:${p.quad.map((c) => `${c.x | 0},${c.y | 0}`).join(";")}`).join("|");
   const rendered = useRef(new Map<number, string>());
   useEffect(() => {
     const timer = setTimeout(async () => {
       const next = new Map<number, string>();
       const updates: Record<number, string> = {};
       for (const p of pages) {
-        const key = `${p.filter}:${p.src.width}:${p.quad.map((c) => `${c.x | 0},${c.y | 0}`).join(";")}`;
+        const key = `${clean}:${p.filter}:${p.src.width}:${p.quad.map((c) => `${c.x | 0},${c.y | 0}`).join(";")}`;
         const old = rendered.current.get(p.id);
         if (old?.startsWith(key + "@") && p.preview) { next.set(p.id, old); continue; }
-        const url = await blobUrl(render(p.src, p.quad, p.filter, 700), 0.8);
+        const url = await blobUrl(render(p.src, p.quad, p.filter, 700, { deshadow: clean }), 0.8);
         next.set(p.id, `${key}@${url}`);
         updates[p.id] = url;
       }
@@ -173,18 +192,33 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
       setBusy({ n: i + 1, total: pages.length });
       await new Promise((r) => setTimeout(r, 0));
       const p = pages[i];
-      const c = render(p.src, p.quad, p.filter, MAX_SIDE * scale);
-      out.push({ jpeg: await toJpeg(c, q), width: c.width, height: c.height });
+      for (const c of renderMode(p.src, p.quad, p.filter, MAX_SIDE * scale, mode, { deshadow: clean }))
+        out.push({ jpeg: await toJpeg(c, q), width: c.width, height: c.height });
     }
-    const names = outputNames(new Date(), out.length, output === "batch");
-    if (!names.zip) {
-      const pdf = await buildPdf(out, size, symbol);
-      setResults([{ url: download(pdf, "application/pdf"), name: names.files[0] }]);
-    } else {
-      const files = [];
-      for (let i = 0; i < out.length; i++) files.push({ name: names.files[i], data: await buildPdf([out[i]], size, symbol) });
-      setResults([{ url: download(zip(files), "application/zip"), name: names.zip }]);
+    const pairs = MODE[mode].pair;
+    const docs: ScanPage[][] = pairs || output !== "batch" ? [out] : out.map((x) => [x]);
+    const build = (d: ScanPage[]) => (pairs
+      ? buildIdPdf(Array.from({ length: Math.ceil(d.length / 2) }, (_, k) => [d[2 * k], d[2 * k + 1]] as [ScanPage, ScanPage | undefined]), symbol, !ocr)
+      : buildPdf(d, size, symbol, !ocr));
+    const names = outputNames(new Date(), docs.length, docs.length > 1);
+    let pdfs = await Promise.all(docs.map(build));
+    if (ocr) {
+      setOcrBusy(true);
+      const done: Uint8Array[] = [];
+      for (let i = 0; i < pdfs.length; i++) {
+        const form = new FormData();
+        form.append("fileInput", new Blob([pdfs[i] as Uint8Array<ArrayBuffer>], { type: "application/pdf" }), names.files[i]);
+        form.append("languages", ocrLang);
+        const res = await postTool("ocr-pdf", form, () => {}, names.files[i]);
+        if (!res.ok) { setError(t("ocrFailed")); done.length = 0; break; }
+        done.push(new Uint8Array(await res.blob.arrayBuffer()));
+      }
+      // OCR runs on the clean scan (it skips pages that already have text); the watermark goes on afterwards
+      pdfs = await Promise.all((done.length === pdfs.length ? done : pdfs).map((b) => watermarkPdf(b, symbol)));
+      setOcrBusy(false);
     }
+    if (!names.zip) setResults([{ url: download(pdfs[0], "application/pdf"), name: names.files[0] }]);
+    else setResults([{ url: download(zip(pdfs.map((data, i) => ({ name: names.files[i], data }))), "application/zip"), name: names.zip }]);
     setBusy(null);
   };
 
@@ -271,6 +305,23 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
 
       {error && <p role="alert" className="mt-4 rounded-2xl bg-blush text-heart-deep px-4 py-3 font-medium">{error}</p>}
 
+      <section aria-labelledby="mode-h" className="mt-8">
+        <h2 id="mode-h" className="font-display text-xl font-semibold">{t("modeLabel")}</h2>
+        <div role="radiogroup" aria-labelledby="mode-h" className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {MODES.map((m) => (
+            <label key={m} data-testid={`mode-${m}`} className={`cursor-pointer rounded-2xl border-2 px-4 py-3 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-heart ${mode === m ? "border-heart bg-blush dark:bg-night-2" : "border-ink/10 dark:border-white/15 hover:border-heart"}`}>
+              <input type="radio" name="scan-mode" className="sr-only" checked={mode === m} onChange={() => chooseMode(m)} />
+              <span className="block font-semibold">{t(`modes.${m}`)}</span>
+              <span className="mt-1 block text-xs text-ink/70 dark:text-white/65">{t(`modeHints.${m}`)}</span>
+            </label>
+          ))}
+        </div>
+        <label className="mt-4 flex items-start gap-2 text-sm">
+          <input type="checkbox" checked={clean} onChange={(e) => setClean(e.target.checked)} className="mt-0.5 size-4 accent-heart" data-testid="deshadow" />
+          <span><span className="font-semibold">{t("deshadow")}</span> <span className="text-ink/70 dark:text-white/65">{t("deshadowHint")}</span></span>
+        </label>
+      </section>
+
       {pages.length > 0 && (
         <>
           <section aria-labelledby="pages-h" className="mt-10">
@@ -334,6 +385,19 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
               <Segmented name="quality" label={t("quality")} value={quality} options={QUALITIES.map((v) => ({ v, label: t(`qualities.${v}`) }))} onChange={setQuality} />
               <Segmented name="output" label={t("output")} value={output} options={(["single", "batch"] as const).map((v) => ({ v, label: t(`outputs.${v}`) }))} onChange={setOutput} />
             </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <label className="flex items-center gap-2 text-sm font-semibold">
+                <input type="checkbox" checked={ocr} onChange={(e) => setOcr(e.target.checked)} className="size-4 accent-heart" data-testid="ocr" />{t("ocr")}
+              </label>
+              {ocr && (
+                <label className="flex items-center gap-2 text-sm">{tf("languages.label")}
+                  <select value={ocrLang} onChange={(e) => setOcrLang(e.target.value)} className="h-9 rounded-xl border-2 border-ink/15 dark:border-white/20 bg-white dark:bg-night px-2">
+                    {OCR_LANGS.map((l) => <option key={l} value={l}>{tf(`languages.${l}`)}</option>)}
+                  </select>
+                </label>
+              )}
+              {ocr && <span className="text-xs text-ink/70 dark:text-white/65">{t("ocrHint")}</span>}
+            </div>
             <p className="text-sm text-ink/70 dark:text-white/65">{t("watermark")}</p>
             {results.length ? (
               <div className="flex flex-wrap items-center gap-3" aria-live="polite">
@@ -357,7 +421,7 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
               <button type="button" onClick={make} disabled={!!busy}
                 className="inline-flex items-center gap-2 rounded-full hero-wash text-white px-7 py-4 text-lg font-semibold shadow-lg shadow-heart/25 disabled:opacity-70">
                 {busy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Crop className="size-5" aria-hidden />}
-                {busy ? t("working", { n: busy.n, total: busy.total }) : output === "batch" && pages.length > 1 ? t("makeBatch") : t("make")}
+                {ocrBusy ? t("ocrWorking") : busy ? t("working", { n: busy.n, total: busy.total }) : output === "batch" && pages.length > 1 ? t("makeBatch") : t("make")}
               </button>
             )}
           </section>

@@ -443,7 +443,8 @@
       "original": "Original",
       "enhanced": "Forbedret",
       "gray": "Gråtoner",
-      "bw": "Sort-hvid"
+      "bw": "Sort-hvid",
+      "whiteboard": "Whiteboard"
     },
     "applyAll": "Anvend på alle sider",
     "applied": "Anvendt på alle.",
@@ -476,7 +477,28 @@
     "close": "Luk",
     "noCamera": "Kunne ikke åbne kameraet.",
     "badImage": "Kunne ikke åbne {name}.",
-    "preview": "Forhåndsvisning"
+    "preview": "Forhåndsvisning",
+    "modeLabel": "Scanningstilstand",
+    "modes": {
+      "document": "Dokument",
+      "book": "Bog",
+      "id": "ID-kort",
+      "receipt": "Kvittering",
+      "whiteboard": "Whiteboard"
+    },
+    "modeHints": {
+      "document": "Løse ark, med perspektivkorrektion.",
+      "book": "Deler de 2 opslåede sider og mindsker buen.",
+      "id": "For- og bagside på én A4-side i rigtig størrelse.",
+      "receipt": "Lang strimmel i sort-hvid med høj kontrast.",
+      "whiteboard": "Hvid baggrund og klarere tuschfarver."
+    },
+    "deshadow": "Fjern skygger og fingre",
+    "deshadowHint": "retter lyset og sletter fingre ved kanterne.",
+    "ocr": "Gør søgbar (OCR)",
+    "ocrHint": "PDF'en sendes til serveren til OCR og slettes straks.",
+    "ocrWorking": "Genkender tekst…",
+    "ocrFailed": "OCR mislykkedes; PDF'en nedenfor er ikke søgbar."
   },
   "sign": {
     "drop": "Slip den PDF eller det billede, du vil underskrive",
