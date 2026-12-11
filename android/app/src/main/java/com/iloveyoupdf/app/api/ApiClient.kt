@@ -105,8 +105,15 @@ class ApiClient(
         onProgress: (sent: Long, total: Long) -> Unit = { _, _ -> },
     ): ApiResult = runRaw(tool.id, tool.out, buildBody(tool, files, values, extraImage, onProgress), outDir)
 
-    fun runRaw(toolId: String, outExt: String, body: RequestBody, outDir: File): ApiResult {
-        val request = okhttp3.Request.Builder().url(toolUrl(toolId)).post(body).build()
+    fun runRaw(toolId: String, outExt: String, body: RequestBody, outDir: File): ApiResult =
+        post(toolUrl(toolId), "iloveyoupdf-$toolId.$outExt", body, outDir)
+
+    /** POST [body] to [path] of the API (e.g. "/api/translate-text") and keep the answer in [outDir]. */
+    fun runPath(path: String, fallbackName: String, body: RequestBody, outDir: File): ApiResult =
+        post("$baseUrl$path", fallbackName, body, outDir)
+
+    private fun post(url: String, fallbackName: String, body: RequestBody, outDir: File): ApiResult {
+        val request = okhttp3.Request.Builder().url(url).post(body).build()
         val call = http.newCall(request)
         current = call
         try {
@@ -120,7 +127,7 @@ class ApiClient(
                     }
                     return ApiResult.Failure(err, res.code)
                 }
-                val name = fileNameFrom(res.header("Content-Disposition")) ?: "iloveyoupdf-$toolId.$outExt"
+                val name = fileNameFrom(res.header("Content-Disposition")) ?: fallbackName
                 val mime = res.header("Content-Type")?.substringBefore(';')?.trim() ?: "application/octet-stream"
                 outDir.mkdirs()
                 val out = File(outDir, safeName(name))

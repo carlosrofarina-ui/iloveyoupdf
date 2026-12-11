@@ -73,6 +73,8 @@
     <string name="ilyp_tool_extract_pages_desc">Separe as páginas escolhidas em um novo PDF, ou um PDF por página.</string>
     <string name="ilyp_tool_pdf_to_markdown_name">PDF para Markdown</string>
     <string name="ilyp_tool_pdf_to_markdown_desc">Transforme um PDF em Markdown com títulos, listas, tabelas e links.</string>
+    <string name="ilyp_tool_edit_pdf_name">Editar PDF</string>
+    <string name="ilyp_tool_edit_pdf_desc">Adicione texto, imagens, formas, desenhos e destaques, e preencha formulários, direto no navegador.</string>
     <string name="ilyp_tool_translate_pdf_name">Traduzir PDF</string>
     <string name="ilyp_tool_translate_pdf_desc">Traduza o texto do PDF entre português, inglês e espanhol mantendo o layout.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir depois das páginas</string>

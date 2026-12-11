@@ -88,6 +88,8 @@ object ToolCatalog {
         const val ORGANIZE = "organize_pdf"
         const val EXTRACT_PAGES = "extract_pages"
         const val EXTRACT_TEXT = "extract_text"
+        /** Picks a PDF and opens it in the reader, whose toolbar is the editor. */
+        const val EDIT = "edit_pdf"
     }
 
     private fun pdf(id: String, group: ToolGroup, runner: Runner = Runner.Server, out: String = "pdf", min: Int = 1, max: Int = 1, fields: List<Field> = emptyList()) =
@@ -133,6 +135,8 @@ object ToolCatalog {
             Field.Select("targetLang", listOf("en", "pt", "es"), "en"),
         )),
         // Editar
+        // the site edits in the browser; here, the app's reader/editor (text, images, shapes, pen, forms)
+        pdf("edit-pdf", ToolGroup.EDIT, Runner.Local(Routes.EDIT)),
         pdf("page-numbers", ToolGroup.EDIT, fields = listOf(
             Field.Select("position", listOf("8", "2", "9", "7"), "8"),
             Field.Input("startingNumber", Field.Kind.NUMBER, "1"),

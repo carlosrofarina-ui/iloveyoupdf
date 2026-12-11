@@ -78,6 +78,8 @@ internal object ToolStrings {
         "tool_extract_pages_desc" to R.string.ilyp_tool_extract_pages_desc,
         "tool_pdf_to_markdown_name" to R.string.ilyp_tool_pdf_to_markdown_name,
         "tool_pdf_to_markdown_desc" to R.string.ilyp_tool_pdf_to_markdown_desc,
+        "tool_edit_pdf_name" to R.string.ilyp_tool_edit_pdf_name,
+        "tool_edit_pdf_desc" to R.string.ilyp_tool_edit_pdf_desc,
         "tool_translate_pdf_name" to R.string.ilyp_tool_translate_pdf_name,
         "tool_translate_pdf_desc" to R.string.ilyp_tool_translate_pdf_desc,
         "field_pageNumbers_label" to R.string.ilyp_field_pageNumbers_label,

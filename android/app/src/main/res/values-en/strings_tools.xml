@@ -73,6 +73,8 @@
     <string name="ilyp_tool_extract_pages_desc">Pull the pages you choose into a new PDF, or one PDF per page.</string>
     <string name="ilyp_tool_pdf_to_markdown_name">PDF to Markdown</string>
     <string name="ilyp_tool_pdf_to_markdown_desc">Turn a PDF into Markdown with headings, lists, tables and links.</string>
+    <string name="ilyp_tool_edit_pdf_name">Edit PDF</string>
+    <string name="ilyp_tool_edit_pdf_desc">Add text, images, shapes, drawings and highlights, and fill in forms, right in your browser.</string>
     <string name="ilyp_tool_translate_pdf_name">Translate PDF</string>
     <string name="ilyp_tool_translate_pdf_desc">Translate PDF text between Portuguese, English and Spanish, keeping the layout.</string>
     <string name="ilyp_field_pageNumbers_label">Split after pages</string>
