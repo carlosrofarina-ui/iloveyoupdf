@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF 轉 Markdown",
       "desc": "將 PDF 轉換為含標題、列表、表格和連結的 Markdown。"
+    },
+    "edit-pdf": {
+      "name": "編輯 PDF",
+      "desc": "加入文字、圖片、形狀、手繪與螢光標記，並填寫表單，全部在瀏覽器中完成。"
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "PDF 或照片已經在手機上了？",
     "pickFile": "傳送檔案",
     "sentCount": "{count, plural, other {已傳送 # 個檔案}}"
+  },
+  "edit": {
+    "drop": "拖入要編輯的 PDF",
+    "choose": "選擇 PDF",
+    "local": "編輯在你的瀏覽器中進行：檔案不會傳送到任何伺服器。",
+    "badFile": "無法開啟 {name}。請使用 PDF。",
+    "badImage": "無法使用這張圖片。",
+    "document": "文件",
+    "toolbar": "編輯工具",
+    "pageOf": "第 {n} 頁，共 {total} 頁",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "other": "其他檔案",
+    "pages": "頁面",
+    "goPage": "前往第 {n} 頁",
+    "tools": {
+      "select": "選取",
+      "text": "文字",
+      "image": "圖片",
+      "rect": "矩形",
+      "ellipse": "橢圓",
+      "line": "直線",
+      "arrow": "箭頭",
+      "ink": "手繪",
+      "highlight": "螢光筆",
+      "underline": "底線",
+      "strike": "刪除線"
+    },
+    "hints": {
+      "select": "點選物件可移動、調整大小或刪除。Ctrl+Z 復原。",
+      "text": "在頁面上點選文字開始的位置。",
+      "image": "選擇一張圖片：它會出現在頁面中央。",
+      "ink": "用滑鼠、觸控筆或手指繪製。",
+      "shape": "在頁面上拖曳來繪製。",
+      "mark": "在要標記的文字上拖曳。"
+    },
+    "undo": "復原",
+    "redo": "重做",
+    "style": "樣式",
+    "selected": "已選取{what}",
+    "textContent": "文字",
+    "newText": "你的文字",
+    "color": "顏色",
+    "custom": "其他顏色",
+    "font": "字型",
+    "fonts": {
+      "helvetica": "無襯線",
+      "times": "襯線",
+      "courier": "等寬"
+    },
+    "size": "大小",
+    "bold": "粗體",
+    "width": "粗細",
+    "fill": "填滿",
+    "delete": "刪除",
+    "form": "表單",
+    "formHint": "{count, plural, other {此 PDF 有 # 個可填寫的欄位。}}",
+    "flatten": "平面化表單（欄位將無法再編輯）",
+    "count": "{count, plural, =0 {尚未加入物件。} other {文件上有 # 個物件。}}",
+    "nothing": "產生前請先加入內容或填寫表單。",
+    "failed": "無法產生 PDF，請再試一次。",
+    "generate": "產生編輯後的 PDF",
+    "download": "下載 {file}",
+    "added": "已在第 {n} 頁加入物件。",
+    "removed": "已刪除物件。"
   }
 }

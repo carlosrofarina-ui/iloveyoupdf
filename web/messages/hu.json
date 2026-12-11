@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF → Markdown",
       "desc": "PDF átalakítása Markdownná címsorokkal, listákkal, táblázatokkal és hivatkozásokkal."
+    },
+    "edit-pdf": {
+      "name": "PDF szerkesztése",
+      "desc": "Adjon hozzá szöveget, képeket, alakzatokat, rajzokat és kiemeléseket, és töltsön ki űrlapokat a böngészőben."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Már a telefonodon van a PDF vagy a fotó?",
     "pickFile": "Fájl küldése",
     "sentCount": "{count, plural, other {# fájl elküldve}}"
+  },
+  "edit": {
+    "drop": "Húzza ide a szerkesztendő PDF-et",
+    "choose": "PDF kiválasztása",
+    "local": "A szerkesztés a böngészőben történik: a fájl nem kerül semmilyen szerverre.",
+    "badFile": "A(z) {name} nem nyitható meg. Használjon PDF-et.",
+    "badImage": "Ez a kép nem használható.",
+    "document": "Dokumentum",
+    "toolbar": "Szerkesztőeszközök",
+    "pageOf": "{n}. oldal / {total}",
+    "zoomIn": "Nagyítás",
+    "zoomOut": "Kicsinyítés",
+    "other": "Másik fájl",
+    "pages": "Oldalak",
+    "goPage": "Ugrás a(z) {n}. oldalra",
+    "tools": {
+      "select": "Kijelölés",
+      "text": "Szöveg",
+      "image": "Kép",
+      "rect": "Téglalap",
+      "ellipse": "Ellipszis",
+      "line": "Vonal",
+      "arrow": "Nyíl",
+      "ink": "Szabadkézi rajz",
+      "highlight": "Kiemelő",
+      "underline": "Aláhúzás",
+      "strike": "Áthúzás"
+    },
+    "hints": {
+      "select": "Kattintson egy objektumra az áthelyezéshez, átméretezéshez vagy törléshez. A Ctrl+Z visszavon.",
+      "text": "Kattintson az oldalon oda, ahol a szöveg kezdődjön.",
+      "image": "Válasszon képet: az oldal közepén jelenik meg.",
+      "ink": "Rajzoljon egérrel, tollal vagy ujjal.",
+      "shape": "Húzzon az oldalon a rajzoláshoz.",
+      "mark": "Húzzon végig a megjelölendő szövegen."
+    },
+    "undo": "Visszavonás",
+    "redo": "Mégis",
+    "style": "Stílus",
+    "selected": "Kijelölve: {what}",
+    "textContent": "Szöveg",
+    "newText": "Az Ön szövege",
+    "color": "Szín",
+    "custom": "Más szín",
+    "font": "Betűtípus",
+    "fonts": {
+      "helvetica": "Talpatlan",
+      "times": "Talpas",
+      "courier": "Fix szélességű"
+    },
+    "size": "Méret",
+    "bold": "Félkövér",
+    "width": "Vastagság",
+    "fill": "Kitöltés",
+    "delete": "Törlés",
+    "form": "Űrlap",
+    "formHint": "{count, plural, one {Ebben a PDF-ben # kitöltendő mező van.} other {Ebben a PDF-ben # kitöltendő mező van.}}",
+    "flatten": "Űrlap egyesítése (a mezők többé nem szerkeszthetők)",
+    "count": "{count, plural, =0 {Még nincs objektum.} one {# objektum a dokumentumon.} other {# objektum a dokumentumon.}}",
+    "nothing": "Létrehozás előtt adjon hozzá valamit vagy töltse ki az űrlapot.",
+    "failed": "A PDF nem hozható létre. Próbálja újra.",
+    "generate": "Szerkesztett PDF létrehozása",
+    "download": "{file} letöltése",
+    "added": "Objektum hozzáadva a(z) {n}. oldalhoz.",
+    "removed": "Objektum törölve."
   }
 }

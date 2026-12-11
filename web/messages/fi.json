@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF → Markdown",
       "desc": "Muunna PDF Markdowniksi otsikoineen, luetteloineen, taulukoineen ja linkkeineen."
+    },
+    "edit-pdf": {
+      "name": "Muokkaa PDF:ää",
+      "desc": "Lisää tekstiä, kuvia, muotoja, piirroksia ja korostuksia ja täytä lomakkeita suoraan selaimessa."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Onko PDF tai kuva jo puhelimessasi?",
     "pickFile": "Lähetä tiedosto",
     "sentCount": "{count, plural, one {# tiedosto lähetetty} other {# tiedostoa lähetetty}}"
+  },
+  "edit": {
+    "drop": "Pudota muokattava PDF tähän",
+    "choose": "Valitse PDF",
+    "local": "Muokkaus tapahtuu selaimessasi: tiedostoa ei lähetetä millekään palvelimelle.",
+    "badFile": "Tiedostoa {name} ei voitu avata. Käytä PDF:ää.",
+    "badImage": "Kuvaa ei voitu käyttää.",
+    "document": "Asiakirja",
+    "toolbar": "Muokkaustyökalut",
+    "pageOf": "Sivu {n}/{total}",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
+    "other": "Toinen tiedosto",
+    "pages": "Sivut",
+    "goPage": "Siirry sivulle {n}",
+    "tools": {
+      "select": "Valitse",
+      "text": "Teksti",
+      "image": "Kuva",
+      "rect": "Suorakulmio",
+      "ellipse": "Ellipsi",
+      "line": "Viiva",
+      "arrow": "Nuoli",
+      "ink": "Vapaa piirto",
+      "highlight": "Korostuskynä",
+      "underline": "Alleviivaus",
+      "strike": "Yliviivaus"
+    },
+    "hints": {
+      "select": "Napsauta objektia siirtääksesi, muuttaaksesi kokoa tai poistaaksesi sen. Ctrl+Z kumoaa.",
+      "text": "Napsauta sivulla kohtaa, josta teksti alkaa.",
+      "image": "Valitse kuva: se ilmestyy sivun keskelle.",
+      "ink": "Piirrä hiirellä, kynällä tai sormella.",
+      "shape": "Vedä sivulla piirtääksesi.",
+      "mark": "Vedä merkittävän tekstin yli."
+    },
+    "undo": "Kumoa",
+    "redo": "Tee uudelleen",
+    "style": "Tyyli",
+    "selected": "{what} valittu",
+    "textContent": "Teksti",
+    "newText": "Tekstisi",
+    "color": "Väri",
+    "custom": "Muu väri",
+    "font": "Fontti",
+    "fonts": {
+      "helvetica": "Päätteetön",
+      "times": "Päätteellinen",
+      "courier": "Tasalevyinen"
+    },
+    "size": "Koko",
+    "bold": "Lihavointi",
+    "width": "Paksuus",
+    "fill": "Täyttö",
+    "delete": "Poista",
+    "form": "Lomake",
+    "formHint": "{count, plural, one {Tässä PDF:ssä on # täytettävä kenttä.} other {Tässä PDF:ssä on # täytettävää kenttää.}}",
+    "flatten": "Litistä lomake (kenttiä ei voi enää muokata)",
+    "count": "{count, plural, =0 {Ei objekteja.} one {# objekti asiakirjassa.} other {# objektia asiakirjassa.}}",
+    "nothing": "Lisää jotain tai täytä lomake ennen luomista.",
+    "failed": "PDF:n luominen epäonnistui. Yritä uudelleen.",
+    "generate": "Luo muokattu PDF",
+    "download": "Lataa {file}",
+    "added": "Objekti lisätty sivulle {n}.",
+    "removed": "Objekti poistettu."
   }
 }

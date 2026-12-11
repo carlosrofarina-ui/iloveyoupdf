@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF in Markdown",
       "desc": "Trasforma un PDF in Markdown con titoli, elenchi, tabelle e link."
+    },
+    "edit-pdf": {
+      "name": "Modifica PDF",
+      "desc": "Aggiungi testo, immagini, forme, disegni ed evidenziazioni e compila moduli, nel browser."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Hai già il PDF o la foto sul telefono?",
     "pickFile": "Invia un file",
     "sentCount": "{count, plural, one {# file inviato} other {# file inviati}}"
+  },
+  "edit": {
+    "drop": "Trascina il PDF da modificare",
+    "choose": "Scegli PDF",
+    "local": "La modifica avviene nel tuo browser: il file non viene inviato a nessun server.",
+    "badFile": "Impossibile aprire {name}. Usa un PDF.",
+    "badImage": "Impossibile usare questa immagine.",
+    "document": "Documento",
+    "toolbar": "Strumenti di modifica",
+    "pageOf": "Pagina {n} di {total}",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "other": "Altro file",
+    "pages": "Pagine",
+    "goPage": "Vai alla pagina {n}",
+    "tools": {
+      "select": "Seleziona",
+      "text": "Testo",
+      "image": "Immagine",
+      "rect": "Rettangolo",
+      "ellipse": "Ellisse",
+      "line": "Linea",
+      "arrow": "Freccia",
+      "ink": "Disegno libero",
+      "highlight": "Evidenziatore",
+      "underline": "Sottolineato",
+      "strike": "Barrato"
+    },
+    "hints": {
+      "select": "Fai clic su un oggetto per spostarlo, ridimensionarlo o eliminarlo. Ctrl+Z annulla.",
+      "text": "Fai clic sulla pagina dove deve iniziare il testo.",
+      "image": "Scegli un'immagine: appare al centro della pagina.",
+      "ink": "Disegna con mouse, penna o dito.",
+      "shape": "Trascina sulla pagina per disegnare.",
+      "mark": "Trascina sul testo da marcare."
+    },
+    "undo": "Annulla",
+    "redo": "Ripeti",
+    "style": "Stile",
+    "selected": "{what} selezionato",
+    "textContent": "Testo",
+    "newText": "Il tuo testo",
+    "color": "Colore",
+    "custom": "Altro colore",
+    "font": "Carattere",
+    "fonts": {
+      "helvetica": "Senza grazie",
+      "times": "Con grazie",
+      "courier": "Monospaziato"
+    },
+    "size": "Dimensione",
+    "bold": "Grassetto",
+    "width": "Spessore",
+    "fill": "Riempi",
+    "delete": "Elimina",
+    "form": "Modulo",
+    "formHint": "{count, plural, one {Questo PDF ha # campo da compilare.} other {Questo PDF ha # campi da compilare.}}",
+    "flatten": "Appiattisci il modulo (i campi non saranno più modificabili)",
+    "count": "{count, plural, =0 {Nessun oggetto aggiunto.} one {# oggetto nel documento.} other {# oggetti nel documento.}}",
+    "nothing": "Aggiungi qualcosa o compila il modulo prima di generare.",
+    "failed": "Impossibile generare il PDF. Riprova.",
+    "generate": "Genera PDF modificato",
+    "download": "Scarica {file}",
+    "added": "Oggetto aggiunto a pagina {n}.",
+    "removed": "Oggetto eliminato."
   }
 }

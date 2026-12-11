@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF sang Markdown",
       "desc": "Biến PDF thành Markdown có tiêu đề, danh sách, bảng và liên kết."
+    },
+    "edit-pdf": {
+      "name": "Chỉnh sửa PDF",
+      "desc": "Thêm chữ, hình ảnh, hình khối, nét vẽ và tô sáng, điền biểu mẫu, ngay trong trình duyệt."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "PDF hoặc ảnh đã có sẵn trên điện thoại?",
     "pickFile": "Gửi tệp",
     "sentCount": "{count, plural, other {Đã gửi # tệp}}"
+  },
+  "edit": {
+    "drop": "Thả tệp PDF cần chỉnh sửa",
+    "choose": "Chọn PDF",
+    "local": "Việc chỉnh sửa diễn ra trong trình duyệt: tệp không được gửi đến máy chủ nào.",
+    "badFile": "Không mở được {name}. Hãy dùng PDF.",
+    "badImage": "Không dùng được hình này.",
+    "document": "Tài liệu",
+    "toolbar": "Công cụ chỉnh sửa",
+    "pageOf": "Trang {n} / {total}",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "other": "Tệp khác",
+    "pages": "Trang",
+    "goPage": "Đến trang {n}",
+    "tools": {
+      "select": "Chọn",
+      "text": "Chữ",
+      "image": "Hình ảnh",
+      "rect": "Hình chữ nhật",
+      "ellipse": "Hình elip",
+      "line": "Đường thẳng",
+      "arrow": "Mũi tên",
+      "ink": "Vẽ tự do",
+      "highlight": "Bút dạ quang",
+      "underline": "Gạch chân",
+      "strike": "Gạch ngang"
+    },
+    "hints": {
+      "select": "Nhấp vào đối tượng để di chuyển, đổi kích thước hoặc xóa. Ctrl+Z để hoàn tác.",
+      "text": "Nhấp vào chỗ trên trang nơi chữ bắt đầu.",
+      "image": "Chọn một hình: hình xuất hiện giữa trang.",
+      "ink": "Vẽ bằng chuột, bút hoặc ngón tay.",
+      "shape": "Kéo trên trang để vẽ.",
+      "mark": "Kéo qua đoạn chữ muốn đánh dấu."
+    },
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "style": "Kiểu",
+    "selected": "Đã chọn {what}",
+    "textContent": "Chữ",
+    "newText": "Chữ của bạn",
+    "color": "Màu",
+    "custom": "Màu khác",
+    "font": "Phông chữ",
+    "fonts": {
+      "helvetica": "Không chân",
+      "times": "Có chân",
+      "courier": "Đơn cách"
+    },
+    "size": "Cỡ chữ",
+    "bold": "Đậm",
+    "width": "Độ dày",
+    "fill": "Tô nền",
+    "delete": "Xóa",
+    "form": "Biểu mẫu",
+    "formHint": "{count, plural, other {PDF này có # trường cần điền.}}",
+    "flatten": "Làm phẳng biểu mẫu (không thể sửa các trường nữa)",
+    "count": "{count, plural, =0 {Chưa thêm đối tượng nào.} other {# đối tượng trên tài liệu.}}",
+    "nothing": "Hãy thêm nội dung hoặc điền biểu mẫu trước khi tạo.",
+    "failed": "Không tạo được PDF. Hãy thử lại.",
+    "generate": "Tạo PDF đã chỉnh sửa",
+    "download": "Tải {file}",
+    "added": "Đã thêm đối tượng ở trang {n}.",
+    "removed": "Đã xóa đối tượng."
   }
 }

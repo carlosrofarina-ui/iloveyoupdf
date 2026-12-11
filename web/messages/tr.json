@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF’ten Markdown’a",
       "desc": "Bir PDF’i başlıklar, listeler, tablolar ve bağlantılarla Markdown’a çevirin."
+    },
+    "edit-pdf": {
+      "name": "PDF düzenle",
+      "desc": "Metin, görsel, şekil, çizim ve vurgu ekleyin, formları doldurun; hepsi tarayıcıda."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "PDF veya fotoğraf zaten telefonunuzda mı?",
     "pickFile": "Dosya gönder",
     "sentCount": "{count, plural, other {# dosya gönderildi}}"
+  },
+  "edit": {
+    "drop": "Düzenlenecek PDF'yi buraya bırakın",
+    "choose": "PDF seç",
+    "local": "Düzenleme tarayıcınızda yapılır: dosya hiçbir sunucuya gönderilmez.",
+    "badFile": "{name} açılamadı. Lütfen PDF kullanın.",
+    "badImage": "Bu görsel kullanılamadı.",
+    "document": "Belge",
+    "toolbar": "Düzenleme araçları",
+    "pageOf": "Sayfa {n} / {total}",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "other": "Başka dosya",
+    "pages": "Sayfalar",
+    "goPage": "{n}. sayfaya git",
+    "tools": {
+      "select": "Seç",
+      "text": "Metin",
+      "image": "Görsel",
+      "rect": "Dikdörtgen",
+      "ellipse": "Elips",
+      "line": "Çizgi",
+      "arrow": "Ok",
+      "ink": "Serbest çizim",
+      "highlight": "Vurgulayıcı",
+      "underline": "Altı çizili",
+      "strike": "Üstü çizili"
+    },
+    "hints": {
+      "select": "Taşımak, boyutlandırmak veya silmek için bir nesneye tıklayın. Ctrl+Z geri alır.",
+      "text": "Metnin başlayacağı yere tıklayın.",
+      "image": "Bir görsel seçin: sayfanın ortasında görünür.",
+      "ink": "Fare, kalem veya parmakla çizin.",
+      "shape": "Çizmek için sayfada sürükleyin.",
+      "mark": "İşaretlemek istediğiniz metnin üzerinde sürükleyin."
+    },
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "style": "Stil",
+    "selected": "{what} seçildi",
+    "textContent": "Metin",
+    "newText": "Metniniz",
+    "color": "Renk",
+    "custom": "Başka renk",
+    "font": "Yazı tipi",
+    "fonts": {
+      "helvetica": "Tırnaksız",
+      "times": "Tırnaklı",
+      "courier": "Eş aralıklı"
+    },
+    "size": "Boyut",
+    "bold": "Kalın",
+    "width": "Kalınlık",
+    "fill": "Doldur",
+    "delete": "Sil",
+    "form": "Form",
+    "formHint": "{count, plural, one {Bu PDF'de doldurulacak # alan var.} other {Bu PDF'de doldurulacak # alan var.}}",
+    "flatten": "Formu düzleştir (alanlar artık düzenlenemez)",
+    "count": "{count, plural, =0 {Henüz nesne yok.} one {Belgede # nesne.} other {Belgede # nesne.}}",
+    "nothing": "Oluşturmadan önce bir şey ekleyin veya formu doldurun.",
+    "failed": "PDF oluşturulamadı. Tekrar deneyin.",
+    "generate": "Düzenlenmiş PDF oluştur",
+    "download": "{file} indir",
+    "added": "{n}. sayfaya nesne eklendi.",
+    "removed": "Nesne silindi."
   }
 }

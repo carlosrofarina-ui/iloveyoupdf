@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF ke Markdown",
       "desc": "Ubah PDF menjadi Markdown dengan judul, daftar, tabel, dan tautan."
+    },
+    "edit-pdf": {
+      "name": "Edit PDF",
+      "desc": "Tambahkan teks, gambar, bentuk, coretan, dan sorotan, serta isi formulir, langsung di browser."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "PDF atau foto sudah ada di ponsel Anda?",
     "pickFile": "Kirim file",
     "sentCount": "{count, plural, other {# file terkirim}}"
+  },
+  "edit": {
+    "drop": "Letakkan PDF yang ingin diedit",
+    "choose": "Pilih PDF",
+    "local": "Pengeditan berlangsung di browser Anda: file tidak dikirim ke server mana pun.",
+    "badFile": "Tidak dapat membuka {name}. Gunakan PDF.",
+    "badImage": "Gambar itu tidak dapat digunakan.",
+    "document": "Dokumen",
+    "toolbar": "Alat edit",
+    "pageOf": "Halaman {n} dari {total}",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "other": "File lain",
+    "pages": "Halaman",
+    "goPage": "Ke halaman {n}",
+    "tools": {
+      "select": "Pilih",
+      "text": "Teks",
+      "image": "Gambar",
+      "rect": "Persegi panjang",
+      "ellipse": "Elips",
+      "line": "Garis",
+      "arrow": "Panah",
+      "ink": "Gambar bebas",
+      "highlight": "Stabilo",
+      "underline": "Garis bawah",
+      "strike": "Coret"
+    },
+    "hints": {
+      "select": "Klik objek untuk memindah, mengubah ukuran, atau menghapusnya. Ctrl+Z membatalkan.",
+      "text": "Klik di halaman tempat teks dimulai.",
+      "image": "Pilih gambar: gambar muncul di tengah halaman.",
+      "ink": "Gambar dengan mouse, pena, atau jari.",
+      "shape": "Seret di halaman untuk menggambar.",
+      "mark": "Seret di atas teks yang ingin ditandai."
+    },
+    "undo": "Urungkan",
+    "redo": "Ulangi",
+    "style": "Gaya",
+    "selected": "{what} dipilih",
+    "textContent": "Teks",
+    "newText": "Teks Anda",
+    "color": "Warna",
+    "custom": "Warna lain",
+    "font": "Font",
+    "fonts": {
+      "helvetica": "Sans serif",
+      "times": "Serif",
+      "courier": "Monospace"
+    },
+    "size": "Ukuran",
+    "bold": "Tebal",
+    "width": "Ketebalan",
+    "fill": "Isi",
+    "delete": "Hapus",
+    "form": "Formulir",
+    "formHint": "{count, plural, other {PDF ini punya # kolom untuk diisi.}}",
+    "flatten": "Ratakan formulir (kolom tidak bisa diedit lagi)",
+    "count": "{count, plural, =0 {Belum ada objek.} other {# objek di dokumen.}}",
+    "nothing": "Tambahkan sesuatu atau isi formulir sebelum membuat.",
+    "failed": "Tidak dapat membuat PDF. Coba lagi.",
+    "generate": "Buat PDF yang diedit",
+    "download": "Unduh {file}",
+    "added": "Objek ditambahkan di halaman {n}.",
+    "removed": "Objek dihapus."
   }
 }

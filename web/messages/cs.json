@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF do Markdownu",
       "desc": "Převeďte PDF do Markdownu s nadpisy, seznamy, tabulkami a odkazy."
+    },
+    "edit-pdf": {
+      "name": "Upravit PDF",
+      "desc": "Přidejte text, obrázky, tvary, kresby a zvýraznění a vyplňte formuláře přímo v prohlížeči."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Máte PDF nebo fotku už v telefonu?",
     "pickFile": "Odeslat soubor",
     "sentCount": "{count, plural, one {Odeslán # soubor} few {Odeslány # soubory} many {Odesláno # souboru} other {Odesláno # souborů}}"
+  },
+  "edit": {
+    "drop": "Přetáhněte PDF k úpravě",
+    "choose": "Vybrat PDF",
+    "local": "Úpravy probíhají ve vašem prohlížeči: soubor se neodesílá na žádný server.",
+    "badFile": "{name} nelze otevřít. Použijte PDF.",
+    "badImage": "Tento obrázek nelze použít.",
+    "document": "Dokument",
+    "toolbar": "Nástroje úprav",
+    "pageOf": "Strana {n} z {total}",
+    "zoomIn": "Přiblížit",
+    "zoomOut": "Oddálit",
+    "other": "Jiný soubor",
+    "pages": "Strany",
+    "goPage": "Přejít na stranu {n}",
+    "tools": {
+      "select": "Vybrat",
+      "text": "Text",
+      "image": "Obrázek",
+      "rect": "Obdélník",
+      "ellipse": "Elipsa",
+      "line": "Čára",
+      "arrow": "Šipka",
+      "ink": "Volné kreslení",
+      "highlight": "Zvýrazňovač",
+      "underline": "Podtržení",
+      "strike": "Přeškrtnutí"
+    },
+    "hints": {
+      "select": "Klepněte na objekt pro přesun, změnu velikosti nebo smazání. Ctrl+Z vrátí zpět.",
+      "text": "Klepněte na místo stránky, kde má text začínat.",
+      "image": "Vyberte obrázek: objeví se uprostřed stránky.",
+      "ink": "Kreslete myší, perem nebo prstem.",
+      "shape": "Táhněte po stránce a kreslete.",
+      "mark": "Táhněte přes text, který chcete označit."
+    },
+    "undo": "Zpět",
+    "redo": "Znovu",
+    "style": "Styl",
+    "selected": "Vybráno: {what}",
+    "textContent": "Text",
+    "newText": "Váš text",
+    "color": "Barva",
+    "custom": "Jiná barva",
+    "font": "Písmo",
+    "fonts": {
+      "helvetica": "Bezpatkové",
+      "times": "Patkové",
+      "courier": "Neproporcionální"
+    },
+    "size": "Velikost",
+    "bold": "Tučně",
+    "width": "Tloušťka",
+    "fill": "Výplň",
+    "delete": "Smazat",
+    "form": "Formulář",
+    "formHint": "{count, plural, one {Toto PDF má # pole k vyplnění.} few {Toto PDF má # pole k vyplnění.} other {Toto PDF má # polí k vyplnění.}}",
+    "flatten": "Sloučit formulář (pole už nepůjde upravit)",
+    "count": "{count, plural, =0 {Žádné objekty.} one {# objekt v dokumentu.} few {# objekty v dokumentu.} other {# objektů v dokumentu.}}",
+    "nothing": "Před vytvořením něco přidejte nebo vyplňte formulář.",
+    "failed": "PDF se nepodařilo vytvořit. Zkuste to znovu.",
+    "generate": "Vytvořit upravené PDF",
+    "download": "Stáhnout {file}",
+    "added": "Objekt přidán na stranu {n}.",
+    "removed": "Objekt smazán."
   }
 }

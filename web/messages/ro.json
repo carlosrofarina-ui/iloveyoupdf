@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF în Markdown",
       "desc": "Transformă un PDF în Markdown cu titluri, liste, tabele și linkuri."
+    },
+    "edit-pdf": {
+      "name": "Editează PDF",
+      "desc": "Adaugă text, imagini, forme, desene și evidențieri și completează formulare, direct în browser."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Ai deja PDF-ul sau fotografia pe telefon?",
     "pickFile": "Trimite un fișier",
     "sentCount": "{count, plural, one {# fișier trimis} few {# fișiere trimise} other {# de fișiere trimise}}"
+  },
+  "edit": {
+    "drop": "Trage aici PDF-ul de editat",
+    "choose": "Alege PDF",
+    "local": "Editarea are loc în browserul tău: fișierul nu este trimis niciunui server.",
+    "badFile": "{name} nu a putut fi deschis. Folosește un PDF.",
+    "badImage": "Imaginea nu a putut fi folosită.",
+    "document": "Document",
+    "toolbar": "Instrumente de editare",
+    "pageOf": "Pagina {n} din {total}",
+    "zoomIn": "Mărește",
+    "zoomOut": "Micșorează",
+    "other": "Alt fișier",
+    "pages": "Pagini",
+    "goPage": "Mergi la pagina {n}",
+    "tools": {
+      "select": "Selectează",
+      "text": "Text",
+      "image": "Imagine",
+      "rect": "Dreptunghi",
+      "ellipse": "Elipsă",
+      "line": "Linie",
+      "arrow": "Săgeată",
+      "ink": "Desen liber",
+      "highlight": "Marker",
+      "underline": "Subliniere",
+      "strike": "Tăiere"
+    },
+    "hints": {
+      "select": "Dă clic pe un obiect ca să-l muți, redimensionezi sau ștergi. Ctrl+Z anulează.",
+      "text": "Dă clic pe pagină unde trebuie să înceapă textul.",
+      "image": "Alege o imagine: apare în mijlocul paginii.",
+      "ink": "Desenează cu mouse-ul, stiloul sau degetul.",
+      "shape": "Trage pe pagină pentru a desena.",
+      "mark": "Trage peste textul pe care vrei să-l marchezi."
+    },
+    "undo": "Anulează",
+    "redo": "Refă",
+    "style": "Stil",
+    "selected": "{what} selectat",
+    "textContent": "Text",
+    "newText": "Textul tău",
+    "color": "Culoare",
+    "custom": "Altă culoare",
+    "font": "Font",
+    "fonts": {
+      "helvetica": "Fără serife",
+      "times": "Cu serife",
+      "courier": "Monospațiat"
+    },
+    "size": "Mărime",
+    "bold": "Aldin",
+    "width": "Grosime",
+    "fill": "Umplere",
+    "delete": "Șterge",
+    "form": "Formular",
+    "formHint": "{count, plural, one {Acest PDF are # câmp de completat.} few {Acest PDF are # câmpuri de completat.} other {Acest PDF are # de câmpuri de completat.}}",
+    "flatten": "Aplatizează formularul (câmpurile nu mai pot fi editate)",
+    "count": "{count, plural, =0 {Niciun obiect adăugat.} one {# obiect în document.} few {# obiecte în document.} other {# de obiecte în document.}}",
+    "nothing": "Adaugă ceva sau completează formularul înainte de a genera.",
+    "failed": "PDF-ul nu a putut fi generat. Încearcă din nou.",
+    "generate": "Generează PDF-ul editat",
+    "download": "Descarcă {file}",
+    "added": "Obiect adăugat pe pagina {n}.",
+    "removed": "Obiect șters."
   }
 }

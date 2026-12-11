@@ -211,6 +211,10 @@
     "pdf-to-markdown": {
       "name": "PDF para Markdown",
       "desc": "Transforme um PDF em Markdown com títulos, listas, tabelas e links."
+    },
+    "edit-pdf": {
+      "name": "Editar PDF",
+      "desc": "Adicione texto, imagens, formas, desenhos e destaques, e preencha formulários, direto no navegador."
     }
   },
   "fields": {
@@ -593,5 +597,70 @@
     "fileInstead": "Já tem o PDF ou a foto no celular?",
     "pickFile": "Enviar um arquivo",
     "sentCount": "{count, plural, one {# arquivo enviado} other {# arquivos enviados}}"
+  },
+  "edit": {
+    "drop": "Arraste o PDF que você vai editar",
+    "choose": "Escolher PDF",
+    "local": "A edição acontece no seu navegador: o arquivo não é enviado a nenhum servidor.",
+    "badFile": "Não foi possível abrir {name}. Envie um PDF.",
+    "badImage": "Não foi possível usar essa imagem.",
+    "document": "Documento",
+    "toolbar": "Ferramentas de edição",
+    "pageOf": "Página {n} de {total}",
+    "zoomIn": "Aumentar zoom",
+    "zoomOut": "Diminuir zoom",
+    "other": "Outro arquivo",
+    "pages": "Páginas",
+    "goPage": "Ir para a página {n}",
+    "tools": {
+      "select": "Selecionar",
+      "text": "Texto",
+      "image": "Imagem",
+      "rect": "Retângulo",
+      "ellipse": "Elipse",
+      "line": "Linha",
+      "arrow": "Seta",
+      "ink": "Desenho livre",
+      "highlight": "Marca-texto",
+      "underline": "Sublinhado",
+      "strike": "Tachado"
+    },
+    "hints": {
+      "select": "Clique em um objeto para mover, redimensionar ou excluir. Ctrl+Z desfaz.",
+      "text": "Clique na página onde o texto deve começar.",
+      "image": "Escolha uma imagem: ela aparece no meio da página.",
+      "ink": "Desenhe com o mouse, a caneta ou o dedo.",
+      "shape": "Arraste na página para desenhar.",
+      "mark": "Arraste sobre o texto que quer marcar."
+    },
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "style": "Estilo",
+    "selected": "{what} selecionado",
+    "textContent": "Texto",
+    "newText": "Seu texto",
+    "color": "Cor",
+    "custom": "Outra cor",
+    "font": "Fonte",
+    "fonts": {
+      "helvetica": "Sem serifa",
+      "times": "Com serifa",
+      "courier": "Monoespaçada"
+    },
+    "size": "Tamanho",
+    "bold": "Negrito",
+    "width": "Espessura",
+    "fill": "Preencher",
+    "delete": "Excluir",
+    "form": "Formulário",
+    "formHint": "{count, plural, one {Este PDF tem # campo para preencher.} other {Este PDF tem # campos para preencher.}}",
+    "flatten": "Achatar o formulário (os campos deixam de ser editáveis)",
+    "count": "{count, plural, =0 {Nenhum objeto adicionado.} one {# objeto no documento.} other {# objetos no documento.}}",
+    "nothing": "Adicione algo ou preencha o formulário antes de gerar.",
+    "failed": "Não foi possível gerar o PDF. Tente de novo.",
+    "generate": "Gerar PDF editado",
+    "download": "Baixar {file}",
+    "added": "Objeto adicionado na página {n}.",
+    "removed": "Objeto excluído."
   }
 }
