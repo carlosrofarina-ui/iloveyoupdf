@@ -169,7 +169,7 @@ fun ScannerContent(
     onShare: () -> Unit = {},
 ) {
     val (ink, sub, card) = palette()
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = ink) }
             Text(stringResource(R.string.ilyp_scan_title), color = ink, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
@@ -379,7 +379,7 @@ fun PageEditor(
     var mode by remember { mutableStateOf(initialMode) }
     val image = remember(source) { source.asImage() }
     val filtered = remember(source, edit.filter) { ScanImageProcessor.filter(source, edit.filter).asImage() }
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onCancel) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.ilyp_scan_cancel), tint = ink) }
             Text(stringResource(R.string.ilyp_scan_edit), color = ink, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))

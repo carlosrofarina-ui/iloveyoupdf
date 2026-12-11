@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_sign_title">Assinar PDF</string>
+    <string name="ilyp_sign_empty_title">Escolha o que assinar</string>
+    <string name="ilyp_sign_empty_body">Abra um PDF ou uma imagem. Depois toque na página para colocar sua assinatura, arraste para ajustar e puxe as alças para mudar o tamanho.</string>
+    <string name="ilyp_sign_open">Abrir PDF ou imagem</string>
+    <string name="ilyp_sign_signatures">Suas assinaturas</string>
+    <string name="ilyp_sign_new_signature">Nova assinatura</string>
+    <string name="ilyp_sign_none_yet">Crie sua primeira assinatura para começar.</string>
+    <string name="ilyp_sign_tap_hint">Toque na página para colocar a assinatura selecionada.</string>
+    <string name="ilyp_sign_page_n">Página %1$d de %2$d</string>
+    <string name="ilyp_sign_all_pages">Em todas as páginas</string>
+    <string name="ilyp_sign_remove">Remover</string>
+    <string name="ilyp_sign_create">Gerar PDF assinado</string>
+    <string name="ilyp_sign_creating">Assinando…</string>
+    <string name="ilyp_sign_done">PDF assinado</string>
+    <string name="ilyp_sign_save">Salvar em Downloads</string>
+    <string name="ilyp_sign_share">Compartilhar</string>
+    <string name="ilyp_sign_saved">Salvo em Downloads/iloveyoupdf</string>
+    <string name="ilyp_sign_error">Não foi possível abrir ou assinar este arquivo.</string>
+    <string name="ilyp_sign_tab_draw">Desenhar</string>
+    <string name="ilyp_sign_tab_type">Digitar</string>
+    <string name="ilyp_sign_tab_image">Imagem</string>
+    <string name="ilyp_sign_draw_hint">Assine aqui com o dedo</string>
+    <string name="ilyp_sign_type_hint">Seu nome</string>
+    <string name="ilyp_sign_image_pick">Escolher imagem da assinatura</string>
+    <string name="ilyp_sign_image_hint">Use uma foto da assinatura em papel claro: o fundo fica transparente.</string>
+    <string name="ilyp_sign_clear">Limpar</string>
+    <string name="ilyp_sign_save_signature">Salvar assinatura</string>
+    <string name="ilyp_sign_cancel">Cancelar</string>
+    <string name="ilyp_sign_name">Nome da assinatura</string>
+    <string name="ilyp_sign_delete_signature">Excluir assinatura</string>
+    <string name="ilyp_sign_ink">Cor da tinta</string>
+</resources>

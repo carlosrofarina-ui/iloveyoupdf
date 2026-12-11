@@ -492,8 +492,16 @@ fun DocsNavGraph(
 
         // ── Tool detail screens ──
 
+        composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.SIGN) {
+            com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                com.iloveyoupdf.app.ui.sign.SignScreen(onBack = { navController.popBackStack() })
+            }
+        }
+
         composable(ROUTE_SCAN) {
-            com.iloveyoupdf.app.ui.scan.ScannerScreen(onBack = { navController.popBackStack() })
+            com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                com.iloveyoupdf.app.ui.scan.ScannerScreen(onBack = { navController.popBackStack() })
+            }
         }
 
         composable(ROUTE_DECRYPT_PDF) {
