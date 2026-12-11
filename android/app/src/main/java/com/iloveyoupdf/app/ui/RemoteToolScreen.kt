@@ -19,6 +19,8 @@ import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudUpload
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.InsertDriveFile
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -80,6 +82,8 @@ fun RemoteToolScreen(tool: Tool, onBack: () -> Unit) {
     var padSize by remember { mutableStateOf(IntSizeHolder(0, 0)) }
     var savedMsg by remember { mutableStateOf<String?>(null) }
     val client = remember { ApiSettings.client(context) }
+    val online = com.iloveyoupdf.app.offline.rememberOnline()
+    var queued by remember { mutableStateOf(false) }
 
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         val added = uris.map { uri ->
@@ -147,6 +151,15 @@ fun RemoteToolScreen(tool: Tool, onBack: () -> Unit) {
         onRemove = { f -> files = files - f },
         onMoveUp = { i -> if (i > 0) files = files.toMutableList().apply { add(i - 1, removeAt(i)) } },
         onRun = ::start,
+        online = online,
+        queued = queued,
+        onQueue = {
+            // no connection: copy the inputs into the app and run when it's back (WorkManager)
+            val uris = files.mapNotNull { it.uri }
+            runCatching { com.iloveyoupdf.app.offline.QueuedToolWorker.enqueue(context, tool.id, uris, values.toMap()) }
+                .onSuccess { queued = true; files = emptyList() }
+                .onFailure { state = RunState.Failed(ApiError.NO_FILE) }
+        },
         onCancel = { client.cancel() },
         onSaveAs = { (state as? RunState.Done)?.let { saveAs.launch(it.name) } },
         onSaveDownloads = {
@@ -157,7 +170,7 @@ fun RemoteToolScreen(tool: Tool, onBack: () -> Unit) {
         },
         onShare = { (state as? RunState.Done)?.let { ResultFiles.share(context, it.file, it.mime) } },
         onOpen = { (state as? RunState.Done)?.let { ResultFiles.open(context, it.file, it.mime) } },
-        onReset = { files = emptyList(); state = RunState.Idle; strokes = emptyList(); savedMsg = null },
+        onReset = { files = emptyList(); state = RunState.Idle; strokes = emptyList(); savedMsg = null; queued = false },
         signature = if (tool.runner == Runner.Sign) ({
             SignaturePad(strokes, onChange = { strokes = it }, onSize = { w, h -> padSize = IntSizeHolder(w, h) })
         }) else null,
@@ -187,8 +200,13 @@ fun RemoteToolContent(
     onOpen: () -> Unit = {},
     onReset: () -> Unit = {},
     signature: (@Composable () -> Unit)? = null,
+    online: Boolean = true,
+    queued: Boolean = false,
+    onQueue: () -> Unit = {},
 ) {
     val scheme = MaterialTheme.colorScheme
+    // the signature tool sends a drawing made on screen, which isn't kept for later: no queue
+    val canQueue = tool.runner != Runner.Sign && tool.runner != Runner.Compare
     val busy = state is RunState.Uploading || state == RunState.Processing
     Scaffold(
         containerColor = scheme.background,
@@ -207,6 +225,8 @@ fun RemoteToolContent(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(toolDesc(tool), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+            if (!online) OfflineBanner(if (canQueue) R.string.ilyp_offline_tool else R.string.ilyp_offline_tool_noqueue)
+            if (queued) QueuedBanner()
 
             when (state) {
                 is RunState.Done -> DonePanel(state, savedMsg, onSaveAs, onSaveDownloads, onShare, onOpen, onReset)
@@ -268,13 +288,14 @@ fun RemoteToolContent(
                     if (!enough && files.isNotEmpty()) {
                         Text(stringResource(R.string.ilyp_ui_need_more, tool.min), color = scheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     }
+                    val offlineQueue = !online && canQueue
                     Button(
-                        onClick = onRun, enabled = enough && !busy,
+                        onClick = if (offlineQueue) onQueue else onRun, enabled = enough && !busy && (online || canQueue),
                         modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp),
                     ) {
-                        Icon(Icons.Rounded.CloudUpload, null)
+                        Icon(if (offlineQueue) Icons.Rounded.Schedule else Icons.Rounded.CloudUpload, null)
                         Spacer(Modifier.width(10.dp))
-                        Text(toolName(tool), style = MaterialTheme.typography.titleSmall)
+                        Text(if (offlineQueue) stringResource(R.string.ilyp_offline_queue) else toolName(tool), style = MaterialTheme.typography.titleSmall)
                     }
                     Text(stringResource(R.string.ilyp_ui_remote_note), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                 }
@@ -450,4 +471,33 @@ fun humanSize(bytes: Long): String = when {
     bytes < 1024 -> "$bytes B"
     bytes < 1024 * 1024 -> "%.0f KB".format(bytes / 1024.0)
     else -> "%.1f MB".format(bytes / (1024.0 * 1024.0))
+}
+
+@Composable
+private fun OfflineBanner(text: Int) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(com.iloveyoupdf.app.ui.Brand.Navy).padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.CloudOff, null, tint = androidx.compose.ui.graphics.Color.White)
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.ilyp_offline_title), color = androidx.compose.ui.graphics.Color.White, style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(text), color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+
+}
+
+@Composable
+private fun QueuedBanner() {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(scheme.primaryContainer).padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.Schedule, null, tint = scheme.primary)
+        Spacer(Modifier.width(12.dp))
+        Text(stringResource(R.string.ilyp_offline_queued), color = scheme.onPrimaryContainer, style = MaterialTheme.typography.bodyMedium)
+    }
 }

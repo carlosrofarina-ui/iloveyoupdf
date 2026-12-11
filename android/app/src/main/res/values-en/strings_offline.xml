@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_offline_title">No internet</string>
+    <string name="ilyp_offline_tool">This tool runs on the server. Queue it: it runs by itself when the connection is back and the result shows up in Recents.</string>
+    <string name="ilyp_offline_tool_noqueue">This tool runs on the server and needs a connection now.</string>
+    <string name="ilyp_offline_home">Tools with the phone icon work as usual. Server tools can be queued.</string>
+    <string name="ilyp_offline_queue">Add to queue</string>
+    <string name="ilyp_offline_queued">Queued. It will run when the connection is back; you get a notification and the file shows up in Recents.</string>
+    <string name="ilyp_queue_channel">Offline queue</string>
+    <string name="ilyp_queue_done_title">Queued file ready</string>
+</resources>
