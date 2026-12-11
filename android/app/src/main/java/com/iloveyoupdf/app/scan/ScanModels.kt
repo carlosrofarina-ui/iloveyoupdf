@@ -23,10 +23,24 @@ object ScanNaming {
 enum class ScanFilter { ORIGINAL, ENHANCED, GRAYSCALE, BLACK_WHITE }
 
 /** What is being scanned: paper, a projected slide / screen, or a test whose pen answers are removed. */
-enum class ScanMode { DOCUMENT, SLIDES, EXAM }
+enum class ScanMode {
+    DOCUMENT, SLIDES, EXAM,
+    /** Open book: each photo is split at the spine into two pages, curvature reduced. */
+    BOOK,
+    /** ID card: front and back (two photos) on one page, at real size. */
+    ID_CARD,
+    /** Receipt: faded thermal print made dark and legible. */
+    RECEIPT,
+    /** Whiteboard: board to white, glare removed, marker colours kept. */
+    WHITEBOARD,
+}
 
 /** Optional cleanups, any combination, applied before the colour filter. */
-enum class Cleanup { CREASES, BLEED_THROUGH, MOIRE }
+enum class Cleanup {
+    CREASES, BLEED_THROUGH, MOIRE,
+    /** Hand / phone shadows and fingers holding the page. */
+    SHADOWS,
+}
 
 enum class OutputMode { SINGLE_PDF, PDF_PER_IMAGE }
 
@@ -83,4 +97,6 @@ data class ExportSettings(
     val format: PageFormat = PageFormat.A4,
     val quality: ImageQuality = ImageQuality.MEDIUM,
     val mode: OutputMode = OutputMode.SINGLE_PDF,
+    /** Recognize the text on the device (ML Kit) and add it as an invisible, searchable layer. */
+    val ocr: Boolean = true,
 )

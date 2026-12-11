@@ -58,4 +58,16 @@
     <string name="ilyp_scan_cleanup_creases">Pliegues y dobleces</string>
     <string name="ilyp_scan_cleanup_bleed">Transparencia del reverso</string>
     <string name="ilyp_scan_cleanup_moire">Moiré de pantalla</string>
+    <string name="ilyp_scan_mode_book">Libro</string>
+    <string name="ilyp_scan_mode_id">Identificación</string>
+    <string name="ilyp_scan_mode_receipt">Recibo</string>
+    <string name="ilyp_scan_mode_whiteboard">Pizarra blanca</string>
+    <string name="ilyp_scan_mode_book_hint">Libro abierto: cada foto se convierte en dos páginas, divididas en el lomo, con menos curvatura.</string>
+    <string name="ilyp_scan_mode_id_hint">Fotografía el frente y luego el reverso: ambos lados van en una sola página, a tamaño real.</string>
+    <string name="ilyp_scan_mode_receipt_hint">Tickets térmicos: el texto desvaído se oscurece y el papel queda blanco.</string>
+    <string name="ilyp_scan_mode_whiteboard_hint">Pizarra: elimina reflejos, deja el fondo blanco y realza los colores de los marcadores.</string>
+    <string name="ilyp_scan_cleanup_shadows">Sombras y dedos</string>
+    <string name="ilyp_scan_ocr">Texto buscable (OCR)</string>
+    <string name="ilyp_scan_ocr_on">Activado</string>
+    <string name="ilyp_scan_ocr_off">Desactivado</string>
 </resources>

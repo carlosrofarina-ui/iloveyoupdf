@@ -143,4 +143,16 @@ class ScannerScreenshotTest {
         val src = slide()
         PageEditor(src, PageEdit(crop = com.iloveyoupdf.app.scan.ScanImageProcessor.detectScreen(src)!!, mode = com.iloveyoupdf.app.scan.ScanMode.SLIDES), 1, {}, { _, _ -> })
     }
+
+    @Test fun newModesLight() = shot("scanner_modes_v2_light", false) {
+        ScannerContent(ScannerState(pages, mode = com.iloveyoupdf.app.scan.ScanMode.BOOK))
+    }
+
+    @Test fun newModesDark() = shot("scanner_modes_v2_dark", true) {
+        ScannerContent(ScannerState(pages, mode = com.iloveyoupdf.app.scan.ScanMode.ID_CARD))
+    }
+
+    @Test fun shadowsEditorLight() = shot("scanner_shadows_editor_light", false) {
+        PageEditor(pages[0].source, pages[0].edit.copy(cleanups = setOf(com.iloveyoupdf.app.scan.Cleanup.SHADOWS)), pageCount = 3, onCancel = {}, onApply = { _, _ -> })
+    }
 }

@@ -343,7 +343,12 @@ private fun ModePanel(mode: ScanMode, card: Color, ink: Color, sub: Color, onMod
     ) {
         ChoiceRow(
             R.string.ilyp_scan_mode,
-            listOf(ScanMode.DOCUMENT to R.string.ilyp_scan_mode_document, ScanMode.SLIDES to R.string.ilyp_scan_mode_slides, ScanMode.EXAM to R.string.ilyp_scan_mode_exam),
+            listOf(
+                ScanMode.DOCUMENT to R.string.ilyp_scan_mode_document, ScanMode.BOOK to R.string.ilyp_scan_mode_book,
+                ScanMode.ID_CARD to R.string.ilyp_scan_mode_id, ScanMode.RECEIPT to R.string.ilyp_scan_mode_receipt,
+                ScanMode.WHITEBOARD to R.string.ilyp_scan_mode_whiteboard, ScanMode.SLIDES to R.string.ilyp_scan_mode_slides,
+                ScanMode.EXAM to R.string.ilyp_scan_mode_exam,
+            ),
             mode, ink, onMode,
         )
         Text(
@@ -351,6 +356,10 @@ private fun ModePanel(mode: ScanMode, card: Color, ink: Color, sub: Color, onMod
                 ScanMode.DOCUMENT -> R.string.ilyp_scan_mode_document_hint
                 ScanMode.SLIDES -> R.string.ilyp_scan_mode_slides_hint
                 ScanMode.EXAM -> R.string.ilyp_scan_mode_exam_hint
+                ScanMode.BOOK -> R.string.ilyp_scan_mode_book_hint
+                ScanMode.ID_CARD -> R.string.ilyp_scan_mode_id_hint
+                ScanMode.RECEIPT -> R.string.ilyp_scan_mode_receipt_hint
+                ScanMode.WHITEBOARD -> R.string.ilyp_scan_mode_whiteboard_hint
             }),
             color = sub, fontSize = 12.sp, lineHeight = 16.sp,
         )
@@ -366,6 +375,7 @@ private fun ExportPanel(s: ExportSettings, card: Color, ink: Color, sub: Color, 
         ChoiceRow(R.string.ilyp_scan_output, listOf(OutputMode.SINGLE_PDF to R.string.ilyp_scan_out_single, OutputMode.PDF_PER_IMAGE to R.string.ilyp_scan_out_batch), s.mode, ink) { onChange(s.copy(mode = it)) }
         ChoiceRow(R.string.ilyp_scan_page_size, listOf(PageFormat.A4 to R.string.ilyp_scan_size_a4, PageFormat.LETTER to R.string.ilyp_scan_size_letter, PageFormat.FIT to R.string.ilyp_scan_size_fit), s.format, ink) { onChange(s.copy(format = it)) }
         ChoiceRow(R.string.ilyp_scan_quality, listOf(ImageQuality.HIGH to R.string.ilyp_scan_q_high, ImageQuality.MEDIUM to R.string.ilyp_scan_q_medium, ImageQuality.LOW to R.string.ilyp_scan_q_low), s.quality, ink) { onChange(s.copy(quality = it)) }
+        ChoiceRow(R.string.ilyp_scan_ocr, listOf(true to R.string.ilyp_scan_ocr_on, false to R.string.ilyp_scan_ocr_off), s.ocr, ink) { onChange(s.copy(ocr = it)) }
         Text(stringResource(R.string.ilyp_scan_watermark_note), color = sub, fontSize = 12.sp, lineHeight = 16.sp)
     }
 }
@@ -452,6 +462,7 @@ fun PageEditor(
                     Cleanup.CREASES to R.string.ilyp_scan_cleanup_creases,
                     Cleanup.BLEED_THROUGH to R.string.ilyp_scan_cleanup_bleed,
                     Cleanup.MOIRE to R.string.ilyp_scan_cleanup_moire,
+                    Cleanup.SHADOWS to R.string.ilyp_scan_cleanup_shadows,
                 ).forEach { (c, label) ->
                     FilterChip(
                         selected = c in edit.cleanups, onClick = { edit = edit.toggled(c) },

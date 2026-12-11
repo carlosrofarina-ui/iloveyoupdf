@@ -127,6 +127,13 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
                             }
                         },
                         s.settings,
+                        mode = s.mode,
+                        ocr = { bmp ->
+                            kotlinx.coroutines.runBlocking {
+                                com.chethan616.clearpdf.data.repository.PdfServiceLocator.ocrService.recognize(app, bmp).words
+                                    .map { com.kyant.pdfcore.searchable.InvisibleWord(it.text, it.left, it.top, it.right, it.bottom) }
+                            }
+                        },
                     )
                 }.getOrNull()
             }
