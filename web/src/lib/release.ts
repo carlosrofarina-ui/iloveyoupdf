@@ -2,10 +2,10 @@ export const RELEASES_URL = "https://github.com/carlosrofarina-ui/iloveyoupdf/re
 
 type Release = { tag_name: string; draft: boolean; assets: { name: string; browser_download_url: string }[] };
 
-/** Picks the newest release that ships an APK (pre-releases included: the Android app is still one). */
+/** Picks the newest Android release that ships an APK (pre-releases included). The API lists newest first. */
 export function pickApk(releases: Release[]): { url: string; tag: string } | null {
   for (const r of releases) {
-    if (r.draft) continue;
+    if (r.draft || !/android/i.test(r.tag_name)) continue;
     const apk = r.assets.find((a) => a.name.toLowerCase().endsWith(".apk"));
     if (apk) return { url: apk.browser_download_url, tag: r.tag_name };
   }
@@ -23,5 +23,5 @@ export async function latestApk(): Promise<{ url: string; tag: string | null }> 
       if (hit) return hit;
     }
   } catch { /* offline build or rate limit: fall back to the releases page */ }
-  return { url: `${RELEASES_URL}/latest`, tag: null };
+  return { url: RELEASES_URL, tag: null };
 }

@@ -26,7 +26,7 @@ function Sheet({ i, input, symbol, dark }: { i: number; input: React.RefObject<I
     const r = 1.9 * fan;
     const tx = Math.cos(seed.a + t * 0.12 * seed.s) * r * 1.25;
     const ty = Math.sin(seed.a + t * 0.12 * seed.s) * r * 0.62;
-    const tz = front ? 0.6 : -i * 0.18 * (0.3 + fan);
+    const tz = front ? 0.9 : -0.4 - i * 0.42 * (0.3 + fan); // deep stack: parallax reads clearly
     m.position.x += (tx - m.position.x) * 0.06;
     m.position.y += (ty + Math.sin(t * 0.8 + i) * 0.06 - m.position.y) * 0.06;
     m.position.z += (tz - m.position.z) * 0.06;
@@ -56,16 +56,16 @@ function Particles({ dark }: { dark: boolean }) {
   const pts = useRef<THREE.Points>(null);
   const geo = useMemo(() => {
     const g = new THREE.BufferGeometry();
-    const n = 260, a = new Float32Array(n * 3);
+    const n = 420, a = new Float32Array(n * 3);
     for (let k = 0; k < n; k++) {
       a[k * 3] = (Math.random() - 0.5) * 9;
       a[k * 3 + 1] = (Math.random() - 0.5) * 6;
-      a[k * 3 + 2] = (Math.random() - 0.5) * 4 - 1;
+      a[k * 3 + 2] = (Math.random() - 0.5) * 7 - 1.5;
     }
     g.setAttribute("position", new THREE.BufferAttribute(a, 3));
     return g;
   }, []);
-  useFrame((_, d) => { if (pts.current) pts.current.rotation.y += d * 0.03; });
+  useFrame((_, d) => { if (pts.current) { pts.current.rotation.y += d * 0.03; pts.current.rotation.x += d * 0.01; } });
   return (
     <points ref={pts} geometry={geo}>
       <pointsMaterial size={0.035} color={dark ? "#ff8a7d" : "#ff2d46"} transparent opacity={0.7} sizeAttenuation />
@@ -76,12 +76,14 @@ function Particles({ dark }: { dark: boolean }) {
 function Rig({ input, children }: { input: React.RefObject<Input>; children: React.ReactNode }) {
   const g = useRef<THREE.Group>(null);
   const { viewport } = useThree();
-  const scale = Math.min(1, viewport.width / 5.5);
+  const scale = Math.min(1.25, viewport.width / 4.6);
   useFrame(() => {
     const o = g.current;
     if (!o) return;
-    o.rotation.y += (input.current.x * 0.45 - o.rotation.y) * 0.05;
-    o.rotation.x += (-input.current.y * 0.3 - o.rotation.x) * 0.05;
+    o.rotation.y += (input.current.x * 0.7 - o.rotation.y) * 0.05;
+    o.rotation.x += (-input.current.y * 0.45 - o.rotation.x) * 0.05;
+    o.position.x += (input.current.x * 0.35 - o.position.x) * 0.05;
+    o.position.y += (-input.current.y * 0.25 - o.position.y) * 0.05;
   });
   return <group ref={g} scale={scale}>{children}</group>;
 }

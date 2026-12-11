@@ -13,7 +13,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations("home");
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
-      <section className="relative grid lg:grid-cols-[1.15fr_1fr] items-center gap-4 pt-8 sm:pt-12 pb-6">
+      <section className="hero-grid relative grid lg:grid-cols-2 items-center gap-4 pt-8 sm:pt-12 pb-6 lg:min-h-[600px]">
         <div className="relative z-10">
           <h1 className="hero-title font-display font-extrabold text-[2.6rem] leading-[1.02] sm:text-7xl tracking-tight text-balance">
             {t("headline")}

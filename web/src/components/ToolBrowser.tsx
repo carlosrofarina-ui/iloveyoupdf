@@ -94,7 +94,7 @@ export function ToolBrowser() {
                     return (
                       <li key={tool.id}>
                         <TiltLink href={`/${tool.id}`} onClick={() => { if (file) router.prefetch(`/${tool.id}`); }}
-                          className="tilt tool-card group flex gap-4 py-3 -mx-3 px-3 rounded-2xl hover:bg-blush dark:hover:bg-night-2">
+                          className="tilt tool-card group flex gap-4 py-3 -mx-3 px-3 rounded-2xl">
                           <span className="size-11 shrink-0 grid place-items-center rounded-xl bg-blush text-heart-deep dark:bg-night-2 dark:text-coral group-hover:bg-white dark:group-hover:bg-night">
                             <Icon className="size-5" aria-hidden />
                           </span>

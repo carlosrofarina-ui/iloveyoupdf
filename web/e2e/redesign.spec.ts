@@ -30,3 +30,18 @@ test("tour: scroll the home in pt-BR", async ({ page }) => {
   for (let y = 0; y < 5; y++) { await page.mouse.move(300 + y * 200, 300 + y * 60); await page.mouse.wheel(0, 700); await page.waitForTimeout(700); }
   await page.screenshot({ path: "screenshots/tour-end.png" });
 });
+
+test("tool cards light up on hover", async ({ browser }) => {
+  for (const colorScheme of ["light", "dark"] as const) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme });
+    const page = await ctx.newPage();
+    await page.goto("/pt-BR#tools");
+    const card = page.locator(".tool-card").nth(1);
+    await card.scrollIntoViewIfNeeded();
+    const b = (await card.boundingBox())!;
+    await page.mouse.move(b.x + b.width * 0.3, b.y + b.height / 2);
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: `screenshots/tool-card-hover_${colorScheme}.png`, clip: { x: b.x - 60, y: b.y - 80, width: 700, height: 300 } });
+    await ctx.close();
+  }
+});
