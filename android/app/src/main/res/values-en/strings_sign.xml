@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_sign_title">Sign PDF</string>
+    <string name="ilyp_sign_empty_title">Choose what to sign</string>
+    <string name="ilyp_sign_empty_body">Open a PDF or an image. Then tap the page to place your signature, drag to adjust it and pull the handles to resize.</string>
+    <string name="ilyp_sign_open">Open PDF or image</string>
+    <string name="ilyp_sign_signatures">Your signatures</string>
+    <string name="ilyp_sign_new_signature">New signature</string>
+    <string name="ilyp_sign_none_yet">Create your first signature to start.</string>
+    <string name="ilyp_sign_tap_hint">Tap the page to place the selected signature.</string>
+    <string name="ilyp_sign_page_n">Page %1$d of %2$d</string>
+    <string name="ilyp_sign_all_pages">On every page</string>
+    <string name="ilyp_sign_remove">Remove</string>
+    <string name="ilyp_sign_create">Create signed PDF</string>
+    <string name="ilyp_sign_creating">Signing…</string>
+    <string name="ilyp_sign_done">Signed PDF</string>
+    <string name="ilyp_sign_save">Save to Downloads</string>
+    <string name="ilyp_sign_share">Share</string>
+    <string name="ilyp_sign_saved">Saved to Downloads/iloveyoupdf</string>
+    <string name="ilyp_sign_error">Couldn\'t open or sign this file.</string>
+    <string name="ilyp_sign_tab_draw">Draw</string>
+    <string name="ilyp_sign_tab_type">Type</string>
+    <string name="ilyp_sign_tab_image">Image</string>
+    <string name="ilyp_sign_draw_hint">Sign here with your finger</string>
+    <string name="ilyp_sign_type_hint">Your name</string>
+    <string name="ilyp_sign_image_pick">Choose a signature image</string>
+    <string name="ilyp_sign_image_hint">Use a photo of the signature on light paper: the background turns transparent.</string>
+    <string name="ilyp_sign_clear">Clear</string>
+    <string name="ilyp_sign_save_signature">Save signature</string>
+    <string name="ilyp_sign_cancel">Cancel</string>
+    <string name="ilyp_sign_name">Signature name</string>
+    <string name="ilyp_sign_delete_signature">Delete signature</string>
+    <string name="ilyp_sign_ink">Ink color</string>
+</resources>

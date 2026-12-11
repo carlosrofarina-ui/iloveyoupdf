@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_sign_title">Firmar PDF</string>
+    <string name="ilyp_sign_empty_title">Elige qué firmar</string>
+    <string name="ilyp_sign_empty_body">Abre un PDF o una imagen. Luego toca la página para colocar tu firma, arrástrala para ajustarla y tira de las asas para cambiar el tamaño.</string>
+    <string name="ilyp_sign_open">Abrir PDF o imagen</string>
+    <string name="ilyp_sign_signatures">Tus firmas</string>
+    <string name="ilyp_sign_new_signature">Nueva firma</string>
+    <string name="ilyp_sign_none_yet">Crea tu primera firma para empezar.</string>
+    <string name="ilyp_sign_tap_hint">Toca la página para colocar la firma seleccionada.</string>
+    <string name="ilyp_sign_page_n">Página %1$d de %2$d</string>
+    <string name="ilyp_sign_all_pages">En todas las páginas</string>
+    <string name="ilyp_sign_remove">Quitar</string>
+    <string name="ilyp_sign_create">Generar PDF firmado</string>
+    <string name="ilyp_sign_creating">Firmando…</string>
+    <string name="ilyp_sign_done">PDF firmado</string>
+    <string name="ilyp_sign_save">Guardar en Descargas</string>
+    <string name="ilyp_sign_share">Compartir</string>
+    <string name="ilyp_sign_saved">Guardado en Descargas/iloveyoupdf</string>
+    <string name="ilyp_sign_error">No se pudo abrir o firmar este archivo.</string>
+    <string name="ilyp_sign_tab_draw">Dibujar</string>
+    <string name="ilyp_sign_tab_type">Escribir</string>
+    <string name="ilyp_sign_tab_image">Imagen</string>
+    <string name="ilyp_sign_draw_hint">Firma aquí con el dedo</string>
+    <string name="ilyp_sign_type_hint">Tu nombre</string>
+    <string name="ilyp_sign_image_pick">Elegir imagen de la firma</string>
+    <string name="ilyp_sign_image_hint">Usa una foto de la firma sobre papel claro: el fondo queda transparente.</string>
+    <string name="ilyp_sign_clear">Borrar</string>
+    <string name="ilyp_sign_save_signature">Guardar firma</string>
+    <string name="ilyp_sign_cancel">Cancelar</string>
+    <string name="ilyp_sign_name">Nombre de la firma</string>
+    <string name="ilyp_sign_delete_signature">Eliminar firma</string>
+    <string name="ilyp_sign_ink">Color de tinta</string>
+</resources>
