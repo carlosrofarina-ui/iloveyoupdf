@@ -40,15 +40,16 @@ class PdfSignerTest {
 
     private val sig = Bitmap.createBitmap(200, 100, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.BLUE) }
 
-    /** The operands of every `cm` on [page]. */
+    /** The operands of every `cm` on [page], minus the identity one drawImage(…, 0, 0, 1, 1) adds. */
     private fun cms(doc: PDDocument, page: Int): List<List<Float>> {
         val tokens = PDFStreamParser(doc.getPage(page)).apply { parse() }.tokens
         return tokens.indices.filter { (tokens[it] as? Operator)?.name == "cm" }
             .map { i -> (i - 6 until i).map { (tokens[it] as COSNumber).floatValue() } }
+            .filterNot { it == listOf(1f, 0f, 0f, 1f, 0f, 0f) }
     }
 
     private fun images(doc: PDDocument, page: Int) =
-        doc.getPage(page).resources.xObjectNames.count { doc.getPage(page).resources.getXObject(it) is PDImageXObject }
+        doc.getPage(page).resources?.let { res -> res.xObjectNames.count { res.getXObject(it) is PDImageXObject } } ?: 0
 
     @Test fun signaturesLandAtTheExactPointsOnTheChosenPages() {
         val input = blankPdf(0, 0)
