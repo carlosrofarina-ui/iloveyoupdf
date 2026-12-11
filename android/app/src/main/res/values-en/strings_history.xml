@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_hist_title">History</string>
+    <string name="ilyp_hist_home_desc">Generated and opened files, folders and text search</string>
+    <string name="ilyp_hist_back">Back</string>
+    <string name="ilyp_hist_new_folder">New folder</string>
+    <string name="ilyp_hist_search_hint">Search by name or text</string>
+    <string name="ilyp_hist_all">All</string>
+    <string name="ilyp_hist_favorites">Favorites</string>
+    <string name="ilyp_hist_empty">Nothing here yet. Files you create or open show up here.</string>
+    <string name="ilyp_hist_no_match">No file with that name or text.</string>
+    <string name="ilyp_hist_rename">Rename</string>
+    <string name="ilyp_hist_move">Move to folder</string>
+    <string name="ilyp_hist_no_folder">No folder</string>
+    <string name="ilyp_hist_ok">OK</string>
+    <string name="ilyp_hist_cancel">Cancel</string>
+    <string name="ilyp_hist_delete">Delete</string>
+    <string name="ilyp_hist_delete_title">Remove from history?</string>
+    <string name="ilyp_hist_delete_file">Also delete the file</string>
+    <string name="ilyp_hist_generated">made in the app</string>
+    <string name="ilyp_hist_favorite">Favorite</string>
+    <string name="ilyp_hist_more">More options</string>
+</resources>

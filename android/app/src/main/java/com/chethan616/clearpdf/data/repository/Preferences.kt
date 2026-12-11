@@ -48,6 +48,11 @@ object RecentFilesManager {
 
     fun addRecent(context: Context, file: RecentFile) {
         if (!AppSettingsManager.getRememberRecentFiles(context)) return
+        // The full local history (folders, favourites, text search) keeps every file, not just 20.
+        com.iloveyoupdf.app.history.HistoryRepository.record(
+            context, file.uri, file.name,
+            generated = file.name.startsWith("iloveyoupdf", ignoreCase = true), sizeBytes = file.sizeBytes,
+        )
         val current = getRecents(context).toMutableList()
         // Re-opening a pinned file must not silently unpin it — carry the flag forward.
         val existing = current.firstOrNull { it.uriString == file.uriString }

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_hist_title">Historial</string>
+    <string name="ilyp_hist_home_desc">Archivos generados y abiertos, carpetas y búsqueda por texto</string>
+    <string name="ilyp_hist_back">Volver</string>
+    <string name="ilyp_hist_new_folder">Nueva carpeta</string>
+    <string name="ilyp_hist_search_hint">Buscar por nombre o texto</string>
+    <string name="ilyp_hist_all">Todos</string>
+    <string name="ilyp_hist_favorites">Favoritos</string>
+    <string name="ilyp_hist_empty">Nada por aquí todavía. Los archivos que generes o abras aparecen aquí.</string>
+    <string name="ilyp_hist_no_match">Ningún archivo con ese nombre o texto.</string>
+    <string name="ilyp_hist_rename">Renombrar</string>
+    <string name="ilyp_hist_move">Mover a carpeta</string>
+    <string name="ilyp_hist_no_folder">Sin carpeta</string>
+    <string name="ilyp_hist_ok">OK</string>
+    <string name="ilyp_hist_cancel">Cancelar</string>
+    <string name="ilyp_hist_delete">Eliminar</string>
+    <string name="ilyp_hist_delete_title">¿Quitar del historial?</string>
+    <string name="ilyp_hist_delete_file">Borrar también el archivo</string>
+    <string name="ilyp_hist_generated">generado en la app</string>
+    <string name="ilyp_hist_favorite">Favorito</string>
+    <string name="ilyp_hist_more">Más opciones</string>
+</resources>
