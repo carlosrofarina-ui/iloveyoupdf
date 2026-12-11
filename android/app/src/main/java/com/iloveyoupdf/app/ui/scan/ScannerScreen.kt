@@ -109,7 +109,9 @@ import com.iloveyoupdf.app.ui.motion.sharedHero
 
 /** "Escanear documento": camera (ML Kit, automatic edges) or gallery → edit → PDF with watermark. */
 @Composable
-fun ScannerScreen(onBack: () -> Unit, vm: ScannerViewModel = viewModel()) {
+fun ScannerScreen(onBack: () -> Unit, vm: ScannerViewModel = viewModel(), initial: List<android.net.Uri> = emptyList()) {
+    // images shared from another app start the document
+    androidx.compose.runtime.LaunchedEffect(initial) { if (initial.isNotEmpty()) vm.add(initial) }
     val context = LocalContext.current
     val state by vm.state.collectAsState()
     var retakeId by remember { mutableStateOf<Long?>(null) }

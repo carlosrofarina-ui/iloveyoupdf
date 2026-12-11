@@ -434,7 +434,12 @@ fun DocsNavGraph(
                 LaunchedEffect(Unit) { navController.popBackStack() }
             } else {
                 com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
-                    com.iloveyoupdf.app.ui.RemoteToolScreen(tool = tool, onBack = { navController.popBackStack() })
+                    com.iloveyoupdf.app.ui.RemoteToolScreen(
+                        tool = tool, onBack = { navController.popBackStack() },
+                        initial = androidx.compose.runtime.remember(tool.id) {
+                            com.iloveyoupdf.app.share.SharedInbox.take(tool.id).map { Uri.parse(it.uri) }
+                        },
+                    )
                 }
             }
         }
@@ -523,10 +528,37 @@ fun DocsNavGraph(
             }
         }
 
+        composable(com.iloveyoupdf.app.share.SHARE_ROUTE) {
+            val shareContext = LocalContext.current
+            com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                val files = com.iloveyoupdf.app.share.SharedInbox.files
+                com.iloveyoupdf.app.ui.share.ShareTargetScreen(
+                    files = files,
+                    onBack = { if (!navController.popBackStack()) navController.navigate(ROUTE_HOME) },
+                    onChoose = { choice ->
+                        when (choice) {
+                            com.iloveyoupdf.app.share.ShareChoice.Open ->
+                                files.firstOrNull()?.let { navController.navigateToDocument(shareContext, Uri.parse(it.uri), it.name) }
+                            is com.iloveyoupdf.app.share.ShareChoice.UseTool -> {
+                                val tool = choice.tool
+                                com.iloveyoupdf.app.share.SharedInbox.handTo(tool.id, files)
+                                val runner = tool.runner
+                                val route = if (runner is com.iloveyoupdf.app.tools.Runner.Local) runner.route else "$ROUTE_REMOTE_TOOL_BASE/${tool.id}"
+                                navController.navigate(route) { launchSingleTop = true }
+                            }
+                        }
+                    },
+                )
+            }
+        }
+
         composable(ROUTE_SCAN) {
             androidx.compose.runtime.CompositionLocalProvider(com.iloveyoupdf.app.ui.motion.LocalNavAnimatedScope provides this@composable) {
                 com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
-                    com.iloveyoupdf.app.ui.scan.ScannerScreen(onBack = { navController.popBackStack() })
+                    val sharedImages = androidx.compose.runtime.remember {
+                        com.iloveyoupdf.app.share.SharedInbox.take("scan-to-pdf").map { Uri.parse(it.uri) }
+                    }
+                    com.iloveyoupdf.app.ui.scan.ScannerScreen(onBack = { navController.popBackStack() }, initial = sharedImages)
                 }
             }
         }
@@ -677,6 +709,11 @@ fun DocsNavGraph(
                         MergePdfViewModel(MergePdfUseCase(PdfServiceLocator.pdfMerger)) as T
                 }
             )
+            val mergeContext = LocalContext.current
+            LaunchedEffect(Unit) {
+                val shared = com.iloveyoupdf.app.share.SharedInbox.take("merge-pdf").map { Uri.parse(it.uri) }
+                if (shared.isNotEmpty()) vm.addFiles(mergeContext, shared)
+            }
             MergePdfScreen(
                 backdrop = backdrop,
                 viewModel = vm,
