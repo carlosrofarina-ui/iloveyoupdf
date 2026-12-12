@@ -5,9 +5,9 @@ import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { accountsEnabled, db, schema } from "@/lib/db";
 import { checkCredentials } from "@/lib/account/users";
 import { clientIp, ipLimiter, loginLimiter, normEmail } from "@/lib/account/security";
+import { googleEnabled, googleSignIn, markVerified } from "@/lib/account/google";
 
-/** Google sign-in only appears when both credentials are set in .env. */
-export const googleEnabled = () => Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET);
+export { googleEnabled };
 
 function config(): NextAuthConfig {
   return {
@@ -31,10 +31,22 @@ function config(): NextAuthConfig {
           return user;
         },
       }),
-      ...(googleEnabled() ? [Google({ allowDangerousEmailAccountLinking: false })] : []),
+      // Linking to an existing account by e-mail is safe here because googleSignIn() only lets
+      // Google e-mails that Google itself verified through (and drops a password nobody proved).
+      ...(googleEnabled() ? [Google({ allowDangerousEmailAccountLinking: true })] : []),
     ],
     pages: { signIn: "/login" },
+    events: {
+      // a Google account only gets here with a verified e-mail (see googleSignIn)
+      async linkAccount({ user, account }) {
+        if (account.provider === "google" && user.id) await markVerified(user.id);
+      },
+    },
     callbacks: {
+      async signIn({ account, profile }) {
+        if (account?.provider !== "google") return true;
+        return accountsEnabled() ? googleSignIn(profile) : false;
+      },
       jwt({ token, user }) {
         if (user?.id) token.uid = user.id;
         return token;

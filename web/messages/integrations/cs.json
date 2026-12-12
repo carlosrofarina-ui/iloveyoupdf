@@ -1,0 +1,56 @@
+{
+  "account": {
+    "forgotLink": "Forgot your password?",
+    "forgotTitle": "Reset your password",
+    "forgotLead": "Type the e-mail of your account. If it exists, we send a link to choose a new password (valid for 1 hour).",
+    "forgotSubmit": "Send link",
+    "forgotSent": "If there is an account with this e-mail, the link is on its way. Check your inbox and spam folder.",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password",
+    "resetSubmit": "Save new password",
+    "resetDone": "Password changed. You can sign in now.",
+    "backToLogin": "Back to sign in",
+    "verifyTitle": "Confirm your e-mail",
+    "verifying": "Confirming…",
+    "verified": "E-mail confirmed. Thank you!",
+    "verifyBanner": "Confirm your e-mail: we sent a link to {email}. Your account already works; confirming protects it and lets you reset your password.",
+    "resend": "Send again",
+    "resent": "Sent. Check your inbox.",
+    "verifySent": "Account created. We sent a confirmation link to your e-mail.",
+    "errors": {
+      "invalid_token": "This link is invalid, has expired or was already used. Ask for a new one.",
+      "mail_failed": "We couldn't send the e-mail now. Try again later."
+    }
+  },
+  "signreq": {
+    "signerEmail": "Signer's e-mail (optional)",
+    "signerEmailHint": "We e-mail the link and let you know when it is signed.",
+    "emailed": "We sent the link to {email}.",
+    "emailFailed": "The link was created, but the e-mail could not be sent. Copy the link and send it yourself.",
+    "invalidEmail": "Enter a valid e-mail or leave it empty."
+  },
+  "cloud": {
+    "providers": {
+      "gdrive": "Google Drive",
+      "dropbox": "Dropbox"
+    },
+    "saveTo": "Save to {provider}",
+    "saving": "Saving…",
+    "saved": "Saved to {provider}",
+    "importFrom": "Import from {provider}",
+    "importing": "Importing…",
+    "disconnect": "Disconnect {provider}",
+    "disconnected": "{provider} disconnected.",
+    "connected": "{provider} connected.",
+    "denied": "Access to {provider} was not granted.",
+    "failed": "Something went wrong with {provider}. Try again.",
+    "tooLarge": "This file is too large.",
+    "pickTitle": "Choose a file from {provider}",
+    "up": "Back",
+    "emptyFolder": "Empty folder",
+    "close": "Close",
+    "imported": "Imported to My files: {name}",
+    "title": "Cloud storage",
+    "connect": "Connect"
+  }
+}

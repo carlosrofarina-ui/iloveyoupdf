@@ -2,6 +2,7 @@ import { accountsEnabled } from "@/lib/db";
 import { jsonError } from "@/lib/account/api";
 import { byToken, signRequest, statusOf } from "@/lib/account/signreq";
 import { clientIp, RateLimiter, sameOrigin } from "@/lib/account/security";
+import { notifyOwnerSigned } from "@/lib/account/signmail";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,5 +37,7 @@ export async function POST(req: Request, { params }: Ctx) {
     const status = { not_found: 404, expired: 410, already_signed: 409, bad_signature: 400, bad_name: 400 }[res.error];
     return jsonError(res.error, status);
   }
+  // tell the owner (with the PDF) without making the signer wait on SMTP
+  notifyOwnerSigned(res.requestId, { origin: new URL(req.url).origin }).catch((e) => console.error("[mail] signed notice:", e));
   return Response.json({ ok: true });
 }

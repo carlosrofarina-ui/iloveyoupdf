@@ -1,8 +1,10 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { Download, FileText, Folder, FolderPlus, Search, Trash2, UploadCloud } from "lucide-react";
-import { fmtBytes, input, secondary } from "./useMe";
+import { Download, FileText, Folder, FolderPlus, Search, Trash2 } from "lucide-react";
+import { useLocale } from "next-intl";
+import { fmtBytes, input } from "./useMe";
+import { CloudConnections, CloudImport, CloudSave, useCloudReturn } from "./Cloud";
 
 interface FileRow { id: string; name: string; size: number; tool: string | null; folderId: string | null; createdAt: string; snippet: string | null }
 interface Data { files: FileRow[]; folders: { id: string; name: string }[]; usage: number; quota: number; cloud: { enabled: string[]; connected: string[] } }
@@ -16,6 +18,10 @@ export function FilesBrowser() {
   const [folder, setFolder] = useState<string>("");
   const [newFolder, setNewFolder] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
+  const locale = useLocale();
+  const tc = useTranslations("cloud");
+  const returned = useCloudReturn();
+  useEffect(() => { if (returned) setNotice(returned); }, [returned]);
 
   const load = useCallback(async () => {
     const p = new URLSearchParams();
@@ -51,10 +57,15 @@ export function FilesBrowser() {
     if (folder === id) setFolder("");
     load();
   };
-  const exportTo = async (f: FileRow, provider: string) => {
-    const r = await fetch(`/api/cloud/${provider}/export`, { method: "POST", headers: json, body: JSON.stringify({ fileId: f.id }) });
-    if (r.status === 409) return window.location.assign(`/api/cloud/${provider}/connect`);
-    setNotice(r.ok ? t("exported", { provider: t(`providers.${provider}`) }) : t("failed"));
+  /** "Importar do Drive/Dropbox" → stored in "Meus arquivos" (current folder). */
+  const importFile = async (f: File) => {
+    const form = new FormData();
+    form.append("file", f, f.name);
+    form.append("tool", "import");
+    if (folder && folder !== "none") form.append("folderId", folder);
+    const r = await fetch("/api/history", { method: "POST", body: form });
+    setNotice(r.ok ? tc("imported", { name: f.name }) : t("failed"));
+    load();
   };
 
   const pct = data ? Math.min(100, (data.usage / data.quota) * 100) : 0;
@@ -76,6 +87,7 @@ export function FilesBrowser() {
           <input id="new-folder" value={newFolder} onChange={(e) => setNewFolder(e.target.value)} placeholder={t("newFolder")} className={`${input} !mt-0 h-10 text-sm`} maxLength={80} />
           <button type="submit" aria-label={t("newFolder")} className="shrink-0 size-10 grid place-items-center rounded-xl hero-wash text-white"><FolderPlus className="size-4" aria-hidden /></button>
         </form>
+        <CloudConnections onChange={setNotice} />
         {data && (
           <div className="mt-6 text-sm">
             <div className="h-2 rounded-full bg-ink/10 dark:bg-white/10 overflow-hidden" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} aria-label={t("usage", { used: fmtBytes(data.usage), quota: fmtBytes(data.quota) })}>
@@ -92,7 +104,8 @@ export function FilesBrowser() {
           <Search className="absolute start-4 top-1/2 -translate-y-1/2 size-5 text-ink/50 dark:text-white/50" aria-hidden />
           <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("search")} className={`${input} !mt-0 ps-12`} data-testid="files-search" />
         </label>
-        {notice && <p role="status" className="mt-4 text-sm font-medium">{notice}</p>}
+        <div className="mt-4"><CloudImport onFile={importFile} locale={locale} /></div>
+        {notice && <p role="status" className="mt-4 text-sm font-medium" data-testid="files-notice">{notice}</p>}
         {data && !data.files.length && (
           <p className="mt-10 text-ink/70 dark:text-white/65">{q.trim() ? t("noResults", { q: q.trim() }) : t("empty")}</p>
         )}
@@ -109,11 +122,7 @@ export function FilesBrowser() {
                 <option value="">{t("unfiled")}</option>
                 {data.folders.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>
-              {data.cloud.enabled.map((p) => (
-                <button key={p} type="button" className={`${secondary} !py-2 text-sm`} onClick={() => exportTo(f, p)}>
-                  <UploadCloud className="size-4" aria-hidden />{t(data.cloud.connected.includes(p) ? "exportTo" : "connect", { provider: t(`providers.${p}`) })}
-                </button>
-              ))}
+              <CloudSave fileId={f.id} name={f.name} />
               <a href={`/api/history/${f.id}`} download={f.name} aria-label={t("download", { name: f.name })} className="size-10 grid place-items-center rounded-full hover:bg-ink/5 dark:hover:bg-white/10"><Download className="size-5" aria-hidden /></a>
               <button type="button" aria-label={t("delete", { name: f.name })} onClick={() => remove(f)} className="size-10 grid place-items-center rounded-full hover:bg-heart/10 text-heart-deep dark:text-coral"><Trash2 className="size-5" aria-hidden /></button>
             </li>

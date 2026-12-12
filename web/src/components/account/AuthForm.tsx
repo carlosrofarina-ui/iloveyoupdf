@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { signIn } from "next-auth/react";
 import { Loader2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -9,6 +9,7 @@ import { input, loadMe, primary, secondary, useMe } from "./useMe";
 export function AuthForm({ mode, next }: { mode: "login" | "register"; next: string }) {
   const t = useTranslations("account");
   const me = useMe();
+  const locale = useLocale();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -23,7 +24,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next: str
       if (mode === "register") {
         const r = await fetch("/api/account/register", {
           method: "POST", headers: { "content-type": "application/json" },
-          body: JSON.stringify({ name: f.get("name"), email, password }),
+          body: JSON.stringify({ name: f.get("name"), email, password, locale }),
         });
         if (!r.ok) {
           const code = ((await r.json().catch(() => ({}))) as { error?: string }).error ?? "generic";
@@ -72,7 +73,9 @@ export function AuthForm({ mode, next }: { mode: "login" | "register"; next: str
         <Link href={mode === "login" ? "/register" : "/login"} className="text-sm font-semibold underline underline-offset-4">
           {mode === "login" ? t("toRegister") : t("toLogin")}
         </Link>
-        {mode === "login" && <p className="text-xs text-ink/60 dark:text-white/55">{t("forgot")}</p>}
+        {mode === "login" && (me?.mail
+          ? <Link href="/forgot-password" className="text-sm font-semibold text-heart-deep dark:text-coral underline underline-offset-4" data-testid="forgot-link">{t("forgotLink")}</Link>
+          : <p className="text-xs text-ink/60 dark:text-white/55">{t("forgot")}</p>)}
       </form>
     </div>
   );

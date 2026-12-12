@@ -1,15 +1,24 @@
 "use client";
 import { useEffect, useState } from "react";
 
-export interface Me { enabled: boolean; google: boolean; user: { id: string; name: string | null; email: string | null } | null }
+export type Provider = "gdrive" | "dropbox";
+export interface Me {
+  enabled: boolean;
+  google: boolean;
+  /** SMTP configured: password reset, e-mail verification, signing links by e-mail */
+  mail: boolean;
+  user: { id: string; name: string | null; email: string | null; verified: boolean } | null;
+  cloud: { enabled: Provider[]; connected: Provider[]; drivePicker: boolean };
+}
+const OFF: Me = { enabled: false, google: false, mail: false, user: null, cloud: { enabled: [], connected: [], drivePicker: false } };
 
 let cache: Promise<Me> | null = null;
 /** Account state shared by every component on the page (one request). */
 export function loadMe(fresh = false): Promise<Me> {
   if (fresh || !cache)
     cache = fetch("/api/account/me", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : { enabled: false, google: false, user: null }))
-      .catch(() => ({ enabled: false, google: false, user: null }));
+      .then((r) => (r.ok ? r.json() : OFF))
+      .catch(() => OFF);
   return cache;
 }
 

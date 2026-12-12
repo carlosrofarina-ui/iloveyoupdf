@@ -1,0 +1,56 @@
+{
+  "account": {
+    "forgotLink": "Esqueci minha senha",
+    "forgotTitle": "Recuperar senha",
+    "forgotLead": "Digite o e-mail da sua conta. Se ela existir, enviamos um link para escolher uma nova senha (vale por 1 hora).",
+    "forgotSubmit": "Enviar link",
+    "forgotSent": "Se houver uma conta com este e-mail, o link já está a caminho. Confira a caixa de entrada e o spam.",
+    "resetTitle": "Escolha uma nova senha",
+    "newPassword": "Nova senha",
+    "resetSubmit": "Salvar nova senha",
+    "resetDone": "Senha alterada. Você já pode entrar.",
+    "backToLogin": "Voltar para o login",
+    "verifyTitle": "Confirme seu e-mail",
+    "verifying": "Confirmando…",
+    "verified": "E-mail confirmado. Obrigado!",
+    "verifyBanner": "Confirme seu e-mail: enviamos um link para {email}. Sua conta já funciona; confirmar protege a conta e permite recuperar a senha.",
+    "resend": "Enviar de novo",
+    "resent": "Enviado. Confira sua caixa de entrada.",
+    "verifySent": "Conta criada. Enviamos um link de confirmação para o seu e-mail.",
+    "errors": {
+      "invalid_token": "Este link é inválido, expirou ou já foi usado. Peça um novo.",
+      "mail_failed": "Não conseguimos enviar o e-mail agora. Tente mais tarde."
+    }
+  },
+  "signreq": {
+    "signerEmail": "E-mail de quem vai assinar (opcional)",
+    "signerEmailHint": "Enviamos o link por e-mail e avisamos você quando assinarem.",
+    "emailed": "Enviamos o link para {email}.",
+    "emailFailed": "O link foi criado, mas o e-mail não pôde ser enviado. Copie o link e envie você mesmo.",
+    "invalidEmail": "Digite um e-mail válido ou deixe em branco."
+  },
+  "cloud": {
+    "providers": {
+      "gdrive": "Google Drive",
+      "dropbox": "Dropbox"
+    },
+    "saveTo": "Salvar no {provider}",
+    "saving": "Salvando…",
+    "saved": "Salvo no {provider}",
+    "importFrom": "Importar do {provider}",
+    "importing": "Importando…",
+    "disconnect": "Desconectar {provider}",
+    "disconnected": "{provider} desconectado.",
+    "connected": "{provider} conectado.",
+    "denied": "O acesso ao {provider} não foi permitido.",
+    "failed": "Algo deu errado com o {provider}. Tente de novo.",
+    "tooLarge": "Este arquivo é grande demais.",
+    "pickTitle": "Escolha um arquivo do {provider}",
+    "up": "Voltar",
+    "emptyFolder": "Pasta vazia",
+    "close": "Fechar",
+    "imported": "Importado para Meus arquivos: {name}",
+    "title": "Armazenamento na nuvem",
+    "connect": "Conectar"
+  }
+}

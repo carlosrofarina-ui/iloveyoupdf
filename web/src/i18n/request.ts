@@ -15,7 +15,7 @@ export const merge = (base: Tree, extra: Tree): Tree => {
   return out;
 };
 /** Extra message folders merged over messages/<l>.json: each server feature keeps its strings in its own files. */
-export const OVERLAYS = ["v2", "accounts"];
+export const OVERLAYS = ["v2", "accounts", "integrations"];
 const load = async (l: string): Promise<Tree> => {
   let out = (await import(`../../messages/${l}.json`)).default as Tree;
   for (const dir of OVERLAYS) {

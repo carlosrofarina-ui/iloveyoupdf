@@ -187,27 +187,23 @@ O `web` grava os arquivos dos usuários no volume `user-data` (`/data`).
 - Limite de tentativas: 5 por e-mail+IP e 30 por IP a cada 15 min; cadastro limitado a `SIGNUP_MAX_PER_HOUR` por IP.
   Os contadores ficam em memória (um container `web`).
 - CSRF: as rotas do Auth.js usam token próprio. As rotas `/api/history`, `/api/sign-requests`, `/api/sign/*` e `/api/cloud/*` recusam POST/PATCH/DELETE de outra origem (`Origin`/`Sec-Fetch-Site`).
-- **Verificação de e-mail**: desligada até haver SMTP.
-- **Recuperação de senha (para depois, quando houver SMTP)**: tabela `password_resets(token_hash, user_id, expires_at)`,
-  rota que envia link de uso único válido por 1 h, página que grava o novo hash e invalida o token.
-  Até lá, para trocar a senha de alguém, gere o hash e atualize direto no banco:
-  `docker compose exec web node -e "require('bcryptjs').hash('NovaSenha123',11).then(console.log)"` e depois
-  `docker compose exec postgres psql -U ilyp -c "update users set password_hash='<hash>' where email='<email>'"`.
-- **Google OAuth**: crie um cliente OAuth "Aplicativo da Web" com redirect `https://iloveyoupdf.org/api/auth/callback/google`
-  e preencha `AUTH_GOOGLE_ID`/`AUTH_GOOGLE_SECRET`. Vazio = botão escondido.
+- **E-mail (SMTP)**: com `SMTP_HOST`/`SMTP_FROM` no `.env` ligam a verificação de e-mail (link de 24 h; a conta funciona
+  antes, com um aviso), "Esqueci minha senha" (link de 1 h, uso único) e o envio do pedido de assinatura por e-mail.
+  Tokens ficam só como SHA-256 na tabela `auth_tokens`. Limites: `MAIL_MAX_PER_USER_HOUR`, `MAIL_MAX_PER_IP_HOUR`, 5/h por destinatário.
+  Passo a passo (Brevo): [`docs/integracoes.md`](../docs/integracoes.md).
+- **Google OAuth**: redirect `https://iloveyoupdf.org/api/auth/callback/google`, `AUTH_GOOGLE_ID`/`AUTH_GOOGLE_SECRET`.
+  Vazio = botão escondido. Entra numa conta existente pelo e-mail **verificado pelo Google**. Ver `docs/integracoes.md`.
 
 ### Meus arquivos
 - Só com login. O botão "Salvar no meu histórico" aparece no resultado das ferramentas. Sem login nada é gravado.
 - Cota por usuário: `HISTORY_QUOTA_MB` (500). A busca procura no nome e no texto extraído (camada de texto/OCR do PDF; .txt/.md/.csv).
 - Limpeza de órfãos no start e a cada 6 h: arquivos em disco sem registro e registros sem arquivo (com tolerância de 10 min).
 
-### Exportar para Google Drive / Dropbox (pronto, desligado)
-O botão só aparece em "Meus arquivos" quando as credenciais existem.
-- **Drive**: no Google Cloud, ative a "Google Drive API" e crie um cliente OAuth Web com redirect
-  `https://iloveyoupdf.org/api/cloud/gdrive/callback`. Escopo `drive.file` (só arquivos criados pelo app). Preencha `GDRIVE_CLIENT_ID/SECRET`.
-- **Dropbox**: crie um app "Scoped access" com a permissão `files.content.write` e redirect
-  `https://iloveyoupdf.org/api/cloud/dropbox/callback`. Preencha `DROPBOX_CLIENT_ID/SECRET`. Os arquivos vão para `/iloveyoupdf/`.
-- Os tokens ficam na tabela `cloud_tokens` (com refresh). Depois de mudar o `.env`, rode `docker compose up -d web`.
+### Google Drive / Dropbox (desligado sem credenciais)
+"Salvar no Drive/Dropbox" e "Importar do Drive/Dropbox" aparecem em "Meus arquivos" e no resultado das ferramentas só quando
+as credenciais existem. Tokens por usuário na tabela `cloud_tokens`, criptografados (AES-256-GCM, chave derivada do `AUTH_SECRET`;
+trocar o `AUTH_SECRET` obriga todos a reconectar). "Desconectar" apaga e revoga o token.
+Passo a passo completo: [`docs/integracoes.md`](../docs/integracoes.md). Depois de mudar o `.env`: `docker compose up -d web`.
 
 ### Pedir assinatura por link
 O dono (logado) envia o PDF, marca os campos e recebe `https://…/<idioma>/s/<token>` (24 bytes aleatórios), válido por 1–30 dias.

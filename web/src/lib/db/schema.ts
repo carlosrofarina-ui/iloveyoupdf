@@ -47,7 +47,7 @@ export const files = pgTable("files", {
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 }, (t) => [index("files_user_idx").on(t.userId, t.createdAt)]);
 
-/** OAuth tokens for Google Drive / Dropbox export (only when configured). */
+/** OAuth tokens for Google Drive / Dropbox (only when configured), AES-256-GCM encrypted with a key derived from AUTH_SECRET. */
 export const cloudTokens = pgTable("cloud_tokens", {
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   provider: text("provider").notNull(),
@@ -73,4 +73,19 @@ export const signRequests = pgTable("sign_requests", {
   signerIp: text("signer_ip"),
   originalSha256: text("original_sha256").notNull(),
   finalSha256: text("final_sha256"),
+  /** optional: the link is e-mailed here (needs SMTP) */
+  signerEmail: text("signer_email"),
+  /** language of the e-mails about this request */
+  locale: text("locale"),
 }, (t) => [uniqueIndex("sign_requests_token_idx").on(t.token), index("sign_requests_owner_idx").on(t.ownerId)]);
+
+/** One-time links sent by e-mail: only the SHA-256 of the token is stored. */
+export const authTokens = pgTable("auth_tokens", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  kind: text("kind").$type<"verify" | "reset">().notNull(),
+  tokenHash: text("token_hash").notNull(),
+  expiresAt: timestamp("expires_at", { mode: "date" }).notNull(),
+  usedAt: timestamp("used_at", { mode: "date" }),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+}, (t) => [uniqueIndex("auth_tokens_hash_idx").on(t.tokenHash), index("auth_tokens_user_idx").on(t.userId, t.kind)]);
