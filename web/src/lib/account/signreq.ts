@@ -31,7 +31,7 @@ export function validFields(v: unknown, pageCount: number): SignField[] | null {
   return out;
 }
 
-export async function createRequest(ownerId: string, input: { fileName: string; pdf: Uint8Array; fields: unknown; days: number }) {
+export async function createRequest(ownerId: string, input: { fileName: string; pdf: Uint8Array; fields: unknown; days: number; signerEmail?: string | null; locale?: string | null }) {
   let pages: number;
   try {
     pages = (await PDFDocument.load(input.pdf, { ignoreEncryption: true })).getPageCount();
@@ -48,6 +48,8 @@ export async function createRequest(ownerId: string, input: { fileName: string; 
     fields,
     expiresAt: new Date(Date.now() + days * 86_400_000),
     originalSha256: sha256(input.pdf),
+    signerEmail: input.signerEmail || null,
+    locale: input.locale?.slice(0, 10) || null,
   }).returning();
   await put(signPath(row.id, "original"), input.pdf);
   return { request: row };
@@ -60,7 +62,7 @@ export const statusOf = (r: { status: string; expiresAt: Date }): PublicStatus =
 export const ownerView = (r: typeof schema.signRequests.$inferSelect) => ({
   id: r.id, token: r.token, fileName: r.fileName, status: statusOf(r), fields: r.fields.length,
   createdAt: r.createdAt.toISOString(), expiresAt: r.expiresAt.toISOString(),
-  signedAt: r.signedAt?.toISOString() ?? null, signerName: r.signerName, originalSha256: r.originalSha256, finalSha256: r.finalSha256,
+  signedAt: r.signedAt?.toISOString() ?? null, signerName: r.signerName, signerEmail: r.signerEmail, originalSha256: r.originalSha256, finalSha256: r.finalSha256,
 });
 
 export const listRequests = async (ownerId: string) =>
@@ -153,7 +155,7 @@ export async function buildSignedPdf(original: Uint8Array, fields: SignField[], 
 export type SignError = "not_found" | "expired" | "already_signed" | "bad_signature" | "bad_name";
 
 /** Signs a pending request exactly once (row lock on status). */
-export async function signRequest(token: string, input: { name: string; png: Uint8Array; ip: string; userAgent?: string }): Promise<{ error: SignError } | { ok: true }> {
+export async function signRequest(token: string, input: { name: string; png: Uint8Array; ip: string; userAgent?: string }): Promise<{ error: SignError } | { ok: true; requestId: string }> {
   const r = await byToken(token);
   if (!r) return { error: "not_found" };
   const st = statusOf(r);
@@ -177,7 +179,7 @@ export async function signRequest(token: string, input: { name: string; png: Uin
     return { error: "already_signed" };
   }
   await rename(tmp, signPath(r.id, "signed"));
-  return { ok: true };
+  return { ok: true, requestId: r.id };
 }
 
 /** Removes stored PDFs of requests whose row no longer exists. */

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireUser } from "@/components/account/guard";
 import { SignRequests } from "@/components/account/SignRequests";
+import { VerifyBanner } from "@/components/account/MailForms";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-12 pb-20">
       <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight">{t("title")}</h1>
       <p className="mt-2 text-lg text-ink/80 dark:text-white/75 max-w-2xl">{t("lead")}</p>
+      <VerifyBanner />
       <SignRequests />
     </div>
   );

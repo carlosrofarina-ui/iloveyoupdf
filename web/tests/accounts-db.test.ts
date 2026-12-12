@@ -129,7 +129,7 @@ d("accounts (Postgres)", () => {
 
     expect(await s.signRequest(r.token, { name: " ", png: PNG, ip: "1.2.3.4" })).toEqual({ error: "bad_name" });
     expect(await s.signRequest(r.token, { name: "Maria Silva", png: new Uint8Array([1, 2, 3]), ip: "1.2.3.4" })).toEqual({ error: "bad_signature" });
-    expect(await s.signRequest(r.token, { name: "Maria Silva", png: PNG, ip: "1.2.3.4", userAgent: "vitest" })).toEqual({ ok: true });
+    expect(await s.signRequest(r.token, { name: "Maria Silva", png: PNG, ip: "1.2.3.4", userAgent: "vitest" })).toEqual({ ok: true, requestId: r.id });
     expect(await s.signRequest(r.token, { name: "Outra", png: PNG, ip: "5.6.7.8" })).toEqual({ error: "already_signed" });
 
     const after = (await s.ownedRequest(alice, r.id))!;

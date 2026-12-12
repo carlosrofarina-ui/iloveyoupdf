@@ -1,0 +1,56 @@
+{
+  "account": {
+    "forgotLink": "¿Olvidaste tu contraseña?",
+    "forgotTitle": "Recuperar contraseña",
+    "forgotLead": "Escribe el correo de tu cuenta. Si existe, te enviamos un enlace para elegir una nueva contraseña (vale 1 hora).",
+    "forgotSubmit": "Enviar enlace",
+    "forgotSent": "Si hay una cuenta con este correo, el enlace ya va en camino. Revisa la bandeja de entrada y el spam.",
+    "resetTitle": "Elige una nueva contraseña",
+    "newPassword": "Nueva contraseña",
+    "resetSubmit": "Guardar nueva contraseña",
+    "resetDone": "Contraseña cambiada. Ya puedes iniciar sesión.",
+    "backToLogin": "Volver a iniciar sesión",
+    "verifyTitle": "Confirma tu correo",
+    "verifying": "Confirmando…",
+    "verified": "Correo confirmado. ¡Gracias!",
+    "verifyBanner": "Confirma tu correo: enviamos un enlace a {email}. Tu cuenta ya funciona; confirmarlo la protege y permite recuperar la contraseña.",
+    "resend": "Enviar de nuevo",
+    "resent": "Enviado. Revisa tu bandeja de entrada.",
+    "verifySent": "Cuenta creada. Enviamos un enlace de confirmación a tu correo.",
+    "errors": {
+      "invalid_token": "Este enlace no es válido, caducó o ya se usó. Pide uno nuevo.",
+      "mail_failed": "No pudimos enviar el correo ahora. Inténtalo más tarde."
+    }
+  },
+  "signreq": {
+    "signerEmail": "Correo de quien va a firmar (opcional)",
+    "signerEmailHint": "Enviamos el enlace por correo y te avisamos cuando firmen.",
+    "emailed": "Enviamos el enlace a {email}.",
+    "emailFailed": "El enlace se creó, pero no se pudo enviar el correo. Copia el enlace y envíalo tú.",
+    "invalidEmail": "Escribe un correo válido o déjalo vacío."
+  },
+  "cloud": {
+    "providers": {
+      "gdrive": "Google Drive",
+      "dropbox": "Dropbox"
+    },
+    "saveTo": "Guardar en {provider}",
+    "saving": "Guardando…",
+    "saved": "Guardado en {provider}",
+    "importFrom": "Importar de {provider}",
+    "importing": "Importando…",
+    "disconnect": "Desconectar {provider}",
+    "disconnected": "{provider} desconectado.",
+    "connected": "{provider} conectado.",
+    "denied": "No se permitió el acceso a {provider}.",
+    "failed": "Algo salió mal con {provider}. Inténtalo de nuevo.",
+    "tooLarge": "Este archivo es demasiado grande.",
+    "pickTitle": "Elige un archivo de {provider}",
+    "up": "Volver",
+    "emptyFolder": "Carpeta vacía",
+    "close": "Cerrar",
+    "imported": "Importado a Mis archivos: {name}",
+    "title": "Almacenamiento en la nube",
+    "connect": "Conectar"
+  }
+}

@@ -5,7 +5,7 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Check, Copy, Download, FileUp, Loader2, Plus, Trash2 } from "lucide-react";
 import { loadPdfjs } from "@/lib/sign/browser";
 import { FieldPage, type Field } from "./FieldPage";
-import { input, primary, secondary } from "./useMe";
+import { input, primary, secondary, useMe } from "./useMe";
 
 interface Req { id: string; token: string; fileName: string; status: "pending" | "signed" | "expired"; createdAt: string; expiresAt: string; signedAt: string | null; signerName: string | null }
 
@@ -37,6 +37,9 @@ export function SignRequests() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [created, setCreated] = useState<string | null>(null);
+  const [signerEmail, setSignerEmail] = useState("");
+  const [emailed, setEmailed] = useState<string | null>(null);
+  const me = useMe();
   const picker = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
@@ -47,7 +50,7 @@ export function SignRequests() {
 
   const open = async (f: File | undefined) => {
     if (!f) return;
-    setError(null); setCreated(null); setFields([]); setPage(0);
+    setError(null); setCreated(null); setEmailed(null); setFields([]); setPage(0);
     const m = await loadPdfjs();
     try {
       setDoc(await m.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise);
@@ -65,11 +68,18 @@ export function SignRequests() {
     form.append("file", file, file.name);
     form.append("fields", JSON.stringify(fields));
     form.append("days", days);
+    form.append("locale", locale);
+    if (signerEmail.trim()) form.append("signerEmail", signerEmail.trim());
     const r = await fetch("/api/sign-requests", { method: "POST", body: form });
     setBusy(false);
-    if (!r.ok) return setError(t("needField"));
-    const { request } = await r.json();
+    if (!r.ok) {
+      const code = ((await r.json().catch(() => ({}))) as { error?: string }).error;
+      return setError(code === "invalid_email" ? t("invalidEmail") : t("needField"));
+    }
+    const { request, emailed: sent } = (await r.json()) as { request: Req & { signerEmail?: string }; emailed?: string };
     setCreated(linkFor(request.token, locale));
+    setEmailed(sent === "sent" ? t("emailed", { email: signerEmail.trim() }) : sent && sent !== "none" ? t("emailFailed") : null);
+    setSignerEmail("");
     setDoc(null); setFile(null); setFields([]);
     load();
   };
@@ -92,6 +102,7 @@ export function SignRequests() {
         )}
         {created && (
           <div className="mt-6" role="status">
+            {emailed && <p className="font-semibold mb-2" data-testid="sign-emailed">{emailed}</p>}
             <p className="font-semibold mb-2">{t("linkReady")}</p>
             <CopyLink url={created} />
           </div>
@@ -112,6 +123,12 @@ export function SignRequests() {
                   {["1", "3", "7", "14", "30"].map((d) => <option key={d} value={d}>{t("daysN", { n: Number(d) })}</option>)}
                 </select>
               </label>
+              {me?.mail && (
+                <label className="font-medium">{t("signerEmail")}
+                  <input type="email" name="signerEmail" value={signerEmail} onChange={(e) => setSignerEmail(e.target.value)} autoComplete="off" maxLength={254} className={input} aria-describedby="signer-email-hint" />
+                  <span id="signer-email-hint" className="block mt-1 text-sm font-normal text-ink/65 dark:text-white/60">{t("signerEmailHint")}</span>
+                </label>
+              )}
               {error && <p role="alert" className="text-sm font-medium text-heart-deep dark:text-coral">{error}</p>}
               <button type="button" className={primary} disabled={busy} onClick={create}>
                 {busy && <Loader2 className="size-5 animate-spin" aria-hidden />}{busy ? t("creating") : t("create")}

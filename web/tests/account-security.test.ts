@@ -45,10 +45,12 @@ describe("account security", () => {
 });
 
 describe("cloud export", () => {
-  it("is off unless both OAuth credentials are set", () => {
+  it("is off unless both OAuth credentials (and AUTH_SECRET, the encryption key) are set", () => {
+    const all = { GDRIVE_CLIENT_ID: "x", GDRIVE_CLIENT_SECRET: "y", DROPBOX_CLIENT_ID: "d", DROPBOX_CLIENT_SECRET: "s" };
     expect(enabledProviders({})).toEqual([]);
-    expect(enabledProviders({ GDRIVE_CLIENT_ID: "x" })).toEqual([]);
-    expect(enabledProviders({ GDRIVE_CLIENT_ID: "x", GDRIVE_CLIENT_SECRET: "y", DROPBOX_CLIENT_ID: "d", DROPBOX_CLIENT_SECRET: "s" })).toEqual(["gdrive", "dropbox"]);
+    expect(enabledProviders({ GDRIVE_CLIENT_ID: "x", AUTH_SECRET: "k" })).toEqual([]);
+    expect(enabledProviders(all)).toEqual([]);
+    expect(enabledProviders({ ...all, AUTH_SECRET: "k" })).toEqual(["gdrive", "dropbox"]);
   });
 
   it("builds the consent URL with the drive.file scope and state", () => {

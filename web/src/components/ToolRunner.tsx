@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowDown, ArrowUp, Download, FileUp, Loader2, RotateCcw, X } from "lucide-react";
 import { getTool, accepts, choiceKey, type Field } from "@/lib/tools";
 import { diffLines, moveItem, type DiffLine } from "@/lib/diff";
@@ -10,6 +10,7 @@ import { takeHandoff } from "@/lib/handoff";
 import { SignaturePad } from "./SignaturePad";
 import { PhoneRelay } from "./PhoneRelay";
 import { SaveToHistory } from "./account/SaveToHistory";
+import { CloudImport, CloudSave } from "./account/Cloud";
 
 type Result = { url: string; name: string };
 type Phase = "idle" | "uploading" | "processing" | "done";
@@ -20,6 +21,7 @@ const baseName = (n: string) => n.replace(/\.[^.]+$/, "");
 export function ToolRunner({ toolId, maxMb }: { toolId: string; maxMb: number }) {
   const tool = getTool(toolId)!;
   const t = useTranslations();
+  const locale = useLocale();
   const [files, setFiles] = useState<File[]>([]);
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(tool.fields.map((f) => [f.name, f.default ?? ""])),
@@ -137,7 +139,7 @@ export function ToolRunner({ toolId, maxMb }: { toolId: string; maxMb: number })
                 className="inline-flex items-center gap-3 rounded-full bg-heart-deep text-white px-6 py-4 text-lg font-semibold hover:bg-ink dark:hover:bg-coral dark:hover:text-ink break-all">
                 <Download className="size-5 shrink-0" aria-hidden /> {t("tool.download", { file: r.name })}
               </a>
-              <div className="mt-2"><SaveToHistory url={r.url} name={r.name} tool={tool.id} /></div>
+              <div className="mt-2 flex flex-wrap items-start gap-2"><SaveToHistory url={r.url} name={r.name} tool={tool.id} /><CloudSave url={r.url} name={r.name} /></div>
             </li>
           ))}
         </ul>
@@ -169,6 +171,7 @@ export function ToolRunner({ toolId, maxMb }: { toolId: string; maxMb: number })
         <input ref={input} type="file" accept={tool.accept} multiple={multi} className="sr-only" tabIndex={-1} aria-hidden
           data-testid="file-input" onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} />
         <div className="flex justify-center"><PhoneRelay onFiles={add} /></div>
+        <div className="mt-3"><CloudImport onFile={(f) => add([f])} accept={tool.accept} locale={locale} /></div>
       </div>
 
       {files.length > 0 && (
