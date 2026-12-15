@@ -465,7 +465,11 @@ class PdfViewerViewModel(private val openPdfUseCase: OpenPdfUseCase) : ViewModel
                     passwordUri = uri,
                     errorMessage = null
                 )
-            } catch (_: Exception) {
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Throwable) {
+                // Throwable, not Exception: an OutOfMemoryError / LinkageError from a file another
+                // app handed us must become "couldn't open", never a crash of the whole app.
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     decrypting = false,

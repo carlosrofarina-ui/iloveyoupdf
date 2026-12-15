@@ -34,18 +34,14 @@ open class MainActivity : ComponentActivity() {
         com.chethan616.clearpdf.ui.utils.LocaleHelper.applyLocale(this, savedLang, recreate = false)
 
         installSplashScreen().setOnExitAnimationListener { splash ->
-            // The brand symbol grows a little and fades as the app appears; instant when the
-            // user removed animations.
-            if (com.iloveyoupdf.app.ui.motion.reduceMotion(this)) {
-                splash.remove()
-                return@setOnExitAnimationListener
-            }
-            val icon = splash.iconView
-            val view = splash.view
-            icon.animate().scaleX(1.25f).scaleY(1.25f).alpha(0f).setDuration(320L)
-                .setInterpolator(android.view.animation.AccelerateInterpolator()).start()
-            view.animate().alpha(0f).setStartDelay(120L).setDuration(260L)
-                .withEndAction { splash.remove() }.start()
+            // Never `splash.iconView` directly: it is null (and throws) when the window was not
+            // started from the launcher — the WhatsApp "Abrir com" crash (see SplashExit).
+            com.iloveyoupdf.app.ui.motion.SplashExit.run(
+                icon = { splash.iconView },
+                view = runCatching { splash.view }.getOrNull(),
+                reduceMotion = com.iloveyoupdf.app.ui.motion.reduceMotion(this),
+                remove = { splash.remove() },
+            )
         }
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -113,7 +109,10 @@ open class MainActivity : ComponentActivity() {
                 }
                 com.iloveyoupdf.app.share.SharedInbox.files = result.files
                 val route = if (result.files.isNotEmpty()) com.iloveyoupdf.app.share.SHARE_ROUTE else null
-                setContent { DocsApp(shortcutRoute = route, incomingPdfUri = null, documentWindow = isDocumentWindow) }
+                setContent {
+                    DocsApp(shortcutRoute = route, incomingPdfUri = null, documentWindow = isDocumentWindow)
+                    com.iloveyoupdf.app.crash.CrashReportDialog()
+                }
             }
             return
         }
@@ -132,6 +131,14 @@ open class MainActivity : ComponentActivity() {
             }
             else -> null
         }?.takeIf { uri -> isSupportedDocumentIntent(intent?.type, uri.toString()) }
+            ?.takeUnless {
+                // The last launch died less than a minute ago: don't feed it the same document
+                // again (that is how one bad file became "o app apresenta falhas contínuas").
+                // Home opens instead, with the crash report offered.
+                val loop = com.iloveyoupdf.app.crash.CrashReporter.crashedRecently(this)
+                if (loop) android.widget.Toast.makeText(this, R.string.ilyp_open_external_failed, android.widget.Toast.LENGTH_LONG).show()
+                loop
+            }
 
         // Route an incoming document by its kind: spreadsheets → interactive grid, images → image
         // editor, .docx → the Word editor, everything else → the PDF viewer.
@@ -157,6 +164,7 @@ open class MainActivity : ComponentActivity() {
 
         setContent {
             DocsApp(shortcutRoute = effectiveRoute, incomingPdfUri = incomingPdfUri, documentWindow = isDocumentWindow)
+            com.iloveyoupdf.app.crash.CrashReportDialog()
         }
     }
 

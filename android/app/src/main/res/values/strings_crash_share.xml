@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_share">Compartilhar</string>
+    <string name="ilyp_share_file_title">Compartilhar arquivo</string>
+    <string name="ilyp_open_with">Abrir com</string>
+    <string name="ilyp_share_failed">Não foi possível compartilhar este arquivo.</string>
+    <string name="ilyp_crash_title">O app fechou inesperadamente</string>
+    <string name="ilyp_crash_body">Se quiser, envie o relatório para nós. Ele contém só o erro técnico, a versão do app e o modelo do aparelho/Android — nenhum arquivo ou dado pessoal.</string>
+    <string name="ilyp_crash_share">Compartilhar relatório</string>
+    <string name="ilyp_crash_ignore">Ignorar</string>
+    <string name="ilyp_crash_share_subject">Relatório de falha do iloveyoupdf</string>
+    <string name="ilyp_open_external_failed">Não foi possível abrir este arquivo. Tente salvá-lo no aparelho e abrir pelo app.</string>
+</resources>

@@ -30,6 +30,7 @@
     </queries>
 
     <application
+        android:name="com.iloveyoupdf.app.IlypApplication"
         android:allowBackup="true"
         android:enableOnBackInvokedCallback="true"
         android:hardwareAccelerated="true"

@@ -2,5 +2,9 @@
 <paths>
     <cache-path name="scan_images" path="/" />
     <files-path name="ilyp_scans" path="scans/" />
+    <!-- Offline-queue results and the document mirror (fallback when there is no external dir):
+         shared from History/Recents, so FileProvider must know them. -->
+    <files-path name="queue_results" path="queue-results/" />
+    <files-path name="mirrored" path="mirrored/" />
     <external-files-path name="external_files" path="." />
 </paths>

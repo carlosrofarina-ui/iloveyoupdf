@@ -57,35 +57,19 @@ object ResultFiles {
     fun contentUri(context: Context, file: File): Uri =
         FileProvider.getUriForFile(context, context.packageName + ".provider", file)
 
-    fun share(context: Context, file: File, mime: String) {
-        val send = Intent(Intent.ACTION_SEND).apply {
-            type = mime
-            putExtra(Intent.EXTRA_STREAM, contentUri(context, file))
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        context.startActivity(Intent.createChooser(send, file.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    }
+    fun share(context: Context, file: File, mime: String) =
+        com.iloveyoupdf.app.share.ShareIntents.shareFiles(context, listOf(file), mime)
 
-    /** One share sheet for several files (batch scans). */
+    /** One share sheet for several files (batch scans): ACTION_SEND_MULTIPLE. */
     fun shareAll(context: Context, files: List<File>, mime: String) {
-        if (files.size == 1) return share(context, files[0], mime)
-        val send = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
-            type = mime
-            putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(files.map { contentUri(context, it) }))
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        if (files.isEmpty()) return
+        com.iloveyoupdf.app.share.ShareIntents.shareFiles(context, files, mime)
     }
 
     /** Android's print screen for a generated PDF; false if printing isn't available. */
     fun print(context: Context, file: File): Boolean =
         com.chethan616.clearpdf.utils.PdfPrint.print(context, contentUri(context, file), file.nameWithoutExtension)
 
-    fun open(context: Context, file: File, mime: String) {
-        val view = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(contentUri(context, file), mime)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        runCatching { context.startActivity(view) }
-    }
+    fun open(context: Context, file: File, mime: String) =
+        com.iloveyoupdf.app.share.ShareIntents.openFileWith(context, file, mime)
 }
