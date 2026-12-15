@@ -1,7 +1,6 @@
 package com.iloveyoupdf.app.invoice
 
 import java.text.Normalizer
-import java.time.LocalDate
 
 /**
  * One row per document, each field with its origin and confidence (same rules as the site's
@@ -92,7 +91,7 @@ object InvoiceReader {
     data class Found(val boletos: List<Boletos.Boleto>, val keys: List<NfeKeys.Key>, val qrs: List<NfeKeys.Qr>)
 
     /** Codes printed as text, any spacing; digits used by a match are never reused. */
-    fun findCodes(text: String, ref: LocalDate = LocalDate.now()): Found {
+    fun findCodes(text: String, ref: Long = Days.today()): Found {
         val boletos = mutableListOf<Boletos.Boleto>(); val keys = mutableListOf<NfeKeys.Key>(); val qrs = mutableListOf<NfeKeys.Qr>()
         val seen = mutableSetOf<String>()
         Regex("https?://\\S+[?&](p|chNFe)=\\S+", RegexOption.IGNORE_CASE).findAll(text).forEach { m ->
@@ -138,7 +137,7 @@ object InvoiceReader {
         b.bankCode?.let { c[Column.BANK] = cell(it + (b.bankName?.let { n -> " $n" } ?: ""), src, if (b.bankName != null) Confidence.HIGH else Confidence.MEDIUM) }
         if (b.valueCents != null && b.valueCents > 0) c[Column.TOTAL] = cell(money(b.valueCents), src, Confidence.HIGH)
         else t?.totalCents?.let { c[Column.TOTAL] = cell(money(it), ts, Confidence.MEDIUM) }
-        val due = b.dueDate?.toString()
+        val due = b.dueDate
         if (due != null) c[Column.DUE_DATE] = cell(due, src, when { t?.dueDate == null -> Confidence.MEDIUM; t.dueDate == due -> Confidence.HIGH; else -> Confidence.LOW })
         else t?.dueDate?.let { c[Column.DUE_DATE] = cell(it, ts, Confidence.LOW) }
         t?.issuer?.let { c[Column.ISSUER] = cell(it, ts, Confidence.LOW) }
@@ -172,7 +171,7 @@ object InvoiceReader {
 
     private fun looksLikeQr(s: String) = s.startsWith("http", true) || s.contains("chNFe=") || s.contains('|')
 
-    fun rows(ev: Evidence, origin: String, ref: LocalDate = LocalDate.now()): List<InvoiceRow> {
+    fun rows(ev: Evidence, origin: String, ref: Long = Days.today()): List<InvoiceRow> {
         val ts = if (ev.ocr) Source.OCR else Source.TEXT
         val qrs = mutableListOf<NfeKeys.Qr>()
         val keys = mutableListOf<Pair<NfeKeys.Key, Source>>()
@@ -217,7 +216,7 @@ object InvoiceReader {
     sealed interface Typed { data class Row(val row: InvoiceRow) : Typed; data class Bad(val error: Boletos.Error) : Typed }
 
     /** A typed/pasted code: linha digitável, barcode digits, chave or QR link. */
-    fun typed(input: String, origin: String, ref: LocalDate = LocalDate.now()): Typed {
+    fun typed(input: String, origin: String, ref: Long = Days.today()): Typed {
         val s = input.trim()
         if (looksLikeQr(s)) NfeKeys.parseQr(s)?.let { return Typed.Row(rows(Evidence(listOf(Code(s, qr = true))), origin, ref).first()) }
         val k = NfeKeys.parse(s)

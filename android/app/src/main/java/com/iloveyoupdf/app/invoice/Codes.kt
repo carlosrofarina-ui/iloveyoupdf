@@ -1,12 +1,36 @@
 package com.iloveyoupdf.app.invoice
 
-import java.time.LocalDate
-import java.time.temporal.ChronoUnit
 
 /**
  * Boletos (FEBRABAN) and NF-e/NFC-e keys: same rules as the site's web/src/lib/invoice
  * (boleto.ts, nfe.ts). Pure Kotlin, deterministic, no network.
  */
+/** Calendar days as epoch days (minSdk 23: no java.time without desugaring). */
+object Days {
+    /** Days since 1970-01-01 (proleptic Gregorian, H. Hinnant's days_from_civil). */
+    fun of(y: Int, m: Int, d: Int): Long {
+        val yy = if (m <= 2) y - 1 else y
+        val era = yy / 400
+        val yoe = yy - era * 400
+        val doy = (153 * (m + (if (m > 2) -3 else 9)) + 2) / 5 + d - 1
+        val doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
+        return era * 146097L + doe - 719468
+    }
+    fun iso(days: Long): String {
+        val z = days + 719468
+        val era = z / 146097L
+        val doe = z - era * 146097
+        val yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365
+        val doy = doe - (365 * yoe + yoe / 4 - yoe / 100)
+        val mp = (5 * doy + 2) / 153
+        val d = doy - (153 * mp + 2) / 5 + 1
+        val m = if (mp < 10) mp + 3 else mp - 9
+        val y = yoe + era * 400 + if (m <= 2) 1 else 0
+        return "%04d-%02d-%02d".format(y, m, d)
+    }
+    fun today(): Long = System.currentTimeMillis() / 86_400_000L
+}
+
 object Boletos {
     fun digits(s: String) = s.filter { it in '0'..'9' }
 
@@ -29,21 +53,21 @@ object Boletos {
     fun mod11Bank(d: String): Int { val dv = 11 - sum11(d) % 11; return if (dv == 0 || dv == 10 || dv == 11) 1 else dv }
     fun mod11Collection(d: String): Int { val r = sum11(d) % 11; return if (r == 0 || r == 1) 0 else 11 - r }
 
-    private val BASE_1997: LocalDate = LocalDate.of(1997, 10, 7)
+    private val BASE_1997 = Days.of(1997, 10, 7)
     /** After fator 9999 (21/02/2025) the count restarts at 1000 on 22/02/2025. */
-    val RESTART: LocalDate = LocalDate.of(2025, 2, 22)
+    val RESTART = Days.of(2025, 2, 22)
 
-    /** Each fator maps to two dates 9000 days apart; the one closer to [ref] wins. */
-    fun dueDate(factor: Int, ref: LocalDate = LocalDate.now()): LocalDate? {
+    /** Due date (YYYY-MM-DD). Each fator maps to two dates 9000 days apart; the one closer to [ref] (epoch day) wins. */
+    fun dueDate(factor: Int, ref: Long = Days.today()): String? {
         if (factor !in 1000..9999) return null
-        val old = BASE_1997.plusDays(factor.toLong())
-        val fresh = RESTART.plusDays((factor - 1000).toLong())
-        val dOld = Math.abs(ChronoUnit.DAYS.between(ref, old)); val dNew = Math.abs(ChronoUnit.DAYS.between(ref, fresh))
-        return if (dNew <= dOld) fresh else old
+        val old = BASE_1997 + factor
+        val fresh = RESTART + factor - 1000
+        return Days.iso(if (Math.abs(fresh - ref) <= Math.abs(old - ref)) fresh else old)
     }
 
-    fun factorOf(date: LocalDate): Int? {
-        val f = if (!date.isBefore(RESTART)) 1000 + ChronoUnit.DAYS.between(RESTART, date).toInt() else ChronoUnit.DAYS.between(BASE_1997, date).toInt()
+    /** Fator for a date given as epoch day. */
+    fun factorOf(day: Long): Int? {
+        val f = (if (day >= RESTART) 1000 + (day - RESTART) else day - BASE_1997).toInt()
         return f.takeIf { it in 1000..9999 }
     }
 
@@ -64,7 +88,7 @@ object Boletos {
     data class Boleto(
         val bank: Boolean, val barcode: String, val line: String, val lineFormatted: String,
         val bankCode: String? = null, val bankName: String? = null, val segmentName: String? = null,
-        val valueCents: Long? = null, val factor: Int? = null, val dueDate: LocalDate? = null,
+        val valueCents: Long? = null, val factor: Int? = null, val dueDate: String? = null,
     )
 
     enum class Error { LENGTH, DV, FORMAT }
@@ -80,7 +104,7 @@ object Boletos {
 
     fun bankBarcodeFromLine(l: String) = l.substring(0, 4) + l[32] + l.substring(33, 47) + l.substring(4, 9) + l.substring(10, 20) + l.substring(21, 31)
 
-    private fun bank(c: String, ref: LocalDate): Boleto {
+    private fun bank(c: String, ref: Long): Boleto {
         val line = bankLineFromBarcode(c)
         val factor = c.substring(5, 9).toInt()
         val code = c.substring(0, 3)
@@ -108,7 +132,7 @@ object Boletos {
             segmentName = SEGMENTS[c[1].toString()], valueCents = if (real) c.substring(4, 15).toLong() else null)
     }
 
-    fun parse(input: String, ref: LocalDate = LocalDate.now()): Result {
+    fun parse(input: String, ref: Long = Days.today()): Result {
         val d = digits(input)
         return when (d.length) {
             44 -> if (d[0] == '8') {

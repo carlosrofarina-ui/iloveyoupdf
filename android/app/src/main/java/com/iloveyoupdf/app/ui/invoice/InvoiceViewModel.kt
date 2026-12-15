@@ -40,7 +40,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.time.LocalDate
 import kotlin.coroutines.resume
 
 /** A message for the user: a string resource and its argument. */
@@ -204,7 +203,7 @@ class InvoiceViewModel(app: Application) : AndroidViewModel(app) {
         val app = getApplication<Application>()
         val header = COLUMN_LABELS.map(app::getString) + app.getString(R.string.ilyp_invoice_col_origin)
         val sheet = InvoiceReader.sheet(_state.value.rows, header) { app.getString(if (it) R.string.ilyp_invoice_status_ok else R.string.ilyp_invoice_status_check) }
-        val file = File(ResultFiles.resultsDir(app).apply { mkdirs() }, "notas-boletos-${LocalDate.now()}.${format.ext}")
+        val file = File(ResultFiles.resultsDir(app).apply { mkdirs() }, "notas-boletos-${com.iloveyoupdf.app.invoice.Days.iso(com.iloveyoupdf.app.invoice.Days.today())}.${format.ext}")
         if (format == Format.XLSX) file.writeBytes(InvoiceExport.xlsx(sheet)) else file.writeText(InvoiceExport.csv(sheet))
         return file
     }
