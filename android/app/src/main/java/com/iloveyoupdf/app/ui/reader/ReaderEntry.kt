@@ -1,6 +1,6 @@
 package com.iloveyoupdf.app.ui.reader
 
-import android.app.Activity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Article
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
@@ -10,7 +10,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.chethan616.clearpdf.R
 import com.iloveyoupdf.app.reader.ReadAloudPlayer
@@ -36,7 +35,7 @@ fun ReaderMenu(expanded: Boolean, onDismiss: () -> Unit, onReadAloud: () -> Unit
 /** Speech stops when the viewer goes away (but not on a rotation). */
 @Composable
 fun StopReadAloudOnDispose() {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     DisposableEffect(Unit) {
         onDispose { if (activity?.isChangingConfigurations != true) ReadAloudPlayer.stop() }
     }
