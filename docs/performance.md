@@ -124,3 +124,28 @@ cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/
 bash scripts/perf-lighthouse.sh /tmp/lh 3 antes=http://127.0.0.1:3080 depois=http://127.0.0.1:3999
 node scripts/perf-tool-ready.mjs http://127.0.0.1:3999 200
 ```
+
+# Fase 2 — redesign com mais 3D, dentro do orçamento
+
+O que mudou: hero 3D "documento vivo" (folhas impressas encenam as ferramentas em loop — leque → juntar → dividir → comprimir,
+`src/lib/hero/choreo.ts` com testes — com o símbolo flutuando à frente, luz de contorno coral, partículas, parallax de mouse/giro;
+rolar a página junta as folhas), ícones dos cartões de ferramenta que saltam em profundidade (translateZ) no tilt, e folhas impressas
+derivando devagar ao fundo das páginas de ferramenta (só CSS). O 3D continua sob demanda, pausado fora da tela e com a aba oculta,
+e estático com `prefers-reduced-motion`, sem WebGL, com economia de dados ou em aparelhos fracos.
+
+Orçamento (Lighthouse, mediana de 3, mesma metodologia; exigido: mobile Perf ≥ 90, A11y 100, CLS < 0,05):
+
+| Lado | Página | Perfil | Perf | A11y | FCP | LCP | TBT | CLS | TTFB | Peso | Req. |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| fase2 | pt-BR | mobile | 94 (93/94/94) | 100 | 0.9 s | 3.1 s | 54 ms | 0.000 | 21 ms | 364 KiB | 26 |
+| fase2 | pt-BR | desktop | 100 (100/100/100) | 100 | 0.3 s | 0.8 s | 0 ms | 0.000 | 6 ms | 381 KiB | 28 |
+| fase2 | pt-BR/remove-pages | mobile | 97 (95/97/97) | 100 | 0.9 s | 2.6 s | 39 ms | 0.001 | 44 ms | 395 KiB | 29 |
+| fase2 | pt-BR/remove-pages | desktop | 100 (100/100/100) | 100 | 0.3 s | 0.6 s | 0 ms | 0.008 | 32 ms | 411 KiB | 31 |
+| fase2 | pt-BR/merge-pdf | mobile | 96 (95/96/96) | 100 | 0.8 s | 2.7 s | 58 ms | 0.000 | 25 ms | 389 KiB | 28 |
+| fase2 | pt-BR/merge-pdf | desktop | 100 (100/100/100) | 100 | 0.3 s | 0.7 s | 0 ms | 0.010 | 28 ms | 405 KiB | 30 |
+| fase2 | pt-BR/compress-pdf | mobile | 93 (89/93/93) | 100 | 0.9 s | 3.3 s | 43 ms | 0.000 | 36 ms | 389 KiB | 28 |
+| fase2 | pt-BR/compress-pdf | desktop | 100 (100/100/100) | 100 | 0.3 s | 0.7 s | 0 ms | 0.010 | 27 ms | 405 KiB | 30 |
+| fase2 | pt-BR/pdf-forms | mobile | 95 (93/95/99) | 100 | 0.9 s | 2.9 s | 24 ms | 0.003 | 31 ms | 400 KiB | 29 |
+| fase2 | pt-BR/pdf-forms | desktop | 100 (100/100/100) | 100 | 0.3 s | 0.7 s | 0 ms | 0.000 | 24 ms | 416 KiB | 31 |
+
+Capturas antes/depois (mobile e desktop, claro e escuro): `docs/screenshots/redesign/`.

@@ -47,7 +47,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
     faq: FAQS.map((i) => ({ q: t(`seo.q${i}`, { name }), a: t(`seo.a${i}`, { name, mb: maxMb() }) })),
   });
   return (
-    <div className={`mx-auto ${tool.runner === "scan" || tool.runner === "sign" || tool.runner === "pages" || tool.runner === "edit" || tool.runner === "flow" || tool.runner === "forms" ? "max-w-6xl" : tool.runner === "markdown" ? "max-w-4xl" : "max-w-3xl"} px-4 sm:px-6 pt-8`}>
+    <div className={`tool-aura mx-auto ${tool.runner === "scan" || tool.runner === "sign" || tool.runner === "pages" || tool.runner === "edit" || tool.runner === "flow" || tool.runner === "forms" ? "max-w-6xl" : tool.runner === "markdown" ? "max-w-4xl" : "max-w-3xl"} px-4 sm:px-6 pt-8`}>
       <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-ink/75 dark:text-white/70 hover:text-heart-deep dark:hover:text-coral">
         <ArrowLeft className="size-4" aria-hidden /> {t("tool.back")}
       </Link>

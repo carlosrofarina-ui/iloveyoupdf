@@ -4,50 +4,72 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
+import { actAt, sheetPose } from "@/lib/hero/choreo";
+
 /**
- * "Document lab": a loose stack of translucent PDF sheets. They fan out around the
- * brand symbol and, as the page scrolls, gather and compress back into one sheet.
- * Pointer (or device tilt) steers the whole stack.
+ * "Living document": printed PDF sheets act out the tools on a loop (fan → merge → split → compress,
+ * see lib/hero/choreo), with the brand symbol floating in front. Pointer (or device tilt) steers the
+ * whole scene; scrolling folds the sheets back into one stack.
  */
 const SHEETS = 7;
 
 type Input = { x: number; y: number; scroll: number };
 
-function Sheet({ i, input, symbol, dark }: { i: number; input: React.RefObject<Input>; symbol: THREE.Texture; dark: boolean }) {
+/** A printed page drawn once on a canvas: title bar, text lines, an image block. */
+function usePageTexture(dark: boolean) {
+  return useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = 192; c.height = 256;
+    const g = c.getContext("2d")!;
+    g.fillStyle = dark ? "#24304a" : "#ffffff"; g.fillRect(0, 0, 192, 256);
+    g.fillStyle = "#ff2d46"; g.fillRect(18, 20, 92, 12);
+    g.fillStyle = dark ? "rgba(255,255,255,.28)" : "rgba(27,37,57,.22)";
+    for (let k = 0; k < 13; k++) g.fillRect(18, 48 + k * 13, k % 4 === 3 ? 96 : 156, 5);
+    g.fillStyle = dark ? "rgba(255,107,91,.45)" : "rgba(255,107,91,.35)"; g.fillRect(18, 222, 70, 18);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }, [dark]);
+}
+
+function Sheet({ i, input, page }: { i: number; input: React.RefObject<Input>; page: THREE.Texture }) {
   const ref = useRef<THREE.Mesh>(null);
-  const seed = useMemo(() => ({ a: (i / SHEETS) * Math.PI * 2, s: 0.6 + ((i * 37) % 10) / 25 }), [i]);
-  const front = i === 0;
   useFrame(({ clock }) => {
     const m = ref.current;
     if (!m) return;
     const t = clock.elapsedTime;
-    const spread = 1 - Math.min(1, input.current.scroll * 1.6); // scroll compresses the fan
-    const fan = front ? 0 : spread;
-    const r = 1.9 * fan;
-    const tx = Math.cos(seed.a + t * 0.12 * seed.s) * r * 1.25;
-    const ty = Math.sin(seed.a + t * 0.12 * seed.s) * r * 0.62;
-    const tz = front ? 0.9 : -0.4 - i * 0.42 * (0.3 + fan); // deep stack: parallax reads clearly
-    m.position.x += (tx - m.position.x) * 0.06;
-    m.position.y += (ty + Math.sin(t * 0.8 + i) * 0.06 - m.position.y) * 0.06;
-    m.position.z += (tz - m.position.z) * 0.06;
-    m.rotation.z += ((front ? 0 : Math.sin(seed.a) * 0.5 * fan) - m.rotation.z) * 0.06;
-    m.rotation.y += ((front ? 0 : Math.cos(seed.a + t * 0.2) * 0.6 * fan) - m.rotation.y) * 0.06;
+    const p = sheetPose(i, SHEETS - 1, actAt(t), t, input.current.scroll);
+    const k = 0.05;
+    m.position.x += (p.x - m.position.x) * k;
+    m.position.y += (p.y + Math.sin(t * 0.8 + i) * 0.04 - m.position.y) * k;
+    m.position.z += (p.z - 0.4 - m.position.z) * k;
+    m.rotation.x += (p.rx - m.rotation.x) * k;
+    m.rotation.y += (p.ry - m.rotation.y) * k;
+    m.rotation.z += (p.rz - m.rotation.z) * k;
+    m.scale.y += (p.sy - m.scale.y) * k;
   });
-  const color = front ? "#ffffff" : i % 2 ? "#ff6b5b" : "#ff2d46";
   return (
     <mesh ref={ref} position={[0, 0, -i * 0.2]}>
       <planeGeometry args={[1.5, 2]} />
-      <meshPhysicalMaterial
-        color={color}
-        map={front ? symbol : null}
-        transparent
-        opacity={front ? 1 : dark ? 0.42 : 0.32}
-        roughness={0.25}
-        transmission={front ? 0 : 0.4}
-        side={THREE.DoubleSide}
-        emissive={front ? "#000000" : color}
-        emissiveIntensity={dark ? 0.35 : 0.12}
-      />
+      <meshStandardMaterial map={page} emissive="#ffffff" emissiveMap={page} emissiveIntensity={0.45} roughness={0.55} metalness={0.05} side={THREE.DoubleSide} transparent opacity={0.94} />
+    </mesh>
+  );
+}
+
+/** The brand symbol, floating in front of the sheets. */
+function Badge({ symbol }: { symbol: THREE.Texture }) {
+  const ref = useRef<THREE.Mesh>(null);
+  useFrame(({ clock }) => {
+    const m = ref.current;
+    if (!m) return;
+    const t = clock.elapsedTime;
+    m.position.y = 0.55 + Math.sin(t * 1.1) * 0.08;
+    m.rotation.y = Math.sin(t * 0.6) * 0.35;
+  });
+  return (
+    <mesh ref={ref} position={[0.75, 0.55, 1.1]}>
+      <planeGeometry args={[0.85, 0.85]} />
+      <meshStandardMaterial map={symbol} transparent roughness={0.3} side={THREE.DoubleSide} />
     </mesh>
   );
 }
@@ -91,9 +113,11 @@ function Rig({ input, children }: { input: React.RefObject<Input>; children: Rea
 function Stack({ input, dark }: { input: React.RefObject<Input>; dark: boolean }) {
   const symbol = useTexture("/brand-symbol.webp");
   symbol.colorSpace = THREE.SRGBColorSpace;
+  const page = usePageTexture(dark);
   return (
     <Rig input={input}>
-      {Array.from({ length: SHEETS }, (_, i) => <Sheet key={i} i={i} input={input} symbol={symbol} dark={dark} />)}
+      {Array.from({ length: SHEETS - 1 }, (_, i) => <Sheet key={i} i={i} input={input} page={page} />)}
+      <Badge symbol={symbol} />
       <Particles dark={dark} />
     </Rig>
   );
@@ -105,6 +129,8 @@ export default function HeroScene({ input, dark, active = true }: { input: React
       <ambientLight intensity={1.1} />
       <directionalLight position={[3, 4, 5]} intensity={1.4} />
       <pointLight position={[-3, -2, 2]} intensity={8} color="#ff6b5b" />
+      {/* coral rim light from behind: outlines the sheets as they move */}
+      <pointLight position={[0, 1, -3]} intensity={dark ? 14 : 9} color="#ff2d46" />
       <Stack input={input} dark={dark} />
     </Canvas>
   );
