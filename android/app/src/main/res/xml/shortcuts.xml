@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Static launcher shortcuts for the most used tools. Each data URI is routed by
+     com.iloveyoupdf.app.links.AppLinkRouter (AppLinkRouterTest checks none is dead). -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
 
     <shortcut
-        android:shortcutId="open_pdf"
+        android:shortcutId="scan_document"
         android:enabled="true"
-        android:icon="@drawable/ic_shortcut_open"
-        android:shortcutShortLabel="@string/shortcut_open_short"
-        android:shortcutLongLabel="@string/shortcut_open_long">
+        android:icon="@drawable/ic_shortcut_scan"
+        android:shortcutShortLabel="@string/shortcut_scan_short"
+        android:shortcutLongLabel="@string/shortcut_scan_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="com.chethan616.clearpdf"
+            android:targetPackage="com.iloveyoupdf.app"
             android:targetClass="com.chethan616.clearpdf.MainActivity"
-            android:data="iloveyoupdf://open" />
-        <categories android:name="android.shortcut.conversation" />
+            android:data="iloveyoupdf://scan" />
     </shortcut>
 
     <shortcut
@@ -20,13 +22,13 @@
         android:enabled="true"
         android:icon="@drawable/ic_shortcut_merge"
         android:shortcutShortLabel="@string/shortcut_merge_short"
-        android:shortcutLongLabel="@string/shortcut_merge_long">
+        android:shortcutLongLabel="@string/shortcut_merge_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="com.chethan616.clearpdf"
+            android:targetPackage="com.iloveyoupdf.app"
             android:targetClass="com.chethan616.clearpdf.MainActivity"
             android:data="iloveyoupdf://merge" />
-        <categories android:name="android.shortcut.conversation" />
     </shortcut>
 
     <shortcut
@@ -34,27 +36,41 @@
         android:enabled="true"
         android:icon="@drawable/ic_shortcut_compress"
         android:shortcutShortLabel="@string/shortcut_compress_short"
-        android:shortcutLongLabel="@string/shortcut_compress_long">
+        android:shortcutLongLabel="@string/shortcut_compress_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="com.chethan616.clearpdf"
+            android:targetPackage="com.iloveyoupdf.app"
             android:targetClass="com.chethan616.clearpdf.MainActivity"
             android:data="iloveyoupdf://compress" />
-        <categories android:name="android.shortcut.conversation" />
     </shortcut>
 
     <shortcut
-        android:shortcutId="create_pdf"
+        android:shortcutId="sign_pdf"
         android:enabled="true"
-        android:icon="@drawable/ic_shortcut_create"
-        android:shortcutShortLabel="@string/shortcut_create_short"
-        android:shortcutLongLabel="@string/shortcut_create_long">
+        android:icon="@drawable/ic_shortcut_sign"
+        android:shortcutShortLabel="@string/shortcut_sign_short"
+        android:shortcutLongLabel="@string/shortcut_sign_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="com.chethan616.clearpdf"
+            android:targetPackage="com.iloveyoupdf.app"
             android:targetClass="com.chethan616.clearpdf.MainActivity"
-            android:data="iloveyoupdf://create" />
-        <categories android:name="android.shortcut.conversation" />
+            android:data="iloveyoupdf://sign" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="open_pdf"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_open"
+        android:shortcutShortLabel="@string/shortcut_open_short"
+        android:shortcutLongLabel="@string/shortcut_open_long"
+        android:shortcutDisabledMessage="@string/shortcut_disabled">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.iloveyoupdf.app"
+            android:targetClass="com.chethan616.clearpdf.MainActivity"
+            android:data="iloveyoupdf://open" />
     </shortcut>
 
 </shortcuts>

@@ -1,0 +1,36 @@
+iloveyoupdf reúne en una sola app todo lo que necesitas para trabajar con PDF en el móvil: escanear documentos, unir PDF, comprimir PDF, firmar PDF, hacer OCR y convertir Word a PDF, sin complicaciones.
+
+<b>Escanea documentos con calidad</b>
+• Escáner de documentos con recorte automático de 4 esquinas o en rectángulo
+• Modos Libro, Documento de identidad, Recibo y Pizarra
+• Filtros de color, escala de grises y blanco y negro; elimina sombras, pliegues y dedos
+• Varias páginas en un solo PDF, con OCR justo después de escanear
+
+<b>Organiza y optimiza</b>
+• Unir PDF (combinar varios archivos), dividir PDF, extraer y eliminar páginas, girar y reordenar
+• Comprimir PDF para enviarlo por correo o chat
+• Reparar PDF y convertir a PDF/A
+• OCR en 17 idiomas: convierte páginas escaneadas en texto buscable y copiable
+
+<b>Convierte en segundos</b>
+• Word a PDF, Excel a PDF, PowerPoint a PDF, JPG a PDF y HTML a PDF
+• PDF a Word, PDF a Excel, PDF a PowerPoint, PDF a JPG y PDF a Markdown
+• Traducir PDF entre español, inglés y portugués
+
+<b>Edita y firma</b>
+• Firmar PDF: dibuja, escribe o usa una foto de tu firma y colócala en la página
+• Editor de PDF con texto, imágenes, formas, lápiz y formularios
+• Números de página, marca de agua y recorte de páginas
+• Proteger PDF con contraseña, desbloquear PDF y censurar información sensible
+
+<b>Hecha para el día a día</b>
+• Comparte un PDF o una foto desde cualquier app y elige la herramienta
+• Flujos: guarda una secuencia de herramientas (por ejemplo escanear → OCR → comprimir) y ejecútala en lote
+• Historial y favoritos para volver a encontrar tus archivos
+• Visor de PDF, Word, Excel, PowerPoint, texto e imágenes
+• Tema claro y oscuro, en español, inglés y portugués
+
+<b>Privacidad</b>
+Muchas herramientas funcionan en el propio dispositivo, sin enviar nada. Las que necesitan el servidor suben el archivo solo para procesarlo y el resultado vuelve a ti. Sin registro obligatorio.
+
+También en el navegador: https://iloveyoupdf.org. Los enlaces de herramientas del sitio se abren directamente en la app.

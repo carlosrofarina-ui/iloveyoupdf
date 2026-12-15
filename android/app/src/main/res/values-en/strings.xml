@@ -983,4 +983,11 @@
     <string name="motion_reset">Reset motion</string>
     <string name="settings_invert_share_morph">Swap share and open</string>
     <string name="settings_invert_share_morph_desc">In the viewer, tap the round button to share the document and press, hold and swipe up to open another file.</string>
+    <string name="shortcut_scan_short">Scan</string>
+    <string name="shortcut_scan_long">Scan a document to PDF</string>
+    <string name="shortcut_sign_short">Sign PDF</string>
+    <string name="shortcut_sign_long">Sign a PDF document</string>
+    <string name="shortcut_disabled">Shortcut unavailable</string>
+    <string name="app_link_label">Open tool in iloveyoupdf</string>
+    <string name="activity_document_label">Document</string>
 </resources>

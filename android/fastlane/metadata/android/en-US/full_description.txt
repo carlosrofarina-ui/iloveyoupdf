@@ -1,0 +1,36 @@
+iloveyoupdf puts everything you need to work with PDFs on your phone into one app: scan documents, merge PDF, compress PDF, sign PDF, run OCR and convert Word to PDF, with no hassle.
+
+<b>Scan documents that look sharp</b>
+• Document scanner with automatic 4-corner or rectangle crop
+• Book, ID card, Receipt and Whiteboard modes
+• Color, grayscale and black-and-white filters; removes shadows, folds and fingers
+• Many pages in one PDF, with OCR right after scanning
+
+<b>Organize and optimize</b>
+• Merge PDF files, split PDF, extract and remove pages, rotate and reorder
+• Compress PDF to send by email or chat
+• Repair PDF and convert to PDF/A
+• OCR in 17 languages: turn scanned pages into searchable, copyable text
+
+<b>Convert in seconds</b>
+• Word to PDF, Excel to PDF, PowerPoint to PDF, JPG to PDF and HTML to PDF
+• PDF to Word, PDF to Excel, PDF to PowerPoint, PDF to JPG and PDF to Markdown
+• Translate PDF between English, Portuguese and Spanish
+
+<b>Edit and sign</b>
+• Sign PDF: draw, type or use a photo of your signature and place it on the page
+• PDF editor with text, images, shapes, pen and forms
+• Page numbers, watermark and page cropping
+• Protect PDF with a password, unlock PDF and redact sensitive information
+
+<b>Made for everyday use</b>
+• Share a PDF or photo from any app and pick the tool
+• Flows: save a sequence of tools (for example scan → OCR → compress) and run it in batch
+• History and favorites to find your files again
+• Viewer for PDF, Word, Excel, PowerPoint, text and images
+• Light and dark theme, in English, Portuguese and Spanish
+
+<b>Privacy</b>
+Many tools run on your device and send nothing. Those that need the server upload the file only to process it, and the result comes back to you. No sign-up required.
+
+Also in your browser: https://iloveyoupdf.org. Tool links from the site open straight in the app.
