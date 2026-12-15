@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Scanner avec le téléphone",
+    "title": "Scanner avec le téléphone",
+    "subtitle": "Chaque photo prise apparaît ici instantanément.",
+    "step1": "Ouvrez l'appareil photo du téléphone ou l'app iloveyoupdf.",
+    "step2": "Visez le code QR et touchez le lien.",
+    "step3": "Photographiez les pages : elles arrivent ici dans l'ordre, déjà recadrées.",
+    "qrAlt": "Code QR pour associer le téléphone",
+    "orOpen": "Ou ouvrez sur le téléphone :",
+    "waiting": "En attente du téléphone…",
+    "connected": "Téléphone connecté",
+    "reconnecting": "Reconnexion…",
+    "sending": "Réception {n} sur {total}…",
+    "expiresIn": "Expire dans {time}",
+    "received": "{count, plural, one {# page reçue} other {# pages reçues}}",
+    "arrived": "Page {n} reçue",
+    "ended": "Session terminée.",
+    "expired": "La session a expiré pour inactivité.",
+    "keepEditing": "{count, plural, one {La page reçue reste ici pour l'édition.} other {Les # pages reçues restent ici pour l'édition.}}",
+    "restart": "Nouvelle session",
+    "end": "Terminer la session",
+    "finish": "Terminé",
+    "privacy": "Les pages transitent par notre serveur uniquement en mémoire et sont supprimées dès leur arrivée ici ou à la fin de la session.",
+    "error": "Impossible de démarrer la session. Réessayez dans un instant.",
+    "phone": {
+      "title": "Numérisation vers l'ordinateur",
+      "desc": "Photographiez les pages : chacune apparaît aussitôt sur l'écran de l'ordinateur.",
+      "tip": "Cadrez toute la feuille avec une bonne lumière ; nous la recadrons et la redressons automatiquement.",
+      "shoot": "Prendre une photo",
+      "gallery": "Choisir dans la galerie",
+      "preparing": "Préparation de la photo…",
+      "progress": "Envoi {n} sur {total}…",
+      "allSent": "{count, plural, one {# page envoyée. Continuez à photographier.} other {# pages envoyées. Continuez à photographier.}}",
+      "retrying": "Pas de connexion — renvoi automatique.",
+      "retryNow": "Réessayer",
+      "ended": "L'ordinateur a terminé la session.",
+      "invalid": "Ce lien a expiré ou n'est pas valide.",
+      "invalidDesc": "Ouvrez « Scanner avec le téléphone » sur l'ordinateur et lisez le nouveau code QR.",
+      "pageAlt": "Page {n}",
+      "state": {
+        "queued": "En attente",
+        "sending": "Envoi",
+        "sent": "Envoyée",
+        "failed": "Non envoyée"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Mit dem Handy scannen",
+    "title": "Mit dem Handy scannen",
+    "subtitle": "Jedes Foto erscheint sofort hier.",
+    "step1": "Öffne die Handykamera oder die iloveyoupdf-App.",
+    "step2": "Richte sie auf den QR-Code und tippe auf den Link.",
+    "step3": "Fotografiere die Seiten: Sie kommen der Reihe nach und schon zugeschnitten hier an.",
+    "qrAlt": "QR-Code zum Koppeln des Handys",
+    "orOpen": "Oder auf dem Handy öffnen:",
+    "waiting": "Warte auf das Handy…",
+    "connected": "Handy verbunden",
+    "reconnecting": "Verbindung wird wiederhergestellt…",
+    "sending": "Empfange {n} von {total}…",
+    "expiresIn": "Läuft ab in {time}",
+    "received": "{count, plural, one {# Seite empfangen} other {# Seiten empfangen}}",
+    "arrived": "Seite {n} empfangen",
+    "ended": "Sitzung beendet.",
+    "expired": "Die Sitzung ist wegen Inaktivität abgelaufen.",
+    "keepEditing": "{count, plural, one {Die empfangene Seite bleibt hier zum Bearbeiten.} other {Die # empfangenen Seiten bleiben hier zum Bearbeiten.}}",
+    "restart": "Neue Sitzung",
+    "end": "Sitzung beenden",
+    "finish": "Fertig",
+    "privacy": "Die Seiten laufen nur im Arbeitsspeicher über unseren Server und werden gelöscht, sobald sie hier ankommen oder die Sitzung endet.",
+    "error": "Die Sitzung konnte nicht gestartet werden. Bitte versuche es gleich noch einmal.",
+    "phone": {
+      "title": "Scannen zum Computer",
+      "desc": "Fotografiere die Seiten: Jede erscheint sofort auf dem Bildschirm des Computers.",
+      "tip": "Erfasse das ganze Blatt bei gutem Licht; wir schneiden es automatisch zu und richten es gerade.",
+      "shoot": "Foto aufnehmen",
+      "gallery": "Aus Galerie wählen",
+      "preparing": "Foto wird vorbereitet…",
+      "progress": "Sende {n} von {total}…",
+      "allSent": "{count, plural, one {# Seite gesendet. Einfach weiter fotografieren.} other {# Seiten gesendet. Einfach weiter fotografieren.}}",
+      "retrying": "Keine Verbindung – wir senden automatisch erneut.",
+      "retryNow": "Jetzt erneut versuchen",
+      "ended": "Der Computer hat die Sitzung beendet.",
+      "invalid": "Dieser Link ist abgelaufen oder ungültig.",
+      "invalidDesc": "Öffne „Mit dem Handy scannen“ am Computer und scanne den neuen QR-Code.",
+      "pageAlt": "Seite {n}",
+      "state": {
+        "queued": "In Warteschlange",
+        "sending": "Wird gesendet",
+        "sent": "Gesendet",
+        "failed": "Nicht gesendet"
+      }
+    }
+  }
+}

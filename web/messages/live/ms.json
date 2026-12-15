@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Imbas dengan telefon",
+    "title": "Imbas dengan telefon",
+    "subtitle": "Setiap foto yang anda ambil terus muncul di sini.",
+    "step1": "Buka kamera telefon atau aplikasi iloveyoupdf.",
+    "step2": "Halakan ke kod QR dan ketik pautan.",
+    "step3": "Ambil foto halaman: ia tiba di sini mengikut urutan, sudah dipangkas.",
+    "qrAlt": "Kod QR untuk memadankan telefon",
+    "orOpen": "Atau buka di telefon:",
+    "waiting": "Menunggu telefon…",
+    "connected": "Telefon disambungkan",
+    "reconnecting": "Menyambung semula…",
+    "sending": "Menerima {n} daripada {total}…",
+    "expiresIn": "Tamat dalam {time}",
+    "received": "{count} halaman diterima",
+    "arrived": "Halaman {n} diterima",
+    "ended": "Sesi tamat.",
+    "expired": "Sesi tamat kerana tiada aktiviti.",
+    "keepEditing": "{count} halaman yang diterima kekal di sini untuk disunting.",
+    "restart": "Sesi baharu",
+    "end": "Tamatkan sesi",
+    "finish": "Selesai",
+    "privacy": "Halaman melalui pelayan kami dalam memori sahaja dan dipadam sebaik tiba di sini atau apabila sesi tamat.",
+    "error": "Tidak dapat memulakan sesi. Cuba lagi sebentar lagi.",
+    "phone": {
+      "title": "Mengimbas ke komputer",
+      "desc": "Ambil foto halaman: setiap satu terus muncul di skrin komputer.",
+      "tip": "Muatkan seluruh helaian dalam bingkai dengan cahaya baik; kami memangkas dan meluruskannya secara automatik.",
+      "shoot": "Ambil foto",
+      "gallery": "Pilih daripada galeri",
+      "preparing": "Menyediakan foto…",
+      "progress": "Menghantar {n} daripada {total}…",
+      "allSent": "{count} halaman dihantar. Teruskan mengambil foto.",
+      "retrying": "Tiada sambungan — kami akan hantar semula secara automatik.",
+      "retryNow": "Cuba sekarang",
+      "ended": "Komputer menamatkan sesi.",
+      "invalid": "Pautan ini telah tamat tempoh atau tidak sah.",
+      "invalidDesc": "Buka \"Imbas dengan telefon\" pada komputer dan imbas kod QR yang baharu.",
+      "pageAlt": "Halaman {n}",
+      "state": {
+        "queued": "Dalam baris gilir",
+        "sending": "Menghantar",
+        "sent": "Dihantar",
+        "failed": "Tidak dihantar"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Telefonla tara",
+    "title": "Telefonla tara",
+    "subtitle": "Çektiğiniz her fotoğraf anında burada görünür.",
+    "step1": "Telefonunuzun kamerasını veya iloveyoupdf uygulamasını açın.",
+    "step2": "QR koduna doğrultun ve bağlantıya dokunun.",
+    "step3": "Sayfaları fotoğraflayın: sırayla ve kırpılmış olarak buraya gelir.",
+    "qrAlt": "Telefonu eşlemek için QR kodu",
+    "orOpen": "Veya telefonda açın:",
+    "waiting": "Telefon bekleniyor…",
+    "connected": "Telefon bağlı",
+    "reconnecting": "Yeniden bağlanılıyor…",
+    "sending": "{total} sayfadan {n}. alınıyor…",
+    "expiresIn": "{time} içinde sona erer",
+    "received": "{count, plural, one {# sayfa alındı} other {# sayfa alındı}}",
+    "arrived": "{n}. sayfa alındı",
+    "ended": "Oturum sona erdi.",
+    "expired": "Oturum hareketsizlik nedeniyle sona erdi.",
+    "keepEditing": "{count, plural, one {Alınan sayfa düzenleme için burada kalır.} other {Alınan # sayfa düzenleme için burada kalır.}}",
+    "restart": "Yeni oturum",
+    "end": "Oturumu bitir",
+    "finish": "Bitti",
+    "privacy": "Sayfalar sunucumuzdan yalnızca bellekte geçer; buraya ulaşınca veya oturum bitince silinir.",
+    "error": "Oturum başlatılamadı. Lütfen biraz sonra tekrar deneyin.",
+    "phone": {
+      "title": "Bilgisayara tarama",
+      "desc": "Sayfaları fotoğraflayın: her biri anında bilgisayar ekranında görünür.",
+      "tip": "Sayfanın tamamını iyi ışıkta kadraja alın; otomatik olarak kırpar ve düzeltiriz.",
+      "shoot": "Fotoğraf çek",
+      "gallery": "Galeriden seç",
+      "preparing": "Fotoğraf hazırlanıyor…",
+      "progress": "{total} sayfadan {n}. gönderiliyor…",
+      "allSent": "{count, plural, one {# sayfa gönderildi. Çekmeye devam edebilirsiniz.} other {# sayfa gönderildi. Çekmeye devam edebilirsiniz.}}",
+      "retrying": "Bağlantı yok — otomatik olarak yeniden göndereceğiz.",
+      "retryNow": "Şimdi dene",
+      "ended": "Bilgisayar oturumu sonlandırdı.",
+      "invalid": "Bu bağlantının süresi doldu veya geçersiz.",
+      "invalidDesc": "Bilgisayarda \"Telefonla tara\"yı açın ve yeni QR kodunu okutun.",
+      "pageAlt": "Sayfa {n}",
+      "state": {
+        "queued": "Sırada",
+        "sending": "Gönderiliyor",
+        "sent": "Gönderildi",
+        "failed": "Gönderilmedi"
+      }
+    }
+  }
+}

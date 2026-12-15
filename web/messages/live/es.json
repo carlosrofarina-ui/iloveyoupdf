@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Escanear con el móvil",
+    "title": "Escanear con el móvil",
+    "subtitle": "Cada foto que hagas aparece aquí al instante.",
+    "step1": "Abre la cámara del móvil o la app iloveyoupdf.",
+    "step2": "Apunta al código QR y toca el enlace.",
+    "step3": "Fotografía las páginas: llegan aquí en orden y ya recortadas.",
+    "qrAlt": "Código QR para vincular el móvil",
+    "orOpen": "O ábrelo en el móvil:",
+    "waiting": "Esperando al móvil…",
+    "connected": "Móvil conectado",
+    "reconnecting": "Reconectando…",
+    "sending": "Recibiendo {n} de {total}…",
+    "expiresIn": "Caduca en {time}",
+    "received": "{count, plural, one {# página recibida} other {# páginas recibidas}}",
+    "arrived": "Página {n} recibida",
+    "ended": "Sesión finalizada.",
+    "expired": "La sesión caducó por inactividad.",
+    "keepEditing": "{count, plural, one {La página recibida sigue aquí para editarla.} other {Las # páginas recibidas siguen aquí para editarlas.}}",
+    "restart": "Nueva sesión",
+    "end": "Finalizar sesión",
+    "finish": "Terminar",
+    "privacy": "Las páginas pasan por nuestro servidor solo en memoria y se borran en cuanto llegan aquí o cuando termina la sesión.",
+    "error": "No se pudo iniciar la sesión. Inténtalo de nuevo en unos instantes.",
+    "phone": {
+      "title": "Escaneando para el ordenador",
+      "desc": "Fotografía las páginas: cada una aparece al instante en la pantalla del ordenador.",
+      "tip": "Encuadra la hoja entera con buena luz; la recortamos y enderezamos automáticamente.",
+      "shoot": "Hacer foto",
+      "gallery": "Elegir de la galería",
+      "preparing": "Preparando la foto…",
+      "progress": "Enviando {n} de {total}…",
+      "allSent": "{count, plural, one {# página enviada. Puedes seguir haciendo fotos.} other {# páginas enviadas. Puedes seguir haciendo fotos.}}",
+      "retrying": "Sin conexión: reenviaremos automáticamente.",
+      "retryNow": "Reintentar ahora",
+      "ended": "El ordenador finalizó la sesión.",
+      "invalid": "Este enlace caducó o no es válido.",
+      "invalidDesc": "Abre \"Escanear con el móvil\" en el ordenador y lee el nuevo código QR.",
+      "pageAlt": "Página {n}",
+      "state": {
+        "queued": "En cola",
+        "sending": "Enviando",
+        "sent": "Enviada",
+        "failed": "No enviada"
+      }
+    }
+  }
+}

@@ -219,3 +219,36 @@ docker compose exec pg-backup ls -lh /backups
 docker compose exec -T pg-backup sh -c 'gunzip -c /backups/ilyp-AAAAMMDDTHHMMSSZ.sql.gz | psql'
 ```
 Os arquivos dos usuários (`user-data`) não entram no dump. Faça backup do volume junto (ver "Backup" acima).
+
+## Escanear com o celular (scanner ao vivo)
+
+O computador abre `/{locale}/scan-to-pdf` → **Escanear com o celular**: aparece um QR com
+`/{locale}/live/{código}#{segredo}`. O celular (navegador ou app, Scanner → ícone do computador) envia
+cada página por `POST /api/live/{código}/pages`; o computador recebe na hora por **Server-Sent Events**
+(`GET /api/live/{código}/events`). Tudo fica **só na memória** do container `web` (sem disco, sem banco,
+sem Redis): a página sai da memória quando o computador a baixa, e a sessão some ao encerrar, após
+**15 min sem atividade do celular** ou **60 min no máximo**. Dois segredos de 256 bits (um do computador,
+um do celular, no fragmento `#` da URL, que não chega aos logs). Limites: 100 páginas e 200 MB por
+sessão, 15 MB por página, 1 GB no total, 200 sessões; 12 sessões novas por IP a cada 10 min e 120
+envios por IP por minuto.
+
+Variáveis opcionais do `web` (MB): `LIVE_PAGE_MB=15`, `LIVE_SESSION_MB=200`, `LIVE_TOTAL_MB=1024`.
+
+**Proxy (obrigatório para o tempo real):** o SSE não pode ser comprimido nem bufferizado. Os dois
+Caddyfiles (`caddy/Caddyfile` e `caddy/host-site.caddy`) já fazem isso:
+
+```caddy
+@comprimir not path /api/live/*/events
+encode @comprimir zstd gzip
+reverse_proxy /api/live/*/events 127.0.0.1:3080 {
+	flush_interval -1
+	transport http {
+		read_timeout 0
+	}
+}
+```
+
+O servidor também manda `Cache-Control: no-store, no-transform`, `X-Accel-Buffering: no` e um
+comentário `: ping` a cada 15 s (mantém a conexão viva em proxies com timeout ocioso). Acesso direto
+em `http://IP:3080` (sem Caddy) já funciona. A sessão vive no processo: com mais de uma réplica do
+`web`, o computador e o celular precisam cair na mesma (hoje há uma só).

@@ -17,7 +17,9 @@
 
 iloveyoupdf.org {
 	import iloveyoupdf_seguranca
-	encode zstd gzip
+	# "Escanear com o celular": o fluxo SSE (/api/live/*/events) não pode ser comprimido nem bufferizado.
+	@comprimir not path /api/live/*/events
+	encode @comprimir zstd gzip
 	request_body {
 		max_size 105MB
 	}
@@ -31,6 +33,13 @@ iloveyoupdf.org {
 				key {remote_host}
 				events 30
 				window 1m
+			}
+		}
+		# SSE do scanner ao vivo: repassa cada evento na hora (sem buffer) e sem timeout de leitura.
+		reverse_proxy /api/live/*/events 127.0.0.1:3080 {
+			flush_interval -1
+			transport http {
+				read_timeout 0
 			}
 		}
 		reverse_proxy 127.0.0.1:3080

@@ -37,6 +37,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.PhotoLibrary
@@ -117,6 +118,7 @@ fun ScannerScreen(onBack: () -> Unit, vm: ScannerViewModel = viewModel(), initia
     var retakeId by remember { mutableStateOf<Long?>(null) }
     val unavailable = stringResource(R.string.ilyp_scan_scanner_unavailable)
     val savedMsg = stringResource(R.string.ilyp_scan_saved)
+    val qrUnavailable = stringResource(R.string.ilyp_send_scanner_unavailable)
     val scan = rememberDocumentScanner(
         onPages = { uris -> vm.add(uris, retakeId) },
         onFinished = { retakeId = null },
@@ -155,6 +157,8 @@ fun ScannerScreen(onBack: () -> Unit, vm: ScannerViewModel = viewModel(), initia
         onShare = { ResultFiles.shareAll(context, state.results, "application/pdf") },
         // one print job per PDF (batch mode makes several)
         onPrint = { state.results.forEach { ResultFiles.print(context, it) } },
+        onLive = { scanLiveQr(context, qrUnavailable, vm::startLive) },
+        onStopLive = vm::stopLive,
     )
 }
 
@@ -180,6 +184,8 @@ fun ScannerContent(
     onSave: () -> Unit = {},
     onShare: () -> Unit = {},
     onPrint: () -> Unit = {},
+    onLive: () -> Unit = {},
+    onStopLive: () -> Unit = {},
 ) {
     val (ink, sub, card) = palette()
     Column(Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background).statusBarsPadding()) {
@@ -187,11 +193,15 @@ fun ScannerContent(
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = ink) }
             Text(stringResource(R.string.ilyp_scan_title), color = ink, fontSize = 20.sp, fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f).sharedHero("scan-title"))
+            if (state.live == null) {
+                IconButton(onClick = onLive) { Icon(Icons.Rounded.Computer, stringResource(R.string.ilyp_live_start), tint = ink) }
+            }
             if (state.pages.isNotEmpty()) {
                 IconButton(onClick = onGallery) { Icon(Icons.Rounded.PhotoLibrary, stringResource(R.string.ilyp_scan_gallery), tint = ink) }
                 IconButton(onClick = onCamera) { Icon(Icons.Rounded.CameraAlt, stringResource(R.string.ilyp_scan_camera), tint = Brand.Red) }
             }
         }
+        state.live?.let { LiveBanner(it, onStopLive) }
         if (state.pages.isEmpty()) {
             EmptyScanner(state.busy, state.error, onCamera, onGallery)
             return@Column

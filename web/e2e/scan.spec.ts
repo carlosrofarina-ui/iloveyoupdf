@@ -21,7 +21,7 @@ async function pdfPagesHaveMark(bytes: Uint8Array) {
 async function load(page: Page, locale = "pt-BR") {
   await page.goto(`/${locale}/scan-to-pdf`);
   await page.getByTestId("file-input").setInputFiles(FIX);
-  await expect(page.locator("ol > li")).toHaveCount(2);
+  await expect(page.getByTestId("scan-page")).toHaveCount(2);
   await expect(page.getByTestId("preview")).toBeVisible();
 }
 
@@ -74,9 +74,9 @@ test("scan flow: detect, edit, reorder, single PDF and batch ZIP", async ({ page
   // reorder and delete (add a third page, then remove it)
   await page.getByRole("button", { name: "Mover página 1 para a direita" }).click();
   await page.getByTestId("file-input").setInputFiles(FIX[0]);
-  await expect(page.locator("ol > li")).toHaveCount(3);
+  await expect(page.getByTestId("scan-page")).toHaveCount(3);
   await page.getByRole("button", { name: "Excluir página 3" }).click();
-  await expect(page.locator("ol > li")).toHaveCount(2);
+  await expect(page.getByTestId("scan-page")).toHaveCount(2);
 
   // single PDF, Letter
   await page.getByText("Carta").click();

@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "用手機掃描",
+    "title": "用手機掃描",
+    "subtitle": "你拍的每張照片都會立即出現在這裡。",
+    "step1": "打開手機相機或 iloveyoupdf 應用程式。",
+    "step2": "對準 QR 碼並點選連結。",
+    "step3": "拍攝頁面：它們會依序、裁切好後送達這裡。",
+    "qrAlt": "用於連接手機的 QR 碼",
+    "orOpen": "或在手機上開啟：",
+    "waiting": "正在等待手機…",
+    "connected": "手機已連線",
+    "reconnecting": "正在重新連線…",
+    "sending": "正在接收第 {n}/{total} 頁…",
+    "expiresIn": "{time} 後到期",
+    "received": "已接收 {count} 頁",
+    "arrived": "已收到第 {n} 頁",
+    "ended": "工作階段已結束。",
+    "expired": "工作階段因閒置已到期。",
+    "keepEditing": "已接收的 {count} 頁仍保留在這裡供編輯。",
+    "restart": "新的工作階段",
+    "end": "結束工作階段",
+    "finish": "完成",
+    "privacy": "頁面只會在我們伺服器的記憶體中經過，送達這裡或工作階段結束後立即刪除。",
+    "error": "無法開始工作階段，請稍後再試。",
+    "phone": {
+      "title": "正在掃描到電腦",
+      "desc": "拍攝頁面：每一頁都會立即顯示在電腦螢幕上。",
+      "tip": "在光線充足處拍下整張紙，我們會自動裁切並校正。",
+      "shoot": "拍照",
+      "gallery": "從相簿選擇",
+      "preparing": "正在處理照片…",
+      "progress": "正在傳送第 {n}/{total} 頁…",
+      "allSent": "已傳送 {count} 頁，可以繼續拍攝。",
+      "retrying": "沒有網路——我們會自動重新傳送。",
+      "retryNow": "立即重試",
+      "ended": "電腦已結束工作階段。",
+      "invalid": "此連結已到期或無效。",
+      "invalidDesc": "在電腦上開啟「用手機掃描」，然後掃描新的 QR 碼。",
+      "pageAlt": "第 {n} 頁",
+      "state": {
+        "queued": "排隊中",
+        "sending": "傳送中",
+        "sent": "已傳送",
+        "failed": "未傳送"
+      }
+    }
+  }
+}

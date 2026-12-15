@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Szkennelés telefonnal",
+    "title": "Szkennelés telefonnal",
+    "subtitle": "Minden elkészült fotó azonnal megjelenik itt.",
+    "step1": "Nyisd meg a telefon kameráját vagy az iloveyoupdf alkalmazást.",
+    "step2": "Irányítsd a QR-kódra, és koppints a linkre.",
+    "step3": "Fotózd le az oldalakat: sorrendben, már levágva érkeznek ide.",
+    "qrAlt": "QR-kód a telefon párosításához",
+    "orOpen": "Vagy nyisd meg a telefonon:",
+    "waiting": "Várakozás a telefonra…",
+    "connected": "Telefon csatlakoztatva",
+    "reconnecting": "Újracsatlakozás…",
+    "sending": "{n}. fogadása (összesen {total})…",
+    "expiresIn": "Lejár: {time}",
+    "received": "{count} oldal érkezett",
+    "arrived": "Megérkezett a(z) {n}. oldal",
+    "ended": "A munkamenet véget ért.",
+    "expired": "A munkamenet inaktivitás miatt lejárt.",
+    "keepEditing": "A beérkezett {count} oldal itt marad szerkesztésre.",
+    "restart": "Új munkamenet",
+    "end": "Munkamenet befejezése",
+    "finish": "Kész",
+    "privacy": "Az oldalak csak a memóriában haladnak át a szerverünkön, és törlődnek, amint ide érnek vagy a munkamenet véget ér.",
+    "error": "Nem sikerült elindítani a munkamenetet. Próbáld újra egy kicsit később.",
+    "phone": {
+      "title": "Szkennelés a számítógépre",
+      "desc": "Fotózd le az oldalakat: mindegyik azonnal megjelenik a számítógép képernyőjén.",
+      "tip": "Jó fényben a teljes lapot fotózd le; automatikusan levágjuk és kiegyenesítjük.",
+      "shoot": "Fotó készítése",
+      "gallery": "Választás a galériából",
+      "preparing": "Fotó előkészítése…",
+      "progress": "{n}. küldése (összesen {total})…",
+      "allSent": "{count} oldal elküldve. Fotózz tovább nyugodtan.",
+      "retrying": "Nincs kapcsolat — automatikusan újraküldjük.",
+      "retryNow": "Próbálja most",
+      "ended": "A számítógép befejezte a munkamenetet.",
+      "invalid": "Ez a link lejárt vagy érvénytelen.",
+      "invalidDesc": "Nyisd meg a számítógépen a „Szkennelés telefonnal” funkciót, és olvasd be az új QR-kódot.",
+      "pageAlt": "{n}. oldal",
+      "state": {
+        "queued": "Sorban áll",
+        "sending": "Küldés",
+        "sent": "Elküldve",
+        "failed": "Nincs elküldve"
+      }
+    }
+  }
+}

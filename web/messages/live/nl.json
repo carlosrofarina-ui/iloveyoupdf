@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Scannen met je telefoon",
+    "title": "Scannen met je telefoon",
+    "subtitle": "Elke foto die je maakt verschijnt hier meteen.",
+    "step1": "Open de camera van je telefoon of de iloveyoupdf-app.",
+    "step2": "Richt op de QR-code en tik op de link.",
+    "step3": "Fotografeer de pagina's: ze komen hier op volgorde binnen, al bijgesneden.",
+    "qrAlt": "QR-code om je telefoon te koppelen",
+    "orOpen": "Of open op je telefoon:",
+    "waiting": "Wachten op je telefoon…",
+    "connected": "Telefoon verbonden",
+    "reconnecting": "Opnieuw verbinden…",
+    "sending": "{n} van {total} ontvangen…",
+    "expiresIn": "Verloopt over {time}",
+    "received": "{count, plural, one {# pagina ontvangen} other {# pagina's ontvangen}}",
+    "arrived": "Pagina {n} ontvangen",
+    "ended": "Sessie beëindigd.",
+    "expired": "De sessie is verlopen wegens inactiviteit.",
+    "keepEditing": "{count, plural, one {De ontvangen pagina blijft hier om te bewerken.} other {De # ontvangen pagina's blijven hier om te bewerken.}}",
+    "restart": "Nieuwe sessie",
+    "end": "Sessie beëindigen",
+    "finish": "Klaar",
+    "privacy": "Pagina's gaan alleen in het geheugen via onze server en worden verwijderd zodra ze hier aankomen of de sessie eindigt.",
+    "error": "Kan de sessie niet starten. Probeer het zo opnieuw.",
+    "phone": {
+      "title": "Scannen naar de computer",
+      "desc": "Fotografeer de pagina's: elke pagina verschijnt meteen op het scherm van de computer.",
+      "tip": "Zet het hele vel in beeld met goed licht; wij snijden het automatisch bij en zetten het recht.",
+      "shoot": "Foto maken",
+      "gallery": "Kiezen uit galerij",
+      "preparing": "Foto voorbereiden…",
+      "progress": "{n} van {total} verzenden…",
+      "allSent": "{count, plural, one {# pagina verzonden. Ga gerust door.} other {# pagina's verzonden. Ga gerust door.}}",
+      "retrying": "Geen verbinding — we verzenden automatisch opnieuw.",
+      "retryNow": "Nu opnieuw",
+      "ended": "De computer heeft de sessie beëindigd.",
+      "invalid": "Deze link is verlopen of ongeldig.",
+      "invalidDesc": "Open ‘Scannen met je telefoon’ op de computer en scan de nieuwe QR-code.",
+      "pageAlt": "Pagina {n}",
+      "state": {
+        "queued": "In wachtrij",
+        "sending": "Verzenden",
+        "sent": "Verzonden",
+        "failed": "Niet verzonden"
+      }
+    }
+  }
+}

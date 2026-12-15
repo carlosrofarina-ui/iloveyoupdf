@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Scanează cu telefonul",
+    "title": "Scanează cu telefonul",
+    "subtitle": "Fiecare fotografie făcută apare aici imediat.",
+    "step1": "Deschide camera telefonului sau aplicația iloveyoupdf.",
+    "step2": "Îndreapt-o spre codul QR și atinge linkul.",
+    "step3": "Fotografiază paginile: ajung aici în ordine, deja decupate.",
+    "qrAlt": "Cod QR pentru asocierea telefonului",
+    "orOpen": "Sau deschide pe telefon:",
+    "waiting": "Se așteaptă telefonul…",
+    "connected": "Telefon conectat",
+    "reconnecting": "Se reconectează…",
+    "sending": "Se primește {n} din {total}…",
+    "expiresIn": "Expiră în {time}",
+    "received": "{count, plural, one {# pagină primită} few {# pagini primite} other {# de pagini primite}}",
+    "arrived": "Pagina {n} a fost primită",
+    "ended": "Sesiune încheiată.",
+    "expired": "Sesiunea a expirat din cauza inactivității.",
+    "keepEditing": "{count, plural, one {Pagina primită rămâne} other {Paginile primite (#) rămân}} aici pentru editare.",
+    "restart": "Sesiune nouă",
+    "end": "Încheie sesiunea",
+    "finish": "Gata",
+    "privacy": "Paginile trec prin serverul nostru doar în memorie și sunt șterse imediat ce ajung aici sau când sesiunea se încheie.",
+    "error": "Sesiunea nu a putut porni. Încearcă din nou peste câteva momente.",
+    "phone": {
+      "title": "Se scanează către computer",
+      "desc": "Fotografiază paginile: fiecare apare imediat pe ecranul computerului.",
+      "tip": "Încadrează toată foaia, cu lumină bună; o decupăm și o îndreptăm automat.",
+      "shoot": "Fă o fotografie",
+      "gallery": "Alege din galerie",
+      "preparing": "Se pregătește fotografia…",
+      "progress": "Se trimite {n} din {total}…",
+      "allSent": "{count, plural, one {# pagină trimisă} few {# pagini trimise} other {# de pagini trimise}}. Poți fotografia în continuare.",
+      "retrying": "Fără conexiune — retrimitem automat.",
+      "retryNow": "Încearcă acum",
+      "ended": "Computerul a încheiat sesiunea.",
+      "invalid": "Acest link a expirat sau nu este valid.",
+      "invalidDesc": "Deschide „Scanează cu telefonul” pe computer și scanează noul cod QR.",
+      "pageAlt": "Pagina {n}",
+      "state": {
+        "queued": "În coadă",
+        "sending": "Se trimite",
+        "sent": "Trimisă",
+        "failed": "Netrimisă"
+      }
+    }
+  }
+}

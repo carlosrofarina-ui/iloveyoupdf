@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Skann med mobilen",
+    "title": "Skann med mobilen",
+    "subtitle": "Hvert bilde du tar, vises her med en gang.",
+    "step1": "Åpne mobilkameraet eller iloveyoupdf-appen.",
+    "step2": "Rett det mot QR-koden og trykk på lenken.",
+    "step3": "Ta bilder av sidene: de kommer hit i rekkefølge, allerede beskåret.",
+    "qrAlt": "QR-kode for å koble til mobilen",
+    "orOpen": "Eller åpne på mobilen:",
+    "waiting": "Venter på mobilen…",
+    "connected": "Mobilen er tilkoblet",
+    "reconnecting": "Kobler til på nytt…",
+    "sending": "Mottar {n} av {total}…",
+    "expiresIn": "Utløper om {time}",
+    "received": "{count, plural, one {# side mottatt} other {# sider mottatt}}",
+    "arrived": "Side {n} mottatt",
+    "ended": "Økten er avsluttet.",
+    "expired": "Økten utløp på grunn av inaktivitet.",
+    "keepEditing": "{count, plural, one {Den mottatte siden blir her for redigering.} other {De # mottatte sidene blir her for redigering.}}",
+    "restart": "Ny økt",
+    "end": "Avslutt økten",
+    "finish": "Ferdig",
+    "privacy": "Sidene går gjennom serveren vår bare i minnet og slettes så snart de kommer hit eller når økten avsluttes.",
+    "error": "Kunne ikke starte økten. Prøv igjen om litt.",
+    "phone": {
+      "title": "Skanner til datamaskinen",
+      "desc": "Ta bilder av sidene: hver side vises straks på skjermen til datamaskinen.",
+      "tip": "Få med hele arket i godt lys; vi beskjærer og retter det opp automatisk.",
+      "shoot": "Ta bilde",
+      "gallery": "Velg fra galleriet",
+      "preparing": "Forbereder bildet…",
+      "progress": "Sender {n} av {total}…",
+      "allSent": "{count, plural, one {# side sendt. Bare fortsett.} other {# sider sendt. Bare fortsett.}}",
+      "retrying": "Ingen tilkobling – vi sender på nytt automatisk.",
+      "retryNow": "Prøv nå",
+      "ended": "Datamaskinen avsluttet økten.",
+      "invalid": "Lenken er utløpt eller ugyldig.",
+      "invalidDesc": "Åpne «Skann med mobilen» på datamaskinen og skann den nye QR-koden.",
+      "pageAlt": "Side {n}",
+      "state": {
+        "queued": "I kø",
+        "sending": "Sender",
+        "sent": "Sendt",
+        "failed": "Ikke sendt"
+      }
+    }
+  }
+}
