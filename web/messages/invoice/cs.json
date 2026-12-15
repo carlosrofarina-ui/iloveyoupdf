@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Brazilské faktury a boleta",
+      "desc": "Načtěte brazilské faktury (NF-e, účtenky NFC-e) a boleta z PDF, fotky nebo fotoaparátem a vytvořte tabulku CSV nebo XLSX s přístupovým klíčem, CNPJ, částkou, daty a platebním řádkem ověřenými kontrolními číslicemi."
+    }
+  },
+  "invoice": {
+    "drop": "Přetáhněte sem PDF nebo fotky faktur a boleta",
+    "accepts": "DANFE NF-e, účtenky NFC-e a boleta: PDF, JPG nebo PNG, několik najednou.",
+    "choose": "Vybrat soubory",
+    "camera": "Skenovat fotoaparátem",
+    "ocr": "Použít OCR",
+    "ocrHint": "pro fotky a skenovaná PDF bez textu (soubor se pošle na náš server jen kvůli OCR a hned se smaže).",
+    "paste": "Napište nebo vložte kódy",
+    "pasteHint": "Platební řádek (linha digitável), číslice čárového kódu, 44místný přístupový klíč nebo odkaz QR NFC-e. Jeden na řádek.",
+    "add": "Přidat",
+    "local": "Vše se čte ve vašem prohlížeči bez dotazů na SEFAZ či jiné služby. Tabulka se nikam neukládá.",
+    "brazil": "Určeno pro brazilské doklady: boleta (FEBRABAN), NF-e (model 55) a NFC-e (model 65). Kódy se ověřují kontrolními číslicemi; pole načtená z textu jsou označena ke kontrole.",
+    "reading": "Čtu {name}…",
+    "badFile": "{name} není PDF ani obrázek.",
+    "unreadable": "Soubor {name} nelze přečíst.",
+    "ocrFailed": "OCR souboru {name} selhalo. Zkuste to znovu nebo napište kód.",
+    "noneFound": "V {name} nebyla nalezena faktura ani boleto.",
+    "noneFoundTryOcr": "V {name} nebyl nalezen kód. Zaškrtněte „Použít OCR“ a zkuste znovu, nebo napište kód.",
+    "typedOrigin": "zadáno",
+    "cameraOrigin": "fotoaparát",
+    "duplicate": "Tento doklad už v tabulce je.",
+    "empty": "Načtené doklady se zobrazí zde, jeden na řádek, připravené ke kontrole a exportu.",
+    "rows": "{count, plural, one {# doklad} few {# doklady} many {# dokladu} other {# dokladů}}",
+    "xlsx": "Stáhnout XLSX",
+    "csv": "Stáhnout CSV",
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno",
+    "clear": "Vymazat",
+    "remove": "Odebrat",
+    "confirm": "Zkontrolováno",
+    "lowLegend": "Zkontrolujte: načteno z textu",
+    "toCheck": "{count, plural, one {# pole ke kontrole} few {# pole ke kontrole} many {# pole ke kontrole} other {# polí ke kontrole}}",
+    "closeCamera": "Zavřít fotoaparát",
+    "cameraError": "Fotoaparát nelze otevřít. Zkontrolujte oprávnění prohlížeče.",
+    "cameraHint": "Namiřte na čárový kód boleta, čárový kód DANFE nebo QR NFC-e. Skenování pokračuje: ukazujte doklady jeden po druhém.",
+    "scanned": "{count, plural, =0 {Zatím nic} one {Načten # doklad} few {Načteny # doklady} many {Načteno # dokladu} other {Načteno # dokladů}}",
+    "done": "Hotovo",
+    "err": {
+      "length": "{code}: neplatná délka. Použijte 44, 47 nebo 48 číslic.",
+      "dv": "{code}: kontrolní číslice nesedí. Zkontrolujte číslo.",
+      "format": "{code}: nerozpoznaný formát."
+    },
+    "source": {
+      "barcode": "Čárový kód",
+      "qr": "QR kód",
+      "text": "Text PDF",
+      "ocr": "OCR",
+      "manual": "Upraveno"
+    },
+    "conf": {
+      "high": "spolehlivé",
+      "medium": "pravděpodobné",
+      "low": "zkontrolovat"
+    },
+    "status": {
+      "ok": "Platné",
+      "check": "Zkontrolovat"
+    },
+    "col": {
+      "type": "Typ",
+      "issuer": "Vystavitel / příjemce platby",
+      "issuerDoc": "CNPJ/CPF vystavitele",
+      "recipientDoc": "CNPJ/CPF odběratele",
+      "total": "Částka (R$)",
+      "date": "Vystaveno",
+      "dueDate": "Splatnost",
+      "number": "Číslo",
+      "series": "Řada",
+      "model": "Model",
+      "uf": "Stát",
+      "key": "Přístupový klíč / čárový kód",
+      "line": "Platební řádek",
+      "bank": "Banka",
+      "status": "Stav",
+      "origin": "Soubor"
+    }
+  }
+}

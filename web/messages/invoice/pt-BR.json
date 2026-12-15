@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Notas e boletos",
+      "desc": "Leia notas fiscais (NF-e, NFC-e/cupom) e boletos brasileiros em PDF, foto ou pela câmera e monte uma planilha CSV ou XLSX com chave, CNPJ, valor, datas e linha digitável, validados pelos dígitos verificadores."
+    }
+  },
+  "invoice": {
+    "drop": "Arraste PDFs ou fotos de notas e boletos",
+    "accepts": "DANFE de NF-e, DANFE NFC-e (cupom) e boletos: em PDF, JPG ou PNG, vários de uma vez.",
+    "choose": "Escolher arquivos",
+    "camera": "Ler com a câmera",
+    "ocr": "Usar OCR",
+    "ocrHint": "para fotos e PDFs escaneados sem texto (envia o arquivo ao nosso servidor só para o OCR e o apaga em seguida).",
+    "paste": "Digite ou cole códigos",
+    "pasteHint": "Linha digitável, código de barras, chave de acesso (44 dígitos) ou link do QR da NFC-e. Um por linha.",
+    "add": "Adicionar",
+    "local": "Tudo é lido no seu navegador, sem consultar a SEFAZ nem outros serviços. A tabela não é guardada em lugar nenhum.",
+    "brazil": "Ferramenta feita para documentos brasileiros: boletos (FEBRABAN), NF-e (modelo 55) e NFC-e (modelo 65). Códigos são conferidos pelos dígitos verificadores; campos lidos do texto ficam marcados para você conferir.",
+    "reading": "Lendo {name}…",
+    "badFile": "{name} não é PDF nem imagem.",
+    "unreadable": "Não foi possível ler {name}.",
+    "ocrFailed": "O OCR de {name} falhou. Tente de novo ou digite o código.",
+    "noneFound": "Nenhuma nota ou boleto encontrado em {name}.",
+    "noneFoundTryOcr": "Nenhum código encontrado em {name}. Marque “Usar OCR” e tente de novo, ou digite o código.",
+    "typedOrigin": "digitado",
+    "cameraOrigin": "câmera",
+    "duplicate": "Esse documento já está na tabela.",
+    "empty": "Os documentos lidos aparecem aqui, um por linha, para você conferir e exportar.",
+    "rows": "{count, plural, one {# documento} other {# documentos}}",
+    "xlsx": "Baixar XLSX",
+    "csv": "Baixar CSV",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "clear": "Limpar",
+    "remove": "Remover",
+    "confirm": "Conferido",
+    "lowLegend": "Confira: lido do texto",
+    "toCheck": "{count, plural, one {# campo para conferir} other {# campos para conferir}}",
+    "closeCamera": "Fechar câmera",
+    "cameraError": "Não foi possível abrir a câmera. Verifique a permissão do navegador.",
+    "cameraHint": "Aponte para o código de barras do boleto, o código do DANFE ou o QR da NFC-e. A leitura continua: passe um documento após o outro.",
+    "scanned": "{count, plural, =0 {Nenhum lido ainda} one {# documento lido} other {# documentos lidos}}",
+    "done": "Concluir",
+    "err": {
+      "length": "{code}: tamanho inválido. Use 44, 47 ou 48 dígitos.",
+      "dv": "{code}: dígito verificador não confere. Confira o número.",
+      "format": "{code}: formato não reconhecido."
+    },
+    "source": {
+      "barcode": "Código de barras",
+      "qr": "QR Code",
+      "text": "Texto do PDF",
+      "ocr": "OCR",
+      "manual": "Digitado ou editado"
+    },
+    "conf": {
+      "high": "confiável",
+      "medium": "provável",
+      "low": "conferir"
+    },
+    "status": {
+      "ok": "Válido",
+      "check": "Conferir"
+    },
+    "col": {
+      "type": "Tipo",
+      "issuer": "Emitente / beneficiário",
+      "issuerDoc": "CNPJ/CPF emitente",
+      "recipientDoc": "CNPJ/CPF destinatário",
+      "total": "Valor (R$)",
+      "date": "Emissão",
+      "dueDate": "Vencimento",
+      "number": "Número",
+      "series": "Série",
+      "model": "Modelo",
+      "uf": "UF",
+      "key": "Chave / código de barras",
+      "line": "Linha digitável",
+      "bank": "Banco",
+      "status": "Situação",
+      "origin": "Arquivo"
+    }
+  }
+}

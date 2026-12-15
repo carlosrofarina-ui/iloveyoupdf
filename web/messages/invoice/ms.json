@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Invois & boleto Brazil",
+      "desc": "Baca invois Brazil (NF-e, resit NFC-e) dan boleto daripada PDF, foto atau kamera, kemudian bina helaian CSV atau XLSX dengan kunci akses, CNPJ, amaun, tarikh dan baris pembayaran yang disemak dengan digit semak."
+    }
+  },
+  "invoice": {
+    "drop": "Seret PDF atau foto invois dan boleto",
+    "accepts": "DANFE NF-e, resit NFC-e dan boleto: PDF, JPG atau PNG, beberapa sekali gus.",
+    "choose": "Pilih fail",
+    "camera": "Imbas dengan kamera",
+    "ocr": "Guna OCR",
+    "ocrHint": "untuk foto dan PDF imbasan tanpa teks (fail dihantar ke pelayan kami hanya untuk OCR dan terus dipadam).",
+    "paste": "Taip atau tampal kod",
+    "pasteHint": "Baris pembayaran (linha digitável), digit kod bar, kunci akses 44 digit atau pautan QR NFC-e. Satu setiap baris.",
+    "add": "Tambah",
+    "local": "Semuanya dibaca dalam pelayar anda, tanpa bertanya kepada SEFAZ atau perkhidmatan lain. Jadual tidak disimpan di mana-mana.",
+    "brazil": "Dibina untuk dokumen Brazil: boleto (FEBRABAN), NF-e (model 55) dan NFC-e (model 65). Kod disemak dengan digit semak; medan yang dibaca daripada teks ditandakan untuk anda semak.",
+    "reading": "Membaca {name}…",
+    "badFile": "{name} bukan PDF atau imej.",
+    "unreadable": "Tidak dapat membaca {name}.",
+    "ocrFailed": "OCR untuk {name} gagal. Cuba lagi atau taip kod.",
+    "noneFound": "Tiada invois atau boleto ditemui dalam {name}.",
+    "noneFoundTryOcr": "Tiada kod ditemui dalam {name}. Tandakan “Guna OCR” dan cuba lagi, atau taip kod.",
+    "typedOrigin": "ditaip",
+    "cameraOrigin": "kamera",
+    "duplicate": "Dokumen ini sudah ada dalam jadual.",
+    "empty": "Dokumen yang dibaca dipaparkan di sini, satu setiap baris, sedia untuk disemak dan dieksport.",
+    "rows": "{count, plural, other {# dokumen}}",
+    "xlsx": "Muat turun XLSX",
+    "csv": "Muat turun CSV",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "clear": "Kosongkan",
+    "remove": "Buang",
+    "confirm": "Disemak",
+    "lowLegend": "Semak: dibaca daripada teks",
+    "toCheck": "{count, plural, other {# medan perlu disemak}}",
+    "closeCamera": "Tutup kamera",
+    "cameraError": "Kamera tidak dapat dibuka. Semak kebenaran pelayar.",
+    "cameraHint": "Halakan ke kod bar boleto, kod bar DANFE atau QR NFC-e. Imbasan berterusan: tunjukkan dokumen satu demi satu.",
+    "scanned": "{count, plural, =0 {Belum ada dibaca} other {# dokumen dibaca}}",
+    "done": "Selesai",
+    "err": {
+      "length": "{code}: panjang tidak sah. Guna 44, 47 atau 48 digit.",
+      "dv": "{code}: digit semak tidak sepadan. Semak nombor.",
+      "format": "{code}: format tidak dikenali."
+    },
+    "source": {
+      "barcode": "Kod bar",
+      "qr": "Kod QR",
+      "text": "Teks PDF",
+      "ocr": "OCR",
+      "manual": "Disunting"
+    },
+    "conf": {
+      "high": "boleh dipercayai",
+      "medium": "mungkin",
+      "low": "semak"
+    },
+    "status": {
+      "ok": "Sah",
+      "check": "Semak"
+    },
+    "col": {
+      "type": "Jenis",
+      "issuer": "Pengeluar / penerima bayaran",
+      "issuerDoc": "CNPJ/CPF pengeluar",
+      "recipientDoc": "CNPJ/CPF penerima",
+      "total": "Amaun (R$)",
+      "date": "Dikeluarkan",
+      "dueDate": "Tarikh akhir",
+      "number": "Nombor",
+      "series": "Siri",
+      "model": "Model",
+      "uf": "Negeri",
+      "key": "Kunci akses / kod bar",
+      "line": "Baris pembayaran",
+      "bank": "Bank",
+      "status": "Status",
+      "origin": "Fail"
+    }
+  }
+}

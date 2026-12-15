@@ -5,7 +5,7 @@ export type Field =
   | { name: string; kind: "select"; choices: string[]; default: string }
   | { name: string; kind: "text" | "password" | "number"; default?: string; required?: boolean; send?: string };
 
-export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms";
+export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms" | "invoice";
 
 export interface Tool {
   id: string;
@@ -91,6 +91,8 @@ export const TOOLS: Tool[] = [
       { name: "targetLang", kind: "select", choices: ["en", "pt", "es"], default: "en" },
     ] },
   { id: "pdf-to-markdown", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "markdown", out: "md", fields: [] },
+  // Notas fiscais (NF-e/NFC-e) e boletos → planilha: códigos validados por DV e regras de texto, no navegador
+  { id: "invoice-reader", group: "fromPdf", accept: `${PDF},${IMG}`, min: 1, max: 50, runner: "invoice", out: "xlsx", fields: [] },
   // Editar
   { id: "edit-pdf", group: "edit", accept: PDF, min: 1, max: 1, runner: "edit", out: "pdf", fields: [] },
   // Formulários: preencher e criar AcroForm no navegador (pdf-lib/pdf.js), sem enviar o arquivo

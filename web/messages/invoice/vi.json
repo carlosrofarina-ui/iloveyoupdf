@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Hóa đơn và boleto Brazil",
+      "desc": "Đọc hóa đơn Brazil (NF-e, biên lai NFC-e) và boleto từ PDF, ảnh hoặc camera, rồi tạo bảng CSV hoặc XLSX gồm khóa truy cập, CNPJ, số tiền, ngày và dòng thanh toán, được kiểm tra bằng chữ số kiểm tra."
+    }
+  },
+  "invoice": {
+    "drop": "Kéo PDF hoặc ảnh hóa đơn và boleto vào đây",
+    "accepts": "DANFE NF-e, biên lai NFC-e và boleto: PDF, JPG hoặc PNG, nhiều tệp cùng lúc.",
+    "choose": "Chọn tệp",
+    "camera": "Quét bằng camera",
+    "ocr": "Dùng OCR",
+    "ocrHint": "cho ảnh và PDF quét không có chữ (tệp chỉ được gửi tới máy chủ của chúng tôi để OCR rồi xóa ngay).",
+    "paste": "Nhập hoặc dán mã",
+    "pasteHint": "Dòng thanh toán (linha digitável), chữ số mã vạch, khóa truy cập 44 chữ số hoặc liên kết QR NFC-e. Mỗi dòng một mã.",
+    "add": "Thêm",
+    "local": "Mọi thứ được đọc trong trình duyệt, không truy vấn SEFAZ hay dịch vụ nào khác. Bảng không được lưu ở đâu cả.",
+    "brazil": "Dành cho chứng từ Brazil: boleto (FEBRABAN), NF-e (mẫu 55) và NFC-e (mẫu 65). Mã được kiểm tra bằng chữ số kiểm tra; các trường đọc từ văn bản được đánh dấu để bạn kiểm tra.",
+    "reading": "Đang đọc {name}…",
+    "badFile": "{name} không phải PDF hay ảnh.",
+    "unreadable": "Không đọc được {name}.",
+    "ocrFailed": "OCR cho {name} thất bại. Thử lại hoặc nhập mã.",
+    "noneFound": "Không tìm thấy hóa đơn hay boleto trong {name}.",
+    "noneFoundTryOcr": "Không tìm thấy mã trong {name}. Chọn “Dùng OCR” rồi thử lại, hoặc nhập mã.",
+    "typedOrigin": "đã nhập",
+    "cameraOrigin": "camera",
+    "duplicate": "Chứng từ này đã có trong bảng.",
+    "empty": "Chứng từ đã đọc hiện ở đây, mỗi dòng một chứng từ, sẵn sàng để kiểm tra và xuất.",
+    "rows": "{count, plural, other {# chứng từ}}",
+    "xlsx": "Tải XLSX",
+    "csv": "Tải CSV",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "clear": "Xóa hết",
+    "remove": "Gỡ",
+    "confirm": "Đã kiểm tra",
+    "lowLegend": "Kiểm tra: đọc từ văn bản",
+    "toCheck": "{count, plural, other {# trường cần kiểm tra}}",
+    "closeCamera": "Đóng camera",
+    "cameraError": "Không mở được camera. Kiểm tra quyền của trình duyệt.",
+    "cameraHint": "Hướng vào mã vạch boleto, mã vạch DANFE hoặc QR NFC-e. Quá trình quét tiếp tục: đưa lần lượt từng chứng từ.",
+    "scanned": "{count, plural, =0 {Chưa đọc được gì} other {Đã đọc # chứng từ}}",
+    "done": "Xong",
+    "err": {
+      "length": "{code}: độ dài không hợp lệ. Dùng 44, 47 hoặc 48 chữ số.",
+      "dv": "{code}: chữ số kiểm tra không khớp. Kiểm tra lại số.",
+      "format": "{code}: không nhận ra định dạng."
+    },
+    "source": {
+      "barcode": "Mã vạch",
+      "qr": "Mã QR",
+      "text": "Văn bản PDF",
+      "ocr": "OCR",
+      "manual": "Đã sửa"
+    },
+    "conf": {
+      "high": "tin cậy",
+      "medium": "có thể",
+      "low": "kiểm tra"
+    },
+    "status": {
+      "ok": "Hợp lệ",
+      "check": "Kiểm tra"
+    },
+    "col": {
+      "type": "Loại",
+      "issuer": "Bên phát hành / thụ hưởng",
+      "issuerDoc": "CNPJ/CPF bên phát hành",
+      "recipientDoc": "CNPJ/CPF bên nhận",
+      "total": "Số tiền (R$)",
+      "date": "Ngày phát hành",
+      "dueDate": "Hạn thanh toán",
+      "number": "Số",
+      "series": "Ký hiệu",
+      "model": "Mẫu",
+      "uf": "Bang",
+      "key": "Khóa truy cập / mã vạch",
+      "line": "Dòng thanh toán",
+      "bank": "Ngân hàng",
+      "status": "Trạng thái",
+      "origin": "Tệp"
+    }
+  }
+}

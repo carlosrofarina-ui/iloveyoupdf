@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "巴西发票与 Boleto",
+      "desc": "从 PDF、照片或摄像头读取巴西发票（NF-e、NFC-e 小票）和 Boleto，生成包含访问密钥、CNPJ、金额、日期和付款行的 CSV 或 XLSX 表格，并用校验位验证。"
+    }
+  },
+  "invoice": {
+    "drop": "将发票和 Boleto 的 PDF 或照片拖到这里",
+    "accepts": "NF-e DANFE、NFC-e 小票和 Boleto：PDF、JPG 或 PNG，可一次多份。",
+    "choose": "选择文件",
+    "camera": "用摄像头扫描",
+    "ocr": "使用 OCR",
+    "ocrHint": "适用于没有文字层的照片和扫描 PDF（文件仅为 OCR 发送到我们的服务器，随后立即删除）。",
+    "paste": "输入或粘贴代码",
+    "pasteHint": "付款行（linha digitável）、条形码数字、44 位访问密钥或 NFC-e 二维码链接。每行一个。",
+    "add": "添加",
+    "local": "全部在浏览器中读取，不查询 SEFAZ 或任何其他服务。表格不会保存在任何地方。",
+    "brazil": "专为巴西单据设计：Boleto（FEBRABAN）、NF-e（模型 55）和 NFC-e（模型 65）。代码通过校验位验证；从文字读取的字段会被标出供您核对。",
+    "reading": "正在读取 {name}…",
+    "badFile": "{name} 不是 PDF 或图片。",
+    "unreadable": "无法读取 {name}。",
+    "ocrFailed": "{name} 的 OCR 失败。请重试或输入代码。",
+    "noneFound": "在 {name} 中未找到发票或 Boleto。",
+    "noneFoundTryOcr": "在 {name} 中未找到代码。勾选“使用 OCR”后重试，或输入代码。",
+    "typedOrigin": "手动输入",
+    "cameraOrigin": "摄像头",
+    "duplicate": "该单据已在表格中。",
+    "empty": "读取的单据会显示在这里，每行一份，可核对并导出。",
+    "rows": "{count, plural, other {# 份单据}}",
+    "xlsx": "下载 XLSX",
+    "csv": "下载 CSV",
+    "copy": "复制",
+    "copied": "已复制",
+    "clear": "清空",
+    "remove": "移除",
+    "confirm": "已核对",
+    "lowLegend": "请核对：读取自文字",
+    "toCheck": "{count, plural, other {# 个字段待核对}}",
+    "closeCamera": "关闭摄像头",
+    "cameraError": "无法打开摄像头。请检查浏览器权限。",
+    "cameraHint": "对准 Boleto 条形码、DANFE 条形码或 NFC-e 二维码。扫描会持续进行：一份接一份地展示单据。",
+    "scanned": "{count, plural, =0 {尚未读取} other {已读取 # 份}}",
+    "done": "完成",
+    "err": {
+      "length": "{code}：长度无效。请使用 44、47 或 48 位数字。",
+      "dv": "{code}：校验位不匹配。请核对号码。",
+      "format": "{code}：无法识别的格式。"
+    },
+    "source": {
+      "barcode": "条形码",
+      "qr": "二维码",
+      "text": "PDF 文字",
+      "ocr": "OCR",
+      "manual": "已编辑"
+    },
+    "conf": {
+      "high": "可靠",
+      "medium": "可能",
+      "low": "待核对"
+    },
+    "status": {
+      "ok": "有效",
+      "check": "待核对"
+    },
+    "col": {
+      "type": "类型",
+      "issuer": "开票方 / 收款方",
+      "issuerDoc": "开票方 CNPJ/CPF",
+      "recipientDoc": "收票方 CNPJ/CPF",
+      "total": "金额（R$）",
+      "date": "开票日期",
+      "dueDate": "到期日",
+      "number": "号码",
+      "series": "系列",
+      "model": "模型",
+      "uf": "州",
+      "key": "访问密钥 / 条形码",
+      "line": "付款行",
+      "bank": "银行",
+      "status": "状态",
+      "origin": "文件"
+    }
+  }
+}

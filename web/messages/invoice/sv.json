@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Brasilianska fakturor och boletos",
+      "desc": "Läs brasilianska fakturor (NF-e, NFC-e-kvitton) och boletos från pdf, foto eller kamera och skapa ett CSV- eller XLSX-ark med åtkomstnyckel, CNPJ, belopp, datum och betalningsrad, kontrollerade med kontrollsiffror."
+    }
+  },
+  "invoice": {
+    "drop": "Dra hit pdf:er eller foton av fakturor och boletos",
+    "accepts": "NF-e-DANFE, NFC-e-kvitton och boletos: pdf, jpg eller png, flera samtidigt.",
+    "choose": "Välj filer",
+    "camera": "Skanna med kameran",
+    "ocr": "Använd OCR",
+    "ocrHint": "för foton och skannade pdf:er utan text (filen skickas till vår server bara för OCR och raderas direkt).",
+    "paste": "Skriv eller klistra in koder",
+    "pasteHint": "Betalningsrad (linha digitável), streckkodssiffror, 44-siffrig åtkomstnyckel eller NFC-e-QR-länk. En per rad.",
+    "add": "Lägg till",
+    "local": "Allt läses i din webbläsare, utan att fråga SEFAZ eller andra tjänster. Tabellen sparas ingenstans.",
+    "brazil": "Gjord för brasilianska dokument: boletos (FEBRABAN), NF-e (modell 55) och NFC-e (modell 65). Koder kontrolleras med kontrollsiffror; fält lästa från text markeras så att du kan kontrollera dem.",
+    "reading": "Läser {name}…",
+    "badFile": "{name} är varken pdf eller bild.",
+    "unreadable": "Kunde inte läsa {name}.",
+    "ocrFailed": "OCR misslyckades för {name}. Försök igen eller skriv koden.",
+    "noneFound": "Ingen faktura eller boleto hittades i {name}.",
+    "noneFoundTryOcr": "Ingen kod hittades i {name}. Kryssa i ”Använd OCR” och försök igen, eller skriv koden.",
+    "typedOrigin": "inskriven",
+    "cameraOrigin": "kamera",
+    "duplicate": "Dokumentet finns redan i tabellen.",
+    "empty": "Lästa dokument visas här, ett per rad, redo att kontrollera och exportera.",
+    "rows": "{count, plural, one {# dokument} other {# dokument}}",
+    "xlsx": "Ladda ner XLSX",
+    "csv": "Ladda ner CSV",
+    "copy": "Kopiera",
+    "copied": "Kopierat",
+    "clear": "Rensa",
+    "remove": "Ta bort",
+    "confirm": "Kontrollerat",
+    "lowLegend": "Kontrollera: läst från text",
+    "toCheck": "{count, plural, one {# fält att kontrollera} other {# fält att kontrollera}}",
+    "closeCamera": "Stäng kameran",
+    "cameraError": "Kunde inte öppna kameran. Kontrollera webbläsarens behörighet.",
+    "cameraHint": "Rikta mot boletons streckkod, DANFE:ns streckkod eller NFC-e:ns QR. Skanningen fortsätter: visa dokumenten ett efter ett.",
+    "scanned": "{count, plural, =0 {Inget läst än} one {# dokument läst} other {# dokument lästa}}",
+    "done": "Klar",
+    "err": {
+      "length": "{code}: ogiltig längd. Använd 44, 47 eller 48 siffror.",
+      "dv": "{code}: kontrollsiffran stämmer inte. Kontrollera numret.",
+      "format": "{code}: formatet känns inte igen."
+    },
+    "source": {
+      "barcode": "Streckkod",
+      "qr": "QR-kod",
+      "text": "Pdf-text",
+      "ocr": "OCR",
+      "manual": "Redigerat"
+    },
+    "conf": {
+      "high": "säker",
+      "medium": "trolig",
+      "low": "kontrollera"
+    },
+    "status": {
+      "ok": "Giltig",
+      "check": "Kontrollera"
+    },
+    "col": {
+      "type": "Typ",
+      "issuer": "Utfärdare / betalningsmottagare",
+      "issuerDoc": "Utfärdarens CNPJ/CPF",
+      "recipientDoc": "Mottagarens CNPJ/CPF",
+      "total": "Belopp (R$)",
+      "date": "Utfärdad",
+      "dueDate": "Förfallodag",
+      "number": "Nummer",
+      "series": "Serie",
+      "model": "Modell",
+      "uf": "Delstat",
+      "key": "Åtkomstnyckel / streckkod",
+      "line": "Betalningsrad",
+      "bank": "Bank",
+      "status": "Status",
+      "origin": "Fil"
+    }
+  }
+}

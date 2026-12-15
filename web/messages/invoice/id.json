@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Faktur & boleto Brasil",
+      "desc": "Baca faktur Brasil (NF-e, struk NFC-e) dan boleto dari PDF, foto, atau kamera, lalu buat sheet CSV atau XLSX berisi kunci akses, CNPJ, jumlah, tanggal, dan baris pembayaran yang dicek dengan digit pemeriksa."
+    }
+  },
+  "invoice": {
+    "drop": "Seret PDF atau foto faktur dan boleto",
+    "accepts": "DANFE NF-e, struk NFC-e, dan boleto: PDF, JPG, atau PNG, beberapa sekaligus.",
+    "choose": "Pilih file",
+    "camera": "Pindai dengan kamera",
+    "ocr": "Gunakan OCR",
+    "ocrHint": "untuk foto dan PDF hasil pindai tanpa teks (file dikirim ke server kami hanya untuk OCR lalu segera dihapus).",
+    "paste": "Ketik atau tempel kode",
+    "pasteHint": "Baris pembayaran (linha digitável), digit barcode, kunci akses 44 digit, atau tautan QR NFC-e. Satu per baris.",
+    "add": "Tambah",
+    "local": "Semuanya dibaca di browser Anda, tanpa menanyakan SEFAZ atau layanan lain. Tabel tidak disimpan di mana pun.",
+    "brazil": "Dibuat untuk dokumen Brasil: boleto (FEBRABAN), NF-e (model 55), dan NFC-e (model 65). Kode diperiksa dengan digit pemeriksa; kolom yang dibaca dari teks ditandai agar Anda cek.",
+    "reading": "Membaca {name}…",
+    "badFile": "{name} bukan PDF atau gambar.",
+    "unreadable": "Tidak dapat membaca {name}.",
+    "ocrFailed": "OCR untuk {name} gagal. Coba lagi atau ketik kodenya.",
+    "noneFound": "Tidak ada faktur atau boleto di {name}.",
+    "noneFoundTryOcr": "Tidak ada kode di {name}. Centang “Gunakan OCR” dan coba lagi, atau ketik kodenya.",
+    "typedOrigin": "diketik",
+    "cameraOrigin": "kamera",
+    "duplicate": "Dokumen ini sudah ada di tabel.",
+    "empty": "Dokumen yang dibaca muncul di sini, satu per baris, siap dicek dan diekspor.",
+    "rows": "{count, plural, other {# dokumen}}",
+    "xlsx": "Unduh XLSX",
+    "csv": "Unduh CSV",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "clear": "Bersihkan",
+    "remove": "Hapus",
+    "confirm": "Sudah dicek",
+    "lowLegend": "Cek: dibaca dari teks",
+    "toCheck": "{count, plural, other {# kolom perlu dicek}}",
+    "closeCamera": "Tutup kamera",
+    "cameraError": "Kamera tidak dapat dibuka. Periksa izin browser.",
+    "cameraHint": "Arahkan ke barcode boleto, barcode DANFE, atau QR NFC-e. Pemindaian terus berjalan: tunjukkan dokumen satu per satu.",
+    "scanned": "{count, plural, =0 {Belum ada yang dibaca} other {# dokumen dibaca}}",
+    "done": "Selesai",
+    "err": {
+      "length": "{code}: panjang tidak valid. Gunakan 44, 47, atau 48 digit.",
+      "dv": "{code}: digit pemeriksa tidak cocok. Periksa nomornya.",
+      "format": "{code}: format tidak dikenali."
+    },
+    "source": {
+      "barcode": "Barcode",
+      "qr": "Kode QR",
+      "text": "Teks PDF",
+      "ocr": "OCR",
+      "manual": "Diedit"
+    },
+    "conf": {
+      "high": "andal",
+      "medium": "kemungkinan",
+      "low": "cek"
+    },
+    "status": {
+      "ok": "Valid",
+      "check": "Cek"
+    },
+    "col": {
+      "type": "Jenis",
+      "issuer": "Penerbit / penerima pembayaran",
+      "issuerDoc": "CNPJ/CPF penerbit",
+      "recipientDoc": "CNPJ/CPF penerima",
+      "total": "Jumlah (R$)",
+      "date": "Terbit",
+      "dueDate": "Jatuh tempo",
+      "number": "Nomor",
+      "series": "Seri",
+      "model": "Model",
+      "uf": "Negara bagian",
+      "key": "Kunci akses / barcode",
+      "line": "Baris pembayaran",
+      "bank": "Bank",
+      "status": "Status",
+      "origin": "File"
+    }
+  }
+}

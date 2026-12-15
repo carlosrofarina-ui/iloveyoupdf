@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Brasilialaiset laskut ja boletot",
+      "desc": "Lue brasilialaiset laskut (NF-e, NFC-e-kuitit) ja boletot PDF:stä, kuvasta tai kameralla ja tee CSV- tai XLSX-taulukko, jossa on pääsyavain, CNPJ, summa, päivämäärät ja maksurivi tarkistusnumeroilla varmistettuina."
+    }
+  },
+  "invoice": {
+    "drop": "Vedä tähän laskujen ja boletojen PDF:t tai kuvat",
+    "accepts": "NF-e-DANFE, NFC-e-kuitit ja boletot: PDF, JPG tai PNG, useita kerralla.",
+    "choose": "Valitse tiedostot",
+    "camera": "Skannaa kameralla",
+    "ocr": "Käytä OCR:ää",
+    "ocrHint": "kuville ja skannatuille PDF:ille, joissa ei ole tekstiä (tiedosto lähetetään palvelimellemme vain OCR:ää varten ja poistetaan heti).",
+    "paste": "Kirjoita tai liitä koodeja",
+    "pasteHint": "Maksurivi (linha digitável), viivakoodin numerot, 44-numeroinen pääsyavain tai NFC-e-QR-linkki. Yksi riviä kohden.",
+    "add": "Lisää",
+    "local": "Kaikki luetaan selaimessasi kysymättä SEFAZilta tai muilta palveluilta. Taulukkoa ei tallenneta minnekään.",
+    "brazil": "Tehty brasilialaisille asiakirjoille: boletot (FEBRABAN), NF-e (malli 55) ja NFC-e (malli 65). Koodit tarkistetaan tarkistusnumeroilla; tekstistä luetut kentät merkitään tarkistettaviksi.",
+    "reading": "Luetaan {name}…",
+    "badFile": "{name} ei ole PDF eikä kuva.",
+    "unreadable": "Tiedostoa {name} ei voitu lukea.",
+    "ocrFailed": "OCR epäonnistui tiedostolle {name}. Yritä uudelleen tai kirjoita koodi.",
+    "noneFound": "Tiedostosta {name} ei löytynyt laskua eikä boletoa.",
+    "noneFoundTryOcr": "Tiedostosta {name} ei löytynyt koodia. Valitse ”Käytä OCR:ää” ja yritä uudelleen tai kirjoita koodi.",
+    "typedOrigin": "kirjoitettu",
+    "cameraOrigin": "kamera",
+    "duplicate": "Asiakirja on jo taulukossa.",
+    "empty": "Luetut asiakirjat näkyvät tässä, yksi riviä kohden, tarkistettaviksi ja vietäviksi.",
+    "rows": "{count, plural, one {# asiakirja} other {# asiakirjaa}}",
+    "xlsx": "Lataa XLSX",
+    "csv": "Lataa CSV",
+    "copy": "Kopioi",
+    "copied": "Kopioitu",
+    "clear": "Tyhjennä",
+    "remove": "Poista",
+    "confirm": "Tarkistettu",
+    "lowLegend": "Tarkista: luettu tekstistä",
+    "toCheck": "{count, plural, one {# kenttä tarkistettavana} other {# kenttää tarkistettavana}}",
+    "closeCamera": "Sulje kamera",
+    "cameraError": "Kameraa ei voitu avata. Tarkista selaimen lupa.",
+    "cameraHint": "Osoita boleton viivakoodia, DANFEn viivakoodia tai NFC-en QR-koodia. Skannaus jatkuu: näytä asiakirjat yksi kerrallaan.",
+    "scanned": "{count, plural, =0 {Ei vielä luettu} one {# asiakirja luettu} other {# asiakirjaa luettu}}",
+    "done": "Valmis",
+    "err": {
+      "length": "{code}: virheellinen pituus. Käytä 44, 47 tai 48 numeroa.",
+      "dv": "{code}: tarkistusnumero ei täsmää. Tarkista numero.",
+      "format": "{code}: muotoa ei tunnistettu."
+    },
+    "source": {
+      "barcode": "Viivakoodi",
+      "qr": "QR-koodi",
+      "text": "PDF-teksti",
+      "ocr": "OCR",
+      "manual": "Muokattu"
+    },
+    "conf": {
+      "high": "luotettava",
+      "medium": "todennäköinen",
+      "low": "tarkista"
+    },
+    "status": {
+      "ok": "Kelvollinen",
+      "check": "Tarkista"
+    },
+    "col": {
+      "type": "Tyyppi",
+      "issuer": "Myyjä / maksunsaaja",
+      "issuerDoc": "Myyjän CNPJ/CPF",
+      "recipientDoc": "Vastaanottajan CNPJ/CPF",
+      "total": "Summa (R$)",
+      "date": "Päivätty",
+      "dueDate": "Eräpäivä",
+      "number": "Numero",
+      "series": "Sarja",
+      "model": "Malli",
+      "uf": "Osavaltio",
+      "key": "Pääsyavain / viivakoodi",
+      "line": "Maksurivi",
+      "bank": "Pankki",
+      "status": "Tila",
+      "origin": "Tiedosto"
+    }
+  }
+}

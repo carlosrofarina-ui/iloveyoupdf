@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Facturas y boletos de Brasil",
+      "desc": "Lee notas fiscales brasileñas (NF-e, NFC-e/cupón) y boletos en PDF, foto o con la cámara y arma una hoja CSV o XLSX con clave, CNPJ, valor, fechas y línea digitable, validados por sus dígitos verificadores."
+    }
+  },
+  "invoice": {
+    "drop": "Arrastra PDFs o fotos de notas y boletos",
+    "accepts": "DANFE de NF-e, DANFE NFC-e (cupón) y boletos: en PDF, JPG o PNG, varios a la vez.",
+    "choose": "Elegir archivos",
+    "camera": "Leer con la cámara",
+    "ocr": "Usar OCR",
+    "ocrHint": "para fotos y PDFs escaneados sin texto (envía el archivo a nuestro servidor solo para el OCR y luego lo borra).",
+    "paste": "Escribe o pega códigos",
+    "pasteHint": "Línea digitable, código de barras, clave de acceso (44 dígitos) o enlace del QR de la NFC-e. Uno por línea.",
+    "add": "Añadir",
+    "local": "Todo se lee en tu navegador, sin consultar la SEFAZ ni otros servicios. La tabla no se guarda en ningún sitio.",
+    "brazil": "Herramienta pensada para documentos de Brasil: boletos (FEBRABAN), NF-e (modelo 55) y NFC-e (modelo 65). Los códigos se comprueban con sus dígitos verificadores; los campos leídos del texto quedan marcados para que los revises.",
+    "reading": "Leyendo {name}…",
+    "badFile": "{name} no es PDF ni imagen.",
+    "unreadable": "No se pudo leer {name}.",
+    "ocrFailed": "El OCR de {name} falló. Inténtalo de nuevo o escribe el código.",
+    "noneFound": "No se encontró ninguna nota ni boleto en {name}.",
+    "noneFoundTryOcr": "No se encontró ningún código en {name}. Marca “Usar OCR” y vuelve a intentarlo, o escribe el código.",
+    "typedOrigin": "escrito",
+    "cameraOrigin": "cámara",
+    "duplicate": "Ese documento ya está en la tabla.",
+    "empty": "Los documentos leídos aparecen aquí, uno por fila, para revisarlos y exportarlos.",
+    "rows": "{count, plural, one {# documento} other {# documentos}}",
+    "xlsx": "Descargar XLSX",
+    "csv": "Descargar CSV",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "clear": "Limpiar",
+    "remove": "Quitar",
+    "confirm": "Revisado",
+    "lowLegend": "Revisa: leído del texto",
+    "toCheck": "{count, plural, one {# campo por revisar} other {# campos por revisar}}",
+    "closeCamera": "Cerrar cámara",
+    "cameraError": "No se pudo abrir la cámara. Revisa el permiso del navegador.",
+    "cameraHint": "Apunta al código de barras del boleto, al del DANFE o al QR de la NFC-e. La lectura sigue: pasa un documento tras otro.",
+    "scanned": "{count, plural, =0 {Ninguno leído aún} one {# documento leído} other {# documentos leídos}}",
+    "done": "Listo",
+    "err": {
+      "length": "{code}: longitud no válida. Usa 44, 47 o 48 dígitos.",
+      "dv": "{code}: el dígito verificador no coincide. Revisa el número.",
+      "format": "{code}: formato no reconocido."
+    },
+    "source": {
+      "barcode": "Código de barras",
+      "qr": "Código QR",
+      "text": "Texto del PDF",
+      "ocr": "OCR",
+      "manual": "Escrito o editado"
+    },
+    "conf": {
+      "high": "fiable",
+      "medium": "probable",
+      "low": "revisar"
+    },
+    "status": {
+      "ok": "Válido",
+      "check": "Revisar"
+    },
+    "col": {
+      "type": "Tipo",
+      "issuer": "Emisor / beneficiario",
+      "issuerDoc": "CNPJ/CPF emisor",
+      "recipientDoc": "CNPJ/CPF destinatario",
+      "total": "Valor (R$)",
+      "date": "Emisión",
+      "dueDate": "Vencimiento",
+      "number": "Número",
+      "series": "Serie",
+      "model": "Modelo",
+      "uf": "UF",
+      "key": "Clave / código de barras",
+      "line": "Línea digitable",
+      "bank": "Banco",
+      "status": "Estado",
+      "origin": "Archivo"
+    }
+  }
+}

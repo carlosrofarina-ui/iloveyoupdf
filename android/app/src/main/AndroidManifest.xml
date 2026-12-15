@@ -112,6 +112,7 @@
                 <data android:pathPattern="/.*/pdf-to-jpg" />
                 <data android:pathPattern="/.*/extract-text" />
                 <data android:pathPattern="/.*/pdf-to-markdown" />
+                <data android:pathPattern="/.*/invoice-reader" />
                 <data android:pathPattern="/.*/translate-pdf" />
                 <data android:pathPattern="/.*/edit-pdf" />
                 <data android:pathPattern="/.*/pdf-forms" />

@@ -14,7 +14,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 import { toolTitle } from "@/lib/seo";
 import { toolGraph } from "@/lib/structured";
-import { CompareLoader, EditLoader, FlowLoader, FormsLoader, MarkdownLoader, PageToolLoader } from "@/components/ToolLoaders";
+import { CompareLoader, EditLoader, FlowLoader, FormsLoader, InvoiceLoader, MarkdownLoader, PageToolLoader } from "@/components/ToolLoaders";
 
 // Rendered per request so MAX_UPLOAD_MB can change at runtime
 export const dynamic = "force-dynamic";
@@ -47,7 +47,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
     faq: FAQS.map((i) => ({ q: t(`seo.q${i}`, { name }), a: t(`seo.a${i}`, { name, mb: maxMb() }) })),
   });
   return (
-    <div className={`tool-aura mx-auto ${tool.runner === "scan" || tool.runner === "sign" || tool.runner === "pages" || tool.runner === "edit" || tool.runner === "flow" || tool.runner === "forms" ? "max-w-6xl" : tool.runner === "markdown" ? "max-w-4xl" : "max-w-3xl"} px-4 sm:px-6 pt-8`}>
+    <div className={`tool-aura mx-auto ${tool.runner === "scan" || tool.runner === "sign" || tool.runner === "pages" || tool.runner === "edit" || tool.runner === "flow" || tool.runner === "forms" || tool.runner === "invoice" ? "max-w-6xl" : tool.runner === "markdown" ? "max-w-4xl" : "max-w-3xl"} px-4 sm:px-6 pt-8`}>
       <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-ink/75 dark:text-white/70 hover:text-heart-deep dark:hover:text-coral">
         <ArrowLeft className="size-4" aria-hidden /> {t("tool.back")}
       </Link>
@@ -60,7 +60,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
       </div>
       {tool.runner === "scan" ? <ScanLoader /> : tool.runner === "sign" ? <SignLoader />
         : tool.runner === "pages" ? <PageToolLoader toolId={tool.id as "remove-pages" | "extract-pages"} />
-        : tool.runner === "markdown" ? <MarkdownLoader /> : tool.runner === "edit" ? <EditLoader /> : tool.runner === "flow" ? <FlowLoader /> : tool.runner === "compare" ? <CompareLoader /> : tool.runner === "forms" ? <FormsLoader /> : <ToolRunner toolId={tool.id} maxMb={maxMb()} />}
+        : tool.runner === "markdown" ? <MarkdownLoader /> : tool.runner === "edit" ? <EditLoader /> : tool.runner === "flow" ? <FlowLoader /> : tool.runner === "compare" ? <CompareLoader /> : tool.runner === "forms" ? <FormsLoader /> : tool.runner === "invoice" ? <InvoiceLoader /> : <ToolRunner toolId={tool.id} maxMb={maxMb()} />}
       <ToolSeo tool={tool} maxMb={maxMb()} />
       {ld.map((d, i) => <JsonLd key={i} data={d} />)}
     </div>

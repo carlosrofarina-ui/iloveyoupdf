@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Brazil számlák és boletók",
+      "desc": "Olvasson be brazil számlákat (NF-e, NFC-e nyugták) és boletókat PDF-ből, fotóról vagy kamerával, és készítsen CSV vagy XLSX táblát hozzáférési kulccsal, CNPJ-vel, összeggel, dátumokkal és fizetési sorral, ellenőrző számjegyekkel igazolva."
+    }
+  },
+  "invoice": {
+    "drop": "Húzza ide a számlák és boletók PDF-jeit vagy fotóit",
+    "accepts": "NF-e DANFE, NFC-e nyugták és boletók: PDF, JPG vagy PNG, egyszerre több is.",
+    "choose": "Fájlok kiválasztása",
+    "camera": "Beolvasás kamerával",
+    "ocr": "OCR használata",
+    "ocrHint": "szöveg nélküli fotókhoz és szkennelt PDF-ekhez (a fájl csak az OCR-hez kerül a szerverünkre, utána azonnal töröljük).",
+    "paste": "Kódok beírása vagy beillesztése",
+    "pasteHint": "Fizetési sor (linha digitável), vonalkód számjegyei, 44 jegyű hozzáférési kulcs vagy NFC-e QR-link. Soronként egy.",
+    "add": "Hozzáadás",
+    "local": "Minden a böngészőben történik, a SEFAZ vagy más szolgáltatás lekérdezése nélkül. A táblázat sehol sem tárolódik.",
+    "brazil": "Brazil dokumentumokhoz készült: boleto (FEBRABAN), NF-e (55-ös modell) és NFC-e (65-ös modell). A kódokat ellenőrző számjegyekkel igazoljuk; a szövegből olvasott mezőket ellenőrzésre jelöljük.",
+    "reading": "{name} olvasása…",
+    "badFile": "{name} nem PDF és nem kép.",
+    "unreadable": "{name} nem olvasható.",
+    "ocrFailed": "{name} OCR-je nem sikerült. Próbálja újra, vagy írja be a kódot.",
+    "noneFound": "{name} nem tartalmaz számlát vagy boletót.",
+    "noneFoundTryOcr": "{name} nem tartalmaz kódot. Jelölje be az „OCR használata” lehetőséget és próbálja újra, vagy írja be a kódot.",
+    "typedOrigin": "beírt",
+    "cameraOrigin": "kamera",
+    "duplicate": "Ez a dokumentum már a táblázatban van.",
+    "empty": "A beolvasott dokumentumok itt jelennek meg, soronként egy, ellenőrzésre és exportálásra készen.",
+    "rows": "{count, plural, one {# dokumentum} other {# dokumentum}}",
+    "xlsx": "XLSX letöltése",
+    "csv": "CSV letöltése",
+    "copy": "Másolás",
+    "copied": "Másolva",
+    "clear": "Törlés",
+    "remove": "Eltávolítás",
+    "confirm": "Ellenőrizve",
+    "lowLegend": "Ellenőrizze: szövegből olvasva",
+    "toCheck": "{count, plural, one {# ellenőrizendő mező} other {# ellenőrizendő mező}}",
+    "closeCamera": "Kamera bezárása",
+    "cameraError": "A kamera nem nyitható meg. Ellenőrizze a böngésző engedélyét.",
+    "cameraHint": "Irányítsa a boleto vonalkódjára, a DANFE vonalkódjára vagy az NFC-e QR-kódjára. A beolvasás folytatódik: mutassa a dokumentumokat egymás után.",
+    "scanned": "{count, plural, =0 {Még semmi} one {# dokumentum beolvasva} other {# dokumentum beolvasva}}",
+    "done": "Kész",
+    "err": {
+      "length": "{code}: érvénytelen hossz. 44, 47 vagy 48 számjegyet használjon.",
+      "dv": "{code}: az ellenőrző számjegy nem egyezik. Ellenőrizze a számot.",
+      "format": "{code}: ismeretlen formátum."
+    },
+    "source": {
+      "barcode": "Vonalkód",
+      "qr": "QR-kód",
+      "text": "PDF-szöveg",
+      "ocr": "OCR",
+      "manual": "Szerkesztve"
+    },
+    "conf": {
+      "high": "megbízható",
+      "medium": "valószínű",
+      "low": "ellenőrizendő"
+    },
+    "status": {
+      "ok": "Érvényes",
+      "check": "Ellenőrizendő"
+    },
+    "col": {
+      "type": "Típus",
+      "issuer": "Kiállító / kedvezményezett",
+      "issuerDoc": "Kiállító CNPJ/CPF",
+      "recipientDoc": "Vevő CNPJ/CPF",
+      "total": "Összeg (R$)",
+      "date": "Kiállítva",
+      "dueDate": "Esedékesség",
+      "number": "Szám",
+      "series": "Sorozat",
+      "model": "Modell",
+      "uf": "Állam",
+      "key": "Hozzáférési kulcs / vonalkód",
+      "line": "Fizetési sor",
+      "bank": "Bank",
+      "status": "Állapot",
+      "origin": "Fájl"
+    }
+  }
+}

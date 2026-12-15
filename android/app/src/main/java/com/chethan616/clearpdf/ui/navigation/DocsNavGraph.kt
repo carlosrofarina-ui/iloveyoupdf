@@ -516,6 +516,12 @@ fun DocsNavGraph(
 
         // ── Tool detail screens ──
 
+        composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.INVOICE) {
+            com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                com.iloveyoupdf.app.ui.invoice.InvoiceScreen(onBack = { navController.popBackStack() })
+            }
+        }
+
         composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.FORMS) {
             com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
                 com.iloveyoupdf.app.ui.forms.FormsScreen(onBack = { navController.popBackStack() })

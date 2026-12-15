@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "ブラジルの請求書とボレート",
+      "desc": "ブラジルの請求書（NF-e、NFC-e レシート）とボレートを PDF・写真・カメラから読み取り、アクセスキー、CNPJ、金額、日付、支払いラインをチェックディジットで検証して CSV または XLSX の表にします。"
+    }
+  },
+  "invoice": {
+    "drop": "請求書やボレートの PDF・写真をここにドロップ",
+    "accepts": "NF-e の DANFE、NFC-e レシート、ボレート：PDF・JPG・PNG、まとめて読み込めます。",
+    "choose": "ファイルを選択",
+    "camera": "カメラでスキャン",
+    "ocr": "OCR を使う",
+    "ocrHint": "テキストのない写真やスキャン PDF 向け（OCR のためだけにファイルをサーバーへ送り、すぐに削除します）。",
+    "paste": "コードを入力または貼り付け",
+    "pasteHint": "支払いライン（linha digitável）、バーコードの数字、44 桁のアクセスキー、NFC-e の QR リンク。1 行に 1 つ。",
+    "add": "追加",
+    "local": "すべてブラウザ内で読み取り、SEFAZ などのサービスには問い合わせません。表はどこにも保存されません。",
+    "brazil": "ブラジルの書類専用：ボレート（FEBRABAN）、NF-e（モデル 55）、NFC-e（モデル 65）。コードはチェックディジットで検証し、テキストから読んだ項目は確認用に強調表示します。",
+    "reading": "{name} を読み取り中…",
+    "badFile": "{name} は PDF でも画像でもありません。",
+    "unreadable": "{name} を読み取れませんでした。",
+    "ocrFailed": "{name} の OCR に失敗しました。もう一度試すか、コードを入力してください。",
+    "noneFound": "{name} に請求書やボレートが見つかりません。",
+    "noneFoundTryOcr": "{name} にコードが見つかりません。「OCR を使う」をオンにして再試行するか、コードを入力してください。",
+    "typedOrigin": "入力",
+    "cameraOrigin": "カメラ",
+    "duplicate": "この書類はすでに表にあります。",
+    "empty": "読み取った書類はここに 1 行ずつ表示され、確認してエクスポートできます。",
+    "rows": "{count, plural, other {# 件}}",
+    "xlsx": "XLSX をダウンロード",
+    "csv": "CSV をダウンロード",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "clear": "クリア",
+    "remove": "削除",
+    "confirm": "確認済み",
+    "lowLegend": "要確認：テキストから読み取り",
+    "toCheck": "{count, plural, other {確認が必要な項目 # 件}}",
+    "closeCamera": "カメラを閉じる",
+    "cameraError": "カメラを開けませんでした。ブラウザの許可を確認してください。",
+    "cameraHint": "ボレートのバーコード、DANFE のバーコード、または NFC-e の QR に向けてください。スキャンは続くので、書類を次々にかざせます。",
+    "scanned": "{count, plural, =0 {まだ読み取っていません} other {# 件読み取り済み}}",
+    "done": "完了",
+    "err": {
+      "length": "{code}：桁数が正しくありません。44・47・48 桁を使ってください。",
+      "dv": "{code}：チェックディジットが一致しません。番号を確認してください。",
+      "format": "{code}：形式を認識できません。"
+    },
+    "source": {
+      "barcode": "バーコード",
+      "qr": "QR コード",
+      "text": "PDF テキスト",
+      "ocr": "OCR",
+      "manual": "編集済み"
+    },
+    "conf": {
+      "high": "確実",
+      "medium": "推定",
+      "low": "要確認"
+    },
+    "status": {
+      "ok": "有効",
+      "check": "要確認"
+    },
+    "col": {
+      "type": "種類",
+      "issuer": "発行者／受取人",
+      "issuerDoc": "発行者 CNPJ/CPF",
+      "recipientDoc": "受領者 CNPJ/CPF",
+      "total": "金額（R$）",
+      "date": "発行日",
+      "dueDate": "支払期日",
+      "number": "番号",
+      "series": "シリーズ",
+      "model": "モデル",
+      "uf": "州",
+      "key": "アクセスキー／バーコード",
+      "line": "支払いライン",
+      "bank": "銀行",
+      "status": "状態",
+      "origin": "ファイル"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_invoice_typed_origin">typed</string>
+    <string name="ilyp_invoice_camera_origin">camera</string>
+    <string name="ilyp_invoice_err_length">%1$s: wrong length. Use 44, 47 or 48 digits.</string>
+    <string name="ilyp_invoice_err_dv">%1$s: check digit doesn’t match. Check the number.</string>
+    <string name="ilyp_invoice_err_format">%1$s: format not recognised.</string>
+    <string name="ilyp_invoice_duplicate">That document is already in the list.</string>
+    <string name="ilyp_invoice_bad_file">%1$s isn’t a PDF or an image.</string>
+    <string name="ilyp_invoice_unreadable">Couldn’t read %1$s.</string>
+    <string name="ilyp_invoice_none_found">No invoice or boleto found in %1$s.</string>
+    <string name="ilyp_invoice_status_ok">Valid</string>
+    <string name="ilyp_invoice_status_check">Check</string>
+    <string name="ilyp_invoice_camera_unavailable">The code reader isn’t available on this device. Pick a photo or type the code.</string>
+    <string name="ilyp_invoice_saved">Sheet saved to Downloads/iloveyoupdf and My PDFs</string>
+    <string name="ilyp_invoice_clear">Clear</string>
+    <string name="ilyp_invoice_brazil">Built for Brazilian documents: boletos (FEBRABAN), NF-e (model 55) and NFC-e (model 65). Codes are verified by their check digits; fields read from text are marked for you to check.</string>
+    <string name="ilyp_invoice_camera">Scan with camera</string>
+    <string name="ilyp_invoice_choose">Photos or PDFs</string>
+    <string name="ilyp_invoice_reading">Reading %1$s…</string>
+    <string name="ilyp_invoice_paste">Type or paste codes</string>
+    <string name="ilyp_invoice_paste_hint">Payment line, barcode digits, 44-digit access key or QR link. One per line.</string>
+    <string name="ilyp_invoice_add">Add</string>
+    <string name="ilyp_invoice_local">Everything is read on the device, offline, without querying SEFAZ.</string>
+    <string name="ilyp_invoice_empty">Read several documents at once: each becomes a row of the sheet.</string>
+    <string name="ilyp_invoice_share_xlsx">Share XLSX</string>
+    <string name="ilyp_invoice_save">Save sheet</string>
+    <string name="ilyp_invoice_remove">Remove</string>
+    <string name="ilyp_invoice_source_barcode">Barcode</string>
+    <string name="ilyp_invoice_source_qr">QR code</string>
+    <string name="ilyp_invoice_source_text">PDF text</string>
+    <string name="ilyp_invoice_source_ocr">On-device OCR</string>
+    <string name="ilyp_invoice_source_manual">Typed or edited</string>
+    <string name="ilyp_invoice_low_legend">check</string>
+    <string name="ilyp_invoice_confirm">Checked</string>
+    <string name="ilyp_invoice_col_type">Type</string>
+    <string name="ilyp_invoice_col_issuer">Issuer / payee</string>
+    <string name="ilyp_invoice_col_issuer_doc">Issuer CNPJ/CPF</string>
+    <string name="ilyp_invoice_col_recipient_doc">Recipient CNPJ/CPF</string>
+    <string name="ilyp_invoice_col_total">Amount (R$)</string>
+    <string name="ilyp_invoice_col_date">Issued</string>
+    <string name="ilyp_invoice_col_due_date">Due date</string>
+    <string name="ilyp_invoice_col_number">Number</string>
+    <string name="ilyp_invoice_col_series">Series</string>
+    <string name="ilyp_invoice_col_model">Model</string>
+    <string name="ilyp_invoice_col_uf">State</string>
+    <string name="ilyp_invoice_col_key">Access key / barcode</string>
+    <string name="ilyp_invoice_col_line">Payment line</string>
+    <string name="ilyp_invoice_col_bank">Bank</string>
+    <string name="ilyp_invoice_col_status">Status</string>
+    <string name="ilyp_invoice_col_origin">File</string>
+    <plurals name="ilyp_invoice_rows">
+        <item quantity="one">%d document</item>
+        <item quantity="other">%d documents</item>
+    </plurals>
+    <plurals name="ilyp_invoice_to_check">
+        <item quantity="one">%d field to check</item>
+        <item quantity="other">%d fields to check</item>
+    </plurals>
+    <plurals name="ilyp_invoice_scanned">
+        <item quantity="one">%d document read</item>
+        <item quantity="other">%d documents read</item>
+    </plurals>
+</resources>
