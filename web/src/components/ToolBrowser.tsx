@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Search, Upload, X } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -22,6 +22,11 @@ export function ToolBrowser() {
   const [file, setFile] = useState<File | null>(null);
   const [over, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  // ?q= prefills the search (target of the WebSite SearchAction in the home's JSON-LD)
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) setQuery(q.slice(0, 100));
+  }, []);
 
   const visible = useMemo(() => {
     const q = norm(query.trim());
