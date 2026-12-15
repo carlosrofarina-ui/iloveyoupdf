@@ -65,7 +65,7 @@ class ExternalViewIntentTest {
     @Before fun setUp() {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         PDFBoxResourceLoader.init(ctx)
-        val pdf = File.createTempFile("wa", ".pdf")
+        val pdf = File.createTempFile("whatsapp", ".pdf")
         PDDocument().use { d -> repeat(3) { d.addPage(PDPage(PDRectangle.A4)) }; d.save(pdf) }
         ChatMediaProvider.file = pdf
         ChatMediaProvider.revoked = false
