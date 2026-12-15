@@ -69,7 +69,7 @@ class ExternalViewIntentTest {
         PDDocument().use { d -> repeat(3) { d.addPage(PDPage(PDRectangle.A4)) }; d.save(pdf) }
         ChatMediaProvider.file = pdf
         ChatMediaProvider.revoked = false
-        Robolectric.setupContentProvider(ChatMediaProvider::class.java, authority)
+        Robolectric.buildContentProvider(ChatMediaProvider::class.java).create(authority)
     }
 
     private fun viewIntent() = Intent(Intent.ACTION_VIEW)
