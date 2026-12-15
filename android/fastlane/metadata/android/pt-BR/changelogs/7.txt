@@ -1,0 +1,3 @@
+• Novo: Formulários PDF — preencha campos (com obrigatórios e achatar) ou crie formulários sobre qualquer PDF
+• Abra e compartilhe PDFs e imagens de outros apps direto para as ferramentas
+• Widget na tela inicial e atalhos dinâmicos com os arquivos recentes
