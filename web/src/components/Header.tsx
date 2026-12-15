@@ -11,9 +11,9 @@ export async function Header() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center gap-4">
         <Link href="/" aria-label={t("home")} className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-light.png" alt="iloveyoupdf" width={160} height={32} className="h-7 sm:h-8 w-auto dark:hidden" />
+          <img src="/logo-light.webp" alt="iloveyoupdf" width={160} height={32} className="h-7 sm:h-8 w-auto dark:hidden" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-dark.png" alt="iloveyoupdf" width={160} height={32} className="h-7 sm:h-8 w-auto hidden dark:block" />
+          <img src="/logo-dark.webp" alt="iloveyoupdf" width={160} height={32} className="h-7 sm:h-8 w-auto hidden dark:block" />
         </Link>
         <nav aria-label={t("tools")} className="ms-auto hidden md:flex gap-6 text-sm font-medium">
           <Link href="/#tools" className="hover:text-heart-deep dark:hover:text-coral">{t("tools")}</Link>

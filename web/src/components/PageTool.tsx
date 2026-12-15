@@ -1,12 +1,12 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { memo, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 import { Check, Download, FileUp, Loader2, RotateCcw } from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { loadPdfjs } from "@/lib/sign/browser";
 import { formatRanges, parseRanges } from "@/lib/pages/select";
-import { extractPages, removePages } from "@/lib/pages/pdf";
 import { takeHandoff } from "@/lib/handoff";
+import { ThumbQueue } from "@/lib/pages/thumb-queue";
 import { PhoneRelay } from "./PhoneRelay";
 
 type Mode = "single" | "each";
@@ -32,7 +32,7 @@ export default function PageTool({ toolId }: { toolId: "remove-pages" | "extract
   const total = thumbs.length;
 
   const open = useCallback(async (f: File) => {
-    setError(null); setResult(null); setSelected([]); setText(""); setThumbs([]);
+    setError(null); setResult(null); setSelected([]); setText(""); setThumbs([]); queue.current.clear();
     if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) return setError(t("errors.wrong_type", { name: f.name }));
     const data = new Uint8Array(await f.arrayBuffer());
     try {
@@ -42,24 +42,49 @@ export default function PageTool({ toolId }: { toolId: "remove-pages" | "extract
       docRef.current = doc;
       setFile(f); setBytes(data);
       setThumbs(Array(doc.numPages).fill(null));
-      // render thumbnails one by one so the grid fills progressively
-      for (let i = 1; i <= doc.numPages; i++) {
-        if (docRef.current !== doc) return;
-        const page = await doc.getPage(i);
-        const vp1 = page.getViewport({ scale: 1 });
-        const vp = page.getViewport({ scale: 220 / Math.max(vp1.width, vp1.height) * (window.devicePixelRatio > 1 ? 1.5 : 1) });
-        const c = document.createElement("canvas");
-        c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
-        await page.render({ canvas: c, canvasContext: c.getContext("2d")!, viewport: vp }).promise;
-        const url = c.toDataURL("image/jpeg", 0.75);
-        setThumbs((cur) => cur.map((u, j) => (j === i - 1 ? url : u)));
-        page.cleanup();
-      }
+      // thumbnails are drawn on demand, when their cell scrolls near the viewport (see Thumb)
     } catch {
       setFile(null); setBytes(null); setThumbs([]);
       setError(t("pagePick.badPdf"));
     }
   }, [t]);
+
+  // warm pdf.js and pdf-lib at the first sign of intent (pointer, key, drag), not on load: keeps first load light
+  useEffect(() => {
+    const evs = ["pointerdown", "pointermove", "keydown", "dragenter", "touchstart"] as const;
+    const warm = () => { evs.forEach((e) => removeEventListener(e, warm)); loadPdfjs(); import("@/lib/pages/pdf"); };
+    evs.forEach((e) => addEventListener(e, warm, { passive: true, once: true }));
+    return () => evs.forEach((e) => removeEventListener(e, warm));
+  }, []);
+
+  /** Renders page i (0-based) into an object URL; called by each Thumb when it becomes visible. */
+  // one page at a time, lowest visible page first: keeps each main-thread slice short (INP)
+  const queue = useRef(new ThumbQueue());
+  const pumping = useRef(false);
+  const pump = async () => {
+    if (pumping.current) return;
+    pumping.current = true;
+    try {
+      for (let i = queue.current.next(); i !== undefined; i = queue.current.next()) await drawNow(i).catch(() => {});
+    } finally { pumping.current = false; }
+  };
+  const want = useCallback((i: number, on: boolean) => { queue.current.want(i, on); if (on) pump(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const drawNow = async (i: number) => {
+    const doc = docRef.current;
+    if (!doc) return;
+    const page = await doc.getPage(i + 1);
+    const vp1 = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale: 220 / Math.max(vp1.width, vp1.height) * Math.min(window.devicePixelRatio || 1, 1.5) });
+    const c = document.createElement("canvas");
+    c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+    await page.render({ canvas: c, canvasContext: c.getContext("2d")!, viewport: vp }).promise;
+    page.cleanup();
+    if (docRef.current !== doc) return;
+    // toDataURL, not toBlob: Chrome encodes toBlob in main-thread idle slots, which a busy grid starves
+    const url = c.toDataURL("image/jpeg", 0.75);
+    setThumbs((cur) => { const next = cur.slice(); next[i] = url; return next; });
+  };
+
 
   useEffect(() => {
     const handed = takeHandoff();
@@ -69,8 +94,14 @@ export default function PageTool({ toolId }: { toolId: "remove-pages" | "extract
 
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
 
-  const choose = (next: number[]) => { setSelected(next); setText(formatRanges(next)); setTextBad(false); setResult(null); };
-  const toggle = (i: number) => choose(selected.includes(i) ? selected.filter((x) => x !== i) : [...selected, i].sort((a, b) => a - b));
+  const choose = useCallback((next: number[]) => { setSelected(next); setText(formatRanges(next)); setTextBad(false); setResult(null); }, []);
+  const selectedRef = useRef(selected);
+  selectedRef.current = selected;
+  // stable identity so memoised Thumbs do not all re-render on every click
+  const toggle = useCallback((i: number) => {
+    const cur = selectedRef.current;
+    choose(cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i].sort((a, b) => a - b));
+  }, [choose]);
   const typed = (v: string) => {
     setText(v); setResult(null);
     const p = parseRanges(v, total);
@@ -86,6 +117,7 @@ export default function PageTool({ toolId }: { toolId: "remove-pages" | "extract
     setBusy(true);
     try {
       const base = baseName(file.name);
+      const { extractPages, removePages } = await import("@/lib/pages/pdf");
       const out = remove
         ? { name: `${base}-removed.pdf`, type: "application/pdf", data: await removePages(bytes, selected) }
         : await extractPages(bytes, selected, mode, base);
@@ -97,7 +129,7 @@ export default function PageTool({ toolId }: { toolId: "remove-pages" | "extract
     }
   };
 
-  const reset = () => { docRef.current?.destroy(); docRef.current = null; setFile(null); setBytes(null); setThumbs([]); setSelected([]); setText(""); setResult(null); setError(null); };
+  const reset = () => { queue.current.clear(); docRef.current?.destroy(); docRef.current = null; setFile(null); setBytes(null); setThumbs([]); setSelected([]); setText(""); setResult(null); setError(null); };
   const chip = "rounded-full border-2 border-ink/15 dark:border-white/20 px-4 py-2 text-sm font-semibold hover:border-heart hover:text-heart-deep dark:hover:text-coral";
 
   return (
@@ -145,30 +177,9 @@ export default function PageTool({ toolId }: { toolId: "remove-pages" | "extract
               </p>
             </div>
             <ol className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-4" data-testid="page-grid">
-              {thumbs.map((src, i) => {
-                const on = selected.includes(i);
-                return (
-                  <li key={i} style={{ "--d": `${Math.min(i, 20) * 25}ms` } as CSSProperties} className="reveal-in [animation-delay:var(--d)]">
-                    <button type="button" onClick={() => toggle(i)} aria-pressed={on} aria-label={t("pagePick.page", { n: i + 1 })}
-                      className={`group relative w-full rounded-2xl p-2 transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 ${on
-                        ? remove ? "bg-heart/15 ring-2 ring-heart" : "bg-blush dark:bg-night-2 ring-2 ring-heart"
-                        : "bg-white/70 dark:bg-night-2/60 ring-1 ring-ink/10 dark:ring-white/15 hover:ring-heart/60"}`}>
-                      <span className="relative block aspect-[3/4] overflow-hidden rounded-lg bg-white shadow-sm">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        {src ? <img src={src} alt="" className={`size-full object-contain transition-opacity ${on && remove ? "opacity-35" : ""}`} />
-                          : <Loader2 className="absolute inset-0 m-auto size-5 animate-spin text-heart/60" aria-hidden />}
-                        {on && remove && <span aria-hidden className="absolute inset-0 grid place-items-center"><span className="h-1 w-3/4 rotate-[-30deg] rounded-full bg-heart" /></span>}
-                      </span>
-                      <span className="mt-2 flex items-center justify-between text-sm font-semibold tabular-nums">
-                        {i + 1}
-                        <span className={`size-5 grid place-items-center rounded-full ${on ? "bg-heart text-white" : "border-2 border-ink/20 dark:border-white/25"}`} aria-hidden>
-                          {on && <Check className="size-3.5" strokeWidth={3} />}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
+              {thumbs.map((src, i) => (
+                <Thumb key={i} i={i} src={src} on={selected.includes(i)} remove={remove} label={t("pagePick.page", { n: i + 1 })} onToggle={toggle} want={want} />
+              ))}
             </ol>
           </section>
 
@@ -208,3 +219,38 @@ export default function PageTool({ toolId }: { toolId: "remove-pages" | "extract
     </div>
   );
 }
+
+/** One page cell: asks for its thumbnail while it is near the viewport; memoised so a selection change re-renders only the cells it touches. */
+const Thumb = memo(function Thumb({ i, src, on, remove, label, onToggle, want }: {
+  i: number; src: string | null; on: boolean; remove: boolean; label: string; onToggle: (i: number) => void; want: (i: number, on: boolean) => void;
+}) {
+  const ref = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || src) return;
+    const io = new IntersectionObserver(([e]) => want(i, e.isIntersecting), { rootMargin: "200px 0px" });
+    io.observe(el);
+    return () => { io.disconnect(); want(i, false); };
+  }, [i, src, want]);
+  return (
+    <li ref={ref} style={{ "--d": `${Math.min(i, 20) * 25}ms` } as CSSProperties} className="reveal-in [animation-delay:var(--d)]">
+      <button type="button" onClick={() => onToggle(i)} aria-pressed={on} aria-label={label}
+        className={`group relative w-full rounded-2xl p-2 transition-[transform,box-shadow,background-color] hover:-translate-y-0.5 ${on
+          ? remove ? "bg-heart/15 ring-2 ring-heart" : "bg-blush dark:bg-night-2 ring-2 ring-heart"
+          : "bg-white/70 dark:bg-night-2/60 ring-1 ring-ink/10 dark:ring-white/15 hover:ring-heart/60"}`}>
+        <span className="relative block aspect-[3/4] overflow-hidden rounded-lg bg-white shadow-sm">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {src ? <img src={src} alt="" decoding="async" className={`size-full object-contain transition-opacity ${on && remove ? "opacity-35" : ""}`} />
+            : <Loader2 className="absolute inset-0 m-auto size-5 animate-spin text-heart/60" aria-hidden />}
+          {on && remove && <span aria-hidden className="absolute inset-0 grid place-items-center"><span className="h-1 w-3/4 rotate-[-30deg] rounded-full bg-heart" /></span>}
+        </span>
+        <span className="mt-2 flex items-center justify-between text-sm font-semibold tabular-nums">
+          {i + 1}
+          <span className={`size-5 grid place-items-center rounded-full ${on ? "bg-heart text-white" : "border-2 border-ink/20 dark:border-white/25"}`} aria-hidden>
+            {on && <Check className="size-3.5" strokeWidth={3} />}
+          </span>
+        </span>
+      </button>
+    </li>
+  );
+});
