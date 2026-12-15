@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Quét bằng điện thoại",
+    "title": "Quét bằng điện thoại",
+    "subtitle": "Mỗi ảnh bạn chụp sẽ hiện ngay tại đây.",
+    "step1": "Mở camera điện thoại hoặc ứng dụng iloveyoupdf.",
+    "step2": "Hướng vào mã QR và chạm vào liên kết.",
+    "step3": "Chụp các trang: chúng đến đây theo thứ tự, đã được cắt sẵn.",
+    "qrAlt": "Mã QR để ghép nối điện thoại",
+    "orOpen": "Hoặc mở trên điện thoại:",
+    "waiting": "Đang chờ điện thoại…",
+    "connected": "Điện thoại đã kết nối",
+    "reconnecting": "Đang kết nối lại…",
+    "sending": "Đang nhận {n}/{total}…",
+    "expiresIn": "Hết hạn sau {time}",
+    "received": "Đã nhận {count} trang",
+    "arrived": "Đã nhận trang {n}",
+    "ended": "Phiên đã kết thúc.",
+    "expired": "Phiên đã hết hạn do không hoạt động.",
+    "keepEditing": "{count} trang đã nhận vẫn ở đây để chỉnh sửa.",
+    "restart": "Phiên mới",
+    "end": "Kết thúc phiên",
+    "finish": "Xong",
+    "privacy": "Các trang chỉ đi qua bộ nhớ máy chủ của chúng tôi và bị xóa ngay khi đến đây hoặc khi phiên kết thúc.",
+    "error": "Không thể bắt đầu phiên. Vui lòng thử lại sau giây lát.",
+    "phone": {
+      "title": "Đang quét sang máy tính",
+      "desc": "Chụp các trang: từng trang hiện ngay trên màn hình máy tính.",
+      "tip": "Đưa cả tờ giấy vào khung với ánh sáng tốt; chúng tôi tự động cắt và làm thẳng.",
+      "shoot": "Chụp ảnh",
+      "gallery": "Chọn từ thư viện",
+      "preparing": "Đang chuẩn bị ảnh…",
+      "progress": "Đang gửi {n}/{total}…",
+      "allSent": "Đã gửi {count} trang. Bạn có thể chụp tiếp.",
+      "retrying": "Mất kết nối — chúng tôi sẽ tự gửi lại.",
+      "retryNow": "Thử lại ngay",
+      "ended": "Máy tính đã kết thúc phiên.",
+      "invalid": "Liên kết này đã hết hạn hoặc không hợp lệ.",
+      "invalidDesc": "Mở \"Quét bằng điện thoại\" trên máy tính và quét mã QR mới.",
+      "pageAlt": "Trang {n}",
+      "state": {
+        "queued": "Đang chờ",
+        "sending": "Đang gửi",
+        "sent": "Đã gửi",
+        "failed": "Chưa gửi"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "用手机扫描",
+    "title": "用手机扫描",
+    "subtitle": "你拍的每张照片都会立刻出现在这里。",
+    "step1": "打开手机相机或 iloveyoupdf 应用。",
+    "step2": "对准二维码并点击链接。",
+    "step3": "拍摄页面：它们会按顺序、裁剪好后到达这里。",
+    "qrAlt": "用于连接手机的二维码",
+    "orOpen": "或在手机上打开：",
+    "waiting": "正在等待手机…",
+    "connected": "手机已连接",
+    "reconnecting": "正在重新连接…",
+    "sending": "正在接收第 {n}/{total} 页…",
+    "expiresIn": "{time} 后过期",
+    "received": "已接收 {count} 页",
+    "arrived": "已收到第 {n} 页",
+    "ended": "会话已结束。",
+    "expired": "会话因无操作已过期。",
+    "keepEditing": "已接收的 {count} 页仍保留在这里供编辑。",
+    "restart": "新会话",
+    "end": "结束会话",
+    "finish": "完成",
+    "privacy": "页面仅在我们服务器的内存中经过，到达这里或会话结束后立即删除。",
+    "error": "无法开始会话，请稍后再试。",
+    "phone": {
+      "title": "正在扫描到电脑",
+      "desc": "拍摄页面：每一页都会立刻显示在电脑屏幕上。",
+      "tip": "在光线充足处拍下整张纸，我们会自动裁剪并矫正。",
+      "shoot": "拍照",
+      "gallery": "从相册选择",
+      "preparing": "正在处理照片…",
+      "progress": "正在发送第 {n}/{total} 页…",
+      "allSent": "已发送 {count} 页，可以继续拍摄。",
+      "retrying": "没有网络——我们会自动重新发送。",
+      "retryNow": "立即重试",
+      "ended": "电脑已结束会话。",
+      "invalid": "此链接已过期或无效。",
+      "invalidDesc": "在电脑上打开“用手机扫描”，然后扫描新的二维码。",
+      "pageAlt": "第 {n} 页",
+      "state": {
+        "queued": "排队中",
+        "sending": "发送中",
+        "sent": "已发送",
+        "failed": "未发送"
+      }
+    }
+  }
+}

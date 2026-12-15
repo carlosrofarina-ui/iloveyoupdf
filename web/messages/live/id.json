@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Pindai dengan ponsel",
+    "title": "Pindai dengan ponsel",
+    "subtitle": "Setiap foto yang Anda ambil langsung muncul di sini.",
+    "step1": "Buka kamera ponsel atau aplikasi iloveyoupdf.",
+    "step2": "Arahkan ke kode QR dan ketuk tautannya.",
+    "step3": "Foto halaman-halamannya: semuanya tiba di sini berurutan, sudah terpotong.",
+    "qrAlt": "Kode QR untuk menghubungkan ponsel",
+    "orOpen": "Atau buka di ponsel:",
+    "waiting": "Menunggu ponsel…",
+    "connected": "Ponsel terhubung",
+    "reconnecting": "Menghubungkan ulang…",
+    "sending": "Menerima {n} dari {total}…",
+    "expiresIn": "Berakhir dalam {time}",
+    "received": "{count} halaman diterima",
+    "arrived": "Halaman {n} diterima",
+    "ended": "Sesi berakhir.",
+    "expired": "Sesi berakhir karena tidak ada aktivitas.",
+    "keepEditing": "{count} halaman yang diterima tetap di sini untuk diedit.",
+    "restart": "Sesi baru",
+    "end": "Akhiri sesi",
+    "finish": "Selesai",
+    "privacy": "Halaman hanya melewati memori server kami dan dihapus begitu tiba di sini atau saat sesi berakhir.",
+    "error": "Tidak dapat memulai sesi. Coba lagi sebentar lagi.",
+    "phone": {
+      "title": "Memindai ke komputer",
+      "desc": "Foto halaman-halamannya: masing-masing langsung muncul di layar komputer.",
+      "tip": "Masukkan seluruh lembar ke bingkai dengan cahaya cukup; kami memotong dan meluruskannya otomatis.",
+      "shoot": "Ambil foto",
+      "gallery": "Pilih dari galeri",
+      "preparing": "Menyiapkan foto…",
+      "progress": "Mengirim {n} dari {total}…",
+      "allSent": "{count} halaman terkirim. Silakan lanjut memotret.",
+      "retrying": "Tidak ada koneksi — kami akan mengirim ulang otomatis.",
+      "retryNow": "Coba sekarang",
+      "ended": "Komputer mengakhiri sesi.",
+      "invalid": "Tautan ini sudah kedaluwarsa atau tidak valid.",
+      "invalidDesc": "Buka \"Pindai dengan ponsel\" di komputer dan pindai kode QR yang baru.",
+      "pageAlt": "Halaman {n}",
+      "state": {
+        "queued": "Dalam antrean",
+        "sending": "Mengirim",
+        "sent": "Terkirim",
+        "failed": "Tidak terkirim"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Escanear com o celular",
+    "title": "Escanear com o celular",
+    "subtitle": "Cada foto que você tirar aparece aqui na hora.",
+    "step1": "Abra a câmera do celular ou o app iloveyoupdf.",
+    "step2": "Aponte para o código QR e toque no link.",
+    "step3": "Fotografe as páginas: elas chegam aqui na ordem, já recortadas.",
+    "qrAlt": "Código QR para parear o celular",
+    "orOpen": "Ou abra no celular:",
+    "waiting": "Aguardando o celular…",
+    "connected": "Celular conectado",
+    "reconnecting": "Reconectando…",
+    "sending": "Recebendo {n} de {total}…",
+    "expiresIn": "Expira em {time}",
+    "received": "{count, plural, one {# página recebida} other {# páginas recebidas}}",
+    "arrived": "Página {n} recebida",
+    "ended": "Sessão encerrada.",
+    "expired": "A sessão expirou por inatividade.",
+    "keepEditing": "{count, plural, one {A página recebida continua aqui para editar.} other {As # páginas recebidas continuam aqui para editar.}}",
+    "restart": "Nova sessão",
+    "end": "Encerrar sessão",
+    "finish": "Concluir",
+    "privacy": "As páginas passam pelo nosso servidor só em memória e são apagadas assim que chegam aqui ou quando a sessão termina.",
+    "error": "Não foi possível iniciar a sessão. Tente de novo em instantes.",
+    "phone": {
+      "title": "Escaneando para o computador",
+      "desc": "Tire fotos das páginas: cada uma vai na hora para a tela do computador.",
+      "tip": "Enquadre a folha inteira com boa luz; nós recortamos e endireitamos automaticamente.",
+      "shoot": "Tirar foto",
+      "gallery": "Escolher da galeria",
+      "preparing": "Preparando a foto…",
+      "progress": "Enviando {n} de {total}…",
+      "allSent": "{count, plural, one {# página enviada. Pode continuar fotografando.} other {# páginas enviadas. Pode continuar fotografando.}}",
+      "retrying": "Sem conexão — vamos reenviar sozinhos.",
+      "retryNow": "Tentar agora",
+      "ended": "O computador encerrou a sessão.",
+      "invalid": "Este link expirou ou não é válido.",
+      "invalidDesc": "Abra \"Escanear com o celular\" no computador e leia o novo código QR.",
+      "pageAlt": "Página {n}",
+      "state": {
+        "queued": "Na fila",
+        "sending": "Enviando",
+        "sent": "Enviada",
+        "failed": "Não enviada"
+      }
+    }
+  }
+}

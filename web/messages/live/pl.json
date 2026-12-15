@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Skanuj telefonem",
+    "title": "Skanuj telefonem",
+    "subtitle": "Każde zrobione zdjęcie od razu pojawia się tutaj.",
+    "step1": "Otwórz aparat w telefonie lub aplikację iloveyoupdf.",
+    "step2": "Skieruj go na kod QR i dotknij linku.",
+    "step3": "Fotografuj strony: trafiają tu po kolei, już przycięte.",
+    "qrAlt": "Kod QR do sparowania telefonu",
+    "orOpen": "Lub otwórz w telefonie:",
+    "waiting": "Czekam na telefon…",
+    "connected": "Telefon połączony",
+    "reconnecting": "Ponowne łączenie…",
+    "sending": "Odbieranie {n} z {total}…",
+    "expiresIn": "Wygasa za {time}",
+    "received": "{count, plural, one {# strona odebrana} few {# strony odebrane} many {# stron odebranych} other {# strony odebrane}}",
+    "arrived": "Odebrano stronę {n}",
+    "ended": "Sesja zakończona.",
+    "expired": "Sesja wygasła z powodu braku aktywności.",
+    "keepEditing": "{count, plural, one {Odebrana strona} other {Odebrane strony (#)}} pozostają tu do edycji.",
+    "restart": "Nowa sesja",
+    "end": "Zakończ sesję",
+    "finish": "Gotowe",
+    "privacy": "Strony przechodzą przez nasz serwer wyłącznie w pamięci i są usuwane, gdy tu dotrą lub gdy sesja się zakończy.",
+    "error": "Nie udało się rozpocząć sesji. Spróbuj ponownie za chwilę.",
+    "phone": {
+      "title": "Skanowanie do komputera",
+      "desc": "Fotografuj strony: każda od razu pojawia się na ekranie komputera.",
+      "tip": "Uchwyć cały arkusz przy dobrym świetle; przytniemy go i wyprostujemy automatycznie.",
+      "shoot": "Zrób zdjęcie",
+      "gallery": "Wybierz z galerii",
+      "preparing": "Przygotowywanie zdjęcia…",
+      "progress": "Wysyłanie {n} z {total}…",
+      "allSent": "{count, plural, one {Wysłano # stronę} few {Wysłano # strony} many {Wysłano # stron} other {Wysłano # strony}}. Możesz robić kolejne zdjęcia.",
+      "retrying": "Brak połączenia — wyślemy ponownie automatycznie.",
+      "retryNow": "Spróbuj teraz",
+      "ended": "Komputer zakończył sesję.",
+      "invalid": "Ten link wygasł lub jest nieprawidłowy.",
+      "invalidDesc": "Otwórz „Skanuj telefonem” na komputerze i zeskanuj nowy kod QR.",
+      "pageAlt": "Strona {n}",
+      "state": {
+        "queued": "W kolejce",
+        "sending": "Wysyłanie",
+        "sent": "Wysłano",
+        "failed": "Nie wysłano"
+      }
+    }
+  }
+}

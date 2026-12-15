@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Scan with your phone",
+    "title": "Scan with your phone",
+    "subtitle": "Every photo you take shows up here instantly.",
+    "step1": "Open your phone's camera or the iloveyoupdf app.",
+    "step2": "Point it at the QR code and tap the link.",
+    "step3": "Photograph the pages: they arrive here in order, already cropped.",
+    "qrAlt": "QR code to pair your phone",
+    "orOpen": "Or open on your phone:",
+    "waiting": "Waiting for your phone…",
+    "connected": "Phone connected",
+    "reconnecting": "Reconnecting…",
+    "sending": "Receiving {n} of {total}…",
+    "expiresIn": "Expires in {time}",
+    "received": "{count, plural, one {# page received} other {# pages received}}",
+    "arrived": "Page {n} received",
+    "ended": "Session ended.",
+    "expired": "The session expired due to inactivity.",
+    "keepEditing": "{count, plural, one {The received page is still here to edit.} other {The # received pages are still here to edit.}}",
+    "restart": "New session",
+    "end": "End session",
+    "finish": "Done",
+    "privacy": "Pages pass through our server in memory only and are deleted as soon as they arrive here or when the session ends.",
+    "error": "Couldn't start the session. Please try again in a moment.",
+    "phone": {
+      "title": "Scanning to your computer",
+      "desc": "Photograph the pages: each one appears instantly on your computer's screen.",
+      "tip": "Fit the whole sheet in good light; we crop and straighten it automatically.",
+      "shoot": "Take photo",
+      "gallery": "Choose from gallery",
+      "preparing": "Preparing photo…",
+      "progress": "Sending {n} of {total}…",
+      "allSent": "{count, plural, one {# page sent. Keep shooting.} other {# pages sent. Keep shooting.}}",
+      "retrying": "No connection — we'll resend automatically.",
+      "retryNow": "Retry now",
+      "ended": "The computer ended the session.",
+      "invalid": "This link has expired or is invalid.",
+      "invalidDesc": "Open \"Scan with your phone\" on your computer and scan the new QR code.",
+      "pageAlt": "Page {n}",
+      "state": {
+        "queued": "Queued",
+        "sending": "Sending",
+        "sent": "Sent",
+        "failed": "Not sent"
+      }
+    }
+  }
+}

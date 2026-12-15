@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Scanner → "Enviar ao vivo para o computador" (site: Escanear com o celular) -->
+    <string name="ilyp_live_start">Enviar ao vivo para o computador</string>
+    <string name="ilyp_live_stop">Parar envio ao vivo</string>
+    <string name="ilyp_live_connecting">Conectando ao computador…</string>
+    <string name="ilyp_live_on">Ao vivo com o computador</string>
+    <string name="ilyp_live_hint">Cada página que você confirmar aparece na hora no computador.</string>
+    <string name="ilyp_live_sending">Enviando %1$d de %2$d…</string>
+    <string name="ilyp_live_retrying">Sem conexão — vamos reenviar sozinhos…</string>
+    <string name="ilyp_live_ended">O computador encerrou a sessão.</string>
+    <string name="ilyp_live_invalid">Este QR não é de “Escanear com o celular” ou já expirou.</string>
+    <plurals name="ilyp_live_sent">
+        <item quantity="one">%d página enviada</item>
+        <item quantity="other">%d páginas enviadas</item>
+    </plurals>
+    <plurals name="ilyp_live_failed">
+        <item quantity="one">%d não enviada</item>
+        <item quantity="other">%d não enviadas</item>
+    </plurals>
+</resources>

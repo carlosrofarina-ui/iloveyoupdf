@@ -17,6 +17,8 @@ import { outputNames } from "@/lib/scan/names";
 import { takeHandoff } from "@/lib/handoff";
 import { moveItem } from "@/lib/diff";
 import { PhoneRelay } from "./PhoneRelay";
+import { LiveScan } from "./LiveScan";
+import { SaveToHistory } from "./account/SaveToHistory";
 
 interface Page {
   id: number;
@@ -27,6 +29,7 @@ interface Page {
   rect: boolean;
   filter: Filter;
   preview?: string;
+  arrived?: boolean; // came from the phone (live scan): already cropped, animated in
 }
 type Output = "single" | "batch";
 type Result = { url: string; name: string };
@@ -93,14 +96,16 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
     setPages((cur) => cur.map((p) => ({ ...p, filter: MODE[m].filter })));
   };
 
-  const add = useCallback(async (files: Blob[] | FileList) => {
+  const add = useCallback(async (files: Blob[] | FileList, live = false) => {
     setError(null);
     setResults([]);
     for (const f of Array.from(files)) {
       const name = f instanceof File ? f.name : `scan-${seq + 1}.jpg`;
       try {
         const src = await loadImage(f);
-        const p: Page = { id: ++seq, name, src, url: await blobUrl(src), quad: autoQuad(src), rect: false, filter: MODE[modeRef.current].filter };
+        // live pages were already straightened and cropped on the phone
+        const quad = live ? fullQuad(src.width, src.height) : autoQuad(src);
+        const p: Page = { id: ++seq, name, src, url: await blobUrl(src), quad, rect: false, filter: MODE[modeRef.current].filter, arrived: live };
         setPages((cur) => {
           setSel(cur.length);
           return [...cur, p].slice(0, 50);
@@ -293,7 +298,12 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
         <input ref={fileInput} data-testid="file-input" type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} aria-hidden
           onChange={(e) => { if (e.target.files) add(e.target.files); e.target.value = ""; }} />
         <p className="mt-5 text-sm text-ink/70 dark:text-white/65">{t("local")}</p>
-        {!relay && <PhoneRelay onFiles={receive} />}
+        {!relay && (
+          <div className="mt-4 flex flex-wrap items-start gap-3">
+            <LiveScan onPage={(f) => add([f], true)} />
+            <PhoneRelay onFiles={receive} compact />
+          </div>
+        )}
         {incoming.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-3" aria-live="polite">
             {incoming.map((r) => (
@@ -328,7 +338,7 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
             <h2 id="pages-h" className="font-display text-xl font-semibold pb-3 border-b-2 border-heart">{t("pages", { count: pages.length })}</h2>
             <ol className="mt-4 flex gap-4 overflow-x-auto pb-3 snap-x">
               {pages.map((p, i) => (
-                <li key={p.id} className="snap-start shrink-0 w-32">
+                <li key={p.id} className={`snap-start shrink-0 w-32 ${p.arrived ? "live-arrive" : ""}`} data-testid="scan-page">
                   <button type="button" onClick={() => setSel(i)} aria-label={t("edit", { n: i + 1 })} aria-current={i === sel}
                     className={`block w-32 h-40 rounded-xl overflow-hidden bg-white dark:bg-night-2 border-2 ${i === sel ? "border-heart ring-4 ring-heart/20" : "border-ink/10 dark:border-white/15"}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -407,6 +417,7 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
                     <Download className="size-5" aria-hidden /> {t("download", { file: r.name })}
                   </a>
                 ))}
+                {!relay && results.map((r) => <SaveToHistory key={`save-${r.url}`} url={r.url} name={r.name} tool="scan-to-pdf" />)}
                 {relay && (
                   <button type="button" onClick={sendToComputer} disabled={sent === "sending" || sent === "sent"} data-testid="relay-send"
                     className="inline-flex items-center gap-2 rounded-full bg-ink text-white dark:bg-white dark:text-ink px-6 py-3.5 font-semibold disabled:opacity-80">

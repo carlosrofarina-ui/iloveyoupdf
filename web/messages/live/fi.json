@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Skannaa puhelimella",
+    "title": "Skannaa puhelimella",
+    "subtitle": "Jokainen ottamasi kuva näkyy täällä heti.",
+    "step1": "Avaa puhelimen kamera tai iloveyoupdf-sovellus.",
+    "step2": "Osoita QR-koodia ja napauta linkkiä.",
+    "step3": "Kuvaa sivut: ne saapuvat tänne järjestyksessä, valmiiksi rajattuina.",
+    "qrAlt": "QR-koodi puhelimen yhdistämiseen",
+    "orOpen": "Tai avaa puhelimessa:",
+    "waiting": "Odotetaan puhelinta…",
+    "connected": "Puhelin yhdistetty",
+    "reconnecting": "Yhdistetään uudelleen…",
+    "sending": "Vastaanotetaan {n}/{total}…",
+    "expiresIn": "Vanhenee: {time}",
+    "received": "{count, plural, one {# sivu vastaanotettu} other {# sivua vastaanotettu}}",
+    "arrived": "Sivu {n} vastaanotettu",
+    "ended": "Istunto päättyi.",
+    "expired": "Istunto vanheni käyttämättömyyden vuoksi.",
+    "keepEditing": "{count, plural, one {Vastaanotettu sivu jää tänne muokattavaksi.} other {Vastaanotetut # sivua jäävät tänne muokattaviksi.}}",
+    "restart": "Uusi istunto",
+    "end": "Lopeta istunto",
+    "finish": "Valmis",
+    "privacy": "Sivut kulkevat palvelimemme kautta vain muistissa ja poistetaan heti, kun ne saapuvat tänne tai istunto päättyy.",
+    "error": "Istuntoa ei voitu aloittaa. Yritä hetken päästä uudelleen.",
+    "phone": {
+      "title": "Skannataan tietokoneelle",
+      "desc": "Kuvaa sivut: jokainen näkyy heti tietokoneen näytöllä.",
+      "tip": "Rajaa koko arkki hyvässä valossa; rajaamme ja oikaisemme sen automaattisesti.",
+      "shoot": "Ota kuva",
+      "gallery": "Valitse galleriasta",
+      "preparing": "Valmistellaan kuvaa…",
+      "progress": "Lähetetään {n}/{total}…",
+      "allSent": "{count, plural, one {# sivu lähetetty. Jatka kuvaamista.} other {# sivua lähetetty. Jatka kuvaamista.}}",
+      "retrying": "Ei yhteyttä – lähetämme uudelleen automaattisesti.",
+      "retryNow": "Yritä nyt",
+      "ended": "Tietokone lopetti istunnon.",
+      "invalid": "Linkki on vanhentunut tai virheellinen.",
+      "invalidDesc": "Avaa tietokoneella ”Skannaa puhelimella” ja lue uusi QR-koodi.",
+      "pageAlt": "Sivu {n}",
+      "state": {
+        "queued": "Jonossa",
+        "sending": "Lähetetään",
+        "sent": "Lähetetty",
+        "failed": "Ei lähetetty"
+      }
+    }
+  }
+}

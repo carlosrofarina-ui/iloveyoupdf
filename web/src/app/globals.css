@@ -284,3 +284,12 @@ html.js .reveal.stagger:not(.is-in) > * { opacity: 0; transform: translateY(18px
   .tool-card > span:first-child { transition: none; }
   .tool-card:hover > span:first-child { transform: none; }
 }
+
+/* live scan: a page shot on the phone lands on the computer */
+@keyframes live-arrive {
+  0% { transform: translateY(-18px) scale(.86) rotate(-3deg); opacity: 0; filter: drop-shadow(0 0 0 rgb(255 45 70 / 0)); }
+  55% { transform: translateY(3px) scale(1.03) rotate(.5deg); opacity: 1; filter: drop-shadow(0 12px 18px rgb(255 45 70 / .45)); }
+  100% { transform: none; filter: drop-shadow(0 0 0 rgb(255 45 70 / 0)); }
+}
+.live-arrive { animation: live-arrive .7s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .live-arrive { animation: none; } }

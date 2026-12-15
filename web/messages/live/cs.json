@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Skenovat telefonem",
+    "title": "Skenovat telefonem",
+    "subtitle": "Každá pořízená fotka se hned objeví tady.",
+    "step1": "Otevřete fotoaparát v telefonu nebo aplikaci iloveyoupdf.",
+    "step2": "Namiřte ho na QR kód a klepněte na odkaz.",
+    "step3": "Vyfoťte stránky: dorazí sem popořadě a už oříznuté.",
+    "qrAlt": "QR kód pro spárování telefonu",
+    "orOpen": "Nebo otevřete v telefonu:",
+    "waiting": "Čekám na telefon…",
+    "connected": "Telefon připojen",
+    "reconnecting": "Znovu se připojuji…",
+    "sending": "Přijímám {n} z {total}…",
+    "expiresIn": "Vyprší za {time}",
+    "received": "{count, plural, one {Přijata # stránka} few {Přijaty # stránky} many {Přijato # stránky} other {Přijato # stránek}}",
+    "arrived": "Stránka {n} přijata",
+    "ended": "Relace ukončena.",
+    "expired": "Relace vypršela kvůli nečinnosti.",
+    "keepEditing": "{count, plural, one {Přijatá stránka zůstává} other {Přijaté stránky (#) zůstávají}} tady k úpravám.",
+    "restart": "Nová relace",
+    "end": "Ukončit relaci",
+    "finish": "Hotovo",
+    "privacy": "Stránky procházejí naším serverem jen v paměti a mažou se, jakmile dorazí sem nebo když relace skončí.",
+    "error": "Relaci se nepodařilo spustit. Zkuste to za chvíli znovu.",
+    "phone": {
+      "title": "Skenování do počítače",
+      "desc": "Foťte stránky: každá se hned zobrazí na obrazovce počítače.",
+      "tip": "Zachyťte celý list při dobrém světle; automaticky ho ořízneme a narovnáme.",
+      "shoot": "Vyfotit",
+      "gallery": "Vybrat z galerie",
+      "preparing": "Připravuji fotku…",
+      "progress": "Odesílám {n} z {total}…",
+      "allSent": "{count, plural, one {Odeslána # stránka} few {Odeslány # stránky} many {Odesláno # stránky} other {Odesláno # stránek}}. Můžete fotit dál.",
+      "retrying": "Bez připojení — odešleme znovu automaticky.",
+      "retryNow": "Zkusit hned",
+      "ended": "Počítač relaci ukončil.",
+      "invalid": "Tento odkaz vypršel nebo je neplatný.",
+      "invalidDesc": "Na počítači otevřete „Skenovat telefonem“ a načtěte nový QR kód.",
+      "pageAlt": "Stránka {n}",
+      "state": {
+        "queued": "Ve frontě",
+        "sending": "Odesílá se",
+        "sent": "Odesláno",
+        "failed": "Neodesláno"
+      }
+    }
+  }
+}

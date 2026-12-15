@@ -20,7 +20,9 @@
 
 {$SITE_DOMAIN:localhost} {
 	import seguranca
-	encode zstd gzip
+	# "Escanear com o celular": o fluxo SSE (/api/live/*/events) não pode ser comprimido nem bufferizado.
+	@comprimir not path /api/live/*/events
+	encode @comprimir zstd gzip
 
 	request_body {
 		max_size {$UPLOAD_MAX_SIZE:105MB}
@@ -38,6 +40,13 @@
 		}
 	}
 
+	# SSE do scanner ao vivo: repassa cada evento na hora (sem buffer) e sem timeout de leitura.
+	reverse_proxy /api/live/*/events web:3000 {
+		flush_interval -1
+		transport http {
+			read_timeout 0
+		}
+	}
 	reverse_proxy web:3000
 }
 

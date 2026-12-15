@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Scansiona con il telefono",
+    "title": "Scansiona con il telefono",
+    "subtitle": "Ogni foto che scatti appare qui all'istante.",
+    "step1": "Apri la fotocamera del telefono o l'app iloveyoupdf.",
+    "step2": "Inquadra il codice QR e tocca il link.",
+    "step3": "Fotografa le pagine: arrivano qui in ordine, già ritagliate.",
+    "qrAlt": "Codice QR per associare il telefono",
+    "orOpen": "Oppure apri sul telefono:",
+    "waiting": "In attesa del telefono…",
+    "connected": "Telefono connesso",
+    "reconnecting": "Riconnessione…",
+    "sending": "Ricezione {n} di {total}…",
+    "expiresIn": "Scade tra {time}",
+    "received": "{count, plural, one {# pagina ricevuta} other {# pagine ricevute}}",
+    "arrived": "Pagina {n} ricevuta",
+    "ended": "Sessione terminata.",
+    "expired": "La sessione è scaduta per inattività.",
+    "keepEditing": "{count, plural, one {La pagina ricevuta resta qui da modificare.} other {Le # pagine ricevute restano qui da modificare.}}",
+    "restart": "Nuova sessione",
+    "end": "Termina sessione",
+    "finish": "Fine",
+    "privacy": "Le pagine passano dal nostro server solo in memoria e vengono eliminate appena arrivano qui o quando la sessione termina.",
+    "error": "Impossibile avviare la sessione. Riprova tra poco.",
+    "phone": {
+      "title": "Scansione verso il computer",
+      "desc": "Fotografa le pagine: ognuna appare subito sullo schermo del computer.",
+      "tip": "Inquadra tutto il foglio con buona luce; lo ritagliamo e raddrizziamo automaticamente.",
+      "shoot": "Scatta foto",
+      "gallery": "Scegli dalla galleria",
+      "preparing": "Preparazione della foto…",
+      "progress": "Invio {n} di {total}…",
+      "allSent": "{count, plural, one {# pagina inviata. Continua a scattare.} other {# pagine inviate. Continua a scattare.}}",
+      "retrying": "Nessuna connessione: reinviamo automaticamente.",
+      "retryNow": "Riprova ora",
+      "ended": "Il computer ha terminato la sessione.",
+      "invalid": "Questo link è scaduto o non è valido.",
+      "invalidDesc": "Apri «Scansiona con il telefono» sul computer e leggi il nuovo codice QR.",
+      "pageAlt": "Pagina {n}",
+      "state": {
+        "queued": "In coda",
+        "sending": "Invio",
+        "sent": "Inviata",
+        "failed": "Non inviata"
+      }
+    }
+  }
+}

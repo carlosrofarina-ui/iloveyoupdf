@@ -1,0 +1,49 @@
+{
+  "live": {
+    "button": "Skanna med mobilen",
+    "title": "Skanna med mobilen",
+    "subtitle": "Varje foto du tar visas här direkt.",
+    "step1": "Öppna mobilkameran eller appen iloveyoupdf.",
+    "step2": "Rikta den mot QR-koden och tryck på länken.",
+    "step3": "Fotografera sidorna: de kommer hit i ordning, redan beskurna.",
+    "qrAlt": "QR-kod för att koppla mobilen",
+    "orOpen": "Eller öppna på mobilen:",
+    "waiting": "Väntar på mobilen…",
+    "connected": "Mobilen är ansluten",
+    "reconnecting": "Återansluter…",
+    "sending": "Tar emot {n} av {total}…",
+    "expiresIn": "Går ut om {time}",
+    "received": "{count, plural, one {# sida mottagen} other {# sidor mottagna}}",
+    "arrived": "Sida {n} mottagen",
+    "ended": "Sessionen avslutad.",
+    "expired": "Sessionen gick ut på grund av inaktivitet.",
+    "keepEditing": "{count, plural, one {Den mottagna sidan finns kvar här för redigering.} other {De # mottagna sidorna finns kvar här för redigering.}}",
+    "restart": "Ny session",
+    "end": "Avsluta session",
+    "finish": "Klar",
+    "privacy": "Sidorna passerar vår server endast i minnet och raderas så fort de kommer hit eller när sessionen tar slut.",
+    "error": "Det gick inte att starta sessionen. Försök igen om en stund.",
+    "phone": {
+      "title": "Skannar till datorn",
+      "desc": "Fotografera sidorna: var och en visas direkt på datorns skärm.",
+      "tip": "Få med hela arket i bra ljus; vi beskär och rätar upp det automatiskt.",
+      "shoot": "Ta foto",
+      "gallery": "Välj från galleriet",
+      "preparing": "Förbereder foto…",
+      "progress": "Skickar {n} av {total}…",
+      "allSent": "{count, plural, one {# sida skickad. Fortsätt fotografera.} other {# sidor skickade. Fortsätt fotografera.}}",
+      "retrying": "Ingen anslutning – vi skickar igen automatiskt.",
+      "retryNow": "Försök nu",
+      "ended": "Datorn avslutade sessionen.",
+      "invalid": "Länken har gått ut eller är ogiltig.",
+      "invalidDesc": "Öppna ”Skanna med mobilen” på datorn och skanna den nya QR-koden.",
+      "pageAlt": "Sida {n}",
+      "state": {
+        "queued": "I kö",
+        "sending": "Skickar",
+        "sent": "Skickad",
+        "failed": "Inte skickad"
+      }
+    }
+  }
+}
