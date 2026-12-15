@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The vault (encrypted files, its catalogue, its keyset and PIN hash) never leaves the device:
+     its key lives in this device's Keystore, so a backup could never be opened anyway. -->
+<full-backup-content>
+    <exclude domain="file" path="vault/" />
+    <exclude domain="database" path="ilyp_vault.db" />
+    <exclude domain="sharedpref" path="ilyp_vault_keyset.xml" />
+    <exclude domain="sharedpref" path="ilyp_vault_lock.xml" />
+</full-backup-content>

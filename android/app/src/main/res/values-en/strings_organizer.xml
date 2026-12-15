@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_org_clear_selection">Clear selection</string>
+    <string name="ilyp_org_select_all">Select all</string>
+    <string name="ilyp_org_sort">Sort</string>
+    <string name="ilyp_org_tags">Tags</string>
+    <string name="ilyp_org_to_vault">Move to vault</string>
+    <string name="ilyp_org_to_vault_body">The file is encrypted on this device and removed from history, search and recents. It only opens with your PIN or biometrics.</string>
+    <string name="ilyp_org_to_vault_delete_original">Delete the unencrypted original</string>
+    <string name="ilyp_org_to_vault_confirm">Move</string>
+    <string name="ilyp_org_sort_recent">Newest</string>
+    <string name="ilyp_org_sort_oldest">Oldest</string>
+    <string name="ilyp_org_sort_name">Name (A–Z)</string>
+    <string name="ilyp_org_sort_size">Largest first</string>
+    <string name="ilyp_org_sort_favorites">Favorites first</string>
+    <string name="ilyp_org_state_selected">Selected</string>
+    <string name="ilyp_org_state_not_selected">Not selected</string>
+    <string name="ilyp_org_select">select</string>
+    <string name="ilyp_org_ocr_running">Reading text (OCR)…</string>
+    <string name="ilyp_org_no_text">No searchable text</string>
+    <string name="ilyp_org_index_ocr">Index with OCR</string>
+    <string name="ilyp_org_tags_empty">No tags yet. Create one, like “Invoices” or “Contracts”.</string>
+    <string name="ilyp_org_tag_new">New tag</string>
+    <string name="ilyp_org_tag_edit">Edit tag %1$s</string>
+    <string name="ilyp_org_tag_delete">Delete tag %1$s</string>
+    <string name="ilyp_org_tag_edit_title">Edit tag</string>
+    <string name="ilyp_org_tag_name">Name</string>
+    <string name="ilyp_org_tag_hint">Invoices</string>
+    <string name="ilyp_org_tag_color_n">Colour %1$d</string>
+    <plurals name="ilyp_org_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="ilyp_org_delete_n">
+        <item quantity="one">Remove %1$d file from history?</item>
+        <item quantity="other">Remove %1$d files from history?</item>
+    </plurals>
+    <plurals name="ilyp_org_to_vault_n">
+        <item quantity="one">Move %1$d file to the vault?</item>
+        <item quantity="other">Move %1$d files to the vault?</item>
+    </plurals>
+    <string name="ilyp_cofre_title">Vault</string>
+    <string name="ilyp_cofre_unlock_title">Open the vault</string>
+    <string name="ilyp_cofre_error">Couldn’t finish. The file may have moved or the app lacks permission.</string>
+    <string name="ilyp_cofre_warning">No recovery: if you forget the PIN and lose biometrics, the vault’s files are gone for good. Nothing is kept on a server, and uninstalling the app or clearing its data also erases the vault.</string>
+    <string name="ilyp_cofre_setup_title">Create your vault</string>
+    <string name="ilyp_cofre_setup_body">Vault files stay encrypted on this device, out of search, recents and the widget, and the screen is hidden from screenshots.</string>
+    <string name="ilyp_cofre_pin_new">New PIN</string>
+    <string name="ilyp_cofre_pin_confirm">Repeat the PIN</string>
+    <string name="ilyp_cofre_pin">PIN</string>
+    <string name="ilyp_cofre_pin_rule">4 to 12 digits</string>
+    <string name="ilyp_cofre_pin_mismatch">The PINs don’t match</string>
+    <string name="ilyp_cofre_pin_wrong">Wrong PIN. Tries left: %1$d</string>
+    <string name="ilyp_cofre_pin_locked">Too many tries. Try again in %1$d s</string>
+    <string name="ilyp_cofre_use_biometrics">Also open with biometrics or screen lock</string>
+    <string name="ilyp_cofre_use_biometrics_now">Use biometrics</string>
+    <string name="ilyp_cofre_understood">I understand: without the PIN and biometrics, the files can’t be recovered</string>
+    <string name="ilyp_cofre_create">Create vault</string>
+    <string name="ilyp_cofre_locked">Vault locked</string>
+    <string name="ilyp_cofre_unlock">Open</string>
+    <string name="ilyp_cofre_forgot">I forgot the PIN</string>
+    <string name="ilyp_cofre_erase_title">Erase the vault and everything in it?</string>
+    <string name="ilyp_cofre_erase">Erase vault</string>
+    <string name="ilyp_cofre_lock_now">Lock now</string>
+    <string name="ilyp_cofre_info">Locks itself when you leave the app.</string>
+    <string name="ilyp_cofre_add">Add files</string>
+    <string name="ilyp_cofre_encrypting">Encrypting…</string>
+    <string name="ilyp_cofre_empty">The vault is empty. Add files here or use “Move to vault” in My PDFs.</string>
+    <string name="ilyp_cofre_export">Take out of vault (save as…)</string>
+    <string name="ilyp_cofre_delete_title">Delete from the vault for good?</string>
+    <string name="ilyp_cofre_page_n">Page %1$d</string>
+</resources>

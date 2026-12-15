@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ilyp_hist_title">History</string>
-    <string name="ilyp_hist_home_desc">Generated and opened files, folders and text search</string>
+    <string name="ilyp_hist_title">My PDFs</string>
+    <string name="ilyp_hist_home_desc">Library with folders, tags, text search and a vault</string>
     <string name="ilyp_hist_back">Back</string>
     <string name="ilyp_hist_new_folder">New folder</string>
     <string name="ilyp_hist_search_hint">Search by name or text</string>

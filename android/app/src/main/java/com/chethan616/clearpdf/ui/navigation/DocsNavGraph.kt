@@ -84,6 +84,7 @@ private const val ROUTE_SCAN = "scan_document"
 private const val ROUTE_PHOTO_TEXT = "photo_text"
 private const val ROUTE_SEND_TO_COMPUTER = "send_to_computer"
 private const val ROUTE_HISTORY = "history"
+private const val ROUTE_VAULT = "vault"
 private const val ROUTE_FLOWS = "flows"
 private const val ROUTE_VIEWER_BASE = "pdf_viewer"
 private const val ROUTE_MERGE = "merge_pdf"
@@ -545,7 +546,14 @@ fun DocsNavGraph(
                 com.iloveyoupdf.app.ui.history.HistoryScreen(
                     onBack = { navController.popBackStack() },
                     onOpen = { uri, name -> navController.navigateToDocument(historyContext, uri, name) },
+                    onOpenVault = { navController.navigate(ROUTE_VAULT) { launchSingleTop = true } },
                 )
+            }
+        }
+
+        composable(ROUTE_VAULT) {
+            com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                com.iloveyoupdf.app.ui.vault.VaultScreen(onBack = { navController.popBackStack() })
             }
         }
 
