@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_scan_book_order">Orden de las páginas</string>
+    <string name="ilyp_scan_book_ltr">Izquierda → derecha</string>
+    <string name="ilyp_scan_book_rtl">Derecha → izquierda</string>
+
+    <string name="ilyp_vault_rename">Renombrar</string>
+    <string name="ilyp_vault_delete">Borrar</string>
+    <string name="ilyp_vault_note">Hasta %1$d firmas o rúbricas, guardadas cifradas solo en este dispositivo.</string>
+    <string name="ilyp_vault_full">Límite de %1$d firmas alcanzado: borra una para crear otra.</string>
+    <string name="ilyp_vault_rename_title">Renombrar firma</string>
+    <string name="ilyp_vault_name">Nombre</string>
+    <string name="ilyp_vault_save">Guardar</string>
+    <string name="ilyp_vault_cancel">Cancelar</string>
+    <string name="ilyp_vault_delete_title">¿Borrar “%1$s”?</string>
+    <string name="ilyp_vault_delete_body">La firma sale del dispositivo. Los PDF ya firmados no cambian.</string>
+    <string name="ilyp_vault_forms_pick">O usa una firma guardada en este campo:</string>
+    <string name="ilyp_vault_forms_none">No hay firmas guardadas: crea una en Firmar PDF para usarla aquí.</string>
+    <string name="ilyp_vault_forms_no_signature">Sin firma</string>
+
+    <string name="ilyp_send_title">Enviar al ordenador</string>
+    <string name="ilyp_send_home_desc">Del móvil al PC leyendo un QR</string>
+    <string name="ilyp_send_back">Volver</string>
+    <string name="ilyp_send_subtitle">Envía PDF y fotos del móvil al ordenador sin cable, correo ni cuenta. Los archivos pasan por el sitio y desaparecen en cuanto el ordenador los descarga (o a los 15 minutos).</string>
+    <string name="ilyp_send_step1">En el ordenador, abre iloveyoupdf.org</string>
+    <string name="ilyp_send_step1_hint">En la herramienta que quieras, haz clic en “Usar el móvil”: aparece un código QR. Deja la página abierta.</string>
+    <string name="ilyp_send_step2">Elige los archivos</string>
+    <string name="ilyp_send_add_files">Añadir archivos</string>
+    <string name="ilyp_send_files_hint">PDF, JPG, PNG, WEBP, HEIC o ZIP · hasta 20 archivos de 50 MB.</string>
+    <string name="ilyp_send_remove_file">Quitar %1$s</string>
+    <string name="ilyp_send_step3">Lee el QR del ordenador</string>
+    <string name="ilyp_send_scan_qr">Leer código QR</string>
+    <string name="ilyp_send_or_type">O escribe el enlace que aparece debajo del QR (basta el código de 10 letras del final):</string>
+    <string name="ilyp_send_code_label">Código o enlace</string>
+    <string name="ilyp_send_use_code">Usar</string>
+    <string name="ilyp_send_code_bad">Código no válido o de un sitio desconocido.</string>
+    <string name="ilyp_send_connected">Código leído</string>
+    <string name="ilyp_send_change">Cambiar</string>
+    <string name="ilyp_send_send">Enviar (%1$d)</string>
+    <string name="ilyp_send_sending">Enviando %1$d de %2$d…</string>
+    <string name="ilyp_send_sent">Listo: %1$d archivo(s) llegaron al ordenador.</string>
+    <string name="ilyp_send_err_not_found">El código no existe o caducó. Recarga la página en el ordenador y lee el nuevo QR.</string>
+    <string name="ilyp_send_err_too_large">“%1$s” es demasiado grande para enviarlo.</string>
+    <string name="ilyp_send_err_bad_type">“%1$s” no es PDF, imagen ni ZIP.</string>
+    <string name="ilyp_send_err_too_many">Demasiados archivos para esta sesión: 20 como máximo.</string>
+    <string name="ilyp_send_err_busy">El servidor está lleno ahora. Inténtalo de nuevo en un momento.</string>
+    <string name="ilyp_send_err_network">Sin conexión con el servidor. Revisa internet e inténtalo de nuevo.</string>
+    <string name="ilyp_send_scanner_unavailable">Lector de QR no disponible en este dispositivo: escribe el código.</string>
+    <string name="ilyp_send_server_label">Servidor: %1$s · cambiar</string>
+    <string name="ilyp_send_server_field">Servidor</string>
+    <string name="ilyp_send_server_hint">Vacío = iloveyoupdf.org. También se prueba el servidor de la API configurado.</string>
+    <string name="ilyp_send_server_invalid">Dirección no válida (usa https://…).</string>
+    <string name="ilyp_send_server_save">Guardar servidor</string>
+</resources>

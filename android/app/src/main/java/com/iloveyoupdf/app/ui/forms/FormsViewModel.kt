@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import com.iloveyoupdf.app.forms.Box
 import com.iloveyoupdf.app.forms.FormInfo
 import com.iloveyoupdf.app.forms.FormKind
+import com.iloveyoupdf.app.forms.FormSignatures
 import com.iloveyoupdf.app.forms.NewField
 import com.iloveyoupdf.app.forms.PdfForms
 import com.iloveyoupdf.app.ui.ResultFiles
@@ -47,6 +48,10 @@ data class FormsState(
     val busy: Boolean = false,
     val result: File? = null,
     val error: FormsError? = null,
+    /** Fill: signature field name → saved signature id (drawn in the field). */
+    val fillSignatures: Map<String, String> = emptyMap(),
+    /** Create: new signature field id → saved signature id. */
+    val newSignatures: Map<Long, String> = emptyMap(),
 ) {
     fun valueOf(f: FormInfo) = values[f.name] ?: f.value
     val selected get() = drawn.firstOrNull { it.id == selectedId }
@@ -57,6 +62,22 @@ class FormsViewModel(app: Application) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(FormsState())
     val state: StateFlow<FormsState> = _state
     private var pdf: File? = null
+
+    /** Signatures from the encrypted vault (shared with "Assinar PDF"), loaded once. */
+    private val _saved = MutableStateFlow<List<com.iloveyoupdf.app.ui.sign.SavedSignature>>(emptyList())
+    val saved: StateFlow<List<com.iloveyoupdf.app.ui.sign.SavedSignature>> = _saved
+
+    init {
+        viewModelScope.launch { _saved.value = withContext(Dispatchers.IO) { com.iloveyoupdf.app.ui.sign.SignViewModel.readVault(getApplication()) } }
+    }
+
+    fun chooseFillSignature(field: String, id: String?) = _state.update {
+        it.copy(fillSignatures = if (id == null) it.fillSignatures - field else it.fillSignatures + (field to id), result = null)
+    }
+
+    fun chooseNewSignature(fieldId: Long, id: String?) = _state.update {
+        it.copy(newSignatures = if (id == null) it.newSignatures - fieldId else it.newSignatures + (fieldId to id), result = null)
+    }
 
     fun open(uri: Uri) = viewModelScope.launch {
         _state.update { it.copy(busy = true, error = null, result = null) }
@@ -175,7 +196,12 @@ class FormsViewModel(app: Application) : AndroidViewModel(app) {
                     val name = s.fileName ?: "documento.pdf"
                     val dest = File(ResultFiles.resultsDir(app).apply { mkdirs() }, if (s.tab == FormsTab.FILL) PdfForms.filledName(name) else PdfForms.formName(name))
                     dest.outputStream().use { o ->
-                        if (s.tab == FormsTab.FILL) PdfForms.fill(file, s.values, s.flatten, o) else PdfForms.create(file, s.drawn, o)
+                        val byId = _saved.value.associate { it.id to it.bitmap }
+                        if (s.tab == FormsTab.FILL) {
+                            FormSignatures.fill(file, s.values, s.flatten, s.fillSignatures.mapNotNull { (k, v) -> byId[v]?.let { k to it } }.toMap(), o)
+                        } else {
+                            FormSignatures.create(file, s.drawn, s.newSignatures.mapNotNull { (k, v) -> byId[v]?.let { k to it } }.toMap(), o)
+                        }
                     }
                     dest
                 }.getOrNull()

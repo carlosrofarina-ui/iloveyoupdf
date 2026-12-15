@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Scanner, Livro: ordem das páginas -->
+    <string name="ilyp_scan_book_order">Ordem das páginas</string>
+    <string name="ilyp_scan_book_ltr">Esquerda → direita</string>
+    <string name="ilyp_scan_book_rtl">Direita → esquerda</string>
+
+    <!-- Assinaturas salvas (cofre criptografado) -->
+    <string name="ilyp_vault_rename">Renomear</string>
+    <string name="ilyp_vault_delete">Apagar</string>
+    <string name="ilyp_vault_note">Até %1$d assinaturas ou rubricas, guardadas criptografadas só neste aparelho.</string>
+    <string name="ilyp_vault_full">Limite de %1$d assinaturas atingido: apague uma para criar outra.</string>
+    <string name="ilyp_vault_rename_title">Renomear assinatura</string>
+    <string name="ilyp_vault_name">Nome</string>
+    <string name="ilyp_vault_save">Salvar</string>
+    <string name="ilyp_vault_cancel">Cancelar</string>
+    <string name="ilyp_vault_delete_title">Apagar “%1$s”?</string>
+    <string name="ilyp_vault_delete_body">A assinatura sai do aparelho. PDFs já assinados não mudam.</string>
+    <string name="ilyp_vault_forms_pick">Ou use uma assinatura salva neste campo:</string>
+    <string name="ilyp_vault_forms_none">Nenhuma assinatura salva: crie uma em Assinar PDF para usá-la aqui.</string>
+    <string name="ilyp_vault_forms_no_signature">Sem assinatura</string>
+
+    <!-- Enviar para o computador -->
+    <string name="ilyp_send_title">Enviar para o computador</string>
+    <string name="ilyp_send_home_desc">Do celular para o PC lendo um QR</string>
+    <string name="ilyp_send_back">Voltar</string>
+    <string name="ilyp_send_subtitle">Mande PDFs e fotos do celular para o computador sem cabo, e-mail ou conta. Os arquivos passam pelo site e somem assim que o computador os baixa (ou em 15 minutos).</string>
+    <string name="ilyp_send_step1">No computador, abra iloveyoupdf.org</string>
+    <string name="ilyp_send_step1_hint">Na ferramenta que você quer usar, clique em “Usar o celular”: aparece um QR code. Deixe a página aberta.</string>
+    <string name="ilyp_send_step2">Escolha os arquivos</string>
+    <string name="ilyp_send_add_files">Adicionar arquivos</string>
+    <string name="ilyp_send_files_hint">PDF, JPG, PNG, WEBP, HEIC ou ZIP · até 20 arquivos de 50 MB.</string>
+    <string name="ilyp_send_remove_file">Remover %1$s</string>
+    <string name="ilyp_send_step3">Leia o QR do computador</string>
+    <string name="ilyp_send_scan_qr">Ler QR code</string>
+    <string name="ilyp_send_or_type">Ou digite o link que aparece embaixo do QR (basta o código de 10 letras do final):</string>
+    <string name="ilyp_send_code_label">Código ou link</string>
+    <string name="ilyp_send_use_code">Usar</string>
+    <string name="ilyp_send_code_bad">Código inválido ou de um site desconhecido.</string>
+    <string name="ilyp_send_connected">Código lido</string>
+    <string name="ilyp_send_change">Trocar</string>
+    <string name="ilyp_send_send">Enviar (%1$d)</string>
+    <string name="ilyp_send_sending">Enviando %1$d de %2$d…</string>
+    <string name="ilyp_send_sent">Pronto: %1$d arquivo(s) chegaram ao computador.</string>
+    <string name="ilyp_send_err_not_found">O código não existe ou expirou. Recarregue a página no computador e leia o novo QR.</string>
+    <string name="ilyp_send_err_too_large">“%1$s” é grande demais para o envio.</string>
+    <string name="ilyp_send_err_bad_type">“%1$s” não é PDF, imagem ou ZIP.</string>
+    <string name="ilyp_send_err_too_many">Arquivos demais para esta sessão: no máximo 20.</string>
+    <string name="ilyp_send_err_busy">O servidor está cheio agora. Tente de novo em instantes.</string>
+    <string name="ilyp_send_err_network">Sem conexão com o servidor. Verifique a internet e tente de novo.</string>
+    <string name="ilyp_send_scanner_unavailable">Leitor de QR indisponível neste aparelho: digite o código.</string>
+    <string name="ilyp_send_server_label">Servidor: %1$s · alterar</string>
+    <string name="ilyp_send_server_field">Servidor</string>
+    <string name="ilyp_send_server_hint">Vazio = iloveyoupdf.org. O servidor da API configurado também é tentado.</string>
+    <string name="ilyp_send_server_invalid">Endereço inválido (use https://…).</string>
+    <string name="ilyp_send_server_save">Salvar servidor</string>
+</resources>

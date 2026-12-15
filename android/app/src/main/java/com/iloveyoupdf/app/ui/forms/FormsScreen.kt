@@ -267,7 +267,13 @@ private fun FillPanel(s: FormsState, vm: FormsViewModel) {
         return
     }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(scheme.primaryContainer.copy(alpha = 0.5f)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        s.fields.forEach { f -> FieldEditor(f, s.valueOf(f), f.name in s.missing) { vm.setValue(f.name, it) } }
+        val saved by vm.saved.collectAsState()
+        s.fields.forEach { f ->
+            FieldEditor(f, s.valueOf(f), f.name in s.missing) { vm.setValue(f.name, it) }
+            if (f.kind == FormKind.SIGNATURE && !f.readOnly) {
+                SavedSignaturePicker(saved, s.fillSignatures[f.name]) { vm.chooseFillSignature(f.name, it) }
+            }
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.ilyp_forms_flatten), fontWeight = FontWeight.SemiBold)
@@ -325,6 +331,10 @@ private fun CreatePanel(s: FormsState, vm: FormsViewModel) {
         } else {
             Text(kindLabel(f.kind), fontWeight = FontWeight.SemiBold)
             FieldProps(f) { p -> vm.edit(f.id) { p(it) } }
+            if (f.kind == FormKind.SIGNATURE) {
+                val saved by vm.saved.collectAsState()
+                SavedSignaturePicker(saved, s.newSignatures[f.id]) { vm.chooseNewSignature(f.id, it) }
+            }
             OutlinedButton(onClick = { vm.delete(f.id) }) { Text(stringResource(R.string.ilyp_forms_delete)) }
         }
         s.drawn.forEach { d ->

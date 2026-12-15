@@ -203,4 +203,10 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.glance.appwidget)
     implementation(libs.xz)
+
+    // Saved signatures, encrypted on the device: EncryptedFile + master key in the Android Keystore.
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+    // "Enviar para o computador": Google's code scanner reads the site's QR with its own UI, so
+    // the app needs no camera permission for it (Play services downloads the module on demand).
+    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
 }

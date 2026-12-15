@@ -99,4 +99,6 @@ data class ExportSettings(
     val mode: OutputMode = OutputMode.SINGLE_PDF,
     /** Recognize the text on the device (ML Kit) and add it as an invisible, searchable layer. */
     val ocr: Boolean = true,
+    /** Livro: each spread's pages right → left (Arabic, Hebrew, manga) instead of left → right. */
+    val bookRightToLeft: Boolean = false,
 )

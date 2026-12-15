@@ -70,8 +70,11 @@ object ScanImageProcessor {
         val w = src.width; val h = src.height
         val px = IntArray(w * h)
         src.getPixels(px, 0, w, 0, 0, w, h)
+        // the spread's curvature is already reduced (apply); here each side's perspective
         return ScanModesLogic.splitBook(px, w, h).filter { it.last > it.first }.map { r ->
-            Bitmap.createBitmap(src, r.first, 0, r.last - r.first + 1, h)
+            val hw = r.last - r.first + 1
+            val side = BookPages.flattenSides(ScanModesLogic.cropColumns(px, w, h, r), hw, h)
+            Bitmap.createBitmap(hw, h, Bitmap.Config.ARGB_8888).apply { setPixels(side, 0, hw, 0, 0, hw, h) }
         }
     }
 

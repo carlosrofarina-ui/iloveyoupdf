@@ -25,7 +25,7 @@ class ScanExporter(private val context: Context, private val outDir: File) {
     ): List<File> {
         outDir.mkdirs()
         val writer = ScanPdfWriter(context)
-        val arranged = arrange(pages, mode)
+        val arranged = arrange(pages, mode, settings.bookRightToLeft)
         fun writeFile(file: File, group: List<() -> Bitmap>) {
             val bitmaps = group.map { it() }
             val recognize = ocr?.takeIf { settings.ocr }
@@ -46,10 +46,10 @@ class ScanExporter(private val context: Context, private val outDir: File) {
 
     companion object {
         /** The pages that go in the PDF for [mode]; still lazy, so only one full image is in memory at a time. */
-        fun arrange(pages: List<() -> Bitmap>, mode: ScanMode): List<() -> Bitmap> = when (mode) {
+        fun arrange(pages: List<() -> Bitmap>, mode: ScanMode, rightToLeft: Boolean = false): List<() -> Bitmap> = when (mode) {
             ScanMode.BOOK -> pages.flatMap { page ->
                 val halves by lazy { ScanImageProcessor.splitBook(page()) }
-                listOf({ halves[0] }, { halves.getOrElse(1) { halves[0] } })
+                BookPages.ordered(listOf({ halves[0] }, { halves.getOrElse(1) { halves[0] } }), rightToLeft)
             }
             ScanMode.ID_CARD -> IdCardLayout.pairs(pages).map { pair -> { ScanImageProcessor.idCardSheet(pair.map { it() }) } }
             else -> pages

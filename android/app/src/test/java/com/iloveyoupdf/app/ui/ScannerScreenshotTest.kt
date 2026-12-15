@@ -148,6 +148,10 @@ class ScannerScreenshotTest {
         ScannerContent(ScannerState(pages, mode = com.iloveyoupdf.app.scan.ScanMode.BOOK))
     }
 
+    @Test fun bookRightToLeftDark() = shot("scanner_book_rtl_dark", true) {
+        ScannerContent(ScannerState(pages, mode = com.iloveyoupdf.app.scan.ScanMode.BOOK, settings = com.iloveyoupdf.app.scan.ExportSettings(bookRightToLeft = true)))
+    }
+
     @Test fun newModesDark() = shot("scanner_modes_v2_dark", true) {
         ScannerContent(ScannerState(pages, mode = com.iloveyoupdf.app.scan.ScanMode.ID_CARD))
     }
