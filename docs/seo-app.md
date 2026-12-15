@@ -9,7 +9,7 @@ android/fastlane/metadata/android/<locale>/
   title.txt               ≤ 30 caracteres
   short_description.txt   ≤ 80
   full_description.txt    ≤ 4000 (aceita <b>, <i>, <u>, •)
-  changelogs/<versionCode>.txt   ≤ 500 (5 = 0.5.0)
+  changelogs/<versionCode>.txt   ≤ 500 (6 = 0.6.0)
   images/featureGraphic.png      1024×500
   images/phoneScreenshots/NN_*.png   1080×1920
 ```
