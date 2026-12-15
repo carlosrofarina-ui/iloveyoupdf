@@ -4,6 +4,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { clientMessages } from "@/i18n/client-messages";
 import { isRtl } from "@/i18n/locales";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -57,7 +58,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-ink text-white px-4 py-2 rounded-lg">
           {t("skip")}
         </a>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages(messages)}>
           <Header />
           <main id="main" className="flex-1">{children}</main>
           <Footer />

@@ -71,7 +71,7 @@ export async function Showcase() {
         <div className="phone" aria-hidden>
           <div className="phone-screen">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand-symbol.png" alt="" width={72} height={72} loading="lazy" className="rounded-2xl" />
+            <img src="/brand-symbol.webp" alt="" width={72} height={72} loading="lazy" className="rounded-2xl" />
             <div className="scan-doc"><i /><i /><i /><i /><span className="scan-line" /></div>
             <span className="phone-btn" />
           </div>

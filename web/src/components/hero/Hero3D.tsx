@@ -21,7 +21,7 @@ function Fallback() {
     <div className="paper-stack" aria-hidden>
       <span /><span /><span />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand-symbol.png" alt="" width={120} height={120} />
+      <img src="/brand-symbol.webp" alt="" width={120} height={120} />
     </div>
   );
 }
@@ -31,6 +31,19 @@ export function Hero3D() {
   const [live, setLive] = useState(false);
   const [shown, setShown] = useState(false);
   const [dark, setDark] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
+  const [visible, setVisible] = useState(true);
+  const stage = useRef<HTMLDivElement>(null);
+
+  // pause the render loop when the hero scrolls away or the tab is hidden
+  useEffect(() => {
+    if (!live || !stage.current) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(stage.current);
+    const vis = () => setVisible(document.visibilityState === "visible");
+    document.addEventListener("visibilitychange", vis);
+    return () => { io.disconnect(); document.removeEventListener("visibilitychange", vis); };
+  }, [live]);
 
   useEffect(() => {
     const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
@@ -86,11 +99,11 @@ export function Hero3D() {
   }, [live]);
 
   return (
-    <div className="hero-stage" aria-hidden>
+    <div ref={stage} className="hero-stage" aria-hidden>
       <div className={`transition-opacity duration-700 ${shown ? "opacity-0" : "opacity-100"}`}><Fallback /></div>
       {live && (
         <div className={`absolute inset-0 transition-opacity duration-700 ${shown ? "opacity-100" : "opacity-0"}`}>
-          <HeroScene input={input} dark={dark} />
+          <HeroScene input={input} dark={dark} active={onScreen && visible} />
         </div>
       )}
     </div>

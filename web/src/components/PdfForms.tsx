@@ -7,8 +7,7 @@ import {
 } from "lucide-react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { viewSize, type PageGeom } from "@/lib/sign/geometry";
-import { openPdf } from "@/lib/sign/browser";
-import { createFields, fillForm, readForm, UnsupportedText } from "@/lib/forms/pdf";
+import { loadPdfjs, openPdf } from "@/lib/sign/browser";
 import {
   DEFAULT_SIZE, NEW_KINDS, dateToIso, formsName, isoToDate, missingRequired, moveField, newField, resizeField,
   type FieldValue, type FormInfo, type FormKind, type NewField, type NewKind, type Widget,
@@ -48,8 +47,16 @@ export default function PdfForms() {
 
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
 
+  // pdf.js and pdf-lib (via @/lib/forms/pdf) load at the first sign of intent, not with the page
+  useEffect(() => {
+    const evs = ["pointerdown", "pointermove", "keydown", "dragenter", "touchstart"] as const;
+    const warm = () => { evs.forEach((e) => removeEventListener(e, warm)); loadPdfjs(); import("@/lib/forms/pdf"); };
+    evs.forEach((e) => addEventListener(e, warm, { passive: true, once: true }));
+    return () => evs.forEach((e) => removeEventListener(e, warm));
+  }, []);
+
   const load = useCallback(async (data: Uint8Array, fileName: string, keepTab?: Tab) => {
-    const { doc: d, geoms: g } = await openPdf(data);
+    const [{ doc: d, geoms: g }, { readForm }] = await Promise.all([openPdf(data), import("@/lib/forms/pdf")]);
     const f = await readForm(data).catch(() => []);
     setBytes(data); setDoc(d); setGeoms(g); setName(fileName); setFields(f); setValues({}); setMissing([]);
     setDrawn([]); setSel(null); setCur(0); setResult(null);
@@ -123,11 +130,12 @@ export default function PdfForms() {
       }
     } else if (!drawn.length) return setError(t("nothing"));
     setBusy(true);
+    const m = await import("@/lib/forms/pdf");
     try {
-      const out = tab === "fill" ? await fillForm(bytes, values, { flatten }) : await createFields(bytes, drawn);
+      const out = tab === "fill" ? await m.fillForm(bytes, values, { flatten }) : await m.createFields(bytes, drawn);
       download(out, tab);
     } catch (e) {
-      setError(e instanceof UnsupportedText ? t("unsupported") : t("failed"));
+      setError(e instanceof m.UnsupportedText ? t("unsupported") : t("failed"));
     } finally {
       setBusy(false);
     }

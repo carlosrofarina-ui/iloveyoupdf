@@ -89,7 +89,7 @@ function Rig({ input, children }: { input: React.RefObject<Input>; children: Rea
 }
 
 function Stack({ input, dark }: { input: React.RefObject<Input>; dark: boolean }) {
-  const symbol = useTexture("/brand-symbol.png");
+  const symbol = useTexture("/brand-symbol.webp");
   symbol.colorSpace = THREE.SRGBColorSpace;
   return (
     <Rig input={input}>
@@ -99,9 +99,9 @@ function Stack({ input, dark }: { input: React.RefObject<Input>; dark: boolean }
   );
 }
 
-export default function HeroScene({ input, dark }: { input: React.RefObject<Input>; dark: boolean }) {
+export default function HeroScene({ input, dark, active = true }: { input: React.RefObject<Input>; dark: boolean; active?: boolean }) {
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 5], fov: 45 }} gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}>
+    <Canvas frameloop={active ? "always" : "never"} dpr={[1, 1.75]} camera={{ position: [0, 0, 5], fov: 45 }} gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}>
       <ambientLight intensity={1.1} />
       <directionalLight position={[3, 4, 5]} intensity={1.4} />
       <pointLight position={[-3, -2, 2]} intensity={8} color="#ff6b5b" />
