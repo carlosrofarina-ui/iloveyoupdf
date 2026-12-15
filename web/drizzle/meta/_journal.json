@@ -15,6 +15,13 @@
       "when": 1797039755300,
       "tag": "0001_integrations",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797320405364,
+      "tag": "0002_operations",
+      "breakpoints": true
     }
   ]
 }

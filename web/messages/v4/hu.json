@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} fájl: mindegyik külön kerül feldolgozásra (egyszerre 2), és mindent egy ZIP-ben tölt le. Legfeljebb {max}.",
+    "tooMany": "Kötegenként legfeljebb {max} fájl.",
+    "summary": "{total} fájlból {ok} kész.",
+    "zip": "Összes letöltése ZIP-ként ({count})",
+    "queued": "Sorban áll",
+    "downloadOne": "Letöltés",
+    "progress": "Köteg előrehaladása"
+  },
+  "compare": {
+    "original": "Eredeti",
+    "revised": "Új változat",
+    "run": "Összehasonlítás",
+    "onlyPdf": "Válasszon PDF-fájlokat.",
+    "noText": "Az egyik PDF-ben nincs szöveg. Ha szkennelt, előbb futtasson OCR-t.",
+    "unreadable": "Az egyik PDF nem olvasható.",
+    "result": "Az összehasonlítás eredménye",
+    "summary": "{count, plural, other {# eltérés}}",
+    "legend": "Jelmagyarázat",
+    "added": "Hozzáadva",
+    "removed": "Eltávolítva",
+    "changed": "Módosítva",
+    "position": "{n} / {total}",
+    "prev": "Előző eltérés",
+    "next": "Következő eltérés",
+    "zoomIn": "Nagyítás",
+    "zoomOut": "Kicsinyítés",
+    "page": "{n}. oldal",
+    "emptyPage": "Szöveg nélküli oldal",
+    "keys": "Billentyűk: N vagy J a következő eltéréshez, P vagy K az előzőhöz. A két oszlop együtt görög."
+  },
+  "ops": {
+    "title": "Előzmények",
+    "lead": "Minden fiókkal befejezett művelet: ismételje meg ugyanazokkal a beállításokkal, vagy nyissa meg a mentett fájlt.",
+    "retention": "Az előzményeket {days} napig őrizzük. Csak neveket, méreteket és beállításokat; soha nem a fájlok tartalmát vagy jelszavakat.",
+    "clear": "Összes törlése",
+    "confirmClear": "Törli az összes előzményt? A Saját fájlok fájljai megmaradnak.",
+    "empty": "Még nincs művelet.",
+    "browse": "Eszközök böngészése",
+    "files": "{first} és még {count}",
+    "continue": "Folytatás",
+    "inMyFiles": "A Saját fájlokban",
+    "delete": "{name} törlése az előzményekből",
+    "pagination": "Előzményoldalak",
+    "prev": "Előző",
+    "next": "Következő",
+    "pageOf": "{page}. oldal / {pages}",
+    "loadFailed": "Az előzmények nem tölthetők be.",
+    "resumed": "Az előző művelet beállításai visszaállítva. Töltse fel újra a fájlokat.",
+    "draftRestored": "Visszaállítottuk az itt hagyott beállításokat.",
+    "discard": "Elvetés",
+    "status": {
+      "succeeded": "Kész",
+      "partial": "Részleges",
+      "failed": "Sikertelen"
+    }
+  },
+  "account": {
+    "history": "Előzmények"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Nem őrizzük meg a fájljaidat. Minden feltöltést memóriában dolgozunk fel, és az eredmény átadása után eldobunk.",
+        "A képeszközök teljesen a böngészőben futnak; semmi nem kerül feltöltésre.",
+        "Nem használunk követő sütiket. Csak a választott téma kerül mentésre, a saját böngésződben.",
+        "A szerver technikai naplói (dátum, útvonal, válaszkód) hibakeresés céljából legfeljebb 7 napig megőrizhetők.",
+        "Fiókkal minden befejezett műveletet rögzítünk (eszköz, fájlnevek és -méretek, jelszó nélküli beállítások és dátum) legfeljebb 90 napig. Az elemeket vagy a teljes előzményt bármikor törölheti.",
+        "Az eszközben megadott beállítások csak a böngészőjében tárolódnak, hogy az oldal újratöltése után folytathassa."
+      ]
+    }
+  }
+}

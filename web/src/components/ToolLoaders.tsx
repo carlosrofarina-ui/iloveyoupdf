@@ -9,3 +9,4 @@ export const PageToolLoader = dynamic(() => import("./PageTool"), { ssr: false, 
 export const MarkdownLoader = dynamic(() => import("./MarkdownTool"), { ssr: false, loading });
 export const EditLoader = dynamic(() => import("./PdfEditor"), { ssr: false, loading });
 export const FlowLoader = dynamic(() => import("./FlowRunner"), { ssr: false, loading });
+export const CompareLoader = dynamic(() => import("./CompareTool"), { ssr: false, loading });

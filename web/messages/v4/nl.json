@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} bestanden: elk wordt apart verwerkt (2 tegelijk) en je downloadt alles als ZIP. Maximaal {max}.",
+    "tooMany": "Maximaal {max} bestanden per batch.",
+    "summary": "{ok} van {total} bestanden klaar.",
+    "zip": "Alles downloaden als ZIP ({count})",
+    "queued": "In wachtrij",
+    "downloadOne": "Downloaden",
+    "progress": "Voortgang van de batch"
+  },
+  "compare": {
+    "original": "Origineel",
+    "revised": "Nieuwe versie",
+    "run": "Vergelijken",
+    "onlyPdf": "Kies pdf-bestanden.",
+    "noText": "Geen tekst gevonden in een van de pdf’s. Is het gescand, gebruik dan eerst OCR.",
+    "unreadable": "Een van de pdf’s kon niet worden gelezen.",
+    "result": "Resultaat van de vergelijking",
+    "summary": "{count, plural, one {# verschil} other {# verschillen}}",
+    "legend": "Legenda",
+    "added": "Toegevoegd",
+    "removed": "Verwijderd",
+    "changed": "Gewijzigd",
+    "position": "{n} van {total}",
+    "prev": "Vorig verschil",
+    "next": "Volgend verschil",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen",
+    "page": "Pagina {n}",
+    "emptyPage": "Pagina zonder tekst",
+    "keys": "Sneltoetsen: N of J voor het volgende verschil, P of K voor het vorige. Beide kolommen scrollen samen."
+  },
+  "ops": {
+    "title": "Geschiedenis",
+    "lead": "Elke voltooide bewerking met je account: opnieuw uitvoeren met dezelfde opties of het opgeslagen bestand openen.",
+    "retention": "We bewaren de geschiedenis {days} dagen. Alleen namen, groottes en opties; nooit de inhoud van bestanden of wachtwoorden.",
+    "clear": "Alles verwijderen",
+    "confirmClear": "De hele geschiedenis verwijderen? Bestanden in Mijn bestanden blijven staan.",
+    "empty": "Nog geen bewerkingen.",
+    "browse": "Bekijk de tools",
+    "files": "{first} en nog {count}",
+    "continue": "Doorgaan",
+    "inMyFiles": "In Mijn bestanden",
+    "delete": "{name} uit de geschiedenis verwijderen",
+    "pagination": "Pagina’s van de geschiedenis",
+    "prev": "Vorige",
+    "next": "Volgende",
+    "pageOf": "Pagina {page} van {pages}",
+    "loadFailed": "De geschiedenis kon niet worden geladen.",
+    "resumed": "Opties van de vorige bewerking hersteld. Upload de bestanden opnieuw.",
+    "draftRestored": "We hebben de opties die je hier achterliet hersteld.",
+    "discard": "Negeren",
+    "status": {
+      "succeeded": "Voltooid",
+      "partial": "Gedeeltelijk",
+      "failed": "Mislukt"
+    }
+  },
+  "account": {
+    "history": "Geschiedenis"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "We bewaren je bestanden niet. Elke upload wordt in het geheugen verwerkt en verwijderd zodra het resultaat geleverd is.",
+        "Afbeeldingstools werken volledig in je browser; er wordt niets geüpload.",
+        "We gebruiken geen trackingcookies. Alleen je themavoorkeur wordt opgeslagen, in je eigen browser.",
+        "Technische serverlogs (datum, route, responscode) kunnen tot 7 dagen bewaard worden om storingen te onderzoeken.",
+        "Met een account registreren we elke voltooide bewerking (tool, bestandsnamen en -groottes, opties zonder wachtwoorden en datum) tot 90 dagen. Je kunt items of de hele geschiedenis op elk moment verwijderen.",
+        "Opties die je in een tool invult, worden alleen in je browser bewaard zodat je na herladen verder kunt."
+      ]
+    }
+  }
+}

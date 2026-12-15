@@ -59,13 +59,28 @@ test.describe("browser image tools", () => {
 test.describe("UI against real Stirling", () => {
   test.setTimeout(180_000);
 
-  test("compare shows the text diff of two PDFs", async ({ page }) => {
+  test("compare shows both PDFs side by side with numbered differences", async ({ page }) => {
     await page.goto("/en/compare-pdf");
+    await page.getByTestId("compare-input-0").setInputFiles(fx("sample.pdf"));
+    await page.getByTestId("compare-input-1").setInputFiles(fx("sample2.pdf"));
+    await page.getByRole("button", { name: "Compare", exact: true }).click();
+    await expect(page.getByTestId("compare-summary")).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByTestId("compare-pane-0")).toBeVisible();
+    await expect(page.getByTestId("compare-pane-1")).toBeVisible();
+    await page.getByRole("button", { name: "Next difference" }).click();
+    await expect(page.getByText(/^1 of \d+$/)).toBeVisible();
+  });
+
+  test("batch compresses several PDFs, one result per file and a ZIP", async ({ page }) => {
+    await page.goto("/en/compress-pdf");
     await page.getByTestId("file-input").setInputFiles([fx("sample.pdf"), fx("sample2.pdf")]);
-    await page.getByRole("button", { name: "Compare PDFs", exact: true }).click();
-    await expect(page.getByText("Done.")).toBeVisible({ timeout: 120_000 });
-    await expect(page.getByText(/Green lines exist only in the second file/)).toBeVisible();
-    expect(await page.locator("pre div").count()).toBeGreaterThan(1);
+    await expect(page.getByTestId("batch-hint")).toBeVisible();
+    await page.getByRole("button", { name: "Compress PDF", exact: true }).click();
+    await expect(page.getByTestId("batch-zip")).toBeVisible({ timeout: 120_000 });
+    await expect(page.locator("[data-status=done]")).toHaveCount(2);
+    const dl = page.waitForEvent("download");
+    await page.getByTestId("batch-zip").click();
+    expect((await dl).suggestedFilename()).toBe("iloveyoupdf-compress-pdf.zip");
   });
 
   test("merge keeps the order chosen in the list", async ({ page }) => {

@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} arquivos: cada um é processado separadamente (2 por vez) e você baixa tudo num ZIP. Máximo de {max}.",
+    "tooMany": "No máximo {max} arquivos por lote.",
+    "summary": "{ok} de {total} arquivos prontos.",
+    "zip": "Baixar tudo em ZIP ({count})",
+    "queued": "Na fila",
+    "downloadOne": "Baixar",
+    "progress": "Progresso do lote"
+  },
+  "compare": {
+    "original": "Original",
+    "revised": "Nova versão",
+    "run": "Comparar",
+    "onlyPdf": "Escolha arquivos PDF.",
+    "noText": "Não encontramos texto em um dos PDFs. Se for digitalizado, passe antes pelo OCR.",
+    "unreadable": "Não foi possível ler um dos PDFs.",
+    "result": "Resultado da comparação",
+    "summary": "{count, plural, one {# diferença} other {# diferenças}}",
+    "legend": "Legenda",
+    "added": "Adicionado",
+    "removed": "Removido",
+    "changed": "Alterado",
+    "position": "{n} de {total}",
+    "prev": "Diferença anterior",
+    "next": "Próxima diferença",
+    "zoomIn": "Aumentar zoom",
+    "zoomOut": "Diminuir zoom",
+    "page": "Página {n}",
+    "emptyPage": "Página sem texto",
+    "keys": "Atalhos: N ou J para a próxima diferença, P ou K para a anterior. As duas colunas rolam juntas."
+  },
+  "ops": {
+    "title": "Histórico",
+    "lead": "Cada operação concluída com a sua conta: refaça com as mesmas opções ou abra o arquivo salvo.",
+    "retention": "Guardamos o histórico por {days} dias. Só nomes, tamanhos e opções; nunca o conteúdo dos arquivos nem senhas.",
+    "clear": "Apagar tudo",
+    "confirmClear": "Apagar todo o histórico? Os arquivos em Meus arquivos continuam lá.",
+    "empty": "Nenhuma operação ainda.",
+    "browse": "Ver as ferramentas",
+    "files": "{first} e mais {count}",
+    "continue": "Continuar",
+    "inMyFiles": "Em Meus arquivos",
+    "delete": "Apagar {name} do histórico",
+    "pagination": "Páginas do histórico",
+    "prev": "Anterior",
+    "next": "Próxima",
+    "pageOf": "Página {page} de {pages}",
+    "loadFailed": "Não foi possível carregar o histórico.",
+    "resumed": "Opções da operação anterior restauradas. Envie os arquivos de novo.",
+    "draftRestored": "Recuperamos as opções que você deixou aqui.",
+    "discard": "Descartar",
+    "status": {
+      "succeeded": "Concluída",
+      "partial": "Parcial",
+      "failed": "Falhou"
+    }
+  },
+  "account": {
+    "history": "Histórico"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Não guardamos seus arquivos. Cada envio é processado em memória e descartado quando o resultado é entregue.",
+        "Ferramentas de imagem rodam inteiramente no seu navegador; nada é enviado.",
+        "Não usamos cookies de rastreamento. Guardamos apenas sua preferência de tema no próprio navegador.",
+        "Registros técnicos do servidor (data, rota, código de resposta) podem ser mantidos por até 7 dias para diagnosticar falhas.",
+        "Com conta, registramos cada operação concluída (ferramenta, nomes e tamanhos dos arquivos, opções sem senhas e data) por até 90 dias. Você pode apagar itens ou todo o histórico a qualquer momento.",
+        "As opções que você preenche numa ferramenta ficam salvas só no seu navegador para retomar depois de recarregar a página."
+      ]
+    }
+  }
+}

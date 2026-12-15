@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} 個檔案：逐一單獨處理（每次 2 個），全部打包成 ZIP 下載。最多 {max} 個。",
+    "tooMany": "每批最多 {max} 個檔案。",
+    "summary": "{total} 個檔案中已完成 {ok} 個。",
+    "zip": "全部下載為 ZIP（{count}）",
+    "queued": "排隊中",
+    "downloadOne": "下載",
+    "progress": "批次進度"
+  },
+  "compare": {
+    "original": "原始版本",
+    "revised": "新版本",
+    "run": "比較",
+    "onlyPdf": "請選擇 PDF 檔案。",
+    "noText": "其中一個 PDF 中找不到文字。如果是掃描檔，請先進行 OCR。",
+    "unreadable": "無法讀取其中一個 PDF。",
+    "result": "比較結果",
+    "summary": "{count, plural, other {# 處差異}}",
+    "legend": "圖例",
+    "added": "新增",
+    "removed": "刪除",
+    "changed": "修改",
+    "position": "第 {n} 處，共 {total} 處",
+    "prev": "上一處差異",
+    "next": "下一處差異",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "page": "第 {n} 頁",
+    "emptyPage": "沒有文字的頁面",
+    "keys": "快速鍵：N 或 J 跳到下一處差異，P 或 K 跳到上一處。兩欄同步捲動。"
+  },
+  "ops": {
+    "title": "歷史紀錄",
+    "lead": "使用你的帳戶完成的每個操作：以相同選項重做，或開啟已儲存的檔案。",
+    "retention": "歷史紀錄保留 {days} 天。僅儲存名稱、大小和選項；從不儲存檔案內容或密碼。",
+    "clear": "全部刪除",
+    "confirmClear": "要刪除全部歷史紀錄嗎？「我的檔案」中的檔案會保留。",
+    "empty": "目前還沒有操作。",
+    "browse": "瀏覽工具",
+    "files": "{first} 等 {count} 個",
+    "continue": "繼續",
+    "inMyFiles": "在「我的檔案」中",
+    "delete": "從歷史紀錄中刪除 {name}",
+    "pagination": "歷史紀錄分頁",
+    "prev": "上一頁",
+    "next": "下一頁",
+    "pageOf": "第 {page} 頁，共 {pages} 頁",
+    "loadFailed": "無法載入歷史紀錄。",
+    "resumed": "已還原上次操作的選項。請重新上傳檔案。",
+    "draftRestored": "已還原你在這裡留下的選項。",
+    "discard": "捨棄",
+    "status": {
+      "succeeded": "已完成",
+      "partial": "部分完成",
+      "failed": "失敗"
+    }
+  },
+  "account": {
+    "history": "歷史紀錄"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "我們不保留你的檔案。每次上傳都在記憶體中處理，結果交付後即被丟棄。",
+        "圖片工具完全在瀏覽器中執行，不會上傳任何內容。",
+        "我們不使用跟蹤 Cookie。只有你的主題偏好會儲存在你自己的瀏覽器中。",
+        "為診斷故障，伺服器技術日誌（日期、路由、響應程式碼）最多保留 7 天。",
+        "如果你有帳戶，我們會記錄每個已完成的操作（工具、檔案名稱與大小、不含密碼的選項以及日期），最長保留 90 天。你可以隨時刪除單筆紀錄或全部歷史紀錄。",
+        "你在工具中填寫的選項只會儲存在你的瀏覽器中，方便重新整理頁面後繼續。"
+      ]
+    }
+  }
+}

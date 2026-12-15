@@ -55,7 +55,7 @@ export function clip(text: string, max = DESC_MAX): string {
 export const ldJson = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 /** Private or per-user areas, under every locale prefix (robots rules are prefixes: "s/" so /split-pdf stays allowed). */
-export const PRIVATE = ["files", "sign-requests", "s/", "send/", "login", "register", "forgot-password", "reset-password", "verify-email"];
+export const PRIVATE = ["files", "history", "sign-requests", "s/", "send/", "login", "register", "forgot-password", "reset-password", "verify-email"];
 
 /** Adds `X-Robots-Tag: noindex` to a response when the request came in through an IP (see middleware). */
 export function markNoindex<R extends { headers: Headers }>(res: R, headers: Headers, env: Record<string, string | undefined> = process.env): R {

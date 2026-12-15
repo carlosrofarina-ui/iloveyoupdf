@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} tệp: mỗi tệp được xử lý riêng (2 tệp cùng lúc) và bạn tải tất cả về dạng ZIP. Tối đa {max}.",
+    "tooMany": "Tối đa {max} tệp mỗi lô.",
+    "summary": "{ok}/{total} tệp đã xong.",
+    "zip": "Tải tất cả dạng ZIP ({count})",
+    "queued": "Đang chờ",
+    "downloadOne": "Tải xuống",
+    "progress": "Tiến độ lô"
+  },
+  "compare": {
+    "original": "Bản gốc",
+    "revised": "Bản mới",
+    "run": "So sánh",
+    "onlyPdf": "Hãy chọn tệp PDF.",
+    "noText": "Không tìm thấy văn bản trong một tệp PDF. Nếu là bản quét, hãy chạy OCR trước.",
+    "unreadable": "Không đọc được một tệp PDF.",
+    "result": "Kết quả so sánh",
+    "summary": "{count, plural, other {# điểm khác}}",
+    "legend": "Chú thích",
+    "added": "Đã thêm",
+    "removed": "Đã xóa",
+    "changed": "Đã sửa",
+    "position": "{n}/{total}",
+    "prev": "Điểm khác trước",
+    "next": "Điểm khác tiếp theo",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "page": "Trang {n}",
+    "emptyPage": "Trang không có văn bản",
+    "keys": "Phím tắt: N hoặc J tới điểm khác tiếp theo, P hoặc K về điểm trước. Hai cột cuộn cùng nhau."
+  },
+  "ops": {
+    "title": "Lịch sử",
+    "lead": "Mọi thao tác đã hoàn tất bằng tài khoản của bạn: làm lại với cùng tùy chọn hoặc mở tệp đã lưu.",
+    "retention": "Chúng tôi lưu lịch sử {days} ngày. Chỉ tên, kích thước và tùy chọn; không bao giờ lưu nội dung tệp hay mật khẩu.",
+    "clear": "Xóa tất cả",
+    "confirmClear": "Xóa toàn bộ lịch sử? Các tệp trong Tệp của tôi vẫn được giữ.",
+    "empty": "Chưa có thao tác nào.",
+    "browse": "Xem các công cụ",
+    "files": "{first} và {count} tệp khác",
+    "continue": "Tiếp tục",
+    "inMyFiles": "Trong Tệp của tôi",
+    "delete": "Xóa {name} khỏi lịch sử",
+    "pagination": "Các trang lịch sử",
+    "prev": "Trước",
+    "next": "Sau",
+    "pageOf": "Trang {page}/{pages}",
+    "loadFailed": "Không tải được lịch sử.",
+    "resumed": "Đã khôi phục tùy chọn của thao tác trước. Hãy tải tệp lên lại.",
+    "draftRestored": "Chúng tôi đã khôi phục các tùy chọn bạn để lại ở đây.",
+    "discard": "Bỏ",
+    "status": {
+      "succeeded": "Hoàn tất",
+      "partial": "Một phần",
+      "failed": "Thất bại"
+    }
+  },
+  "account": {
+    "history": "Lịch sử"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Chúng tôi không giữ tệp của bạn. Mỗi lần tải lên được xử lý trong bộ nhớ và bị hủy khi trả kết quả.",
+        "Công cụ ảnh chạy hoàn toàn trên trình duyệt; không có gì được tải lên.",
+        "Chúng tôi không dùng cookie theo dõi. Chỉ lựa chọn giao diện được lưu, trong trình duyệt của bạn.",
+        "Nhật ký kỹ thuật của máy chủ (ngày, đường dẫn, mã phản hồi) có thể được giữ tối đa 7 ngày để chẩn đoán sự cố.",
+        "Khi có tài khoản, chúng tôi ghi lại mỗi thao tác đã hoàn tất (công cụ, tên và kích thước tệp, tùy chọn không gồm mật khẩu và ngày) tối đa 90 ngày. Bạn có thể xóa từng mục hoặc toàn bộ lịch sử bất cứ lúc nào.",
+        "Các tùy chọn bạn điền trong một công cụ chỉ được lưu trong trình duyệt để tiếp tục sau khi tải lại trang."
+      ]
+    }
+  }
+}

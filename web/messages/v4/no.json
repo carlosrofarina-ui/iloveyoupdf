@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} filer: hver fil behandles separat (2 om gangen), og du laster ned alt som ZIP. Maks {max}.",
+    "tooMany": "Maks {max} filer per omgang.",
+    "summary": "{ok} av {total} filer klare.",
+    "zip": "Last ned alt som ZIP ({count})",
+    "queued": "I kø",
+    "downloadOne": "Last ned",
+    "progress": "Fremdrift for omgangen"
+  },
+  "compare": {
+    "original": "Original",
+    "revised": "Ny versjon",
+    "run": "Sammenlign",
+    "onlyPdf": "Velg PDF-filer.",
+    "noText": "Fant ingen tekst i en av PDF-filene. Er den skannet, kjør OCR først.",
+    "unreadable": "En av PDF-filene kunne ikke leses.",
+    "result": "Sammenligningsresultat",
+    "summary": "{count, plural, one {# forskjell} other {# forskjeller}}",
+    "legend": "Tegnforklaring",
+    "added": "Lagt til",
+    "removed": "Fjernet",
+    "changed": "Endret",
+    "position": "{n} av {total}",
+    "prev": "Forrige forskjell",
+    "next": "Neste forskjell",
+    "zoomIn": "Zoom inn",
+    "zoomOut": "Zoom ut",
+    "page": "Side {n}",
+    "emptyPage": "Side uten tekst",
+    "keys": "Snarveier: N eller J for neste forskjell, P eller K for forrige. Begge kolonnene ruller sammen."
+  },
+  "ops": {
+    "title": "Historikk",
+    "lead": "Hver fullførte handling med kontoen din: gjør den på nytt med samme innstillinger eller åpne den lagrede filen.",
+    "retention": "Vi lagrer historikken i {days} dager. Bare navn, størrelser og innstillinger; aldri filinnhold eller passord.",
+    "clear": "Slett alt",
+    "confirmClear": "Slette hele historikken? Filene i Mine filer blir liggende.",
+    "empty": "Ingen handlinger ennå.",
+    "browse": "Se verktøyene",
+    "files": "{first} og {count} til",
+    "continue": "Fortsett",
+    "inMyFiles": "I Mine filer",
+    "delete": "Slett {name} fra historikken",
+    "pagination": "Historikksider",
+    "prev": "Forrige",
+    "next": "Neste",
+    "pageOf": "Side {page} av {pages}",
+    "loadFailed": "Historikken kunne ikke lastes.",
+    "resumed": "Innstillingene fra den forrige handlingen er gjenopprettet. Last opp filene på nytt.",
+    "draftRestored": "Vi gjenopprettet innstillingene du la igjen her.",
+    "discard": "Forkast",
+    "status": {
+      "succeeded": "Fullført",
+      "partial": "Delvis",
+      "failed": "Mislyktes"
+    }
+  },
+  "account": {
+    "history": "Historikk"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Vi lagrer ikke filene dine. Hver opplasting behandles i minnet og kastes når resultatet er levert.",
+        "Bildeverktøyene kjører helt i nettleseren; ingenting lastes opp.",
+        "Vi bruker ingen sporingskapsler. Bare temavalget ditt lagres, i din egen nettleser.",
+        "Tekniske serverlogger (dato, rute, svarkode) kan lagres i opptil 7 dager for feilsøking.",
+        "Med en konto registrerer vi hver fullførte handling (verktøy, filnavn og -størrelser, innstillinger uten passord og dato) i opptil 90 dager. Du kan slette elementer eller hele historikken når som helst.",
+        "Innstillinger du fyller ut i et verktøy, lagres bare i nettleseren din, slik at du kan fortsette etter at siden er lastet inn på nytt."
+      ]
+    }
+  }
+}

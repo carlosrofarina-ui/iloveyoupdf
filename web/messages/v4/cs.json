@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "Souborů: {count} — každý se zpracuje zvlášť (2 najednou) a vše stáhnete jako ZIP. Nejvýše {max}.",
+    "tooMany": "Nejvýše {max} souborů v dávce.",
+    "summary": "Hotovo souborů: {ok} z {total}.",
+    "zip": "Stáhnout vše jako ZIP ({count})",
+    "queued": "Ve frontě",
+    "downloadOne": "Stáhnout",
+    "progress": "Průběh dávky"
+  },
+  "compare": {
+    "original": "Originál",
+    "revised": "Nová verze",
+    "run": "Porovnat",
+    "onlyPdf": "Vyberte soubory PDF.",
+    "noText": "V jednom z PDF nebyl nalezen text. Pokud je naskenovaný, nejprve spusťte OCR.",
+    "unreadable": "Jeden z PDF nelze přečíst.",
+    "result": "Výsledek porovnání",
+    "summary": "{count, plural, one {# rozdíl} few {# rozdíly} other {# rozdílů}}",
+    "legend": "Legenda",
+    "added": "Přidáno",
+    "removed": "Odebráno",
+    "changed": "Změněno",
+    "position": "{n} z {total}",
+    "prev": "Předchozí rozdíl",
+    "next": "Další rozdíl",
+    "zoomIn": "Přiblížit",
+    "zoomOut": "Oddálit",
+    "page": "Strana {n}",
+    "emptyPage": "Strana bez textu",
+    "keys": "Zkratky: N nebo J pro další rozdíl, P nebo K pro předchozí. Oba sloupce se posouvají společně."
+  },
+  "ops": {
+    "title": "Historie",
+    "lead": "Každá dokončená operace s vaším účtem: zopakujte ji se stejnými možnostmi nebo otevřete uložený soubor.",
+    "retention": "Historii uchováváme {days} dní. Jen názvy, velikosti a možnosti; nikdy obsah souborů ani hesla.",
+    "clear": "Smazat vše",
+    "confirmClear": "Smazat celou historii? Soubory v Mých souborech zůstanou.",
+    "empty": "Zatím žádné operace.",
+    "browse": "Procházet nástroje",
+    "files": "{first} a {count} další",
+    "continue": "Pokračovat",
+    "inMyFiles": "V Mých souborech",
+    "delete": "Smazat {name} z historie",
+    "pagination": "Stránky historie",
+    "prev": "Předchozí",
+    "next": "Další",
+    "pageOf": "Strana {page} z {pages}",
+    "loadFailed": "Historii se nepodařilo načíst.",
+    "resumed": "Možnosti předchozí operace byly obnoveny. Nahrajte soubory znovu.",
+    "draftRestored": "Obnovili jsme možnosti, které jste tu nechali.",
+    "discard": "Zahodit",
+    "status": {
+      "succeeded": "Dokončeno",
+      "partial": "Částečně",
+      "failed": "Selhalo"
+    }
+  },
+  "account": {
+    "history": "Historie"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Vaše soubory neuchováváme. Každé nahrání se zpracuje v paměti a po předání výsledku zahodí.",
+        "Nástroje pro obrázky běží celé v prohlížeči; nic se nenahrává.",
+        "Nepoužíváme sledovací cookies. Ukládá se jen volba motivu, a to ve vašem prohlížeči.",
+        "Technické záznamy serveru (datum, cesta, kód odpovědi) se mohou uchovávat až 7 dní kvůli diagnostice poruch.",
+        "S účtem zaznamenáváme každou dokončenou operaci (nástroj, názvy a velikosti souborů, možnosti bez hesel a datum) až na 90 dní. Položky nebo celou historii můžete kdykoli smazat.",
+        "Možnosti vyplněné v nástroji se ukládají jen ve vašem prohlížeči, abyste mohli pokračovat po opětovném načtení stránky."
+      ]
+    }
+  }
+}

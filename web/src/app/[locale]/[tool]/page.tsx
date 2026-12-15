@@ -14,7 +14,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 import { toolTitle } from "@/lib/seo";
 import { toolGraph } from "@/lib/structured";
-import { EditLoader, FlowLoader, MarkdownLoader, PageToolLoader } from "@/components/ToolLoaders";
+import { CompareLoader, EditLoader, FlowLoader, MarkdownLoader, PageToolLoader } from "@/components/ToolLoaders";
 
 // Rendered per request so MAX_UPLOAD_MB can change at runtime
 export const dynamic = "force-dynamic";
@@ -60,7 +60,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
       </div>
       {tool.runner === "scan" ? <ScanLoader /> : tool.runner === "sign" ? <SignLoader />
         : tool.runner === "pages" ? <PageToolLoader toolId={tool.id as "remove-pages" | "extract-pages"} />
-        : tool.runner === "markdown" ? <MarkdownLoader /> : tool.runner === "edit" ? <EditLoader /> : tool.runner === "flow" ? <FlowLoader /> : <ToolRunner toolId={tool.id} maxMb={maxMb()} />}
+        : tool.runner === "markdown" ? <MarkdownLoader /> : tool.runner === "edit" ? <EditLoader /> : tool.runner === "flow" ? <FlowLoader /> : tool.runner === "compare" ? <CompareLoader /> : <ToolRunner toolId={tool.id} maxMb={maxMb()} />}
       <ToolSeo tool={tool} maxMb={maxMb()} />
       {ld.map((d, i) => <JsonLd key={i} data={d} />)}
     </div>

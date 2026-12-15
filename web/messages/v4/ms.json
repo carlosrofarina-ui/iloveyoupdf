@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} fail: setiap satu diproses berasingan (2 serentak) dan anda memuat turun semuanya dalam ZIP. Maksimum {max}.",
+    "tooMany": "Maksimum {max} fail bagi setiap kelompok.",
+    "summary": "{ok} daripada {total} fail sedia.",
+    "zip": "Muat turun semua sebagai ZIP ({count})",
+    "queued": "Dalam baris gilir",
+    "downloadOne": "Muat turun",
+    "progress": "Kemajuan kelompok"
+  },
+  "compare": {
+    "original": "Asal",
+    "revised": "Versi baharu",
+    "run": "Bandingkan",
+    "onlyPdf": "Pilih fail PDF.",
+    "noText": "Tiada teks ditemui dalam salah satu PDF. Jika ia imbasan, jalankan OCR dahulu.",
+    "unreadable": "Salah satu PDF tidak dapat dibaca.",
+    "result": "Keputusan perbandingan",
+    "summary": "{count, plural, other {# perbezaan}}",
+    "legend": "Petunjuk",
+    "added": "Ditambah",
+    "removed": "Dibuang",
+    "changed": "Diubah",
+    "position": "{n} daripada {total}",
+    "prev": "Perbezaan sebelumnya",
+    "next": "Perbezaan seterusnya",
+    "zoomIn": "Zum masuk",
+    "zoomOut": "Zum keluar",
+    "page": "Halaman {n}",
+    "emptyPage": "Halaman tanpa teks",
+    "keys": "Pintasan: N atau J untuk perbezaan seterusnya, P atau K untuk sebelumnya. Kedua-dua lajur menatal bersama."
+  },
+  "ops": {
+    "title": "Sejarah",
+    "lead": "Setiap operasi yang selesai dengan akaun anda: ulangi dengan pilihan yang sama atau buka fail yang disimpan.",
+    "retention": "Kami menyimpan sejarah selama {days} hari. Hanya nama, saiz dan pilihan; tidak sekali-kali kandungan fail atau kata laluan.",
+    "clear": "Padam semua",
+    "confirmClear": "Padam seluruh sejarah? Fail dalam Fail saya kekal.",
+    "empty": "Belum ada operasi.",
+    "browse": "Lihat alatan",
+    "files": "{first} dan {count} lagi",
+    "continue": "Teruskan",
+    "inMyFiles": "Dalam Fail saya",
+    "delete": "Padam {name} daripada sejarah",
+    "pagination": "Halaman sejarah",
+    "prev": "Sebelumnya",
+    "next": "Seterusnya",
+    "pageOf": "Halaman {page} daripada {pages}",
+    "loadFailed": "Sejarah tidak dapat dimuatkan.",
+    "resumed": "Pilihan daripada operasi sebelumnya dipulihkan. Muat naik fail sekali lagi.",
+    "draftRestored": "Kami memulihkan pilihan yang anda tinggalkan di sini.",
+    "discard": "Buang",
+    "status": {
+      "succeeded": "Selesai",
+      "partial": "Separa",
+      "failed": "Gagal"
+    }
+  },
+  "account": {
+    "history": "Sejarah"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Kami tidak menyimpan fail anda. Setiap muat naik diproses dalam memori dan dibuang selepas hasil diserahkan.",
+        "Alat imej berjalan sepenuhnya dalam pelayar; tiada apa dimuat naik.",
+        "Kami tidak menggunakan kuki penjejakan. Hanya pilihan tema anda disimpan, dalam pelayar anda sendiri.",
+        "Log teknikal pelayan (tarikh, laluan, kod respons) mungkin disimpan sehingga 7 hari untuk mendiagnosis kerosakan.",
+        "Dengan akaun, kami merekodkan setiap operasi yang selesai (alat, nama dan saiz fail, pilihan tanpa kata laluan dan tarikh) sehingga 90 hari. Anda boleh memadam item atau seluruh sejarah pada bila-bila masa.",
+        "Pilihan yang anda isi dalam sesuatu alat disimpan hanya dalam pelayar anda supaya boleh disambung selepas memuat semula halaman."
+      ]
+    }
+  }
+}

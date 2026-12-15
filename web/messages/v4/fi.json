@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} tiedostoa: jokainen käsitellään erikseen (2 kerrallaan) ja lataat kaiken ZIP-tiedostona. Enintään {max}.",
+    "tooMany": "Enintään {max} tiedostoa erää kohden.",
+    "summary": "{ok}/{total} tiedostoa valmiina.",
+    "zip": "Lataa kaikki ZIP-tiedostona ({count})",
+    "queued": "Jonossa",
+    "downloadOne": "Lataa",
+    "progress": "Erän edistyminen"
+  },
+  "compare": {
+    "original": "Alkuperäinen",
+    "revised": "Uusi versio",
+    "run": "Vertaa",
+    "onlyPdf": "Valitse PDF-tiedostoja.",
+    "noText": "Toisesta PDF:stä ei löytynyt tekstiä. Jos se on skannattu, aja ensin OCR.",
+    "unreadable": "Toista PDF:ää ei voitu lukea.",
+    "result": "Vertailun tulos",
+    "summary": "{count, plural, one {# ero} other {# eroa}}",
+    "legend": "Selite",
+    "added": "Lisätty",
+    "removed": "Poistettu",
+    "changed": "Muutettu",
+    "position": "{n}/{total}",
+    "prev": "Edellinen ero",
+    "next": "Seuraava ero",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
+    "page": "Sivu {n}",
+    "emptyPage": "Sivu ilman tekstiä",
+    "keys": "Pikanäppäimet: N tai J seuraavaan eroon, P tai K edelliseen. Molemmat sarakkeet vierivät yhdessä."
+  },
+  "ops": {
+    "title": "Historia",
+    "lead": "Jokainen tililläsi valmistunut toiminto: tee se uudelleen samoilla asetuksilla tai avaa tallennettu tiedosto.",
+    "retention": "Säilytämme historiaa {days} päivää. Vain nimet, koot ja asetukset; ei koskaan tiedostojen sisältöä tai salasanoja.",
+    "clear": "Poista kaikki",
+    "confirmClear": "Poistetaanko koko historia? Omat tiedostot -kansion tiedostot säilyvät.",
+    "empty": "Ei vielä toimintoja.",
+    "browse": "Selaa työkaluja",
+    "files": "{first} ja {count} muuta",
+    "continue": "Jatka",
+    "inMyFiles": "Omissa tiedostoissa",
+    "delete": "Poista {name} historiasta",
+    "pagination": "Historian sivut",
+    "prev": "Edellinen",
+    "next": "Seuraava",
+    "pageOf": "Sivu {page}/{pages}",
+    "loadFailed": "Historiaa ei voitu ladata.",
+    "resumed": "Edellisen toiminnon asetukset palautettiin. Lähetä tiedostot uudelleen.",
+    "draftRestored": "Palautimme tänne jättämäsi asetukset.",
+    "discard": "Hylkää",
+    "status": {
+      "succeeded": "Valmis",
+      "partial": "Osittainen",
+      "failed": "Epäonnistui"
+    }
+  },
+  "account": {
+    "history": "Historia"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Emme säilytä tiedostojasi. Jokainen lataus käsitellään muistissa ja hävitetään, kun tulos on toimitettu.",
+        "Kuvatyökalut toimivat kokonaan selaimessa; mitään ei ladata palvelimelle.",
+        "Emme käytä seurantaevästeitä. Vain teemavalintasi tallennetaan omaan selaimeesi.",
+        "Palvelimen teknisiä lokeja (päivämäärä, reitti, vastauskoodi) voidaan säilyttää enintään 7 päivää vianmääritystä varten.",
+        "Tilin kanssa tallennamme jokaisen valmistuneen toiminnon (työkalu, tiedostojen nimet ja koot, asetukset ilman salasanoja sekä päivämäärä) enintään 90 päiväksi. Voit poistaa kohteita tai koko historian milloin tahansa.",
+        "Työkaluun täyttämäsi asetukset tallennetaan vain selaimeesi, jotta voit jatkaa sivun uudelleenlatauksen jälkeen."
+      ]
+    }
+  }
+}

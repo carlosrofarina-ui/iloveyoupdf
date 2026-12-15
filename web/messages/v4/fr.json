@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} fichiers : chacun est traité séparément (2 à la fois) et vous téléchargez tout en ZIP. Maximum {max}.",
+    "tooMany": "Au maximum {max} fichiers par lot.",
+    "summary": "{ok} fichiers prêts sur {total}.",
+    "zip": "Tout télécharger en ZIP ({count})",
+    "queued": "En attente",
+    "downloadOne": "Télécharger",
+    "progress": "Progression du lot"
+  },
+  "compare": {
+    "original": "Original",
+    "revised": "Nouvelle version",
+    "run": "Comparer",
+    "onlyPdf": "Choisissez des fichiers PDF.",
+    "noText": "Aucun texte trouvé dans l’un des PDF. S’il est numérisé, passez-le d’abord à l’OCR.",
+    "unreadable": "Impossible de lire l’un des PDF.",
+    "result": "Résultat de la comparaison",
+    "summary": "{count, plural, one {# différence} other {# différences}}",
+    "legend": "Légende",
+    "added": "Ajouté",
+    "removed": "Supprimé",
+    "changed": "Modifié",
+    "position": "{n} sur {total}",
+    "prev": "Différence précédente",
+    "next": "Différence suivante",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "page": "Page {n}",
+    "emptyPage": "Page sans texte",
+    "keys": "Raccourcis : N ou J pour la différence suivante, P ou K pour la précédente. Les deux colonnes défilent ensemble."
+  },
+  "ops": {
+    "title": "Historique",
+    "lead": "Chaque opération terminée avec votre compte : relancez-la avec les mêmes options ou ouvrez le fichier enregistré.",
+    "retention": "Nous conservons l’historique {days} jours. Seulement les noms, tailles et options ; jamais le contenu des fichiers ni les mots de passe.",
+    "clear": "Tout supprimer",
+    "confirmClear": "Supprimer tout l’historique ? Les fichiers de Mes fichiers restent en place.",
+    "empty": "Aucune opération pour l’instant.",
+    "browse": "Voir les outils",
+    "files": "{first} et {count} de plus",
+    "continue": "Continuer",
+    "inMyFiles": "Dans Mes fichiers",
+    "delete": "Supprimer {name} de l’historique",
+    "pagination": "Pages de l’historique",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {pages}",
+    "loadFailed": "Impossible de charger l’historique.",
+    "resumed": "Options de l’opération précédente restaurées. Envoyez à nouveau les fichiers.",
+    "draftRestored": "Nous avons récupéré les options laissées ici.",
+    "discard": "Ignorer",
+    "status": {
+      "succeeded": "Terminée",
+      "partial": "Partielle",
+      "failed": "Échec"
+    }
+  },
+  "account": {
+    "history": "Historique"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Nous ne gardons pas vos fichiers. Chaque envoi est traité en mémoire et supprimé une fois le résultat livré.",
+        "Les outils d’image fonctionnent entièrement dans votre navigateur ; rien n’est envoyé.",
+        "Nous n’utilisons aucun cookie de suivi. Seule votre préférence de thème est enregistrée, dans votre propre navigateur.",
+        "Des journaux techniques du serveur (date, route, code de réponse) peuvent être conservés jusqu’à 7 jours pour diagnostiquer les pannes.",
+        "Avec un compte, nous enregistrons chaque opération terminée (outil, noms et tailles des fichiers, options sans mots de passe et date) jusqu’à 90 jours. Vous pouvez supprimer des éléments ou tout l’historique à tout moment.",
+        "Les options saisies dans un outil sont enregistrées uniquement dans votre navigateur pour reprendre après un rechargement."
+      ]
+    }
+  }
+}

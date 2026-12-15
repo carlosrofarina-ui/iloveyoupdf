@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} 个文件：逐个单独处理（每次 2 个），全部打包为 ZIP 下载。最多 {max} 个。",
+    "tooMany": "每批最多 {max} 个文件。",
+    "summary": "{total} 个文件中已完成 {ok} 个。",
+    "zip": "全部下载为 ZIP（{count}）",
+    "queued": "排队中",
+    "downloadOne": "下载",
+    "progress": "批量进度"
+  },
+  "compare": {
+    "original": "原始版本",
+    "revised": "新版本",
+    "run": "比较",
+    "onlyPdf": "请选择 PDF 文件。",
+    "noText": "其中一个 PDF 中没有找到文字。如果是扫描件，请先进行 OCR。",
+    "unreadable": "无法读取其中一个 PDF。",
+    "result": "比较结果",
+    "summary": "{count, plural, other {# 处差异}}",
+    "legend": "图例",
+    "added": "新增",
+    "removed": "删除",
+    "changed": "修改",
+    "position": "第 {n} 处，共 {total} 处",
+    "prev": "上一处差异",
+    "next": "下一处差异",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "page": "第 {n} 页",
+    "emptyPage": "无文字的页面",
+    "keys": "快捷键：N 或 J 跳到下一处差异，P 或 K 跳到上一处。两栏同步滚动。"
+  },
+  "ops": {
+    "title": "历史记录",
+    "lead": "用你的账户完成的每个操作：用相同选项重做，或打开已保存的文件。",
+    "retention": "历史记录保留 {days} 天。仅保存名称、大小和选项；从不保存文件内容或密码。",
+    "clear": "全部删除",
+    "confirmClear": "删除全部历史记录？“我的文件”中的文件会保留。",
+    "empty": "还没有操作。",
+    "browse": "浏览工具",
+    "files": "{first} 等 {count} 个",
+    "continue": "继续",
+    "inMyFiles": "在“我的文件”中",
+    "delete": "从历史记录中删除 {name}",
+    "pagination": "历史记录分页",
+    "prev": "上一页",
+    "next": "下一页",
+    "pageOf": "第 {page} 页，共 {pages} 页",
+    "loadFailed": "无法加载历史记录。",
+    "resumed": "已恢复上次操作的选项。请重新上传文件。",
+    "draftRestored": "已恢复你在这里留下的选项。",
+    "discard": "放弃",
+    "status": {
+      "succeeded": "已完成",
+      "partial": "部分完成",
+      "failed": "失败"
+    }
+  },
+  "account": {
+    "history": "历史记录"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "我们不保留你的文件。每次上传都在内存中处理，结果交付后即被丢弃。",
+        "图片工具完全在浏览器中运行，不会上传任何内容。",
+        "我们不使用跟踪 Cookie。只有你的主题偏好会保存在你自己的浏览器中。",
+        "为诊断故障，服务器技术日志（日期、路由、响应代码）最多保留 7 天。",
+        "如果你有账户，我们会记录每个已完成的操作（工具、文件名和大小、不含密码的选项以及日期），最长保留 90 天。你可以随时删除单条记录或全部历史记录。",
+        "你在工具中填写的选项只保存在你的浏览器中，以便刷新页面后继续。"
+      ]
+    }
+  }
+}

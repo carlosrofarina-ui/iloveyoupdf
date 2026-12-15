@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} archivos: cada uno se procesa por separado (2 a la vez) y descargas todo en un ZIP. Máximo {max}.",
+    "tooMany": "Como máximo {max} archivos por lote.",
+    "summary": "{ok} de {total} archivos listos.",
+    "zip": "Descargar todo en ZIP ({count})",
+    "queued": "En cola",
+    "downloadOne": "Descargar",
+    "progress": "Progreso del lote"
+  },
+  "compare": {
+    "original": "Original",
+    "revised": "Nueva versión",
+    "run": "Comparar",
+    "onlyPdf": "Elige archivos PDF.",
+    "noText": "No encontramos texto en uno de los PDF. Si está escaneado, pásalo antes por OCR.",
+    "unreadable": "No se pudo leer uno de los PDF.",
+    "result": "Resultado de la comparación",
+    "summary": "{count, plural, one {# diferencia} other {# diferencias}}",
+    "legend": "Leyenda",
+    "added": "Añadido",
+    "removed": "Eliminado",
+    "changed": "Modificado",
+    "position": "{n} de {total}",
+    "prev": "Diferencia anterior",
+    "next": "Siguiente diferencia",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "page": "Página {n}",
+    "emptyPage": "Página sin texto",
+    "keys": "Atajos: N o J para la siguiente diferencia, P o K para la anterior. Las dos columnas se desplazan juntas."
+  },
+  "ops": {
+    "title": "Historial",
+    "lead": "Cada operación terminada con tu cuenta: repítela con las mismas opciones o abre el archivo guardado.",
+    "retention": "Guardamos el historial {days} días. Solo nombres, tamaños y opciones; nunca el contenido de los archivos ni contraseñas.",
+    "clear": "Borrar todo",
+    "confirmClear": "¿Borrar todo el historial? Los archivos de Mis archivos se conservan.",
+    "empty": "Aún no hay operaciones.",
+    "browse": "Ver las herramientas",
+    "files": "{first} y {count} más",
+    "continue": "Continuar",
+    "inMyFiles": "En Mis archivos",
+    "delete": "Borrar {name} del historial",
+    "pagination": "Páginas del historial",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "pageOf": "Página {page} de {pages}",
+    "loadFailed": "No se pudo cargar el historial.",
+    "resumed": "Opciones de la operación anterior restauradas. Vuelve a subir los archivos.",
+    "draftRestored": "Recuperamos las opciones que dejaste aquí.",
+    "discard": "Descartar",
+    "status": {
+      "succeeded": "Completada",
+      "partial": "Parcial",
+      "failed": "Falló"
+    }
+  },
+  "account": {
+    "history": "Historial"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "No guardamos tus archivos. Cada envío se procesa en memoria y se descarta al entregar el resultado.",
+        "Las herramientas de imagen funcionan por completo en tu navegador; no se sube nada.",
+        "No usamos cookies de seguimiento. Solo guardamos tu preferencia de tema en tu navegador.",
+        "Los registros técnicos del servidor (fecha, ruta, código de respuesta) pueden conservarse hasta 7 días para diagnosticar fallos.",
+        "Con cuenta, registramos cada operación terminada (herramienta, nombres y tamaños de los archivos, opciones sin contraseñas y fecha) hasta 90 días. Puedes borrar elementos o todo el historial cuando quieras.",
+        "Las opciones que rellenas en una herramienta se guardan solo en tu navegador para retomarlas tras recargar la página."
+      ]
+    }
+  }
+}
