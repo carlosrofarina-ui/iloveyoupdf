@@ -190,7 +190,7 @@ fun PhotoTextContent(state: PhotoTextState, a: PhotoActions) {
                         OutlinedButton(onClick = a.onSave, modifier = Modifier.weight(1f).height(52.dp), shape = RoundedCornerShape(16.dp), border = BorderStroke(1.5.dp, Brand.Red)) {
                             Text(stringResource(R.string.ilyp_scan_save), color = Brand.Red, maxLines = 1)
                         }
-                        BrandButton(stringResource(R.string.ilyp_scan_share), null, a.onShare, Modifier.weight(1f))
+                        com.iloveyoupdf.app.ui.components.ShareCtaButton(onClick = a.onShare, modifier = Modifier.weight(1f), label = stringResource(R.string.ilyp_scan_share), fill = true)
                     }
                 }
                 else -> BrandButton(

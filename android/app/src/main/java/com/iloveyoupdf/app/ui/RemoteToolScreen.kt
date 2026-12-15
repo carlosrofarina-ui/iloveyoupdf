@@ -385,7 +385,7 @@ private fun DonePanel(
         Button(onClick = onSaveDownloads, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp)) { Text(stringResource(R.string.ilyp_ui_save_downloads)) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onSaveAs, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp)) { Text(stringResource(R.string.ilyp_ui_save_as)) }
-            OutlinedButton(onClick = onShare, modifier = Modifier.weight(1f), shape = RoundedCornerShape(14.dp)) { Text(stringResource(R.string.ilyp_ui_share)) }
+            com.iloveyoupdf.app.ui.components.ShareCtaButton(onClick = onShare, modifier = Modifier.weight(1f), fill = true)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(onClick = onOpen) { Text(stringResource(R.string.ilyp_ui_open)) }

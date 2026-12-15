@@ -402,7 +402,7 @@ private fun BottomAction(state: ScannerState, ink: Color, sub: Color, card: Colo
                     Icon(Icons.Rounded.Save, null, tint = Brand.Red); Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.ilyp_scan_save), color = Brand.Red, maxLines = 1)
                 }
-                GradientButton(stringResource(R.string.ilyp_scan_share), Icons.Rounded.Share, onShare, Modifier.weight(1f))
+                com.iloveyoupdf.app.ui.components.ShareCtaButton(onClick = onShare, modifier = Modifier.weight(1f), label = stringResource(R.string.ilyp_scan_share), fill = true)
             }
         } else {
             if (state.error) Text(stringResource(R.string.ilyp_scan_error), color = Brand.Red, fontSize = 13.sp)

@@ -94,7 +94,6 @@ import com.chethan616.clearpdf.ui.components.GlassMotion
 import com.chethan616.clearpdf.ui.components.GlassGuideCallout
 import com.chethan616.clearpdf.ui.components.LiquidButton
 import com.chethan616.clearpdf.ui.components.LiquidIconButton
-import com.chethan616.clearpdf.ui.components.ShareMorphButton
 import com.chethan616.clearpdf.ui.components.carouselEdges
 import com.chethan616.clearpdf.ui.components.viewerGlass
 import com.chethan616.clearpdf.ui.utils.UISensor
@@ -803,29 +802,25 @@ internal fun PdfViewerBottomToolbar(
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                // Reserve the final slot for ShareMorph, which is layered over this row.
-                Spacer(Modifier.size(ReaderControlSize))
+                // Reserve the final slot for the share CTA, which is layered over this row.
+                Spacer(Modifier.width(ShareCtaReserve))
             }
         }
         }
 
         // Every document format uses the same ShareMorph position and open/share actions.
-        val shareInk = rememberAdaptiveInk(fg)
         AnimatedVisibility(
             visible = selectorGate && !showFindBar && !showSignaturePad,
             enter = fadeIn(tween(180)),
             exit = fadeOut(tween(FaceHandoffMillis)),
             modifier = Modifier.align(Alignment.BottomEnd).zIndex(3f)
         ) {
-            ShareMorphButton(
-                size = ReaderControlSize,
-                backdrop = backdrop,
-                glass = if (readerTourStep == 1) LiquidGlassColors.Blue.copy(alpha = 0.2f) else pillGlass,
-                fg = shareInk.color,
-                modifier = shareInk.modifier,
-                onOpen = onOpenAnotherPdf,
-                onShare = onShareDocument,
-                onShareModeChanged = { shareActive = it; onShareHoldChanged(it) }
+            // Primary CTA: tap shares, long-press opens another PDF (the old ShareMorph swipe action).
+            com.iloveyoupdf.app.ui.components.ShareCtaButton(
+                onClick = onShareDocument,
+                onLongClick = onOpenAnotherPdf,
+                onLongClickLabel = stringResource(R.string.viewer_open_another),
+                modifier = Modifier.widthIn(max = 168.dp)
             )
         }
 
@@ -867,3 +862,6 @@ internal fun PdfViewerBottomToolbar(
 
 /** The reader's bottom circles (editor, auto-scroll, share/open): the Word editor's 44 dp size. */
 private val ReaderControlSize = 44.dp
+
+/** Room kept at the row end for the share pill (icon + label). */
+private val ShareCtaReserve = 148.dp
