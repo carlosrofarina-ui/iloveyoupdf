@@ -27,9 +27,9 @@ async function matrices(bytes: Uint8Array, index: number) {
   return [...text.matchAll(/([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+) ([-\d.]+) cm\s*\/Sig-?\w* Do/g)].map((m) => m.slice(1, 7).map(Number));
 }
 
-async function open(page: Page, locale = "pt-BR") {
+async function open(page: Page, locale = "pt-BR", buffer?: Buffer) {
   await page.goto(`/${locale}/sign-pdf`);
-  await page.getByTestId("file-input").setInputFiles({ name: "contrato.pdf", mimeType: "application/pdf", buffer: await fixture() });
+  await page.getByTestId("file-input").setInputFiles({ name: "contrato.pdf", mimeType: "application/pdf", buffer: buffer ?? await fixture() });
   await expect(page.getByTestId("page")).toBeVisible();
 }
 
@@ -135,6 +135,105 @@ test("sign: typed signature and image input", async ({ page }) => {
   await expect(page.getByTestId("placed")).toHaveCount(1);
   await page.getByRole("button", { name: "Create signed PDF" }).click();
   await expect(page.getByRole("link", { name: "Download photo-assinado.pdf" })).toBeVisible();
+});
+
+test("sign: mistakes are fixed without starting over (pad undo, history, replace, back to edit, draft)", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  const file = await fixture();
+  await open(page, "pt-BR", file);
+  const pad = page.getByTestId("pad");
+  const undoStroke = page.getByRole("button", { name: "Desfazer traço" });
+  const redoStroke = page.getByRole("button", { name: "Refazer traço" });
+
+  // two strokes, the second one wrong: undo only that one, redo, undo again via keyboard
+  await drawSignature(page);
+  await drawSignature(page);
+  await expect(page.getByText("2 traços")).toBeVisible();
+  await undoStroke.click();
+  await expect(page.getByText("1 traço", { exact: true })).toBeVisible();
+  await redoStroke.click();
+  await expect(page.getByText("2 traços")).toBeVisible();
+  await pad.focus();
+  await page.keyboard.press("Control+z");
+  await expect(page.getByText("1 traço", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Colocar no documento" }).click();
+  const obj = page.getByTestId("placed");
+  await expect(obj).toHaveCount(1);
+  const start = await placed(page);
+
+  // wrong place: drag, then undo the whole drag as one step
+  const b = (await obj.boundingBox())!;
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width / 2 - 200, b.y + b.height / 2 - 300, { steps: 8 });
+  await page.mouse.up();
+  expect((await placed(page)).y).toBeLessThan(start.y - 0.1);
+  const undo = page.getByRole("button", { name: "Desfazer", exact: true });
+  const redo = page.getByRole("button", { name: "Refazer", exact: true });
+  await undo.click();
+  const back = await placed(page);
+  expect(back.x).toBeCloseTo(start.x, 3);
+  expect(back.y).toBeCloseTo(start.y, 3);
+  await redo.click();
+  expect((await placed(page)).y).toBeLessThan(start.y - 0.1);
+  await undo.click();
+
+  // wrong size: one keyboard step, Ctrl+Z restores it
+  await obj.focus();
+  await page.keyboard.press("+");
+  expect((await placed(page)).w).toBeGreaterThan(start.w);
+  await page.keyboard.press("Control+z");
+  expect((await placed(page)).w).toBeCloseTo(start.w, 3);
+
+  // deleted by mistake: Delete, then Ctrl+Z
+  await obj.focus();
+  await page.keyboard.press("Delete");
+  await expect(obj).toHaveCount(0);
+  await page.keyboard.press("Control+z");
+  await expect(obj).toHaveCount(1);
+
+  // wrong signature: replace the selected one with a typed signature, same spot
+  await obj.click();
+  await page.getByRole("tab", { name: "Digitar" }).click();
+  await page.getByLabel("Seu nome").fill("Ana Souza");
+  const src = await obj.locator("img").getAttribute("src");
+  await page.getByTestId("replace-selected").click();
+  await expect(obj).toHaveCount(1);
+  expect(await obj.locator("img").getAttribute("src")).not.toBe(src);
+  const sw = await placed(page);
+  expect(Math.abs(sw.x + sw.w / 2 - (start.x + start.w / 2))).toBeLessThan(0.01);
+
+  // download, then go back to edit with everything kept, move it and download again
+  await page.getByRole("button", { name: "Gerar PDF assinado" }).click();
+  await expect(page.getByRole("link", { name: "Baixar contrato-assinado.pdf" })).toBeVisible({ timeout: 30_000 });
+  await page.screenshot({ path: "screenshots/pt-BR_sign-fix_after-download_desktop.png", fullPage: true });
+  await page.getByRole("button", { name: "Voltar e editar" }).click();
+  await expect(page.getByRole("link", { name: "Baixar contrato-assinado.pdf" })).toHaveCount(0);
+  await expect(obj).toHaveCount(1);
+  await expect(obj).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  const fixed = await placed(page);
+  await page.getByRole("button", { name: "Gerar PDF assinado" }).click();
+  const link = page.getByRole("link", { name: "Baixar contrato-assinado.pdf" });
+  await expect(link).toBeVisible({ timeout: 30_000 });
+  const [dl] = await Promise.all([page.waitForEvent("download"), link.click()]);
+  const out = new Uint8Array(fs.readFileSync((await dl.path())!));
+  const m = await matrices(out, 0);
+  expect(m).toHaveLength(1);
+  const want = placementMatrix({ x0: 0, y0: 0, width: 595.28, height: 841.89, rotate: 0 }, { ...fixed, angle: 0 });
+  m[0].forEach((n, i) => expect(Math.abs(n - want[i])).toBeLessThan(2));
+
+  // reload: the same file offers its placements back (stored on this device only)
+  await page.waitForTimeout(600);
+  await open(page, "pt-BR", file);
+  await expect(page.getByTestId("draft-offer")).toBeVisible();
+  await page.screenshot({ path: "screenshots/pt-BR_sign-fix_draft_desktop.png", fullPage: true });
+  await page.getByRole("button", { name: "Retomar" }).click();
+  await expect(obj).toHaveCount(1);
+  const resumed = await placed(page);
+  expect(resumed.x).toBeCloseTo(fixed.x, 3);
+  await obj.click();
+  await page.screenshot({ path: "screenshots/pt-BR_sign-fix_after_desktop.png", fullPage: true });
 });
 
 const devices = { desktop: { width: 1440, height: 1000 }, mobile: { width: 390, height: 844 } };

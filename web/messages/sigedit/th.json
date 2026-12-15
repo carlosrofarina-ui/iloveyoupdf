@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "ประวัติการแก้ไข",
+      "undo": "เลิกทำ",
+      "redo": "ทำซ้ำ",
+      "undone": "เลิกทำแล้ว",
+      "redone": "ทำซ้ำแล้ว",
+      "replaced": "เปลี่ยนลายเซ็นแล้ว",
+      "replaceSelected": "แทนที่รายการที่เลือก",
+      "swapWith": "แทนที่ด้วยลายเซ็นที่บันทึกไว้:",
+      "swapSaved": "แทนที่ด้วยลายเซ็นที่บันทึกไว้ {n}",
+      "back": "กลับไปแก้ไข",
+      "backHint": "ลายเซ็นยังอยู่ที่เดิม: แก้ไขแล้วดาวน์โหลดใหม่ได้โดยไม่ต้องอัปโหลดไฟล์อีก",
+      "backDone": "กลับมาแก้ไขแล้ว ทุกอย่างยังอยู่ที่เดิม",
+      "draftTitle": "ทำต่อจากที่ค้างไว้ไหม?",
+      "draftBody": "คุณวาง {count, plural, other {# รายการ}} ไว้ในไฟล์เดียวกันนี้เมื่อ {date}",
+      "draftResume": "ทำต่อ",
+      "draftDiscard": "ทิ้ง",
+      "resumed": "{count, plural, other {กู้คืน # รายการแล้ว}}",
+      "padKeys": "Ctrl+Z เลิกทำเส้นล่าสุด Ctrl+Shift+Z ทำซ้ำ",
+      "padHistory": "เส้น",
+      "padUndo": "เลิกทำเส้น",
+      "padRedo": "ทำเส้นซ้ำ",
+      "strokes": "{count, plural, other {# เส้น}}"
+    }
+  },
+  "tool": {
+    "signUndo": "เลิกทำเส้น",
+    "signRedo": "ทำเส้นซ้ำ",
+    "signKeys": "Ctrl+Z เลิกทำเส้นล่าสุด Ctrl+Shift+Z ทำซ้ำ"
+  }
+}

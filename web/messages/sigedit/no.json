@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Redigeringshistorikk",
+      "undo": "Angre",
+      "redo": "Gjør om",
+      "undone": "Angret.",
+      "redone": "Gjort om.",
+      "replaced": "Signaturen er byttet.",
+      "replaceSelected": "Bytt ut den valgte",
+      "swapWith": "Bytt med en lagret signatur:",
+      "swapSaved": "Bytt med lagret signatur {n}",
+      "back": "Tilbake og rediger",
+      "backHint": "Signaturene dine blir der de er: rett opp og last ned på nytt uten å laste opp filen igjen.",
+      "backDone": "Tilbake i redigeringen. Alt er fortsatt på plass.",
+      "draftTitle": "Fortsette der du slapp?",
+      "draftBody": "Du la igjen {count, plural, one {# plassert element} other {# plasserte elementer}} i den samme filen {date}.",
+      "draftResume": "Fortsett",
+      "draftDiscard": "Forkast",
+      "resumed": "{count, plural, one {# element gjenopprettet.} other {# elementer gjenopprettet.}}",
+      "padKeys": "Ctrl+Z angrer siste strek, Ctrl+Shift+Z gjør den om",
+      "padHistory": "Streker",
+      "padUndo": "Angre strek",
+      "padRedo": "Gjør om strek",
+      "strokes": "{count, plural, one {# strek} other {# streker}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Angre strek",
+    "signRedo": "Gjør om strek",
+    "signKeys": "Ctrl+Z angrer siste strek, Ctrl+Shift+Z gjør den om"
+  }
+}

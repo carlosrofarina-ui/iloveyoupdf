@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Historia edycji",
+      "undo": "Cofnij",
+      "redo": "Ponów",
+      "undone": "Cofnięto.",
+      "redone": "Ponowiono.",
+      "replaced": "Podpis zastąpiony.",
+      "replaceSelected": "Zastąp zaznaczony",
+      "swapWith": "Zastąp zapisanym podpisem:",
+      "swapSaved": "Zastąp zapisanym podpisem {n}",
+      "back": "Wróć i edytuj",
+      "backHint": "Podpisy zostają na miejscu: popraw i pobierz ponownie, bez ponownego wysyłania pliku.",
+      "backDone": "Z powrotem w edycji. Wszystko jest na swoim miejscu.",
+      "draftTitle": "Kontynuować od miejsca, w którym skończyłeś?",
+      "draftBody": "W tym samym pliku zostało {count, plural, one {# umieszczony element} few {# umieszczone elementy} many {# umieszczonych elementów} other {# umieszczonego elementu}} ({date}).",
+      "draftResume": "Wznów",
+      "draftDiscard": "Odrzuć",
+      "resumed": "{count, plural, one {Przywrócono # element.} few {Przywrócono # elementy.} many {Przywrócono # elementów.} other {Przywrócono # elementu.}}",
+      "padKeys": "Ctrl+Z cofa ostatnie pociągnięcie, Ctrl+Shift+Z je ponawia",
+      "padHistory": "Pociągnięcia",
+      "padUndo": "Cofnij pociągnięcie",
+      "padRedo": "Ponów pociągnięcie",
+      "strokes": "{count, plural, one {# pociągnięcie} few {# pociągnięcia} many {# pociągnięć} other {# pociągnięcia}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Cofnij pociągnięcie",
+    "signRedo": "Ponów pociągnięcie",
+    "signKeys": "Ctrl+Z cofa ostatnie pociągnięcie, Ctrl+Shift+Z je ponawia"
+  }
+}

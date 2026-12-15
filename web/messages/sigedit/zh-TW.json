@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "編輯紀錄",
+      "undo": "復原",
+      "redo": "重做",
+      "undone": "已復原。",
+      "redone": "已重做。",
+      "replaced": "簽名已替換。",
+      "replaceSelected": "替換所選項目",
+      "swapWith": "替換為已儲存的簽名：",
+      "swapSaved": "替換為已儲存的簽名 {n}",
+      "back": "返回編輯",
+      "backHint": "簽名仍在原處：修改後可再次下載，無需重新上傳檔案。",
+      "backDone": "已返回編輯。一切都在原處。",
+      "draftTitle": "從上次中斷處繼續?",
+      "draftBody": "你於 {date} 在同一檔案中留下了 {count, plural, other {# 個已放置的項目}}。",
+      "draftResume": "繼續",
+      "draftDiscard": "捨棄",
+      "resumed": "{count, plural, other {已還原 # 個項目。}}",
+      "padKeys": "Ctrl+Z 復原上一筆，Ctrl+Shift+Z 重做",
+      "padHistory": "筆畫",
+      "padUndo": "復原筆畫",
+      "padRedo": "重做筆畫",
+      "strokes": "{count, plural, other {# 筆}}"
+    }
+  },
+  "tool": {
+    "signUndo": "復原筆畫",
+    "signRedo": "重做筆畫",
+    "signKeys": "Ctrl+Z 復原上一筆，Ctrl+Shift+Z 重做"
+  }
+}

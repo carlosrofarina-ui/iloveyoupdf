@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "编辑历史",
+      "undo": "撤销",
+      "redo": "重做",
+      "undone": "已撤销。",
+      "redone": "已重做。",
+      "replaced": "签名已替换。",
+      "replaceSelected": "替换所选项",
+      "swapWith": "替换为已保存的签名：",
+      "swapSaved": "替换为已保存的签名 {n}",
+      "back": "返回编辑",
+      "backHint": "签名仍在原处：修改后可再次下载，无需重新上传文件。",
+      "backDone": "已返回编辑。一切都在原处。",
+      "draftTitle": "从上次中断处继续?",
+      "draftBody": "你于 {date} 在同一文件中留下了 {count, plural, other {# 个已放置的项目}}。",
+      "draftResume": "继续",
+      "draftDiscard": "丢弃",
+      "resumed": "{count, plural, other {已恢复 # 个项目。}}",
+      "padKeys": "Ctrl+Z 撤销上一笔，Ctrl+Shift+Z 重做",
+      "padHistory": "笔画",
+      "padUndo": "撤销笔画",
+      "padRedo": "重做笔画",
+      "strokes": "{count, plural, other {# 笔}}"
+    }
+  },
+  "tool": {
+    "signUndo": "撤销笔画",
+    "signRedo": "重做笔画",
+    "signKeys": "Ctrl+Z 撤销上一笔，Ctrl+Shift+Z 重做"
+  }
+}

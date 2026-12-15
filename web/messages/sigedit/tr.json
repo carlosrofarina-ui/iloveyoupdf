@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Düzenleme geçmişi",
+      "undo": "Geri al",
+      "redo": "Yinele",
+      "undone": "Geri alındı.",
+      "redone": "Yinelendi.",
+      "replaced": "İmza değiştirildi.",
+      "replaceSelected": "Seçileni değiştir",
+      "swapWith": "Kayıtlı bir imzayla değiştir:",
+      "swapSaved": "{n}. kayıtlı imzayla değiştir",
+      "back": "Geri dön ve düzenle",
+      "backHint": "İmzalarınız yerinde kalır: düzeltin ve dosyayı yeniden yüklemeden tekrar indirin.",
+      "backDone": "Yeniden düzenlemedesiniz. Her şey yerinde.",
+      "draftTitle": "Kaldığınız yerden devam edilsin mi?",
+      "draftBody": "Bu dosyada {date} tarihinde {count, plural, other {# yerleştirilmiş öğe}} bıraktınız.",
+      "draftResume": "Devam et",
+      "draftDiscard": "Vazgeç",
+      "resumed": "{count, plural, other {# öğe geri yüklendi.}}",
+      "padKeys": "Ctrl+Z son çizgiyi geri alır, Ctrl+Shift+Z yineler",
+      "padHistory": "Çizgiler",
+      "padUndo": "Çizgiyi geri al",
+      "padRedo": "Çizgiyi yinele",
+      "strokes": "{count, plural, other {# çizgi}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Çizgiyi geri al",
+    "signRedo": "Çizgiyi yinele",
+    "signKeys": "Ctrl+Z son çizgiyi geri alır, Ctrl+Shift+Z yineler"
+  }
+}

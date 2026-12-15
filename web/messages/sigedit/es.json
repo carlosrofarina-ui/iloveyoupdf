@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Historial de edición",
+      "undo": "Deshacer",
+      "redo": "Rehacer",
+      "undone": "Deshecho.",
+      "redone": "Rehecho.",
+      "replaced": "Firma reemplazada.",
+      "replaceSelected": "Reemplazar la seleccionada",
+      "swapWith": "Reemplazar por una firma guardada:",
+      "swapSaved": "Reemplazar por la firma guardada {n}",
+      "back": "Volver y editar",
+      "backHint": "Tus firmas siguen en su sitio: corrige y descarga de nuevo, sin volver a subir el archivo.",
+      "backDone": "De vuelta a la edición. Todo sigue en su sitio.",
+      "draftTitle": "¿Continuar donde lo dejaste?",
+      "draftBody": "Dejaste {count, plural, one {# elemento colocado} other {# elementos colocados}} en este mismo archivo el {date}.",
+      "draftResume": "Retomar",
+      "draftDiscard": "Descartar",
+      "resumed": "{count, plural, one {# elemento restaurado.} other {# elementos restaurados.}}",
+      "padKeys": "Ctrl+Z deshace el último trazo, Ctrl+Mayús+Z lo rehace",
+      "padHistory": "Trazos",
+      "padUndo": "Deshacer trazo",
+      "padRedo": "Rehacer trazo",
+      "strokes": "{count, plural, one {# trazo} other {# trazos}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Deshacer trazo",
+    "signRedo": "Rehacer trazo",
+    "signKeys": "Ctrl+Z deshace el último trazo, Ctrl+Mayús+Z lo rehace"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Lịch sử chỉnh sửa",
+      "undo": "Hoàn tác",
+      "redo": "Làm lại",
+      "undone": "Đã hoàn tác.",
+      "redone": "Đã làm lại.",
+      "replaced": "Đã thay chữ ký.",
+      "replaceSelected": "Thay mục đang chọn",
+      "swapWith": "Thay bằng chữ ký đã lưu:",
+      "swapSaved": "Thay bằng chữ ký đã lưu {n}",
+      "back": "Quay lại chỉnh sửa",
+      "backHint": "Chữ ký vẫn ở nguyên chỗ: sửa và tải xuống lại mà không cần tải tệp lên lần nữa.",
+      "backDone": "Đã quay lại chỉnh sửa. Mọi thứ vẫn nguyên chỗ.",
+      "draftTitle": "Tiếp tục từ chỗ bạn dừng?",
+      "draftBody": "Bạn đã để lại {count, plural, other {# mục đã đặt}} trên chính tệp này vào {date}.",
+      "draftResume": "Tiếp tục",
+      "draftDiscard": "Bỏ",
+      "resumed": "{count, plural, other {Đã khôi phục # mục.}}",
+      "padKeys": "Ctrl+Z hoàn tác nét cuối, Ctrl+Shift+Z làm lại",
+      "padHistory": "Nét vẽ",
+      "padUndo": "Hoàn tác nét",
+      "padRedo": "Làm lại nét",
+      "strokes": "{count, plural, other {# nét}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Hoàn tác nét",
+    "signRedo": "Làm lại nét",
+    "signKeys": "Ctrl+Z hoàn tác nét cuối, Ctrl+Shift+Z làm lại"
+  }
+}

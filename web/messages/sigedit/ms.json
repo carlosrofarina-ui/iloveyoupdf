@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Sejarah suntingan",
+      "undo": "Buat asal",
+      "redo": "Buat semula",
+      "undone": "Dibuat asal.",
+      "redone": "Dibuat semula.",
+      "replaced": "Tandatangan diganti.",
+      "replaceSelected": "Ganti yang dipilih",
+      "swapWith": "Ganti dengan tandatangan yang disimpan:",
+      "swapSaved": "Ganti dengan tandatangan disimpan {n}",
+      "back": "Kembali dan sunting",
+      "backHint": "Tandatangan anda kekal di tempatnya: betulkan dan muat turun semula tanpa memuat naik fail lagi.",
+      "backDone": "Kembali ke suntingan. Semuanya masih di tempatnya.",
+      "draftTitle": "Sambung dari tempat anda berhenti?",
+      "draftBody": "Anda meninggalkan {count, plural, other {# item yang diletakkan}} dalam fail yang sama pada {date}.",
+      "draftResume": "Sambung",
+      "draftDiscard": "Buang",
+      "resumed": "{count, plural, other {# item dipulihkan.}}",
+      "padKeys": "Ctrl+Z membuat asal lakaran terakhir, Ctrl+Shift+Z membuat semula",
+      "padHistory": "Lakaran",
+      "padUndo": "Buat asal lakaran",
+      "padRedo": "Buat semula lakaran",
+      "strokes": "{count, plural, other {# lakaran}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Buat asal lakaran",
+    "signRedo": "Buat semula lakaran",
+    "signKeys": "Ctrl+Z membuat asal lakaran terakhir, Ctrl+Shift+Z membuat semula"
+  }
+}

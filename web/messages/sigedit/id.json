@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Riwayat edit",
+      "undo": "Urungkan",
+      "redo": "Ulangi",
+      "undone": "Diurungkan.",
+      "redone": "Diulangi.",
+      "replaced": "Tanda tangan diganti.",
+      "replaceSelected": "Ganti yang dipilih",
+      "swapWith": "Ganti dengan tanda tangan tersimpan:",
+      "swapSaved": "Ganti dengan tanda tangan tersimpan {n}",
+      "back": "Kembali dan edit",
+      "backHint": "Tanda tangan Anda tetap di tempatnya: perbaiki dan unduh lagi tanpa mengunggah ulang file.",
+      "backDone": "Kembali ke pengeditan. Semuanya masih di tempatnya.",
+      "draftTitle": "Lanjutkan dari terakhir kali?",
+      "draftBody": "Anda meninggalkan {count, plural, other {# item yang ditempatkan}} di file yang sama pada {date}.",
+      "draftResume": "Lanjutkan",
+      "draftDiscard": "Buang",
+      "resumed": "{count, plural, other {# item dipulihkan.}}",
+      "padKeys": "Ctrl+Z mengurungkan goresan terakhir, Ctrl+Shift+Z mengulanginya",
+      "padHistory": "Goresan",
+      "padUndo": "Urungkan goresan",
+      "padRedo": "Ulangi goresan",
+      "strokes": "{count, plural, other {# goresan}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Urungkan goresan",
+    "signRedo": "Ulangi goresan",
+    "signKeys": "Ctrl+Z mengurungkan goresan terakhir, Ctrl+Shift+Z mengulanginya"
+  }
+}

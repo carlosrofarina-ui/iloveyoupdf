@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Historique des modifications",
+      "undo": "Annuler",
+      "redo": "Rétablir",
+      "undone": "Annulé.",
+      "redone": "Rétabli.",
+      "replaced": "Signature remplacée.",
+      "replaceSelected": "Remplacer la sélection",
+      "swapWith": "Remplacer par une signature enregistrée :",
+      "swapSaved": "Remplacer par la signature enregistrée {n}",
+      "back": "Revenir et modifier",
+      "backHint": "Vos signatures restent en place : corrigez et téléchargez à nouveau, sans renvoyer le fichier.",
+      "backDone": "Retour à l’édition. Tout est encore en place.",
+      "draftTitle": "Reprendre là où vous en étiez ?",
+      "draftBody": "Vous avez laissé {count, plural, one {# élément placé} other {# éléments placés}} sur ce même fichier le {date}.",
+      "draftResume": "Reprendre",
+      "draftDiscard": "Ignorer",
+      "resumed": "{count, plural, one {# élément restauré.} other {# éléments restaurés.}}",
+      "padKeys": "Ctrl+Z annule le dernier trait, Ctrl+Maj+Z le rétablit",
+      "padHistory": "Traits",
+      "padUndo": "Annuler le trait",
+      "padRedo": "Rétablir le trait",
+      "strokes": "{count, plural, one {# trait} other {# traits}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Annuler le trait",
+    "signRedo": "Rétablir le trait",
+    "signKeys": "Ctrl+Z annule le dernier trait, Ctrl+Maj+Z le rétablit"
+  }
+}

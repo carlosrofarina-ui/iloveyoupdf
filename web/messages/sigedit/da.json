@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Redigeringshistorik",
+      "undo": "Fortryd",
+      "redo": "Annuller fortryd",
+      "undone": "Fortrudt.",
+      "redone": "Gentaget.",
+      "replaced": "Underskriften er udskiftet.",
+      "replaceSelected": "Udskift den valgte",
+      "swapWith": "Udskift med en gemt underskrift:",
+      "swapSaved": "Udskift med gemt underskrift {n}",
+      "back": "Tilbage og rediger",
+      "backHint": "Dine underskrifter bliver, hvor de er: ret og download igen uden at uploade filen igen.",
+      "backDone": "Tilbage i redigeringen. Alt er stadig på plads.",
+      "draftTitle": "Fortsæt hvor du slap?",
+      "draftBody": "Du efterlod {count, plural, one {# placeret element} other {# placerede elementer}} i den samme fil {date}.",
+      "draftResume": "Genoptag",
+      "draftDiscard": "Kassér",
+      "resumed": "{count, plural, one {# element gendannet.} other {# elementer gendannet.}}",
+      "padKeys": "Ctrl+Z fortryder sidste streg, Ctrl+Skift+Z gentager den",
+      "padHistory": "Streger",
+      "padUndo": "Fortryd streg",
+      "padRedo": "Gentag streg",
+      "strokes": "{count, plural, one {# streg} other {# streger}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Fortryd streg",
+    "signRedo": "Gentag streg",
+    "signKeys": "Ctrl+Z fortryder sidste streg, Ctrl+Skift+Z gentager den"
+  }
+}

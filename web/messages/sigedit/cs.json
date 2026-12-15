@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Historie úprav",
+      "undo": "Zpět",
+      "redo": "Znovu",
+      "undone": "Vráceno.",
+      "redone": "Znovu provedeno.",
+      "replaced": "Podpis nahrazen.",
+      "replaceSelected": "Nahradit vybraný",
+      "swapWith": "Nahradit uloženým podpisem:",
+      "swapSaved": "Nahradit uloženým podpisem {n}",
+      "back": "Zpět k úpravám",
+      "backHint": "Podpisy zůstávají na místě: opravte je a stáhněte znovu, bez opětovného nahrání souboru.",
+      "backDone": "Zpět v úpravách. Vše je stále na místě.",
+      "draftTitle": "Pokračovat, kde jste skončili?",
+      "draftBody": "V tomto souboru jste {date} nechali {count, plural, one {# umístěnou položku} few {# umístěné položky} many {# umístěné položky} other {# umístěných položek}}.",
+      "draftResume": "Pokračovat",
+      "draftDiscard": "Zahodit",
+      "resumed": "{count, plural, one {Obnovena # položka.} few {Obnoveny # položky.} many {Obnoveno # položky.} other {Obnoveno # položek.}}",
+      "padKeys": "Ctrl+Z vrátí poslední tah, Ctrl+Shift+Z jej zopakuje",
+      "padHistory": "Tahy",
+      "padUndo": "Vrátit tah",
+      "padRedo": "Zopakovat tah",
+      "strokes": "{count, plural, one {# tah} few {# tahy} many {# tahu} other {# tahů}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Vrátit tah",
+    "signRedo": "Zopakovat tah",
+    "signKeys": "Ctrl+Z vrátí poslední tah, Ctrl+Shift+Z jej zopakuje"
+  }
+}
