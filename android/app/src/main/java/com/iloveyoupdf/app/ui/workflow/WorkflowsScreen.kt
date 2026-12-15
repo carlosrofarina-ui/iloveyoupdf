@@ -372,9 +372,7 @@ fun WorkflowRunContent(
                 is FlowRunState.Done -> {
                     Text(stringResource(R.string.ilyp_flow_done, state.outputs.size), style = MaterialTheme.typography.titleMedium, color = scheme.onBackground)
                     state.outputs.forEach { Text(it.name, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant) }
-                    Button(onClick = { onShare(state.outputs) }, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) {
-                        Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.ilyp_flow_share))
-                    }
+                    com.iloveyoupdf.app.ui.components.ShareCtaButton(onClick = { onShare(state.outputs) }, modifier = Modifier.fillMaxWidth().height(54.dp), label = stringResource(R.string.ilyp_flow_share), fill = true)
                     OutlinedButton(onClick = onPick, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) { Text(stringResource(R.string.ilyp_flow_again)) }
                 }
                 is FlowRunState.Failed -> {

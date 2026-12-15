@@ -354,7 +354,7 @@ private fun SignaturesBar(state: SignState, a: SignActions, ink: Color, sub: Col
                     Icon(Icons.Rounded.Save, null, tint = Brand.Red); Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.ilyp_sign_save), color = Brand.Red, maxLines = 1)
                 }
-                BrandButton(stringResource(R.string.ilyp_sign_share), Icons.Rounded.Share, a.onShare, Modifier.weight(1f))
+                com.iloveyoupdf.app.ui.components.ShareCtaButton(onClick = a.onShare, modifier = Modifier.weight(1f), label = stringResource(R.string.ilyp_sign_share), fill = true)
             }
             return@Column
         }
