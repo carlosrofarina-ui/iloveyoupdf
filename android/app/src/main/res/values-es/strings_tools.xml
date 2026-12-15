@@ -79,6 +79,8 @@
     <string name="ilyp_tool_workflows_desc">Arma una secuencia de herramientas, como Escanear → OCR → Comprimir → Proteger, y úsala con un archivo o en lote.</string>
     <string name="ilyp_tool_translate_pdf_name">Traducir PDF</string>
     <string name="ilyp_tool_translate_pdf_desc">Traduce el texto del PDF entre portugués, inglés y español manteniendo el diseño.</string>
+    <string name="ilyp_tool_pdf_forms_name">Formularios PDF</string>
+    <string name="ilyp_tool_pdf_forms_desc">Rellena formularios PDF o crea campos rellenables (texto, casillas, opciones, fechas y firma) en el navegador.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir después de las páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ej.: 2,5 crea partes 1–2, 3–5 y el resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>

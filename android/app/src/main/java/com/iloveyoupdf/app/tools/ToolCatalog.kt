@@ -90,6 +90,8 @@ object ToolCatalog {
         const val EXTRACT_TEXT = "extract_text"
         /** Picks a PDF and opens it in the reader, whose toolbar is the editor. */
         const val EDIT = "edit_pdf"
+        /** Fill / create AcroForm fields (com.iloveyoupdf.app.ui.forms). */
+        const val FORMS = "pdf_forms"
         /** Saved tool sequences (DocsNavGraph ROUTE_FLOWS). */
         const val FLOWS = "flows"
     }
@@ -140,6 +142,8 @@ object ToolCatalog {
         // Editar
         // the site edits in the browser; here, the app's reader/editor (text, images, shapes, pen, forms)
         pdf("edit-pdf", ToolGroup.EDIT, Runner.Local(Routes.EDIT)),
+        // forms are filled/created on the device with PdfBox, like the site does in the browser
+        pdf("pdf-forms", ToolGroup.EDIT, Runner.Local(Routes.FORMS)),
         pdf("page-numbers", ToolGroup.EDIT, fields = listOf(
             Field.Select("position", listOf("8", "2", "9", "7"), "8"),
             Field.Input("startingNumber", Field.Kind.NUMBER, "1"),

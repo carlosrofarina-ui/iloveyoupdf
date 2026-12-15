@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_forms_open">Elegir PDF</string>
+    <string name="ilyp_forms_fill">Rellenar</string>
+    <string name="ilyp_forms_create">Crear</string>
+    <string name="ilyp_forms_no_fields">Este PDF no tiene campos de formulario</string>
+    <string name="ilyp_forms_no_fields_hint">No se encontró ningún campo rellenable. Puedes crear los campos ahora en la pestaña Crear.</string>
+    <string name="ilyp_forms_go_create">Crear campos</string>
+    <string name="ilyp_forms_required">Obligatorio</string>
+    <string name="ilyp_forms_flatten">Aplanar el formulario</string>
+    <string name="ilyp_forms_flatten_hint">Los valores pasan a formar parte de la página y ya no se podrán editar.</string>
+    <string name="ilyp_forms_fill_hint">Toca los campos de la página o usa la lista de abajo.</string>
+    <string name="ilyp_forms_create_hint">Elige un tipo y toca la página para colocar el campo; arrástralo para moverlo y usa el tirador de la esquina para cambiar su tamaño.</string>
+    <string name="ilyp_forms_select">Seleccionar</string>
+    <string name="ilyp_forms_prev">Página anterior</string>
+    <string name="ilyp_forms_next">Página siguiente</string>
+    <string name="ilyp_forms_page_of">Página %1$d de %2$d</string>
+    <string name="ilyp_forms_k_text">Texto</string>
+    <string name="ilyp_forms_k_checkbox">Casilla</string>
+    <string name="ilyp_forms_k_radio">Opción (radio)</string>
+    <string name="ilyp_forms_k_dropdown">Lista desplegable</string>
+    <string name="ilyp_forms_k_list">Lista</string>
+    <string name="ilyp_forms_k_date">Fecha</string>
+    <string name="ilyp_forms_k_signature">Firma</string>
+    <string name="ilyp_forms_field_name">Nombre del campo</string>
+    <string name="ilyp_forms_group_name">Nombre del grupo</string>
+    <string name="ilyp_forms_option_value">Valor de esta opción</string>
+    <string name="ilyp_forms_options">Opciones (una por línea)</string>
+    <string name="ilyp_forms_default_value">Valor predeterminado</string>
+    <string name="ilyp_forms_checked_default">Marcado por defecto</string>
+    <string name="ilyp_forms_delete">Eliminar</string>
+    <string name="ilyp_forms_missing">Rellena los campos obligatorios: %1$s</string>
+    <string name="ilyp_forms_nothing">Añade al menos un campo.</string>
+    <string name="ilyp_forms_failed">No se pudo generar el PDF.</string>
+    <string name="ilyp_forms_open_failed">No se pudo abrir el archivo. Envía un PDF.</string>
+    <string name="ilyp_forms_save_fill">Generar PDF rellenado</string>
+    <string name="ilyp_forms_save_create">Generar PDF con formulario</string>
+    <string name="ilyp_forms_saved">Guardado en Descargas</string>
+    <string name="ilyp_forms_save">Guardar</string>
+    <string name="ilyp_forms_share">Compartir</string>
+    <string name="ilyp_forms_try_fill">Probar rellenándolo ahora</string>
+    <string name="ilyp_forms_signature_note">Campo de firma: firma con la herramienta Firmar PDF.</string>
+    <string name="ilyp_forms_none_selected">Toca un campo para editarlo, o elige un tipo y toca la página.</string>
+    <string name="ilyp_forms_date_hint">dd/mm/aaaa</string>
+    <string name="ilyp_forms_local">Todo ocurre en el dispositivo: el archivo no se envía a ningún servidor.</string>
+</resources>

@@ -84,6 +84,8 @@ internal object ToolStrings {
         "tool_workflows_desc" to R.string.ilyp_tool_workflows_desc,
         "tool_translate_pdf_name" to R.string.ilyp_tool_translate_pdf_name,
         "tool_translate_pdf_desc" to R.string.ilyp_tool_translate_pdf_desc,
+        "tool_pdf_forms_name" to R.string.ilyp_tool_pdf_forms_name,
+        "tool_pdf_forms_desc" to R.string.ilyp_tool_pdf_forms_desc,
         "field_pageNumbers_label" to R.string.ilyp_field_pageNumbers_label,
         "field_pageNumbers_hint" to R.string.ilyp_field_pageNumbers_hint,
         "field_customMode_label" to R.string.ilyp_field_customMode_label,
