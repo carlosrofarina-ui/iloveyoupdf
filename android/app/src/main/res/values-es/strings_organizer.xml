@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_org_clear_selection">Borrar selección</string>
+    <string name="ilyp_org_select_all">Seleccionar todo</string>
+    <string name="ilyp_org_sort">Ordenar</string>
+    <string name="ilyp_org_tags">Etiquetas</string>
+    <string name="ilyp_org_to_vault">Mover a la caja fuerte</string>
+    <string name="ilyp_org_to_vault_body">El archivo se cifra en el dispositivo y sale del historial, la búsqueda y los recientes. Solo se abre con tu PIN o biometría.</string>
+    <string name="ilyp_org_to_vault_delete_original">Borrar el original sin cifrar</string>
+    <string name="ilyp_org_to_vault_confirm">Mover</string>
+    <string name="ilyp_org_sort_recent">Más recientes</string>
+    <string name="ilyp_org_sort_oldest">Más antiguos</string>
+    <string name="ilyp_org_sort_name">Nombre (A–Z)</string>
+    <string name="ilyp_org_sort_size">Más grandes primero</string>
+    <string name="ilyp_org_sort_favorites">Favoritos primero</string>
+    <string name="ilyp_org_state_selected">Seleccionado</string>
+    <string name="ilyp_org_state_not_selected">No seleccionado</string>
+    <string name="ilyp_org_select">seleccionar</string>
+    <string name="ilyp_org_ocr_running">Leyendo texto (OCR)…</string>
+    <string name="ilyp_org_no_text">Sin texto buscable</string>
+    <string name="ilyp_org_index_ocr">Indexar con OCR</string>
+    <string name="ilyp_org_tags_empty">Aún no hay etiquetas. Crea una, como “Facturas” o “Contratos”.</string>
+    <string name="ilyp_org_tag_new">Nueva etiqueta</string>
+    <string name="ilyp_org_tag_edit">Editar etiqueta %1$s</string>
+    <string name="ilyp_org_tag_delete">Eliminar etiqueta %1$s</string>
+    <string name="ilyp_org_tag_edit_title">Editar etiqueta</string>
+    <string name="ilyp_org_tag_name">Nombre</string>
+    <string name="ilyp_org_tag_hint">Facturas</string>
+    <string name="ilyp_org_tag_color_n">Color %1$d</string>
+    <plurals name="ilyp_org_selected">
+        <item quantity="one">%1$d seleccionado</item>
+        <item quantity="other">%1$d seleccionados</item>
+        <item quantity="many">%1$d seleccionados</item>
+    </plurals>
+    <plurals name="ilyp_org_delete_n">
+        <item quantity="one">¿Eliminar %1$d archivo del historial?</item>
+        <item quantity="other">¿Eliminar %1$d archivos del historial?</item>
+        <item quantity="many">¿Eliminar %1$d archivos del historial?</item>
+    </plurals>
+    <plurals name="ilyp_org_to_vault_n">
+        <item quantity="one">¿Mover %1$d archivo a la caja fuerte?</item>
+        <item quantity="other">¿Mover %1$d archivos a la caja fuerte?</item>
+        <item quantity="many">¿Mover %1$d archivos a la caja fuerte?</item>
+    </plurals>
+    <string name="ilyp_cofre_title">Caja fuerte</string>
+    <string name="ilyp_cofre_unlock_title">Abrir la caja fuerte</string>
+    <string name="ilyp_cofre_error">No se pudo completar. Es posible que el archivo se haya movido o que la app no tenga permiso.</string>
+    <string name="ilyp_cofre_warning">Sin recuperación: si olvidas el PIN y pierdes la biometría, los archivos de la caja fuerte se pierden para siempre. Nada se guarda en un servidor, y desinstalar la app o borrar sus datos también borra la caja fuerte.</string>
+    <string name="ilyp_cofre_setup_title">Crea tu caja fuerte</string>
+    <string name="ilyp_cofre_setup_body">Los archivos de la caja fuerte quedan cifrados en el dispositivo, fuera de la búsqueda, los recientes y el widget, y la pantalla no sale en capturas.</string>
+    <string name="ilyp_cofre_pin_new">Nuevo PIN</string>
+    <string name="ilyp_cofre_pin_confirm">Repite el PIN</string>
+    <string name="ilyp_cofre_pin">PIN</string>
+    <string name="ilyp_cofre_pin_rule">De 4 a 12 números</string>
+    <string name="ilyp_cofre_pin_mismatch">Los PIN no coinciden</string>
+    <string name="ilyp_cofre_pin_wrong">PIN incorrecto. Intentos restantes: %1$d</string>
+    <string name="ilyp_cofre_pin_locked">Demasiados intentos. Vuelve a intentarlo en %1$d s</string>
+    <string name="ilyp_cofre_use_biometrics">Abrir también con biometría o bloqueo de pantalla</string>
+    <string name="ilyp_cofre_use_biometrics_now">Usar biometría</string>
+    <string name="ilyp_cofre_understood">Entendido: sin el PIN y sin la biometría, no hay forma de recuperar los archivos</string>
+    <string name="ilyp_cofre_create">Crear caja fuerte</string>
+    <string name="ilyp_cofre_locked">Caja fuerte cerrada</string>
+    <string name="ilyp_cofre_unlock">Abrir</string>
+    <string name="ilyp_cofre_forgot">Olvidé el PIN</string>
+    <string name="ilyp_cofre_erase_title">¿Borrar la caja fuerte y todo lo que contiene?</string>
+    <string name="ilyp_cofre_erase">Borrar caja fuerte</string>
+    <string name="ilyp_cofre_lock_now">Cerrar ahora</string>
+    <string name="ilyp_cofre_info">Se cierra sola cuando sales de la app.</string>
+    <string name="ilyp_cofre_add">Añadir archivos</string>
+    <string name="ilyp_cofre_encrypting">Cifrando…</string>
+    <string name="ilyp_cofre_empty">La caja fuerte está vacía. Añade archivos aquí o usa “Mover a la caja fuerte” en Mis PDF.</string>
+    <string name="ilyp_cofre_export">Sacar de la caja fuerte (guardar como…)</string>
+    <string name="ilyp_cofre_delete_title">¿Borrar de la caja fuerte para siempre?</string>
+    <string name="ilyp_cofre_page_n">Página %1$d</string>
+</resources>

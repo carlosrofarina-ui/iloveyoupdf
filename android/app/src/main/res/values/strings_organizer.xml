@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_org_clear_selection">Limpar seleção</string>
+    <string name="ilyp_org_select_all">Selecionar tudo</string>
+    <string name="ilyp_org_sort">Ordenar</string>
+    <string name="ilyp_org_tags">Etiquetas</string>
+    <string name="ilyp_org_to_vault">Mover para o cofre</string>
+    <string name="ilyp_org_to_vault_body">O arquivo é criptografado no aparelho e sai do histórico, da busca e dos recentes. Só abre com o seu PIN ou biometria.</string>
+    <string name="ilyp_org_to_vault_delete_original">Apagar o original sem criptografia</string>
+    <string name="ilyp_org_to_vault_confirm">Mover</string>
+    <string name="ilyp_org_sort_recent">Mais recentes</string>
+    <string name="ilyp_org_sort_oldest">Mais antigos</string>
+    <string name="ilyp_org_sort_name">Nome (A–Z)</string>
+    <string name="ilyp_org_sort_size">Maiores primeiro</string>
+    <string name="ilyp_org_sort_favorites">Favoritos primeiro</string>
+    <string name="ilyp_org_state_selected">Selecionado</string>
+    <string name="ilyp_org_state_not_selected">Não selecionado</string>
+    <string name="ilyp_org_select">selecionar</string>
+    <string name="ilyp_org_ocr_running">Lendo texto (OCR)…</string>
+    <string name="ilyp_org_no_text">Sem texto pesquisável</string>
+    <string name="ilyp_org_index_ocr">Indexar com OCR</string>
+    <string name="ilyp_org_tags_empty">Nenhuma etiqueta ainda. Crie uma, como “Notas fiscais” ou “Contratos”.</string>
+    <string name="ilyp_org_tag_new">Nova etiqueta</string>
+    <string name="ilyp_org_tag_edit">Editar etiqueta %1$s</string>
+    <string name="ilyp_org_tag_delete">Excluir etiqueta %1$s</string>
+    <string name="ilyp_org_tag_edit_title">Editar etiqueta</string>
+    <string name="ilyp_org_tag_name">Nome</string>
+    <string name="ilyp_org_tag_hint">Notas fiscais</string>
+    <string name="ilyp_org_tag_color_n">Cor %1$d</string>
+    <plurals name="ilyp_org_selected">
+        <item quantity="one">%1$d selecionado</item>
+        <item quantity="other">%1$d selecionados</item>
+        <item quantity="many">%1$d selecionados</item>
+    </plurals>
+    <plurals name="ilyp_org_delete_n">
+        <item quantity="one">Excluir %1$d arquivo do histórico?</item>
+        <item quantity="other">Excluir %1$d arquivos do histórico?</item>
+        <item quantity="many">Excluir %1$d arquivos do histórico?</item>
+    </plurals>
+    <plurals name="ilyp_org_to_vault_n">
+        <item quantity="one">Mover %1$d arquivo para o cofre?</item>
+        <item quantity="other">Mover %1$d arquivos para o cofre?</item>
+        <item quantity="many">Mover %1$d arquivos para o cofre?</item>
+    </plurals>
+    <string name="ilyp_cofre_title">Cofre</string>
+    <string name="ilyp_cofre_unlock_title">Abrir o cofre</string>
+    <string name="ilyp_cofre_error">Não foi possível concluir. O arquivo pode ter sido movido ou o app não tem permissão.</string>
+    <string name="ilyp_cofre_warning">Sem recuperação: se você esquecer o PIN e perder a biometria, os arquivos do cofre se perdem para sempre. Nada é guardado em servidor, e desinstalar o app ou limpar os dados também apaga o cofre.</string>
+    <string name="ilyp_cofre_setup_title">Crie o seu cofre</string>
+    <string name="ilyp_cofre_setup_body">Arquivos no cofre ficam criptografados no aparelho, fora da busca, dos recentes e do widget, e a tela não aparece em capturas.</string>
+    <string name="ilyp_cofre_pin_new">Novo PIN</string>
+    <string name="ilyp_cofre_pin_confirm">Repita o PIN</string>
+    <string name="ilyp_cofre_pin">PIN</string>
+    <string name="ilyp_cofre_pin_rule">De 4 a 12 números</string>
+    <string name="ilyp_cofre_pin_mismatch">Os PINs não conferem</string>
+    <string name="ilyp_cofre_pin_wrong">PIN incorreto. Tentativas restantes: %1$d</string>
+    <string name="ilyp_cofre_pin_locked">Muitas tentativas. Tente de novo em %1$d s</string>
+    <string name="ilyp_cofre_use_biometrics">Abrir também com biometria ou bloqueio de tela</string>
+    <string name="ilyp_cofre_use_biometrics_now">Usar biometria</string>
+    <string name="ilyp_cofre_understood">Entendi: sem o PIN e sem a biometria, não há como recuperar os arquivos</string>
+    <string name="ilyp_cofre_create">Criar cofre</string>
+    <string name="ilyp_cofre_locked">Cofre trancado</string>
+    <string name="ilyp_cofre_unlock">Abrir</string>
+    <string name="ilyp_cofre_forgot">Esqueci o PIN</string>
+    <string name="ilyp_cofre_erase_title">Apagar o cofre e tudo que há nele?</string>
+    <string name="ilyp_cofre_erase">Apagar cofre</string>
+    <string name="ilyp_cofre_lock_now">Trancar agora</string>
+    <string name="ilyp_cofre_info">Tranca sozinho quando você sai do app.</string>
+    <string name="ilyp_cofre_add">Adicionar arquivos</string>
+    <string name="ilyp_cofre_encrypting">Criptografando…</string>
+    <string name="ilyp_cofre_empty">O cofre está vazio. Adicione arquivos aqui ou use “Mover para o cofre” em Meus PDFs.</string>
+    <string name="ilyp_cofre_export">Tirar do cofre (salvar como…)</string>
+    <string name="ilyp_cofre_delete_title">Apagar do cofre para sempre?</string>
+    <string name="ilyp_cofre_page_n">Página %1$d</string>
+</resources>

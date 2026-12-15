@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="ilyp_hist_title">Histórico</string>
-    <string name="ilyp_hist_home_desc">Arquivos gerados e abertos, pastas e busca pelo texto</string>
+    <string name="ilyp_hist_title">Meus PDFs</string>
+    <string name="ilyp_hist_home_desc">Biblioteca com pastas, etiquetas, busca no texto e cofre</string>
     <string name="ilyp_hist_back">Voltar</string>
     <string name="ilyp_hist_new_folder">Nova pasta</string>
     <string name="ilyp_hist_search_hint">Buscar pelo nome ou pelo texto</string>

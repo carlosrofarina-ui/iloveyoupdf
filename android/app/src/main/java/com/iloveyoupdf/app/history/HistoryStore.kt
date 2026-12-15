@@ -22,14 +22,24 @@ data class HistoryItem(
     val source: String = SOURCE_OPENED,
     /** Text indexed for search (PDF text layer or OCR); "" when not indexed yet. */
     val hasText: Boolean = false,
+    /** When the text was last extracted (0 = never): with no text it needs OCR, see [needsOcr]. */
+    val indexedAt: Long = 0,
+    /** Tags (labels) of this file, ids of [HistoryTag]. */
+    val tagIds: List<Long> = emptyList(),
 ) {
+    /** Extraction ran and found no text layer: a scan or photo, searchable only after OCR. */
+    val needsOcr: Boolean get() = indexedAt > 0 && !hasText
+
     companion object {
         const val SOURCE_GENERATED = "generated"
         const val SOURCE_OPENED = "opened"
     }
 }
 
-enum class HistorySort { RECENT, NAME, FAVORITES_FIRST }
+/** A user label such as "Notas fiscais" or "Contratos", with an ARGB colour. */
+data class HistoryTag(val id: Long, val name: String, val color: Long)
+
+enum class HistorySort { RECENT, OLDEST, NAME, SIZE, FAVORITES_FIRST }
 
 /**
  * Local history (no network, no account): every file the app generates or opens, with folders,
@@ -59,11 +69,24 @@ class HistoryStore private constructor(context: Context) :
                 has_text INTEGER NOT NULL DEFAULT 0
             )"""
         )
+        db.execSQL("ALTER TABLE items ADD COLUMN indexed_at INTEGER NOT NULL DEFAULT 0")
+        createTagTables(db)
         db.execSQL("CREATE TABLE folders (name TEXT PRIMARY KEY)")
         db.execSQL("CREATE VIRTUAL TABLE items_fts USING fts4(name, body)")
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE items ADD COLUMN indexed_at INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("UPDATE items SET indexed_at = opened_at WHERE has_text = 1")
+            createTagTables(db)
+        }
+    }
+
+    private fun createTagTables(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE tags (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE COLLATE NOCASE, color INTEGER NOT NULL)")
+        db.execSQL("CREATE TABLE item_tags (item_id INTEGER NOT NULL, tag_id INTEGER NOT NULL, PRIMARY KEY (item_id, tag_id))")
+    }
 
     /** Adds [uri] or refreshes it (name, size, opened time); keeps folder, favourite and indexed text. */
     fun record(
@@ -94,13 +117,21 @@ class HistoryStore private constructor(context: Context) :
         readableDatabase.rawQuery("SELECT * FROM items WHERE uri = ?", arrayOf(uri)).use { c -> if (c.moveToFirst()) c.item() else null }
 
     fun get(id: Long): HistoryItem? =
-        readableDatabase.rawQuery("SELECT * FROM items WHERE id = ?", arrayOf(id.toString())).use { c -> if (c.moveToFirst()) c.item() else null }
+        readableDatabase.rawQuery("SELECT * FROM items WHERE id = ?", arrayOf(id.toString()))
+            .use { c -> if (c.moveToFirst()) c.item() else null }?.copy(tagIds = tagIdsOf(id))
+
+    /** Records that extraction ran and found no text, so the indexer doesn't retry it forever. */
+    fun markNoText(id: Long) =
+        writableDatabase.execSQL("UPDATE items SET indexed_at = ? WHERE id = ? AND has_text = 0", arrayOf<Any>(System.currentTimeMillis(), id))
 
     /** Stores the searchable text of an item (PDF text or OCR). */
     fun setText(id: Long, text: String) {
         val db = writableDatabase
         db.execSQL("UPDATE items_fts SET body = ? WHERE docid = ?", arrayOf<Any>(fold(text), id))
-        db.execSQL("UPDATE items SET has_text = ? WHERE id = ?", arrayOf<Any>(if (text.isBlank()) 0 else 1, id))
+        db.execSQL(
+            "UPDATE items SET has_text = ?, indexed_at = ? WHERE id = ?",
+            arrayOf<Any>(if (text.isBlank()) 0 else 1, System.currentTimeMillis(), id),
+        )
     }
 
     fun rename(id: Long, newName: String) {
@@ -123,6 +154,53 @@ class HistoryStore private constructor(context: Context) :
     fun delete(id: Long) {
         writableDatabase.execSQL("DELETE FROM items WHERE id = ?", arrayOf<Any>(id))
         writableDatabase.execSQL("DELETE FROM items_fts WHERE docid = ?", arrayOf<Any>(id))
+        writableDatabase.execSQL("DELETE FROM item_tags WHERE item_id = ?", arrayOf<Any>(id))
+    }
+
+    // ---- tags ----
+
+    /** Creates a tag (or returns the existing one with that name, case ignored). */
+    fun createTag(name: String, color: Long): Long {
+        val n = name.trim()
+        require(n.isNotEmpty()) { "blank tag" }
+        tags().firstOrNull { it.name.equals(n, ignoreCase = true) }?.let { return it.id }
+        return writableDatabase.insertOrThrow("tags", null, ContentValues().apply { put("name", n); put("color", color) })
+    }
+
+    fun renameTag(id: Long, name: String) {
+        val n = name.trim().ifEmpty { return }
+        writableDatabase.execSQL("UPDATE OR IGNORE tags SET name = ? WHERE id = ?", arrayOf<Any>(n, id))
+    }
+
+    fun setTagColor(id: Long, color: Long) =
+        writableDatabase.execSQL("UPDATE tags SET color = ? WHERE id = ?", arrayOf<Any>(color, id))
+
+    /** Deletes the tag; files keep everything else. */
+    fun deleteTag(id: Long) {
+        writableDatabase.execSQL("DELETE FROM item_tags WHERE tag_id = ?", arrayOf<Any>(id))
+        writableDatabase.execSQL("DELETE FROM tags WHERE id = ?", arrayOf<Any>(id))
+    }
+
+    fun tags(): List<HistoryTag> =
+        readableDatabase.rawQuery("SELECT id, name, color FROM tags ORDER BY name COLLATE NOCASE", null).use { c ->
+            buildList { while (c.moveToNext()) add(HistoryTag(c.getLong(0), c.getString(1), c.getLong(2))) }
+        }
+
+    fun setTagged(itemId: Long, tagId: Long, tagged: Boolean) {
+        if (tagged) writableDatabase.execSQL("INSERT OR IGNORE INTO item_tags(item_id, tag_id) VALUES (?, ?)", arrayOf<Any>(itemId, tagId))
+        else writableDatabase.execSQL("DELETE FROM item_tags WHERE item_id = ? AND tag_id = ?", arrayOf<Any>(itemId, tagId))
+    }
+
+    private fun tagIdsOf(id: Long): List<Long> =
+        readableDatabase.rawQuery("SELECT tag_id FROM item_tags WHERE item_id = ?", arrayOf(id.toString())).use { c ->
+            buildList { while (c.moveToNext()) add(c.getLong(0)) }
+        }
+
+    /** Runs [action] for every id in one transaction (multi-select actions). */
+    fun bulk(ids: Collection<Long>, action: HistoryStore.(Long) -> Unit) {
+        val db = writableDatabase
+        db.beginTransaction()
+        try { ids.forEach { action(it) }; db.setTransactionSuccessful() } finally { db.endTransaction() }
     }
 
     fun createFolder(name: String) {
@@ -150,26 +228,39 @@ class HistoryStore private constructor(context: Context) :
      */
     fun list(
         query: String = "", folder: String? = null, favoritesOnly: Boolean = false, sort: HistorySort = HistorySort.RECENT,
+        tagId: Long? = null,
     ): List<HistoryItem> {
         val where = mutableListOf<String>(); val args = mutableListOf<String>()
         val match = ftsQuery(query)
         if (match != null) { where += "id IN (SELECT docid FROM items_fts WHERE items_fts MATCH ?)"; args += match }
         if (folder != null) { where += "folder = ?"; args += folder }
         if (favoritesOnly) where += "favorite = 1"
+        if (tagId != null) { where += "id IN (SELECT item_id FROM item_tags WHERE tag_id = ?)"; args += tagId.toString() }
         val order = when (sort) {
             HistorySort.RECENT -> "opened_at DESC"
+            HistorySort.OLDEST -> "opened_at ASC"
+            HistorySort.SIZE -> "size DESC, opened_at DESC"
             HistorySort.NAME -> "name COLLATE NOCASE ASC"
             HistorySort.FAVORITES_FIRST -> "favorite DESC, opened_at DESC"
         }
         val sql = "SELECT * FROM items" + (if (where.isEmpty()) "" else " WHERE " + where.joinToString(" AND ")) + " ORDER BY $order"
         return readableDatabase.rawQuery(sql, args.toTypedArray()).use { c ->
             buildList { while (c.moveToNext()) add(c.item()) }
-        }
+        }.withTags()
     }
 
-    /** Items whose text hasn't been indexed yet (for [HistoryIndexer]). */
+    private fun List<HistoryItem>.withTags(): List<HistoryItem> {
+        if (isEmpty()) return this
+        val map = HashMap<Long, MutableList<Long>>()
+        readableDatabase.rawQuery("SELECT item_id, tag_id FROM item_tags", null).use { c ->
+            while (c.moveToNext()) map.getOrPut(c.getLong(0)) { mutableListOf() }.add(c.getLong(1))
+        }
+        return map { it.copy(tagIds = map[it.id].orEmpty()) }
+    }
+
+    /** Items whose text was never extracted (for [HistoryIndexWorker]); incremental, newest first. */
     fun unindexed(limit: Int = 20): List<HistoryItem> =
-        readableDatabase.rawQuery("SELECT * FROM items WHERE has_text = 0 ORDER BY opened_at DESC LIMIT $limit", null).use { c ->
+        readableDatabase.rawQuery("SELECT * FROM items WHERE has_text = 0 AND indexed_at = 0 ORDER BY opened_at DESC LIMIT $limit", null).use { c ->
             buildList { while (c.moveToNext()) add(c.item()) }
         }
 
@@ -185,11 +276,12 @@ class HistoryStore private constructor(context: Context) :
         mime = getString(getColumnIndexOrThrow("mime")),
         source = getString(getColumnIndexOrThrow("source")),
         hasText = getInt(getColumnIndexOrThrow("has_text")) == 1,
+        indexedAt = getLong(getColumnIndexOrThrow("indexed_at")),
     )
 
     companion object {
         private const val DB_NAME = "ilyp_history.db"
-        private const val DB_VERSION = 1
+        private const val DB_VERSION = 2
 
         @Volatile private var instance: HistoryStore? = null
 

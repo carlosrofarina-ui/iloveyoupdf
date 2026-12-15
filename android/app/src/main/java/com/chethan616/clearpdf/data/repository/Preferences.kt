@@ -48,6 +48,8 @@ object RecentFilesManager {
 
     fun addRecent(context: Context, file: RecentFile) {
         if (!AppSettingsManager.getRememberRecentFiles(context)) return
+        // Vault files (and their decrypted copies) are never remembered anywhere.
+        if (com.iloveyoupdf.app.vault.VaultRules.isVaultUri(context, file.uri)) return
         // The full local history (folders, favourites, text search) keeps every file, not just 20.
         com.iloveyoupdf.app.history.HistoryRepository.record(
             context, file.uri, file.name,

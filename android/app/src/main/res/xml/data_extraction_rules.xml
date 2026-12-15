@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- See backup_rules.xml: the vault is excluded from cloud backup and device transfer. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="vault/" />
+        <exclude domain="database" path="ilyp_vault.db" />
+        <exclude domain="sharedpref" path="ilyp_vault_keyset.xml" />
+        <exclude domain="sharedpref" path="ilyp_vault_lock.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="vault/" />
+        <exclude domain="database" path="ilyp_vault.db" />
+        <exclude domain="sharedpref" path="ilyp_vault_keyset.xml" />
+        <exclude domain="sharedpref" path="ilyp_vault_lock.xml" />
+    </device-transfer>
+</data-extraction-rules>

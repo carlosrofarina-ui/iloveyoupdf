@@ -108,4 +108,74 @@ class HistoryStoreTest {
         HistoryRepository.index(context, id)
         assertEquals(listOf(id), store.list("trimestral").map { it.id })
     }
+
+    @Test fun tagsCreateRenameColorFilterAndDelete() {
+        val a = store.record("u:a", "nf-janeiro.pdf", now = 1)
+        val b = store.record("u:b", "contrato.pdf", now = 2)
+        val nf = store.createTag("Notas fiscais", 0xFFD6243AL)
+        val ct = store.createTag("Contratos", 0xFF1E7A4FL)
+        assertEquals(nf, store.createTag("  notas FISCAIS ", 1L)) // same name, case ignored: reused
+        assertEquals(listOf("Contratos", "Notas fiscais"), store.tags().map { it.name })
+        store.bulk(listOf(a, b)) { setTagged(it, nf, true) }
+        store.setTagged(b, ct, true)
+        store.setTagged(b, ct, true) // idempotent
+        assertEquals(setOf(nf, ct), store.get(b)!!.tagIds.toSet())
+        assertEquals(listOf(b, a), store.list(tagId = nf).map { it.id })
+        assertEquals(listOf(b), store.list(tagId = ct).map { it.id })
+        assertEquals(listOf(nf), store.list().first { it.id == a }.tagIds)
+        store.renameTag(ct, "Contratos 2026"); store.setTagColor(ct, 0xFF2F5FC4L)
+        assertEquals(HistoryTag(ct, "Contratos 2026", 0xFF2F5FC4L), store.tags().first { it.id == ct })
+        store.renameTag(ct, "notas fiscais") // would clash: ignored
+        assertEquals("Contratos 2026", store.tags().first { it.id == ct }.name)
+        store.setTagged(a, nf, false)
+        assertEquals(listOf(b), store.list(tagId = nf).map { it.id })
+        store.deleteTag(nf)
+        assertEquals(listOf(ct), store.get(b)!!.tagIds)
+        store.delete(b)
+        assertTrue(store.list(tagId = ct).isEmpty())
+    }
+
+    @Test fun moreSortsAndBulkMove() {
+        val a = store.record("u:a", "a.pdf", sizeBytes = 10, now = 1)
+        val b = store.record("u:b", "b.pdf", sizeBytes = 30, now = 2)
+        val c = store.record("u:c", "c.pdf", sizeBytes = 20, now = 3)
+        assertEquals(listOf(a, b, c), store.list(sort = HistorySort.OLDEST).map { it.id })
+        assertEquals(listOf(b, c, a), store.list(sort = HistorySort.SIZE).map { it.id })
+        store.bulk(setOf(a, c)) { move(it, "Casa") }
+        assertEquals(listOf(c, a), store.list(folder = "Casa").map { it.id })
+    }
+
+    @Test fun filesWithoutTextNeedOcrAndLeaveTheQueue() {
+        val f = File(context.cacheDir, "foto.pdf").apply { writeText("not really a pdf") }
+        val id = store.record(Uri.fromFile(f).toString(), "foto.pdf")
+        assertFalse(store.get(id)!!.needsOcr)
+        assertEquals(listOf(id), store.unindexed().map { it.id })
+        HistoryRepository.index(context, id) // no text layer
+        assertTrue(store.get(id)!!.needsOcr)
+        assertTrue(store.unindexed().isEmpty()) // incremental: not retried by the background indexer
+        store.setText(id, "texto do OCR")       // what "indexar com OCR" stores
+        assertFalse(store.get(id)!!.needsOcr)
+        assertEquals(listOf(id), store.list("ocr").map { it.id })
+    }
+
+    @Test fun upgradesVersion1Databases() {
+        HistoryStore.reset()
+        context.deleteDatabase("ilyp_history.db")
+        context.openOrCreateDatabase("ilyp_history.db", Context.MODE_PRIVATE, null).use { db ->
+            db.execSQL("CREATE TABLE items (id INTEGER PRIMARY KEY AUTOINCREMENT, uri TEXT NOT NULL UNIQUE, name TEXT NOT NULL, folder TEXT NOT NULL DEFAULT '', favorite INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL, opened_at INTEGER NOT NULL, size INTEGER NOT NULL DEFAULT -1, mime TEXT, source TEXT NOT NULL, has_text INTEGER NOT NULL DEFAULT 0)")
+            db.execSQL("CREATE TABLE folders (name TEXT PRIMARY KEY)")
+            db.execSQL("CREATE VIRTUAL TABLE items_fts USING fts4(name, body)")
+            db.execSQL("INSERT INTO items(id, uri, name, created_at, opened_at, source, has_text) VALUES (1, 'u:old', 'antigo.pdf', 5, 5, 'opened', 1)")
+            db.execSQL("INSERT INTO items_fts(docid, name, body) VALUES (1, 'antigo pdf', 'relatorio')")
+            db.version = 1
+        }
+        store = HistoryStore.get(context)
+        val old = store.get(1)!!
+        assertEquals("antigo.pdf", old.name)
+        assertEquals(5L, old.indexedAt)
+        assertEquals(1, store.list("relatorio").size)
+        val t = store.createTag("Antigos", 1L)
+        store.setTagged(1, t, true)
+        assertEquals(listOf(1L), store.list(tagId = t).map { it.id })
+    }
 }
