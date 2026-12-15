@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_reader_marks">Bookmarks</string>
+    <string name="ilyp_reader_bookmarks_tab">Bookmarks</string>
+    <string name="ilyp_reader_outline_tab">Contents</string>
+    <string name="ilyp_reader_bookmark_add">Bookmark this page</string>
+    <string name="ilyp_reader_bookmark_remove">Remove bookmark</string>
+    <string name="ilyp_reader_bookmarks_empty">No bookmarked pages yet. Tap “Bookmark this page” to save where you want to come back.</string>
+    <string name="ilyp_reader_outline_empty">This PDF has no table of contents.</string>
+    <string name="ilyp_reader_page_n">Page %1$d</string>
+    <string name="ilyp_reader_resume">Continue on page %1$d</string>
+    <string name="ilyp_reader_resume_dismiss">Dismiss</string>
+    <string name="ilyp_reader_current_page">Current page: %1$d</string>
+</resources>

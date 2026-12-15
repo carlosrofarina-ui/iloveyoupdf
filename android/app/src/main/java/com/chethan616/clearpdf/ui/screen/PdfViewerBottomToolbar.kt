@@ -45,6 +45,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material.icons.rounded.Check
@@ -189,7 +191,10 @@ internal fun PdfViewerBottomToolbar(
     chip: Color,
     // Original document family (derived from the file name) so tools can adapt — e.g. PPT shows a
     // "coming soon" placeholder instead of the annotation tools.
-    docKind: DocKind = DocKind.Pdf
+    docKind: DocKind = DocKind.Pdf,
+    // "Marcadores": bookmarks of this document + the PDF's own outline (com.iloveyoupdf.app.reader).
+    currentPageBookmarked: Boolean = false,
+    onOpenReaderMarks: () -> Unit = {}
 ) {
     val accent = LiquidGlassColors.Blue
 
@@ -741,6 +746,7 @@ internal fun PdfViewerBottomToolbar(
         val editorInk = rememberAdaptiveInk(fg)
         val autoScrollInk = rememberAdaptiveInk(fg)
         val speedInk = rememberAdaptiveInk(fg)
+        val marksInk = rememberAdaptiveInk(fg)
         AnimatedVisibility(
             // Same `selectorGate` as the tool chips above, so the controls fade out together
             // before the focused sub-toolbar arrives.
@@ -780,6 +786,21 @@ internal fun PdfViewerBottomToolbar(
                             stringResource(if (autoScrollActive) R.string.viewer_auto_scroll_pause else R.string.viewer_auto_scroll_start),
                             Modifier.size(20.dp),
                             if (autoScrollActive) Color.White else autoScrollInk.color
+                        )
+                    }
+                }
+                Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                    LiquidIconButton(
+                        onClick = onOpenReaderMarks,
+                        backdrop = backdrop,
+                        modifier = marksInk.modifier.size(ReaderControlSize),
+                        tint = if (currentPageBookmarked) com.iloveyoupdf.app.ui.Brand.Red else Color.Unspecified
+                    ) {
+                        Icon(
+                            if (currentPageBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                            stringResource(R.string.ilyp_reader_marks),
+                            Modifier.size(20.dp),
+                            if (currentPageBookmarked) Color.White else marksInk.color
                         )
                     }
                 }

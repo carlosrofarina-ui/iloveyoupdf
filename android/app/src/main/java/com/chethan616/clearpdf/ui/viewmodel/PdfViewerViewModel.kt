@@ -82,6 +82,24 @@ data class FindMatch(
 data class NormalizedPoint(val x: Float, val y: Float)
 
 sealed class ExportOverlay {
+    /** Freehand pen / marker stroke saved as a standard PDF Ink annotation (editable elsewhere). */
+    data class Ink(
+        val points: List<NormalizedPoint>,
+        val colorArgb: Int,
+        val widthNorm: Float,
+        val alpha: Float
+    ) : ExportOverlay()
+
+    /** Text highlight / underline / strike-out saved as a standard PDF text-markup annotation. */
+    data class TextMarkup(
+        val kind: com.iloveyoupdf.app.reader.annotations.TextMarkupKind,
+        val left: Float,
+        val top: Float,
+        val right: Float,
+        val bottom: Float,
+        val colorArgb: Int
+    ) : ExportOverlay()
+
     data class Stroke(
         val points: List<NormalizedPoint>,
         val colorArgb: Int,
