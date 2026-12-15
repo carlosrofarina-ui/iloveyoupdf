@@ -1,0 +1,2 @@
+• New: a prominent Share button in the PDF reader — tap to send (e.g. WhatsApp), long-press to open another PDF
+• The same, more visible Share button on every result, form and workflow

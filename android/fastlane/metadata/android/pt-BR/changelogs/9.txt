@@ -1,0 +1,2 @@
+• Novo: botão Compartilhar em destaque no leitor de PDF — toque para enviar (ex.: WhatsApp), toque longo para abrir outro PDF
+• Mesmo botão Compartilhar, mais visível, em todos os resultados, formulários e fluxos

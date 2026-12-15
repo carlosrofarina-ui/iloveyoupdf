@@ -1,0 +1,2 @@
+• Nuevo: botón Compartir destacado en el lector de PDF — toca para enviar (p. ej. WhatsApp), mantén pulsado para abrir otro PDF
+• El mismo botón Compartir, más visible, en todos los resultados, formularios y flujos
