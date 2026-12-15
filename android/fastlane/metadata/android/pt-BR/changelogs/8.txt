@@ -1,0 +1,3 @@
+• Corrigido: o app fechava ao abrir um PDF pelo "Abrir com" (ex.: WhatsApp)
+• Novo: botão Compartilhar e Abrir com em todos os resultados e no histórico — envie direto para o WhatsApp
+• Se o app fechar inesperadamente, você pode nos enviar o relatório do erro
