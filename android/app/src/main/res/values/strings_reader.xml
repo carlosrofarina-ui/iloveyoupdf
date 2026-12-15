@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_reader_marks">Marcadores</string>
+    <string name="ilyp_reader_bookmarks_tab">Marcadores</string>
+    <string name="ilyp_reader_outline_tab">Sumário</string>
+    <string name="ilyp_reader_bookmark_add">Marcar esta página</string>
+    <string name="ilyp_reader_bookmark_remove">Desmarcar esta página</string>
+    <string name="ilyp_reader_bookmarks_empty">Nenhuma página marcada. Toque em “Marcar esta página” para guardar onde quer voltar.</string>
+    <string name="ilyp_reader_outline_empty">Este PDF não tem sumário.</string>
+    <string name="ilyp_reader_page_n">Página %1$d</string>
+    <string name="ilyp_reader_resume">Continuar na página %1$d</string>
+    <string name="ilyp_reader_resume_dismiss">Dispensar</string>
+    <string name="ilyp_reader_current_page">Página atual: %1$d</string>
+</resources>

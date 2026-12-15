@@ -1042,6 +1042,56 @@ fun PdfViewerScreen(
         }
     }
 
+    // ── Marcadores + "Continuar de onde parei" (com.iloveyoupdf.app.reader) ──────────────
+    val readerMarksStore = remember(context) { com.iloveyoupdf.app.reader.ReaderMarksStore(context) }
+    var readerDocKey by remember(state.originalUri) { mutableStateOf<String?>(null) }
+    var readerBookmarks by remember(state.originalUri) { mutableStateOf<Set<Int>>(emptySet()) }
+    var readerOutline by remember(state.originalUri) { mutableStateOf<List<com.iloveyoupdf.app.reader.OutlineEntry>>(emptyList()) }
+    var resumeOfferPage by remember(state.originalUri) { mutableStateOf<Int?>(null) }
+    var resumeZoom by remember(state.originalUri) { mutableFloatStateOf(1f) }
+    var showReaderMarks by remember { mutableStateOf(false) }
+    LaunchedEffect(state.originalUri, state.document?.uri) {
+        val uri = state.originalUri ?: return@LaunchedEffect
+        val docUri = state.document?.uri ?: return@LaunchedEffect
+        val key = withContext(Dispatchers.IO) {
+            runCatching { com.iloveyoupdf.app.reader.ReaderMarksStore.keyFor(context, uri) }.getOrNull()
+        } ?: return@LaunchedEffect
+        val saved = readerMarksStore.position(key)
+        readerBookmarks = readerMarksStore.bookmarks(key)
+        resumeOfferPage = com.iloveyoupdf.app.reader.ReaderMarks.resumeOffer(saved, safePageCount, state.currentPage)
+        resumeZoom = saved?.zoom ?: 1f
+        readerDocKey = key
+        readerOutline = withContext(Dispatchers.IO) { com.iloveyoupdf.app.reader.PdfOutline.read(context, docUri) }
+    }
+    // Remember page + zoom per document. The first value (where the reader landed) is skipped, so
+    // opening a file and leaving without scrolling never overwrites the place to resume from.
+    LaunchedEffect(readerDocKey) {
+        val key = readerDocKey ?: return@LaunchedEffect
+        var first = true
+        snapshotFlow { listState.firstVisibleItemIndex.coerceIn(0, safePageCount - 1) to scale }
+            .distinctUntilChanged()
+            .debounce(400)
+            .collect { (page, zoom) ->
+                if (first) { first = false; return@collect }
+                if (page != state.currentPage) resumeOfferPage = null
+                readerMarksStore.savePosition(key, com.iloveyoupdf.app.reader.ReadingPosition(page, zoom))
+            }
+    }
+    fun toggleReaderBookmark() {
+        val key = readerDocKey ?: return
+        readerBookmarks = com.iloveyoupdf.app.reader.ReaderMarks.toggle(readerBookmarks, currentPageIndex)
+        readerMarksStore.saveBookmarks(key, readerBookmarks)
+    }
+    fun resumeReading() {
+        val page = resumeOfferPage ?: return
+        resumeOfferPage = null
+        viewerScope.launch {
+            listState.scrollToItem(page.coerceIn(0, safePageCount - 1))
+            if (resumeZoom > 1.01f) animateZoomPan(resumeZoom.coerceIn(1f, 5f), Offset.Zero)
+        }
+        lastInteractionAtMs = System.currentTimeMillis()
+    }
+
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
@@ -1969,7 +2019,9 @@ fun PdfViewerScreen(
                     fgSoft   = bottomFgSoft,
                     glass    = chromeGlass,
                     chip     = chromeField,
-                    docKind  = com.chethan616.clearpdf.utils.docKindOf(state.fileName)
+                    docKind  = com.chethan616.clearpdf.utils.docKindOf(state.fileName),
+                    currentPageBookmarked = currentPageIndex in readerBookmarks,
+                    onOpenReaderMarks = { showReaderMarks = true; lastInteractionAtMs = System.currentTimeMillis() }
                 )
             }
         }
@@ -2441,6 +2493,32 @@ fun PdfViewerScreen(
                 }
             }
         )
+
+        // ── Marcadores / sumário + "Continuar na página N" ──
+        if (showReaderMarks) {
+            com.iloveyoupdf.app.ui.reader.ReaderMarksSheet(
+                dark = isDarkMode,
+                state = com.iloveyoupdf.app.ui.reader.ReaderMarksState(
+                    currentPage = currentPageIndex,
+                    bookmarks = com.iloveyoupdf.app.reader.ReaderMarks.visible(readerBookmarks, safePageCount),
+                    outline = readerOutline,
+                    initialTab = if (readerBookmarks.isEmpty() && readerOutline.isNotEmpty()) 1 else 0
+                ),
+                onToggleCurrent = ::toggleReaderBookmark,
+                onJump = { p -> resumeOfferPage = null; scrollToPage(p) },
+                onDismiss = { showReaderMarks = false }
+            )
+        }
+        resumeOfferPage?.let { page ->
+            Box(Modifier.fillMaxSize().statusBarsPadding().padding(top = 72.dp), contentAlignment = Alignment.TopCenter) {
+                com.iloveyoupdf.app.ui.reader.ResumePrompt(
+                    page = page,
+                    dark = isDarkMode,
+                    onResume = ::resumeReading,
+                    onDismiss = { resumeOfferPage = null }
+                )
+            }
+        }
 
         // ── Unsaved changes — same card as the spreadsheet, refracting the live page ──
         // Save routes through the normal Save sheet (file name / location), then leaves once the

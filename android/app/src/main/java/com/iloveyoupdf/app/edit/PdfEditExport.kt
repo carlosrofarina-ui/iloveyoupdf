@@ -220,6 +220,36 @@ object PdfEditExport {
                     cs.endText()
                 }
 
+                is ExportOverlay.Ink -> {
+                    val box = page.cropBox ?: page.mediaBox
+                    val ox = box?.lowerLeftX ?: 0f
+                    val oy = box?.lowerLeftY ?: 0f
+                    com.iloveyoupdf.app.reader.annotations.PdfStandardAnnotations.addInk(
+                        pdDoc, page,
+                        listOf(overlay.points.map {
+                            com.iloveyoupdf.app.reader.annotations.PdfStandardAnnotations.toPdf(it.x, it.y, pageW, pageH, ox, oy)
+                        }),
+                        overlay.colorArgb,
+                        (overlay.widthNorm * pageW).coerceAtLeast(0.5f),
+                        overlay.alpha
+                    )
+                }
+
+                is ExportOverlay.TextMarkup -> {
+                    val box = page.cropBox ?: page.mediaBox
+                    val ox = box?.lowerLeftX ?: 0f
+                    val oy = box?.lowerLeftY ?: 0f
+                    val l = ox + overlay.left * pageW
+                    val r = ox + overlay.right * pageW
+                    val t = oy + (1f - overlay.top) * pageH
+                    val b = oy + (1f - overlay.bottom) * pageH
+                    com.iloveyoupdf.app.reader.annotations.PdfStandardAnnotations.addTextMarkup(
+                        pdDoc, page, overlay.kind,
+                        com.tom_roush.pdfbox.pdmodel.common.PDRectangle(minOf(l, r), minOf(t, b), abs(r - l), abs(t - b)),
+                        overlay.colorArgb
+                    )
+                }
+
                 // Already applied to the content stream / form before this pass.
                 is ExportOverlay.TextReplace -> Unit
                 is ExportOverlay.FormValue -> Unit

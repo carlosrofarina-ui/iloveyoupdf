@@ -619,7 +619,7 @@ internal fun buildExportOverlays(
                 is PdfMarkup.StrokeMarkup -> {
                     if (markup.points.size > 1) {
                         list.add(
-                            ExportOverlay.Stroke(
+                            ExportOverlay.Ink(
                                 points = markup.points.map { normPoint(it) },
                                 colorArgb = markup.color.toArgb(),
                                 widthNorm = normDist(markup.width),
@@ -667,12 +667,10 @@ internal fun buildExportOverlays(
                         val range = OcrTextRange(markup.blockId, markup.start, markup.end)
                         val r = ocrTextRangeToRect(b, range, Rect(0f, 0f, 1f, 1f))
                         list.add(
-                            ExportOverlay.RectShape(
-                                start = NormalizedPoint(r.left, r.top),
-                                end = NormalizedPoint(r.right, r.bottom),
-                                colorArgb = markup.color.toArgb(),
-                                alpha = markup.alpha,
-                                filled = true
+                            ExportOverlay.TextMarkup(
+                                kind = com.iloveyoupdf.app.reader.annotations.TextMarkupKind.Highlight,
+                                left = r.left, top = r.top, right = r.right, bottom = r.bottom,
+                                colorArgb = markup.color.toArgb()
                             )
                         )
                     }
@@ -681,15 +679,12 @@ internal fun buildExportOverlays(
                     ocrBlocks.firstOrNull { it.id == markup.blockId }?.let { b ->
                         val range = OcrTextRange(markup.blockId, markup.start, markup.end)
                         val r = ocrTextRangeToRect(b, range, Rect(0f, 0f, 1f, 1f))
-                        val y = markup.textMarkupLineY(r) ?: return@let
                         list.add(
-                            ExportOverlay.LineShape(
-                                start = NormalizedPoint(r.left, y),
-                                end = NormalizedPoint(r.right, y),
-                                colorArgb = markup.color.toArgb(),
-                                widthNorm = normDist(markup.width),
-                                alpha = markup.alpha,
-                                arrowHead = false
+                            ExportOverlay.TextMarkup(
+                                kind = if (markup.strikeThrough) com.iloveyoupdf.app.reader.annotations.TextMarkupKind.StrikeOut
+                                       else com.iloveyoupdf.app.reader.annotations.TextMarkupKind.Underline,
+                                left = r.left, top = r.top, right = r.right, bottom = r.bottom,
+                                colorArgb = markup.color.toArgb()
                             )
                         )
                     }
