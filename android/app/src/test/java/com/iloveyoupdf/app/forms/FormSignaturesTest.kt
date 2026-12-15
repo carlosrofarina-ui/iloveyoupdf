@@ -29,7 +29,7 @@ class FormSignaturesTest {
     private val sig: Bitmap = Bitmap.createBitmap(40, 10, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.BLUE) }
 
     private fun images(f: File): Int = PDDocument.load(f).use { d ->
-        val res = d.getPage(0).resources
+        val res = d.getPage(0).resources ?: return@use 0
         res.xObjectNames.count { res.getXObject(it) is PDImageXObject }
     }
 
