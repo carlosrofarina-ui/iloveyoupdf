@@ -990,4 +990,32 @@
     <string name="shortcut_disabled">Shortcut unavailable</string>
     <string name="app_link_label">Open tool in iloveyoupdf</string>
     <string name="activity_document_label">Document</string>
+    <!-- Reading mode / read aloud -->
+    <string name="reader_more">More reading options</string>
+    <string name="reader_read_aloud">Read aloud</string>
+    <string name="reader_mode">Reading mode</string>
+    <string name="reader_close">Close reading mode</string>
+    <string name="reader_settings">Text appearance</string>
+    <string name="reader_play">Play</string>
+    <string name="reader_pause">Pause</string>
+    <string name="reader_next">Next sentence</string>
+    <string name="reader_previous">Previous sentence</string>
+    <string name="reader_stop">Stop</string>
+    <string name="reader_speed">Speed %1$s times</string>
+    <string name="reader_page_n">Page %1$d</string>
+    <string name="reader_loading">Reading the document’s text…</string>
+    <string name="reader_no_text">No text found on these pages.</string>
+    <string name="reader_run_ocr">Recognize text (OCR)</string>
+    <string name="reader_font_smaller">Smaller text</string>
+    <string name="reader_font_bigger">Larger text</string>
+    <string name="reader_spacing">Line spacing</string>
+    <string name="reader_theme_light">Light</string>
+    <string name="reader_theme_sepia">Sepia</string>
+    <string name="reader_theme_dark">Dark</string>
+    <string name="reader_serif">Serif</string>
+    <string name="reader_sans">Sans serif</string>
+    <string name="reader_images">Show page images</string>
+    <string name="reader_voice">Voice</string>
+    <string name="reader_voice_auto">Automatic (%1$s)</string>
+    <string name="reader_tts_unavailable">No voice installed. Add one in Settings › Accessibility › Text-to-speech output.</string>
 </resources>
