@@ -25,6 +25,7 @@ mlkitSubjectSegmentation = "16.0.0-beta1"
 
 playFeatureDelivery = "2.1.0"
 work = "2.10.1"
+glance = "1.1.1"
 xz = "1.10"
 
 [libraries]
@@ -66,6 +67,7 @@ tesseract4android = { group = "cz.adaptech.tesseract4android", name = "tesseract
 # Optional Office engine (see app/src/main/java/com/chethan616/clearpdf/office)
 play-feature-delivery-ktx = { group = "com.google.android.play", name = "feature-delivery-ktx", version.ref = "playFeatureDelivery" }
 androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }
+androidx-glance-appwidget = { group = "androidx.glance", name = "glance-appwidget", version.ref = "glance" }
 xz = { group = "org.tukaani", name = "xz", version.ref = "xz" }
 
 [plugins]
