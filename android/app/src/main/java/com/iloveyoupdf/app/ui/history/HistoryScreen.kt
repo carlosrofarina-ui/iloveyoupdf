@@ -34,6 +34,8 @@ import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material3.AlertDialog
@@ -285,6 +287,16 @@ private fun HistoryRow(
         Box {
             IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, stringResource(R.string.ilyp_hist_more), tint = scheme.onSurfaceVariant) }
             DropdownMenu(menu, { menu = false }) {
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                val mime = item.mime ?: com.iloveyoupdf.app.share.ShareIntents.mimeFor(item.name)
+                DropdownMenuItem({ Text(stringResource(R.string.ilyp_share)) }, {
+                    menu = false
+                    com.iloveyoupdf.app.share.ShareIntents.shareUris(ctx, listOf(android.net.Uri.parse(item.uri)), mime)
+                }, leadingIcon = { Icon(Icons.Rounded.Share, null) })
+                DropdownMenuItem({ Text(stringResource(R.string.ilyp_open_with)) }, {
+                    menu = false
+                    com.iloveyoupdf.app.share.ShareIntents.openWith(ctx, android.net.Uri.parse(item.uri), mime)
+                }, leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) })
                 DropdownMenuItem({ Text(stringResource(R.string.ilyp_hist_rename)) }, { menu = false; onRename() }, leadingIcon = { Icon(Icons.Rounded.Edit, null) })
                 DropdownMenuItem({ Text(stringResource(R.string.ilyp_hist_move)) }, { menu = false; onMove() }, leadingIcon = { Icon(Icons.Rounded.Folder, null) })
                 DropdownMenuItem({ Text(stringResource(R.string.ilyp_hist_delete)) }, { menu = false; onDelete() }, leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = Brand.Red) })

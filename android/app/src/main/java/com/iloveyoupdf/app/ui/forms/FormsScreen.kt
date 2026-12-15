@@ -160,6 +160,7 @@ fun FormsScreen(onBack: () -> Unit, vm: FormsViewModel = viewModel()) {
                         if (ResultFiles.saveToDownloads(context, file, "application/pdf") != null) Toast.makeText(context, savedMsg, Toast.LENGTH_SHORT).show()
                     }) { Text(stringResource(R.string.ilyp_forms_save)) }
                     OutlinedButton(onClick = { ResultFiles.share(context, file, "application/pdf") }) { Text(stringResource(R.string.ilyp_forms_share)) }
+                    OutlinedButton(onClick = { ResultFiles.open(context, file, "application/pdf") }) { Text(stringResource(R.string.ilyp_open_with)) }
                 }
                 if (s.tab == FormsTab.CREATE) OutlinedButton(onClick = vm::fillCreated) { Text(stringResource(R.string.ilyp_forms_try_fill)) }
             }

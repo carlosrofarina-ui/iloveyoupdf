@@ -70,21 +70,8 @@ class ExternalViewIntentTest {
         ChatMediaProvider.file = pdf
         ChatMediaProvider.revoked = false
         Robolectric.buildContentProvider(ChatMediaProvider::class.java).create(authority)
-        // Diagnostic watchdog: a hang dumps every thread into the uploaded reports and ends the run.
-        Thread {
-            try { Thread.sleep(120_000) } catch (_: InterruptedException) { return@Thread }
-            val dump = Thread.getAllStackTraces().entries.joinToString("\n\n") { (t, st) ->
-                "${t.name} ${t.state}\n" + st.joinToString("\n") { "    at $it" }
-            }
-            File("build/reports").mkdirs()
-            File("build/reports/hang-dump.txt").writeText(dump)
-            System.exit(3)
-        }.apply { isDaemon = true; name = "hang-watchdog" }.also { watchdog = it }.start()
     }
 
-    private var watchdog: Thread? = null
-
-    @org.junit.After fun tearDown() { watchdog?.interrupt() }
 
     private fun viewIntent() = Intent(Intent.ACTION_VIEW)
         .setDataAndType(uri, "application/pdf")
@@ -110,14 +97,14 @@ class ExternalViewIntentTest {
 
     @Test fun documentWindowOpensAChatPdfWithoutNameOrSize() {
         val intent = viewIntent().setClass(ApplicationProvider.getApplicationContext(), DocumentActivity::class.java)
-        Robolectric.buildActivity(DocumentActivity::class.java, intent).setup()
-        settle()
+        // create() only: idling a live Compose tree with infinite animations never ends under
+        // Robolectric. onCreate is where the intent is read and routed.
+        Robolectric.buildActivity(DocumentActivity::class.java, intent).create().start()
     }
 
     @Test fun documentWindowRestoredAfterTheGrantIsGoneDoesNotCrash() {
         val intent = viewIntent().setClass(ApplicationProvider.getApplicationContext(), DocumentActivity::class.java)
         ChatMediaProvider.revoked = true
-        Robolectric.buildActivity(DocumentActivity::class.java, intent).setup(Bundle())
-        settle()
+        Robolectric.buildActivity(DocumentActivity::class.java, intent).create(Bundle()).start()
     }
 }

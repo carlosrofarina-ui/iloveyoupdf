@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_share">Share</string>
+    <string name="ilyp_share_title">Share file</string>
+    <string name="ilyp_open_with">Open with</string>
+    <string name="ilyp_share_failed">Couldn’t share this file.</string>
+    <string name="ilyp_crash_title">The app closed unexpectedly</string>
+    <string name="ilyp_crash_body">If you like, send us the report. It only contains the technical error, the app version and the device model/Android version — no files or personal data.</string>
+    <string name="ilyp_crash_share">Share report</string>
+    <string name="ilyp_crash_ignore">Ignore</string>
+    <string name="ilyp_crash_share_subject">iloveyoupdf crash report</string>
+    <string name="ilyp_open_external_failed">Couldn’t open this file. Try saving it to your device and opening it from the app.</string>
+</resources>
