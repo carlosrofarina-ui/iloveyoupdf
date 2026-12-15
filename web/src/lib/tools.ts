@@ -5,7 +5,7 @@ export type Field =
   | { name: string; kind: "select"; choices: string[]; default: string }
   | { name: string; kind: "text" | "password" | "number"; default?: string; required?: boolean; send?: string };
 
-export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow";
+export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms";
 
 export interface Tool {
   id: string;
@@ -93,6 +93,8 @@ export const TOOLS: Tool[] = [
   { id: "pdf-to-markdown", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "markdown", out: "md", fields: [] },
   // Editar
   { id: "edit-pdf", group: "edit", accept: PDF, min: 1, max: 1, runner: "edit", out: "pdf", fields: [] },
+  // Formulários: preencher e criar AcroForm no navegador (pdf-lib/pdf.js), sem enviar o arquivo
+  { id: "pdf-forms", group: "edit", accept: PDF, min: 1, max: 1, runner: "forms", out: "pdf", fields: [] },
   { id: "page-numbers", group: "edit", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
     endpoint: "/api/v1/misc/add-page-numbers", fixed: { customMargin: "medium", fontType: "helvetica" },
     fields: [

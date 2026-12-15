@@ -103,6 +103,7 @@
                 <data android:pathPattern="/.*/pdf-to-markdown" />
                 <data android:pathPattern="/.*/translate-pdf" />
                 <data android:pathPattern="/.*/edit-pdf" />
+                <data android:pathPattern="/.*/pdf-forms" />
                 <data android:pathPattern="/.*/page-numbers" />
                 <data android:pathPattern="/.*/watermark" />
                 <data android:pathPattern="/.*/crop-pdf" />

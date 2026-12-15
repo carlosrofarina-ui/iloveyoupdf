@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_forms_open">Choose PDF</string>
+    <string name="ilyp_forms_fill">Fill</string>
+    <string name="ilyp_forms_create">Create</string>
+    <string name="ilyp_forms_no_fields">This PDF has no form fields</string>
+    <string name="ilyp_forms_no_fields_hint">No fillable fields were found. You can create them now in the Create tab.</string>
+    <string name="ilyp_forms_go_create">Create fields</string>
+    <string name="ilyp_forms_required">Required</string>
+    <string name="ilyp_forms_flatten">Flatten the form</string>
+    <string name="ilyp_forms_flatten_hint">The values become part of the page and can no longer be edited.</string>
+    <string name="ilyp_forms_fill_hint">Tap the fields on the page or use the list below.</string>
+    <string name="ilyp_forms_create_hint">Pick a type and tap the page to place the field; drag to move it and use the corner handle to resize.</string>
+    <string name="ilyp_forms_select">Select</string>
+    <string name="ilyp_forms_prev">Previous page</string>
+    <string name="ilyp_forms_next">Next page</string>
+    <string name="ilyp_forms_page_of">Page %1$d of %2$d</string>
+    <string name="ilyp_forms_k_text">Text</string>
+    <string name="ilyp_forms_k_checkbox">Checkbox</string>
+    <string name="ilyp_forms_k_radio">Option (radio)</string>
+    <string name="ilyp_forms_k_dropdown">Dropdown</string>
+    <string name="ilyp_forms_k_list">List</string>
+    <string name="ilyp_forms_k_date">Date</string>
+    <string name="ilyp_forms_k_signature">Signature</string>
+    <string name="ilyp_forms_field_name">Field name</string>
+    <string name="ilyp_forms_group_name">Group name</string>
+    <string name="ilyp_forms_option_value">This option\'s value</string>
+    <string name="ilyp_forms_options">Options (one per line)</string>
+    <string name="ilyp_forms_default_value">Default value</string>
+    <string name="ilyp_forms_checked_default">Checked by default</string>
+    <string name="ilyp_forms_delete">Delete</string>
+    <string name="ilyp_forms_missing">Fill in the required fields: %1$s</string>
+    <string name="ilyp_forms_nothing">Add at least one field.</string>
+    <string name="ilyp_forms_failed">Could not create the PDF.</string>
+    <string name="ilyp_forms_open_failed">Could not open the file. Please send a PDF.</string>
+    <string name="ilyp_forms_save_fill">Create filled PDF</string>
+    <string name="ilyp_forms_save_create">Create PDF with form</string>
+    <string name="ilyp_forms_saved">Saved to Downloads</string>
+    <string name="ilyp_forms_save">Save</string>
+    <string name="ilyp_forms_share">Share</string>
+    <string name="ilyp_forms_try_fill">Try filling it now</string>
+    <string name="ilyp_forms_signature_note">Signature field: sign it with the Sign PDF tool.</string>
+    <string name="ilyp_forms_none_selected">Tap a field to edit it, or pick a type and tap the page.</string>
+    <string name="ilyp_forms_date_hint">dd/mm/yyyy</string>
+    <string name="ilyp_forms_local">Everything happens on the device: the file is never sent to a server.</string>
+</resources>
