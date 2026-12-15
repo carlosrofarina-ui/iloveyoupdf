@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "編集履歴",
+      "undo": "元に戻す",
+      "redo": "やり直す",
+      "undone": "元に戻しました。",
+      "redone": "やり直しました。",
+      "replaced": "署名を置き換えました。",
+      "replaceSelected": "選択中のものを置き換え",
+      "swapWith": "保存した署名で置き換え:",
+      "swapSaved": "保存した署名 {n} で置き換え",
+      "back": "戻って編集",
+      "backHint": "署名はそのまま残ります。修正して、ファイルを再アップロードせずにもう一度ダウンロードできます。",
+      "backDone": "編集に戻りました。すべてそのままです。",
+      "draftTitle": "前回の続きから再開しますか?",
+      "draftBody": "{date} に同じファイルに {count, plural, other {# 個の配置済み項目}} が残っています。",
+      "draftResume": "再開",
+      "draftDiscard": "破棄",
+      "resumed": "{count, plural, other {# 個の項目を復元しました。}}",
+      "padKeys": "Ctrl+Z で最後の線を元に戻し、Ctrl+Shift+Z でやり直します",
+      "padHistory": "線",
+      "padUndo": "線を元に戻す",
+      "padRedo": "線をやり直す",
+      "strokes": "{count, plural, other {# 本の線}}"
+    }
+  },
+  "tool": {
+    "signUndo": "線を元に戻す",
+    "signRedo": "線をやり直す",
+    "signKeys": "Ctrl+Z で最後の線を元に戻し、Ctrl+Shift+Z でやり直します"
+  }
+}

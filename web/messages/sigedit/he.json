@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "היסטוריית עריכה",
+      "undo": "ביטול",
+      "redo": "ביצוע חוזר",
+      "undone": "בוטל.",
+      "redone": "בוצע שוב.",
+      "replaced": "החתימה הוחלפה.",
+      "replaceSelected": "החלפת הנבחרת",
+      "swapWith": "החלפה בחתימה שמורה:",
+      "swapSaved": "החלפה בחתימה השמורה {n}",
+      "back": "חזרה לעריכה",
+      "backHint": "החתימות נשארות במקומן: תקנו והורידו שוב, בלי להעלות את הקובץ מחדש.",
+      "backDone": "חזרתם לעריכה. הכול עדיין במקום.",
+      "draftTitle": "להמשיך מהמקום שבו הפסקתם?",
+      "draftBody": "השארתם {count, plural, one {פריט אחד ממוקם} other {# פריטים ממוקמים}} בקובץ הזה ב-{date}.",
+      "draftResume": "המשך",
+      "draftDiscard": "מחיקה",
+      "resumed": "{count, plural, one {פריט אחד שוחזר.} other {# פריטים שוחזרו.}}",
+      "padKeys": "Ctrl+Z מבטל את הקו האחרון, Ctrl+Shift+Z מבצע אותו שוב",
+      "padHistory": "קווים",
+      "padUndo": "ביטול קו",
+      "padRedo": "ביצוע חוזר של קו",
+      "strokes": "{count, plural, one {קו אחד} other {# קווים}}"
+    }
+  },
+  "tool": {
+    "signUndo": "ביטול קו",
+    "signRedo": "ביצוע חוזר של קו",
+    "signKeys": "Ctrl+Z מבטל את הקו האחרון, Ctrl+Shift+Z מבצע אותו שוב"
+  }
+}

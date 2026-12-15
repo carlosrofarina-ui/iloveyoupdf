@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Istoric editare",
+      "undo": "Anulează",
+      "redo": "Refă",
+      "undone": "Anulat.",
+      "redone": "Refăcut.",
+      "replaced": "Semnătura a fost înlocuită.",
+      "replaceSelected": "Înlocuiește selecția",
+      "swapWith": "Înlocuiește cu o semnătură salvată:",
+      "swapSaved": "Înlocuiește cu semnătura salvată {n}",
+      "back": "Înapoi la editare",
+      "backHint": "Semnăturile rămân la locul lor: corectează și descarcă din nou, fără a reîncărca fișierul.",
+      "backDone": "Înapoi la editare. Totul este încă la locul lui.",
+      "draftTitle": "Continui de unde ai rămas?",
+      "draftBody": "Ai lăsat {count, plural, one {# element plasat} few {# elemente plasate} other {# de elemente plasate}} în același fișier pe {date}.",
+      "draftResume": "Reia",
+      "draftDiscard": "Renunță",
+      "resumed": "{count, plural, one {# element restaurat.} few {# elemente restaurate.} other {# de elemente restaurate.}}",
+      "padKeys": "Ctrl+Z anulează ultima trăsătură, Ctrl+Shift+Z o reface",
+      "padHistory": "Trăsături",
+      "padUndo": "Anulează trăsătura",
+      "padRedo": "Refă trăsătura",
+      "strokes": "{count, plural, one {# trăsătură} few {# trăsături} other {# de trăsături}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Anulează trăsătura",
+    "signRedo": "Refă trăsătura",
+    "signKeys": "Ctrl+Z anulează ultima trăsătură, Ctrl+Shift+Z o reface"
+  }
+}

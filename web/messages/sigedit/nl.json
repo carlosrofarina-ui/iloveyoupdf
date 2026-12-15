@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Bewerkingsgeschiedenis",
+      "undo": "Ongedaan maken",
+      "redo": "Opnieuw",
+      "undone": "Ongedaan gemaakt.",
+      "redone": "Opnieuw uitgevoerd.",
+      "replaced": "Handtekening vervangen.",
+      "replaceSelected": "Geselecteerde vervangen",
+      "swapWith": "Vervangen door een opgeslagen handtekening:",
+      "swapSaved": "Vervangen door opgeslagen handtekening {n}",
+      "back": "Terug naar bewerken",
+      "backHint": "Je handtekeningen blijven op hun plek: corrigeer en download opnieuw, zonder het bestand opnieuw te uploaden.",
+      "backDone": "Terug in de bewerking. Alles staat nog op zijn plek.",
+      "draftTitle": "Verdergaan waar je was gebleven?",
+      "draftBody": "Je liet op {date} {count, plural, one {# geplaatst item} other {# geplaatste items}} achter in hetzelfde bestand.",
+      "draftResume": "Hervatten",
+      "draftDiscard": "Weggooien",
+      "resumed": "{count, plural, one {# item hersteld.} other {# items hersteld.}}",
+      "padKeys": "Ctrl+Z maakt de laatste lijn ongedaan, Ctrl+Shift+Z voert hem opnieuw uit",
+      "padHistory": "Lijnen",
+      "padUndo": "Lijn ongedaan maken",
+      "padRedo": "Lijn opnieuw",
+      "strokes": "{count, plural, one {# lijn} other {# lijnen}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Lijn ongedaan maken",
+    "signRedo": "Lijn opnieuw",
+    "signKeys": "Ctrl+Z maakt de laatste lijn ongedaan, Ctrl+Shift+Z voert hem opnieuw uit"
+  }
+}

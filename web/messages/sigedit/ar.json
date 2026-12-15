@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "سجل التعديل",
+      "undo": "تراجع",
+      "redo": "إعادة",
+      "undone": "تم التراجع.",
+      "redone": "تمت الإعادة.",
+      "replaced": "تم استبدال التوقيع.",
+      "replaceSelected": "استبدال المحدد",
+      "swapWith": "استبدال بتوقيع محفوظ:",
+      "swapSaved": "استبدال بالتوقيع المحفوظ {n}",
+      "back": "العودة والتعديل",
+      "backHint": "تبقى توقيعاتك في مكانها: صحّح ونزّل مجددًا دون إعادة رفع الملف.",
+      "backDone": "عدت إلى التعديل. كل شيء في مكانه.",
+      "draftTitle": "هل تريد المتابعة من حيث توقفت؟",
+      "draftBody": "تركت {count, plural, one {عنصرًا واحدًا} two {عنصرين} few {# عناصر} many {# عنصرًا} other {# عنصر}} في هذا الملف نفسه بتاريخ {date}.",
+      "draftResume": "متابعة",
+      "draftDiscard": "تجاهل",
+      "resumed": "{count, plural, one {تمت استعادة عنصر واحد.} other {تمت استعادة # عنصر.}}",
+      "padKeys": "Ctrl+Z يتراجع عن آخر خط، وCtrl+Shift+Z يعيده",
+      "padHistory": "الخطوط",
+      "padUndo": "التراجع عن الخط",
+      "padRedo": "إعادة الخط",
+      "strokes": "{count, plural, one {خط واحد} other {# خط}}"
+    }
+  },
+  "tool": {
+    "signUndo": "التراجع عن الخط",
+    "signRedo": "إعادة الخط",
+    "signKeys": "Ctrl+Z يتراجع عن آخر خط، وCtrl+Shift+Z يعيده"
+  }
+}

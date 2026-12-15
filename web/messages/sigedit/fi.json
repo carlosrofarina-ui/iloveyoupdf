@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Muokkaushistoria",
+      "undo": "Kumoa",
+      "redo": "Tee uudelleen",
+      "undone": "Kumottu.",
+      "redone": "Tehty uudelleen.",
+      "replaced": "Allekirjoitus vaihdettu.",
+      "replaceSelected": "Vaihda valittu",
+      "swapWith": "Vaihda tallennettuun allekirjoitukseen:",
+      "swapSaved": "Vaihda tallennettuun allekirjoitukseen {n}",
+      "back": "Palaa muokkaamaan",
+      "backHint": "Allekirjoitukset pysyvät paikoillaan: korjaa ja lataa uudelleen ilman tiedoston uutta lähetystä.",
+      "backDone": "Takaisin muokkauksessa. Kaikki on yhä paikoillaan.",
+      "draftTitle": "Jatketaanko siitä, mihin jäit?",
+      "draftBody": "Jätit samaan tiedostoon {count, plural, one {# sijoitetun kohteen} other {# sijoitettua kohdetta}} {date}.",
+      "draftResume": "Jatka",
+      "draftDiscard": "Hylkää",
+      "resumed": "{count, plural, one {# kohde palautettu.} other {# kohdetta palautettu.}}",
+      "padKeys": "Ctrl+Z kumoaa viimeisen vedon, Ctrl+Vaihto+Z tekee sen uudelleen",
+      "padHistory": "Vedot",
+      "padUndo": "Kumoa veto",
+      "padRedo": "Tee veto uudelleen",
+      "strokes": "{count, plural, one {# veto} other {# vetoa}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Kumoa veto",
+    "signRedo": "Tee veto uudelleen",
+    "signKeys": "Ctrl+Z kumoaa viimeisen vedon, Ctrl+Vaihto+Z tekee sen uudelleen"
+  }
+}

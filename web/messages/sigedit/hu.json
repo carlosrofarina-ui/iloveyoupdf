@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Szerkesztési előzmények",
+      "undo": "Visszavonás",
+      "redo": "Újra",
+      "undone": "Visszavonva.",
+      "redone": "Újra végrehajtva.",
+      "replaced": "Aláírás lecserélve.",
+      "replaceSelected": "A kijelölt cseréje",
+      "swapWith": "Csere egy mentett aláírásra:",
+      "swapSaved": "Csere a(z) {n}. mentett aláírásra",
+      "back": "Vissza a szerkesztéshez",
+      "backHint": "Az aláírások a helyükön maradnak: javíts és töltsd le újra, a fájl újrafeltöltése nélkül.",
+      "backDone": "Újra szerkesztésben. Minden a helyén van.",
+      "draftTitle": "Folytatod, ahol abbahagytad?",
+      "draftBody": "{date}-kor {count, plural, other {# elhelyezett elemet}} hagytál ebben a fájlban.",
+      "draftResume": "Folytatás",
+      "draftDiscard": "Elvetés",
+      "resumed": "{count, plural, other {# elem visszaállítva.}}",
+      "padKeys": "Ctrl+Z visszavonja az utolsó vonást, Ctrl+Shift+Z újra végrehajtja",
+      "padHistory": "Vonások",
+      "padUndo": "Vonás visszavonása",
+      "padRedo": "Vonás újra",
+      "strokes": "{count, plural, other {# vonás}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Vonás visszavonása",
+    "signRedo": "Vonás újra",
+    "signKeys": "Ctrl+Z visszavonja az utolsó vonást, Ctrl+Shift+Z újra végrehajtja"
+  }
+}

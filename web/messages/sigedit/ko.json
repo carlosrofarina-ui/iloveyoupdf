@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "편집 기록",
+      "undo": "실행 취소",
+      "redo": "다시 실행",
+      "undone": "실행 취소했습니다.",
+      "redone": "다시 실행했습니다.",
+      "replaced": "서명을 교체했습니다.",
+      "replaceSelected": "선택한 항목 교체",
+      "swapWith": "저장된 서명으로 교체:",
+      "swapSaved": "저장된 서명 {n}(으)로 교체",
+      "back": "돌아가서 편집",
+      "backHint": "서명은 그대로 유지됩니다. 파일을 다시 올리지 않고 수정 후 다시 다운로드하세요.",
+      "backDone": "편집으로 돌아왔습니다. 모든 것이 그대로입니다.",
+      "draftTitle": "중단한 곳에서 계속할까요?",
+      "draftBody": "{date}에 같은 파일에 {count, plural, other {배치된 항목 #개}}를 남겨 두었습니다.",
+      "draftResume": "계속",
+      "draftDiscard": "삭제",
+      "resumed": "{count, plural, other {항목 #개를 복원했습니다.}}",
+      "padKeys": "Ctrl+Z는 마지막 획을 취소하고 Ctrl+Shift+Z는 다시 실행합니다",
+      "padHistory": "획",
+      "padUndo": "획 실행 취소",
+      "padRedo": "획 다시 실행",
+      "strokes": "{count, plural, other {획 #개}}"
+    }
+  },
+  "tool": {
+    "signUndo": "획 실행 취소",
+    "signRedo": "획 다시 실행",
+    "signKeys": "Ctrl+Z는 마지막 획을 취소하고 Ctrl+Shift+Z는 다시 실행합니다"
+  }
+}

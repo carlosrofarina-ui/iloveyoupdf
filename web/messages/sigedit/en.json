@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Edit history",
+      "undo": "Undo",
+      "redo": "Redo",
+      "undone": "Undone.",
+      "redone": "Redone.",
+      "replaced": "Signature replaced.",
+      "replaceSelected": "Replace the selected one",
+      "swapWith": "Replace with a saved signature:",
+      "swapSaved": "Replace with saved signature {n}",
+      "back": "Back to editing",
+      "backHint": "Your signatures stay where they are: fix them and download again, no need to upload the file again.",
+      "backDone": "Back to editing. Everything is still in place.",
+      "draftTitle": "Pick up where you left off?",
+      "draftBody": "You left {count, plural, one {# placed item} other {# placed items}} on this same file on {date}.",
+      "draftResume": "Resume",
+      "draftDiscard": "Discard",
+      "resumed": "{count, plural, one {# item restored.} other {# items restored.}}",
+      "padKeys": "Ctrl+Z undoes the last stroke, Ctrl+Shift+Z redoes it",
+      "padHistory": "Strokes",
+      "padUndo": "Undo stroke",
+      "padRedo": "Redo stroke",
+      "strokes": "{count, plural, one {# stroke} other {# strokes}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Undo stroke",
+    "signRedo": "Redo stroke",
+    "signKeys": "Ctrl+Z undoes the last stroke, Ctrl+Shift+Z redoes it"
+  }
+}

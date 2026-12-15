@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Redigeringshistorik",
+      "undo": "Ångra",
+      "redo": "Gör om",
+      "undone": "Ångrat.",
+      "redone": "Gjort om.",
+      "replaced": "Signaturen ersattes.",
+      "replaceSelected": "Ersätt den markerade",
+      "swapWith": "Ersätt med en sparad signatur:",
+      "swapSaved": "Ersätt med sparad signatur {n}",
+      "back": "Tillbaka och redigera",
+      "backHint": "Dina signaturer ligger kvar: rätta och ladda ner igen utan att ladda upp filen på nytt.",
+      "backDone": "Tillbaka i redigeringen. Allt ligger kvar.",
+      "draftTitle": "Fortsätta där du slutade?",
+      "draftBody": "Du lämnade {count, plural, one {# placerat objekt} other {# placerade objekt}} i samma fil {date}.",
+      "draftResume": "Återuppta",
+      "draftDiscard": "Släng",
+      "resumed": "{count, plural, one {# objekt återställt.} other {# objekt återställda.}}",
+      "padKeys": "Ctrl+Z ångrar senaste dragningen, Ctrl+Skift+Z gör om den",
+      "padHistory": "Drag",
+      "padUndo": "Ångra drag",
+      "padRedo": "Gör om drag",
+      "strokes": "{count, plural, one {# drag} other {# drag}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Ångra drag",
+    "signRedo": "Gör om drag",
+    "signKeys": "Ctrl+Z ångrar senaste dragningen, Ctrl+Skift+Z gör om den"
+  }
+}

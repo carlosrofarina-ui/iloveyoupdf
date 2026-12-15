@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Cronologia modifiche",
+      "undo": "Annulla",
+      "redo": "Ripeti",
+      "undone": "Annullato.",
+      "redone": "Ripetuto.",
+      "replaced": "Firma sostituita.",
+      "replaceSelected": "Sostituisci la selezionata",
+      "swapWith": "Sostituisci con una firma salvata:",
+      "swapSaved": "Sostituisci con la firma salvata {n}",
+      "back": "Torna a modificare",
+      "backHint": "Le firme restano al loro posto: correggi e scarica di nuovo, senza ricaricare il file.",
+      "backDone": "Di nuovo in modifica. Tutto è ancora al suo posto.",
+      "draftTitle": "Riprendere da dove avevi lasciato?",
+      "draftBody": "Hai lasciato {count, plural, one {# elemento posizionato} other {# elementi posizionati}} in questo stesso file il {date}.",
+      "draftResume": "Riprendi",
+      "draftDiscard": "Scarta",
+      "resumed": "{count, plural, one {# elemento ripristinato.} other {# elementi ripristinati.}}",
+      "padKeys": "Ctrl+Z annulla l’ultimo tratto, Ctrl+Maiusc+Z lo ripete",
+      "padHistory": "Tratti",
+      "padUndo": "Annulla tratto",
+      "padRedo": "Ripeti tratto",
+      "strokes": "{count, plural, one {# tratto} other {# tratti}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Annulla tratto",
+    "signRedo": "Ripeti tratto",
+    "signKeys": "Ctrl+Z annulla l’ultimo tratto, Ctrl+Maiusc+Z lo ripete"
+  }
+}

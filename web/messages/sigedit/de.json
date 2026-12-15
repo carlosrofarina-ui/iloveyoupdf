@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Bearbeitungsverlauf",
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "undone": "Rückgängig gemacht.",
+      "redone": "Wiederholt.",
+      "replaced": "Unterschrift ersetzt.",
+      "replaceSelected": "Auswahl ersetzen",
+      "swapWith": "Durch eine gespeicherte Unterschrift ersetzen:",
+      "swapSaved": "Durch gespeicherte Unterschrift {n} ersetzen",
+      "back": "Zurück zur Bearbeitung",
+      "backHint": "Ihre Unterschriften bleiben an ihrem Platz: korrigieren und erneut herunterladen, ohne die Datei neu hochzuladen.",
+      "backDone": "Zurück in der Bearbeitung. Alles ist noch an seinem Platz.",
+      "draftTitle": "Dort weitermachen, wo Sie aufgehört haben?",
+      "draftBody": "Sie haben am {date} {count, plural, one {# platziertes Element} other {# platzierte Elemente}} in genau dieser Datei hinterlassen.",
+      "draftResume": "Fortsetzen",
+      "draftDiscard": "Verwerfen",
+      "resumed": "{count, plural, one {# Element wiederhergestellt.} other {# Elemente wiederhergestellt.}}",
+      "padKeys": "Strg+Z macht den letzten Strich rückgängig, Strg+Umschalt+Z wiederholt ihn",
+      "padHistory": "Striche",
+      "padUndo": "Strich rückgängig",
+      "padRedo": "Strich wiederholen",
+      "strokes": "{count, plural, one {# Strich} other {# Striche}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Strich rückgängig",
+    "signRedo": "Strich wiederholen",
+    "signKeys": "Strg+Z macht den letzten Strich rückgängig, Strg+Umschalt+Z wiederholt ihn"
+  }
+}

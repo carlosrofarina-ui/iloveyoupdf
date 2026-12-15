@@ -1,0 +1,33 @@
+{
+  "sign": {
+    "edit": {
+      "history": "Histórico de edição",
+      "undo": "Desfazer",
+      "redo": "Refazer",
+      "undone": "Desfeito.",
+      "redone": "Refeito.",
+      "replaced": "Assinatura trocada.",
+      "replaceSelected": "Trocar a selecionada",
+      "swapWith": "Trocar por uma assinatura salva:",
+      "swapSaved": "Trocar pela assinatura salva {n}",
+      "back": "Voltar e editar",
+      "backHint": "Suas assinaturas continuam no lugar: corrija e baixe de novo, sem reenviar o arquivo.",
+      "backDone": "De volta à edição. Tudo continua no lugar.",
+      "draftTitle": "Continuar de onde parou?",
+      "draftBody": "Você deixou {count, plural, one {# item posicionado} other {# itens posicionados}} neste mesmo arquivo em {date}.",
+      "draftResume": "Retomar",
+      "draftDiscard": "Descartar",
+      "resumed": "{count, plural, one {# item restaurado.} other {# itens restaurados.}}",
+      "padKeys": "Ctrl+Z desfaz o último traço, Ctrl+Shift+Z refaz",
+      "padHistory": "Traços",
+      "padUndo": "Desfazer traço",
+      "padRedo": "Refazer traço",
+      "strokes": "{count, plural, one {# traço} other {# traços}}"
+    }
+  },
+  "tool": {
+    "signUndo": "Desfazer traço",
+    "signRedo": "Refazer traço",
+    "signKeys": "Ctrl+Z desfaz o último traço, Ctrl+Shift+Z refaz"
+  }
+}
