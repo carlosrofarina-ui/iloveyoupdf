@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_scan_book_order">Page order</string>
+    <string name="ilyp_scan_book_ltr">Left → right</string>
+    <string name="ilyp_scan_book_rtl">Right → left</string>
+
+    <string name="ilyp_vault_rename">Rename</string>
+    <string name="ilyp_vault_delete">Delete</string>
+    <string name="ilyp_vault_note">Up to %1$d signatures or initials, kept encrypted on this device only.</string>
+    <string name="ilyp_vault_full">Limit of %1$d signatures reached: delete one to create another.</string>
+    <string name="ilyp_vault_rename_title">Rename signature</string>
+    <string name="ilyp_vault_name">Name</string>
+    <string name="ilyp_vault_save">Save</string>
+    <string name="ilyp_vault_cancel">Cancel</string>
+    <string name="ilyp_vault_delete_title">Delete “%1$s”?</string>
+    <string name="ilyp_vault_delete_body">The signature is removed from the device. PDFs already signed don\'t change.</string>
+    <string name="ilyp_vault_forms_pick">Or use a saved signature in this field:</string>
+    <string name="ilyp_vault_forms_none">No saved signatures: create one in Sign PDF to use it here.</string>
+    <string name="ilyp_vault_forms_no_signature">No signature</string>
+
+    <string name="ilyp_send_title">Send to computer</string>
+    <string name="ilyp_send_home_desc">Phone to PC by scanning a QR</string>
+    <string name="ilyp_send_back">Back</string>
+    <string name="ilyp_send_subtitle">Send PDFs and photos from your phone to your computer with no cable, email or account. Files pass through the site and are gone as soon as the computer downloads them (or after 15 minutes).</string>
+    <string name="ilyp_send_step1">On the computer, open iloveyoupdf.org</string>
+    <string name="ilyp_send_step1_hint">In the tool you want, click “Use my phone”: a QR code appears. Keep the page open.</string>
+    <string name="ilyp_send_step2">Choose the files</string>
+    <string name="ilyp_send_add_files">Add files</string>
+    <string name="ilyp_send_files_hint">PDF, JPG, PNG, WEBP, HEIC or ZIP · up to 20 files of 50 MB.</string>
+    <string name="ilyp_send_remove_file">Remove %1$s</string>
+    <string name="ilyp_send_step3">Scan the computer\'s QR</string>
+    <string name="ilyp_send_scan_qr">Scan QR code</string>
+    <string name="ilyp_send_or_type">Or type the link shown under the QR (the 10-letter code at its end is enough):</string>
+    <string name="ilyp_send_code_label">Code or link</string>
+    <string name="ilyp_send_use_code">Use</string>
+    <string name="ilyp_send_code_bad">Invalid code, or from an unknown site.</string>
+    <string name="ilyp_send_connected">Code read</string>
+    <string name="ilyp_send_change">Change</string>
+    <string name="ilyp_send_send">Send (%1$d)</string>
+    <string name="ilyp_send_sending">Sending %1$d of %2$d…</string>
+    <string name="ilyp_send_sent">Done: %1$d file(s) reached the computer.</string>
+    <string name="ilyp_send_err_not_found">The code doesn\'t exist or has expired. Reload the page on the computer and scan the new QR.</string>
+    <string name="ilyp_send_err_too_large">“%1$s” is too large to send.</string>
+    <string name="ilyp_send_err_bad_type">“%1$s” isn\'t a PDF, image or ZIP.</string>
+    <string name="ilyp_send_err_too_many">Too many files for this session: 20 at most.</string>
+    <string name="ilyp_send_err_busy">The server is full right now. Try again in a moment.</string>
+    <string name="ilyp_send_err_network">Can\'t reach the server. Check your connection and try again.</string>
+    <string name="ilyp_send_scanner_unavailable">QR scanner unavailable on this device: type the code.</string>
+    <string name="ilyp_send_server_label">Server: %1$s · change</string>
+    <string name="ilyp_send_server_field">Server</string>
+    <string name="ilyp_send_server_hint">Empty = iloveyoupdf.org. The configured API server is tried too.</string>
+    <string name="ilyp_send_server_invalid">Invalid address (use https://…).</string>
+    <string name="ilyp_send_server_save">Save server</string>
+</resources>

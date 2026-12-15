@@ -65,3 +65,29 @@ keystore: sem ela, nenhuma atualização futura instala por cima do app.
 **HTTP sem TLS:** `app/src/main/res/xml/network_security_config.xml` libera tráfego sem criptografia
 **só** para `38.49.216.109`. Quando a API ganhar domínio com HTTPS, troque a URL padrão e remova o
 `domain-config` desse arquivo.
+
+## Enviar para o computador (relay do site)
+
+A tela "Enviar para o computador" usa o **mesmo relay** do QR "celular → computador" do site, sem
+nenhuma mudança no servidor: o app faz o que a página `/{locale}/send/{code}` faz no navegador.
+
+- O PC cria a sessão (`POST /api/relay`) e mostra o QR com `https://<site>/<locale>/send/<código>`.
+- O app lê o QR com o Google code scanner (`play-services-code-scanner`, sem permissão de câmera)
+  ou aceita o link/código digitado, confere em qual servidor a sessão existe
+  (`GET /api/relay/<código>`) e envia cada arquivo em `POST /api/relay/<código>` (multipart, campo
+  `file`). Segurança inalterada: código aleatório de uma sessão, 15 min de validade, tipos/tamanho/
+  quantidade checados no servidor (o app só espelha os limites para avisar antes).
+- **CORS:** não é preciso: o app é cliente nativo (OkHttp), sem `Origin`/preflight.
+- **Servidores:** o padrão é `https://iloveyoupdf.org` (alterável na própria tela), depois o servidor
+  da API configurado em Ajustes e o de build (`BuildConfig.API_BASE_URL`, hoje
+  `http://38.49.216.109:3080`, que já é o único host HTTP liberado em `network_security_config.xml`).
+  Um link de QR só é seguido para esses servidores (e `www.iloveyoupdf.org`); HTTP só para
+  `38.49.216.109`. Um código digitado é tentado em todos, na ordem.
+
+## Assinaturas salvas
+
+Até 3 assinaturas/rubricas ficam em `filesDir/signature_vault`, criptografadas com Jetpack Security
+(`EncryptedFile`, AES-256-GCM, chave mestra no Android Keystore); nome e imagem não ficam em claro.
+As de versões antigas (`filesDir/signatures/*.png`) são movidas para o cofre na primeira abertura de
+"Assinar PDF" (enquanto houver espaço). Usadas em "Assinar PDF" e em "Formulários PDF" (Preencher e
+Criar: a assinatura escolhida é desenhada no campo de assinatura).

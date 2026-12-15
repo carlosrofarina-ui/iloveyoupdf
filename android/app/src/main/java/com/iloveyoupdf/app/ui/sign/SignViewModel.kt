@@ -11,13 +11,13 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.chethan616.clearpdf.data.repository.SignatureManager
 import com.iloveyoupdf.app.sign.Handle
 import com.iloveyoupdf.app.sign.NormRect
 import com.iloveyoupdf.app.sign.PdfPageBox
 import com.iloveyoupdf.app.sign.PdfSigner
 import com.iloveyoupdf.app.sign.Placement
 import com.iloveyoupdf.app.sign.SignGeometry
+import com.iloveyoupdf.app.signvault.SignatureVaults
 import com.iloveyoupdf.app.ui.ResultFiles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,7 +28,8 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.atomic.AtomicLong
 
-data class SavedSignature(val file: File, val bitmap: Bitmap) {
+/** A signature from the encrypted vault ([com.iloveyoupdf.app.signvault.SignatureVault]). */
+data class SavedSignature(val id: String, val name: String, val bitmap: Bitmap) {
     val image: ImageBitmap by lazy { bitmap.asImageBitmap() }
     val aspect get() = bitmap.width.toFloat() / bitmap.height
 }
@@ -46,7 +47,10 @@ data class SignState(
     val busy: Boolean = false,
     val result: File? = null,
     val error: Boolean = false,
-)
+) {
+    /** The vault keeps at most three signatures / initials. */
+    val vaultFull: Boolean get() = signatures.size >= com.iloveyoupdf.app.signvault.SignatureVault.MAX
+}
 
 class SignViewModel(app: Application) : AndroidViewModel(app) {
     private val ids = AtomicLong(1)
@@ -57,9 +61,7 @@ class SignViewModel(app: Application) : AndroidViewModel(app) {
     init { loadSignatures() }
 
     private fun loadSignatures() = viewModelScope.launch {
-        val list = withContext(Dispatchers.IO) {
-            SignatureManager.listSignatures(getApplication()).mapNotNull { f -> SignatureManager.loadSignature(f)?.let { SavedSignature(f, it) } }
-        }
+        val list = withContext(Dispatchers.IO) { readVault(getApplication()) }
         _state.update { it.copy(signatures = list, selectedSignature = it.selectedSignature ?: list.firstOrNull()) }
     }
 
@@ -115,19 +117,34 @@ class SignViewModel(app: Application) : AndroidViewModel(app) {
     fun selectSignature(s: SavedSignature) = _state.update { it.copy(selectedSignature = s) }
 
     fun saveSignature(bitmap: Bitmap, name: String) = viewModelScope.launch {
-        val f = withContext(Dispatchers.IO) { SignatureManager.saveSignature(getApplication(), bitmap, name) }
-        val saved = SavedSignature(f, bitmap)
+        val app = getApplication<Application>()
+        val entry = withContext(Dispatchers.IO) {
+            runCatching { SignatureVaults.get(app).save(name, SignatureVaults.png(bitmap)) }.getOrNull()
+        } ?: return@launch
+        val saved = SavedSignature(entry.id, entry.name, bitmap)
         _state.update { it.copy(signatures = listOf(saved) + it.signatures, selectedSignature = saved) }
     }
 
-    fun deleteSignature(s: SavedSignature) = viewModelScope.launch {
-        withContext(Dispatchers.IO) { SignatureManager.deleteSignature(s.file) }
+    fun renameSignature(s: SavedSignature, name: String) = viewModelScope.launch {
+        val entry = withContext(Dispatchers.IO) { SignatureVaults.get(getApplication()).rename(s.id, name) } ?: return@launch
+        val renamed = s.copy(name = entry.name)
         _state.update { st ->
-            val left = st.signatures - s
+            st.copy(
+                signatures = st.signatures.map { if (it.id == s.id) renamed else it },
+                selectedSignature = if (st.selectedSignature?.id == s.id) renamed else st.selectedSignature,
+                placements = st.placements.map { if (it.signature.id == s.id) it.copy(signature = renamed) else it },
+            )
+        }
+    }
+
+    fun deleteSignature(s: SavedSignature) = viewModelScope.launch {
+        withContext(Dispatchers.IO) { SignatureVaults.get(getApplication()).delete(s.id) }
+        _state.update { st ->
+            val left = st.signatures.filterNot { it.id == s.id }
             st.copy(
                 signatures = left,
-                selectedSignature = if (st.selectedSignature == s) left.firstOrNull() else st.selectedSignature,
-                placements = st.placements.filterNot { it.signature == s },
+                selectedSignature = if (st.selectedSignature?.id == s.id) left.firstOrNull() else st.selectedSignature,
+                placements = st.placements.filterNot { it.signature.id == s.id },
             )
         }
     }
@@ -186,6 +203,13 @@ class SignViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     companion object {
+        /** Every saved signature, decrypted; the old clear-text PNGs move into the vault first. */
+        fun readVault(app: Application): List<SavedSignature> = runCatching {
+            SignatureVaults.migrateLegacy(app)
+            val vault = SignatureVaults.get(app)
+            vault.list().mapNotNull { e -> vault.image(e.id)?.let(SignatureVaults::bitmap)?.let { SavedSignature(e.id, e.name, it) } }
+        }.getOrDefault(emptyList())
+
         /** A signature 30% of the page wide, its own shape, centred on the tap and kept on the page. */
         fun defaultBox(sigAspect: Float, pageAspect: Float, nx: Float, ny: Float): NormRect {
             val w = 0.3f

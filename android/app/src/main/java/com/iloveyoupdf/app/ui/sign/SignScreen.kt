@@ -104,6 +104,8 @@ class SignActions(
     val onSave: () -> Unit = {},
     val onShare: () -> Unit = {},
     val onPrint: () -> Unit = {},
+    val onRenameSignature: (SavedSignature, String) -> Unit = { _, _ -> },
+    val onDeleteSignature: (SavedSignature) -> Unit = {},
 )
 
 /** "Assinar PDF": render the pages, place signatures by drag and resize, sign on the device. */
@@ -140,6 +142,8 @@ fun SignScreen(onBack: () -> Unit, vm: SignViewModel = viewModel()) {
             },
             onShare = { state.result?.let { ResultFiles.share(context, it, "application/pdf") } },
             onPrint = { state.result?.let { ResultFiles.print(context, it) } },
+            onRenameSignature = vm::renameSignature,
+            onDeleteSignature = vm::deleteSignature,
         ),
     )
 }
@@ -361,7 +365,7 @@ private fun SignaturesBar(state: SignState, a: SignActions, ink: Color, sub: Col
         Text(stringResource(R.string.ilyp_sign_signatures), color = ink, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
         Spacer(Modifier.height(6.dp))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            item {
+            if (!state.vaultFull) item {
                 Column(
                     Modifier.size(width = 96.dp, height = 56.dp).clip(RoundedCornerShape(12.dp))
                         .border(1.5.dp, Brand.Red, RoundedCornerShape(12.dp)).clickable(onClick = a.onNewSignature),
@@ -371,16 +375,18 @@ private fun SignaturesBar(state: SignState, a: SignActions, ink: Color, sub: Col
                     Text(stringResource(R.string.ilyp_sign_new_signature), color = Brand.Red, fontSize = 10.sp, maxLines = 1)
                 }
             }
-            items(state.signatures, key = { it.file.path }) { s ->
+            items(state.signatures, key = { it.id }) { s ->
                 val sel = s == state.selectedSignature
                 Box(
                     Modifier.size(width = 120.dp, height = 56.dp).clip(RoundedCornerShape(12.dp)).background(Color.White)
                         .border(if (sel) 2.dp else 1.dp, if (sel) Brand.Red else sub.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
                         .clickable { a.onSelectSignature(s) }.padding(8.dp),
                     contentAlignment = Alignment.Center,
-                ) { Image(s.image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
+                ) { Image(s.image, s.name, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
             }
         }
+        Spacer(Modifier.height(4.dp))
+        SavedSignatureManage(state.selectedSignature, state.vaultFull, ink, sub, a.onRenameSignature, a.onDeleteSignature)
         Spacer(Modifier.height(10.dp))
         BrandButton(
             stringResource(if (state.busy) R.string.ilyp_sign_creating else R.string.ilyp_sign_create), Icons.Rounded.Draw,

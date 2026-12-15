@@ -70,19 +70,24 @@ class SignScreenshotTest {
 
     private fun state(): SignState {
         val a4 = PdfPageBox(0f, 0f, 595f, 842f, 0)
-        val saved = SavedSignature(File("Carlos.png"), sig)
+        val saved = SavedSignature("a", "Carlos", sig)
         val box = SignViewModel.defaultBox(saved.aspect, 595f / 842f, 0.72f, 0.85f)
         return SignState(
             fileName = "contrato-locacao.pdf",
             pages = listOf(a4, a4),
             rendered = mapOf(0 to page().asImageBitmap(), 1 to page().asImageBitmap()),
-            signatures = listOf(saved, SavedSignature(File("Rubrica.png"), sig)),
+            signatures = listOf(saved, SavedSignature("b", "Rubrica", sig)),
             selectedSignature = saved,
             placements = listOf(PlacedSignature(1, 0, saved, box), PlacedSignature(2, 0, saved, NormRect(0.08f, 0.04f, 0.15f, 0.04f))),
             selectedId = 1,
         )
     }
 
+    private fun vaultFull() = state().let { st ->
+        st.copy(selectedId = null, signatures = st.signatures + SavedSignature("c", "Visto", sig))
+    }
+    @Test fun vaultFullLight() = shot("sign_vault_full_light", false) { SignContent(vaultFull(), SignActions()) }
+    @Test fun vaultFullDark() = shot("sign_vault_full_dark", true) { SignContent(vaultFull(), SignActions()) }
     @Test fun emptyLight() = shot("sign_empty_light", false) { SignContent(SignState(), SignActions()) }
     @Test fun emptyDark() = shot("sign_empty_dark", true) { SignContent(SignState(), SignActions()) }
     @Test fun placingLight() = shot("sign_placing_light", false) { SignContent(state(), SignActions()) }

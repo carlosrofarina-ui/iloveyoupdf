@@ -209,7 +209,7 @@ fun ScannerContent(
                     onEdit = { onEdit(page.id) }, onRetake = { onRetake(page.id) }, onDelete = { onDelete(page.id) },
                     onUp = { onMove(page.id, -1) }, onDown = { onMove(page.id, 1) })
             }
-            item { ModePanel(state.mode, card, ink, sub, onMode) }
+            item { ModePanel(state.mode, card, ink, sub, onMode, state.settings.bookRightToLeft) { rtl -> onSettings(state.settings.copy(bookRightToLeft = rtl)) } }
             item { ExportPanel(state.settings, card, ink, sub, onSettings) }
         }
         BottomAction(state, ink, sub, card, onCreate, onSave, onShare, onPrint)
@@ -338,7 +338,10 @@ private fun <T> ChoiceRow(title: Int, options: List<Pair<T, Int>>, selected: T, 
 }
 
 @Composable
-private fun ModePanel(mode: ScanMode, card: Color, ink: Color, sub: Color, onMode: (ScanMode) -> Unit) {
+private fun ModePanel(
+    mode: ScanMode, card: Color, ink: Color, sub: Color, onMode: (ScanMode) -> Unit,
+    bookRightToLeft: Boolean = false, onBookOrder: (Boolean) -> Unit = {},
+) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(card).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -365,6 +368,13 @@ private fun ModePanel(mode: ScanMode, card: Color, ink: Color, sub: Color, onMod
             }),
             color = sub, fontSize = 12.sp, lineHeight = 16.sp,
         )
+        if (mode == ScanMode.BOOK) {
+            ChoiceRow(
+                R.string.ilyp_scan_book_order,
+                listOf(false to R.string.ilyp_scan_book_ltr, true to R.string.ilyp_scan_book_rtl),
+                bookRightToLeft, ink, onBookOrder,
+            )
+        }
     }
 }
 

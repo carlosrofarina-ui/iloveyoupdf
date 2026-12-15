@@ -54,3 +54,9 @@
 # WorkManager (foss Office-engine downloader) instantiates its Room database reflectively at
 # startup; R8 full mode strips the generated no-arg constructor → launch crash. Keep it.
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
+
+# Tink (inside androidx.security:security-crypto) references compile-only annotations.
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.annotation.**
+-dontwarn com.google.api.client.http.**
+-dontwarn org.joda.time.**
