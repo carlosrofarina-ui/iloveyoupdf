@@ -1,0 +1,3 @@
+• Fixed: the app closed when opening a PDF via "Open with" (e.g. WhatsApp)
+• New: Share and Open with on every result and in history — send straight to WhatsApp
+• If the app closes unexpectedly, you can send us the error report
