@@ -985,4 +985,32 @@
     <string name="shortcut_disabled">Acceso directo no disponible</string>
     <string name="app_link_label">Abrir herramienta en iloveyoupdf</string>
     <string name="activity_document_label">Documento</string>
+    <!-- Reading mode / read aloud -->
+    <string name="reader_more">Más opciones de lectura</string>
+    <string name="reader_read_aloud">Leer en voz alta</string>
+    <string name="reader_mode">Modo lectura</string>
+    <string name="reader_close">Cerrar modo lectura</string>
+    <string name="reader_settings">Apariencia del texto</string>
+    <string name="reader_play">Escuchar</string>
+    <string name="reader_pause">Pausar</string>
+    <string name="reader_next">Frase siguiente</string>
+    <string name="reader_previous">Frase anterior</string>
+    <string name="reader_stop">Detener</string>
+    <string name="reader_speed">Velocidad %1$s veces</string>
+    <string name="reader_page_n">Página %1$d</string>
+    <string name="reader_loading">Leyendo el texto del documento…</string>
+    <string name="reader_no_text">No encontramos texto en estas páginas.</string>
+    <string name="reader_run_ocr">Reconocer texto (OCR)</string>
+    <string name="reader_font_smaller">Reducir texto</string>
+    <string name="reader_font_bigger">Aumentar texto</string>
+    <string name="reader_spacing">Espaciado</string>
+    <string name="reader_theme_light">Claro</string>
+    <string name="reader_theme_sepia">Sepia</string>
+    <string name="reader_theme_dark">Oscuro</string>
+    <string name="reader_serif">Con serifa</string>
+    <string name="reader_sans">Sin serifa</string>
+    <string name="reader_images">Mostrar imagen de las páginas</string>
+    <string name="reader_voice">Voz</string>
+    <string name="reader_voice_auto">Automática (%1$s)</string>
+    <string name="reader_tts_unavailable">No hay voces instaladas. Instala una en Ajustes › Accesibilidad › Salida de texto a voz.</string>
 </resources>

@@ -83,6 +83,8 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.ArrowBackIosNew
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.LightMode
@@ -229,6 +231,10 @@ fun PdfViewerScreen(
     // panning is still allowed inside a zoomed page (handled in PdfContinuousPage).
     val scrollOrientation = ScrollOrientation.Vertical
     var showPageJumpDialog  by rememberSaveable { mutableStateOf(false) }
+    // Reading mode / read aloud (com.iloveyoupdf.app.ui.reader).
+    var showReaderMenu by remember { mutableStateOf(false) }
+    var readingMode by rememberSaveable { mutableStateOf(false) }
+    var readingAutoPlay by rememberSaveable { mutableStateOf(false) }
     var activeTool          by rememberSaveable { mutableStateOf(PdfEditTool.None) }
     var currentColorLong    by rememberSaveable { mutableLongStateOf(0xFF00BCD4L) }
     val currentColor         = Color(currentColorLong)
@@ -1721,6 +1727,27 @@ fun PdfViewerScreen(
                             moonInk.color
                         )
                     }
+                    val moreInk = rememberAdaptiveInk(topFg)
+                    Box {
+                        LiquidIconButton(
+                            onClick = { showReaderMenu = true },
+                            backdrop = contentBackdrop,
+                            modifier = moreInk.modifier
+                        ) {
+                            Icon(
+                                Icons.Rounded.MoreVert,
+                                stringResource(R.string.reader_more),
+                                Modifier.size(20.dp),
+                                moreInk.color
+                            )
+                        }
+                        com.iloveyoupdf.app.ui.reader.ReaderMenu(
+                            expanded = showReaderMenu,
+                            onDismiss = { showReaderMenu = false },
+                            onReadAloud = { readingAutoPlay = true; readingMode = true; viewModel.triggerOcrForAllPages(context) },
+                            onReadingMode = { readingAutoPlay = false; readingMode = true; viewModel.triggerOcrForAllPages(context) }
+                        )
+                    }
                 }
             }
 
@@ -2256,6 +2283,25 @@ fun PdfViewerScreen(
                 bookmarkUri?.let { uri -> bookmarkedPages = PdfPageBookmarksManager.toggle(context, uri, page) }
             }
         )
+
+        // ── Reading mode (reflowed text) + read aloud ──
+        if (readingMode) {
+            val readerLines = remember(state.ocrBlocksByPage) {
+                com.iloveyoupdf.app.ui.reader.toReflowLines(state.ocrBlocksByPage) { b ->
+                    com.iloveyoupdf.app.reader.ReflowLine(b.text, b.left, b.top, b.right, b.bottom, b.style?.bold == true)
+                }
+            }
+            com.iloveyoupdf.app.ui.reader.ReadingModeOverlay(
+                title = state.document?.name.orEmpty(),
+                linesByPage = readerLines,
+                loading = state.ocrPagesInProgress.isNotEmpty() || state.ocrBlocksByPage.size < safePageCount,
+                startPage = currentPageIndex,
+                autoPlay = readingAutoPlay,
+                pageImage = { p -> state.pageBitmaps.getOrNull(p)?.takeIf { !it.isRecycled }?.asImageBitmap() },
+                onRunOcr = { viewModel.triggerOcrForAllPages(context) },
+                onClose = { page -> readingMode = false; scrollToPage(page) }
+            )
+        }
 
         // ── In-place edit of the page's own text ──
         textEditTarget?.let { target ->
