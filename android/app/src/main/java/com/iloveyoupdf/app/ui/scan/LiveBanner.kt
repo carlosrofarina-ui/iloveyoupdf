@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
-import com.iloveyoupdf.app.R
+import com.chethan616.clearpdf.R
 import com.iloveyoupdf.app.ui.Brand
 
 /** Reads the computer's "Escanear com o celular" QR with Google's code scanner (no camera permission). */

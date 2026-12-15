@@ -177,7 +177,7 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
         liveJob?.cancel()
         toEncode = Channel(Channel.UNLIMITED)
         val sender = LiveSender(target)
-        val queue = LiveQueue(sender::send)
+        val queue = LiveQueue { p -> sender.send(p.jpeg, p.key) }
         fun publish(status: LiveStatus) = _state.update {
             it.copy(live = LiveUi(status, queue.sent, queue.pending(), queue.batchSent, queue.failed))
         }
