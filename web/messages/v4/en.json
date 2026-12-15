@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} files: each one is processed separately (2 at a time) and you download everything as a ZIP. Up to {max}.",
+    "tooMany": "At most {max} files per batch.",
+    "summary": "{ok} of {total} files ready.",
+    "zip": "Download all as ZIP ({count})",
+    "queued": "Queued",
+    "downloadOne": "Download",
+    "progress": "Batch progress"
+  },
+  "compare": {
+    "original": "Original",
+    "revised": "New version",
+    "run": "Compare",
+    "onlyPdf": "Choose PDF files.",
+    "noText": "We found no text in one of the PDFs. If it is scanned, run OCR on it first.",
+    "unreadable": "One of the PDFs couldn’t be read.",
+    "result": "Comparison result",
+    "summary": "{count, plural, one {# difference} other {# differences}}",
+    "legend": "Legend",
+    "added": "Added",
+    "removed": "Removed",
+    "changed": "Changed",
+    "position": "{n} of {total}",
+    "prev": "Previous difference",
+    "next": "Next difference",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "page": "Page {n}",
+    "emptyPage": "Page without text",
+    "keys": "Shortcuts: N or J for the next difference, P or K for the previous one. Both columns scroll together."
+  },
+  "ops": {
+    "title": "History",
+    "lead": "Every operation finished with your account: run it again with the same options or open the saved file.",
+    "retention": "We keep the history for {days} days. Only names, sizes and options; never file contents or passwords.",
+    "clear": "Delete all",
+    "confirmClear": "Delete the whole history? Files in My files stay there.",
+    "empty": "No operations yet.",
+    "browse": "Browse the tools",
+    "files": "{first} and {count} more",
+    "continue": "Continue",
+    "inMyFiles": "In My files",
+    "delete": "Delete {name} from history",
+    "pagination": "History pages",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}",
+    "loadFailed": "The history couldn’t be loaded.",
+    "resumed": "Options from the earlier operation restored. Upload the files again.",
+    "draftRestored": "We restored the options you left here.",
+    "discard": "Discard",
+    "status": {
+      "succeeded": "Completed",
+      "partial": "Partial",
+      "failed": "Failed"
+    }
+  },
+  "account": {
+    "history": "History"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "We don’t keep your files. Each upload is processed in memory and discarded once the result is delivered.",
+        "Image tools run entirely in your browser; nothing is uploaded.",
+        "We use no tracking cookies. Only your theme preference is stored, in your own browser.",
+        "Technical server logs (date, route, response code) may be kept for up to 7 days to diagnose failures.",
+        "With an account, we record each finished operation (tool, file names and sizes, options without passwords, and date) for up to 90 days. You can delete items or the whole history at any time.",
+        "Options you fill in on a tool are saved only in your browser so you can pick up after reloading the page."
+      ]
+    }
+  }
+}

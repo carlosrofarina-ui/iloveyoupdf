@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} fișiere: fiecare este procesat separat (câte 2) și descărcați totul într-un ZIP. Maximum {max}.",
+    "tooMany": "Maximum {max} fișiere pe lot.",
+    "summary": "{ok} din {total} fișiere gata.",
+    "zip": "Descarcă tot ca ZIP ({count})",
+    "queued": "În așteptare",
+    "downloadOne": "Descarcă",
+    "progress": "Progresul lotului"
+  },
+  "compare": {
+    "original": "Original",
+    "revised": "Versiune nouă",
+    "run": "Compară",
+    "onlyPdf": "Alegeți fișiere PDF.",
+    "noText": "Nu s-a găsit text într-unul dintre PDF-uri. Dacă este scanat, rulați mai întâi OCR.",
+    "unreadable": "Unul dintre PDF-uri nu a putut fi citit.",
+    "result": "Rezultatul comparației",
+    "summary": "{count, plural, one {# diferență} few {# diferențe} other {# de diferențe}}",
+    "legend": "Legendă",
+    "added": "Adăugat",
+    "removed": "Eliminat",
+    "changed": "Modificat",
+    "position": "{n} din {total}",
+    "prev": "Diferența anterioară",
+    "next": "Diferența următoare",
+    "zoomIn": "Mărește",
+    "zoomOut": "Micșorează",
+    "page": "Pagina {n}",
+    "emptyPage": "Pagină fără text",
+    "keys": "Scurtături: N sau J pentru diferența următoare, P sau K pentru cea anterioară. Ambele coloane derulează împreună."
+  },
+  "ops": {
+    "title": "Istoric",
+    "lead": "Fiecare operațiune încheiată cu contul dvs.: refaceți-o cu aceleași opțiuni sau deschideți fișierul salvat.",
+    "retention": "Păstrăm istoricul {days} zile. Doar nume, dimensiuni și opțiuni; niciodată conținutul fișierelor sau parole.",
+    "clear": "Șterge tot",
+    "confirmClear": "Ștergeți tot istoricul? Fișierele din Fișierele mele rămân.",
+    "empty": "Încă nicio operațiune.",
+    "browse": "Vezi instrumentele",
+    "files": "{first} și încă {count}",
+    "continue": "Continuă",
+    "inMyFiles": "În Fișierele mele",
+    "delete": "Șterge {name} din istoric",
+    "pagination": "Paginile istoricului",
+    "prev": "Anterioara",
+    "next": "Următoarea",
+    "pageOf": "Pagina {page} din {pages}",
+    "loadFailed": "Istoricul nu a putut fi încărcat.",
+    "resumed": "Opțiunile operațiunii anterioare au fost restaurate. Încărcați din nou fișierele.",
+    "draftRestored": "Am recuperat opțiunile lăsate aici.",
+    "discard": "Renunță",
+    "status": {
+      "succeeded": "Finalizată",
+      "partial": "Parțială",
+      "failed": "Eșuată"
+    }
+  },
+  "account": {
+    "history": "Istoric"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Nu păstrăm fișierele tale. Fiecare încărcare e procesată în memorie și eliminată după livrarea rezultatului.",
+        "Instrumentele pentru imagini rulează integral în browser; nu se încarcă nimic.",
+        "Nu folosim cookie-uri de urmărire. Se salvează doar tema aleasă, în propriul tău browser.",
+        "Jurnalele tehnice ale serverului (dată, rută, cod de răspuns) pot fi păstrate până la 7 zile pentru diagnosticarea erorilor.",
+        "Cu un cont, înregistrăm fiecare operațiune încheiată (instrument, numele și dimensiunile fișierelor, opțiuni fără parole și data) timp de până la 90 de zile. Puteți șterge elemente sau tot istoricul oricând.",
+        "Opțiunile completate într-un instrument sunt salvate doar în browserul dvs., pentru a continua după reîncărcarea paginii."
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} Dateien: Jede wird einzeln verarbeitet (2 gleichzeitig) und Sie laden alles als ZIP herunter. Höchstens {max}.",
+    "tooMany": "Höchstens {max} Dateien pro Stapel.",
+    "summary": "{ok} von {total} Dateien fertig.",
+    "zip": "Alles als ZIP herunterladen ({count})",
+    "queued": "In Warteschlange",
+    "downloadOne": "Herunterladen",
+    "progress": "Stapelfortschritt"
+  },
+  "compare": {
+    "original": "Original",
+    "revised": "Neue Version",
+    "run": "Vergleichen",
+    "onlyPdf": "Wählen Sie PDF-Dateien.",
+    "noText": "In einem der PDFs wurde kein Text gefunden. Ist es gescannt, zuerst OCR ausführen.",
+    "unreadable": "Eines der PDFs konnte nicht gelesen werden.",
+    "result": "Vergleichsergebnis",
+    "summary": "{count, plural, one {# Unterschied} other {# Unterschiede}}",
+    "legend": "Legende",
+    "added": "Hinzugefügt",
+    "removed": "Entfernt",
+    "changed": "Geändert",
+    "position": "{n} von {total}",
+    "prev": "Vorheriger Unterschied",
+    "next": "Nächster Unterschied",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "page": "Seite {n}",
+    "emptyPage": "Seite ohne Text",
+    "keys": "Tastenkürzel: N oder J für den nächsten Unterschied, P oder K für den vorherigen. Beide Spalten scrollen gemeinsam."
+  },
+  "ops": {
+    "title": "Verlauf",
+    "lead": "Jeder abgeschlossene Vorgang mit Ihrem Konto: mit denselben Optionen wiederholen oder die gespeicherte Datei öffnen.",
+    "retention": "Wir bewahren den Verlauf {days} Tage auf. Nur Namen, Größen und Optionen; niemals Dateiinhalte oder Passwörter.",
+    "clear": "Alles löschen",
+    "confirmClear": "Den gesamten Verlauf löschen? Dateien in Meine Dateien bleiben erhalten.",
+    "empty": "Noch keine Vorgänge.",
+    "browse": "Werkzeuge ansehen",
+    "files": "{first} und {count} weitere",
+    "continue": "Fortsetzen",
+    "inMyFiles": "In Meine Dateien",
+    "delete": "{name} aus dem Verlauf löschen",
+    "pagination": "Verlaufsseiten",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "pageOf": "Seite {page} von {pages}",
+    "loadFailed": "Der Verlauf konnte nicht geladen werden.",
+    "resumed": "Optionen des früheren Vorgangs wiederhergestellt. Laden Sie die Dateien erneut hoch.",
+    "draftRestored": "Wir haben Ihre hier eingegebenen Optionen wiederhergestellt.",
+    "discard": "Verwerfen",
+    "status": {
+      "succeeded": "Abgeschlossen",
+      "partial": "Teilweise",
+      "failed": "Fehlgeschlagen"
+    }
+  },
+  "account": {
+    "history": "Verlauf"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Wir behalten deine Dateien nicht. Jeder Upload wird im Arbeitsspeicher verarbeitet und nach Lieferung des Ergebnisses verworfen.",
+        "Bildwerkzeuge laufen vollständig im Browser; nichts wird hochgeladen.",
+        "Wir verwenden keine Tracking-Cookies. Nur deine Design-Einstellung wird gespeichert, in deinem eigenen Browser.",
+        "Technische Serverprotokolle (Datum, Route, Antwortcode) können bis zu 7 Tage aufbewahrt werden, um Fehler zu analysieren.",
+        "Mit Konto speichern wir jeden abgeschlossenen Vorgang (Werkzeug, Dateinamen und -größen, Optionen ohne Passwörter und Datum) bis zu 90 Tage. Sie können einzelne Einträge oder den ganzen Verlauf jederzeit löschen.",
+        "Optionen, die Sie in einem Werkzeug eingeben, werden nur in Ihrem Browser gespeichert, damit Sie nach dem Neuladen weitermachen können."
+      ]
+    }
+  }
+}

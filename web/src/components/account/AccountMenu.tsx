@@ -38,6 +38,7 @@ export function AccountMenu() {
         <div role="menu" className="absolute end-0 mt-2 w-64 glass rounded-2xl p-2 shadow-xl">
           <p className="px-4 py-2 text-xs text-ink/65 dark:text-white/60 truncate">{me.user.email}</p>
           <Link role="menuitem" href="/files" className={item} onClick={() => setOpen(false)}>{t("myFiles")}</Link>
+          <Link role="menuitem" href="/history" className={item} onClick={() => setOpen(false)}>{t("history")}</Link>
           <Link role="menuitem" href="/sign-requests" className={item} onClick={() => setOpen(false)}>{t("signRequests")}</Link>
           <button role="menuitem" type="button" className={`${item} w-full text-start`} onClick={async () => { await signOut({ redirect: false }); window.location.assign(`/${locale}`); }}>{t("signOut")}</button>
         </div>

@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} file: ognuno viene elaborato separatamente (2 alla volta) e scarichi tutto in uno ZIP. Massimo {max}.",
+    "tooMany": "Al massimo {max} file per lotto.",
+    "summary": "{ok} di {total} file pronti.",
+    "zip": "Scarica tutto in ZIP ({count})",
+    "queued": "In coda",
+    "downloadOne": "Scarica",
+    "progress": "Avanzamento del lotto"
+  },
+  "compare": {
+    "original": "Originale",
+    "revised": "Nuova versione",
+    "run": "Confronta",
+    "onlyPdf": "Scegli file PDF.",
+    "noText": "Nessun testo trovato in uno dei PDF. Se è scansionato, passalo prima all’OCR.",
+    "unreadable": "Impossibile leggere uno dei PDF.",
+    "result": "Risultato del confronto",
+    "summary": "{count, plural, one {# differenza} other {# differenze}}",
+    "legend": "Legenda",
+    "added": "Aggiunto",
+    "removed": "Rimosso",
+    "changed": "Modificato",
+    "position": "{n} di {total}",
+    "prev": "Differenza precedente",
+    "next": "Differenza successiva",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "page": "Pagina {n}",
+    "emptyPage": "Pagina senza testo",
+    "keys": "Scorciatoie: N o J per la differenza successiva, P o K per la precedente. Le due colonne scorrono insieme."
+  },
+  "ops": {
+    "title": "Cronologia",
+    "lead": "Ogni operazione completata con il tuo account: rifalla con le stesse opzioni o apri il file salvato.",
+    "retention": "Conserviamo la cronologia per {days} giorni. Solo nomi, dimensioni e opzioni; mai il contenuto dei file né le password.",
+    "clear": "Elimina tutto",
+    "confirmClear": "Eliminare tutta la cronologia? I file in I miei file restano lì.",
+    "empty": "Nessuna operazione per ora.",
+    "browse": "Vedi gli strumenti",
+    "files": "{first} e altri {count}",
+    "continue": "Continua",
+    "inMyFiles": "In I miei file",
+    "delete": "Elimina {name} dalla cronologia",
+    "pagination": "Pagine della cronologia",
+    "prev": "Precedente",
+    "next": "Successiva",
+    "pageOf": "Pagina {page} di {pages}",
+    "loadFailed": "Impossibile caricare la cronologia.",
+    "resumed": "Opzioni dell’operazione precedente ripristinate. Carica di nuovo i file.",
+    "draftRestored": "Abbiamo recuperato le opzioni che avevi lasciato qui.",
+    "discard": "Scarta",
+    "status": {
+      "succeeded": "Completata",
+      "partial": "Parziale",
+      "failed": "Non riuscita"
+    }
+  },
+  "account": {
+    "history": "Cronologia"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Non conserviamo i tuoi file. Ogni caricamento è elaborato in memoria ed eliminato una volta consegnato il risultato.",
+        "Gli strumenti per immagini funzionano interamente nel browser; non si carica nulla.",
+        "Non usiamo cookie di tracciamento. Viene salvata solo la preferenza del tema, nel tuo browser.",
+        "I log tecnici del server (data, percorso, codice di risposta) possono essere conservati fino a 7 giorni per diagnosticare guasti.",
+        "Con un account registriamo ogni operazione completata (strumento, nomi e dimensioni dei file, opzioni senza password e data) fino a 90 giorni. Puoi eliminare singole voci o tutta la cronologia in qualsiasi momento.",
+        "Le opzioni inserite in uno strumento sono salvate solo nel tuo browser per riprendere dopo aver ricaricato la pagina."
+      ]
+    }
+  }
+}

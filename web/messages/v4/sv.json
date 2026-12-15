@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} filer: varje fil bearbetas separat (2 åt gången) och du laddar ner allt som ZIP. Högst {max}.",
+    "tooMany": "Högst {max} filer per omgång.",
+    "summary": "{ok} av {total} filer klara.",
+    "zip": "Ladda ner allt som ZIP ({count})",
+    "queued": "I kö",
+    "downloadOne": "Ladda ner",
+    "progress": "Omgångens förlopp"
+  },
+  "compare": {
+    "original": "Original",
+    "revised": "Ny version",
+    "run": "Jämför",
+    "onlyPdf": "Välj PDF-filer.",
+    "noText": "Ingen text hittades i en av PDF-filerna. Om den är skannad, kör OCR först.",
+    "unreadable": "En av PDF-filerna kunde inte läsas.",
+    "result": "Jämförelseresultat",
+    "summary": "{count, plural, one {# skillnad} other {# skillnader}}",
+    "legend": "Teckenförklaring",
+    "added": "Tillagt",
+    "removed": "Borttaget",
+    "changed": "Ändrat",
+    "position": "{n} av {total}",
+    "prev": "Föregående skillnad",
+    "next": "Nästa skillnad",
+    "zoomIn": "Zooma in",
+    "zoomOut": "Zooma ut",
+    "page": "Sida {n}",
+    "emptyPage": "Sida utan text",
+    "keys": "Kortkommandon: N eller J för nästa skillnad, P eller K för föregående. Båda kolumnerna rullar tillsammans."
+  },
+  "ops": {
+    "title": "Historik",
+    "lead": "Varje slutförd åtgärd med ditt konto: gör om den med samma alternativ eller öppna den sparade filen.",
+    "retention": "Vi sparar historiken i {days} dagar. Bara namn, storlekar och alternativ; aldrig filinnehåll eller lösenord.",
+    "clear": "Radera allt",
+    "confirmClear": "Radera hela historiken? Filerna i Mina filer finns kvar.",
+    "empty": "Inga åtgärder än.",
+    "browse": "Se verktygen",
+    "files": "{first} och {count} till",
+    "continue": "Fortsätt",
+    "inMyFiles": "I Mina filer",
+    "delete": "Radera {name} från historiken",
+    "pagination": "Historiksidor",
+    "prev": "Föregående",
+    "next": "Nästa",
+    "pageOf": "Sida {page} av {pages}",
+    "loadFailed": "Historiken kunde inte laddas.",
+    "resumed": "Alternativen från den tidigare åtgärden har återställts. Ladda upp filerna igen.",
+    "draftRestored": "Vi återställde alternativen du lämnade här.",
+    "discard": "Släng",
+    "status": {
+      "succeeded": "Klar",
+      "partial": "Delvis",
+      "failed": "Misslyckades"
+    }
+  },
+  "account": {
+    "history": "Historik"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Vi sparar inte dina filer. Varje uppladdning bearbetas i minnet och kastas när resultatet levererats.",
+        "Bildverktygen körs helt i webbläsaren; inget laddas upp.",
+        "Vi använder inga spårningscookies. Bara ditt temaval sparas, i din egen webbläsare.",
+        "Tekniska serverloggar (datum, sökväg, svarskod) kan sparas i upp till 7 dagar för felsökning.",
+        "Med ett konto registrerar vi varje slutförd åtgärd (verktyg, filnamn och storlekar, alternativ utan lösenord och datum) i upp till 90 dagar. Du kan radera poster eller hela historiken när som helst.",
+        "Alternativ du fyller i ett verktyg sparas bara i din webbläsare så att du kan fortsätta efter att ha laddat om sidan."
+      ]
+    }
+  }
+}

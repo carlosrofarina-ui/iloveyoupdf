@@ -89,3 +89,19 @@ export const authTokens = pgTable("auth_tokens", {
   usedAt: timestamp("used_at", { mode: "date" }),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 }, (t) => [uniqueIndex("auth_tokens_hash_idx").on(t.tokenHash), index("auth_tokens_user_idx").on(t.userId, t.kind)]);
+
+/** Histórico de operações: one row per finished tool run (names, sizes, options — never the bytes nor passwords). */
+export const operations = pgTable("operations", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  tool: text("tool").notNull(),
+  fileNames: jsonb("file_names").$type<string[]>().notNull(),
+  options: jsonb("options").$type<Record<string, string>>().notNull().default({}),
+  /** bytes sent (sum of inputs) and received (sum of results) */
+  inputSize: bigint("input_size", { mode: "number" }).notNull().default(0),
+  outputSize: bigint("output_size", { mode: "number" }).notNull().default(0),
+  status: text("status").$type<"succeeded" | "partial" | "failed">().notNull(),
+  /** set when a result was saved to "Meus arquivos" */
+  fileId: uuid("file_id").references(() => files.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
+}, (t) => [index("operations_user_idx").on(t.userId, t.createdAt)]);

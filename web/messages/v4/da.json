@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} filer: hver fil behandles separat (2 ad gangen), og du downloader det hele som ZIP. Højst {max}.",
+    "tooMany": "Højst {max} filer pr. omgang.",
+    "summary": "{ok} af {total} filer klar.",
+    "zip": "Download alt som ZIP ({count})",
+    "queued": "I kø",
+    "downloadOne": "Download",
+    "progress": "Omgangens fremskridt"
+  },
+  "compare": {
+    "original": "Original",
+    "revised": "Ny version",
+    "run": "Sammenlign",
+    "onlyPdf": "Vælg PDF-filer.",
+    "noText": "Der blev ikke fundet tekst i en af PDF-filerne. Er den scannet, så kør OCR først.",
+    "unreadable": "En af PDF-filerne kunne ikke læses.",
+    "result": "Sammenligningsresultat",
+    "summary": "{count, plural, one {# forskel} other {# forskelle}}",
+    "legend": "Signaturforklaring",
+    "added": "Tilføjet",
+    "removed": "Fjernet",
+    "changed": "Ændret",
+    "position": "{n} af {total}",
+    "prev": "Forrige forskel",
+    "next": "Næste forskel",
+    "zoomIn": "Zoom ind",
+    "zoomOut": "Zoom ud",
+    "page": "Side {n}",
+    "emptyPage": "Side uden tekst",
+    "keys": "Genveje: N eller J for næste forskel, P eller K for forrige. Begge kolonner ruller sammen."
+  },
+  "ops": {
+    "title": "Historik",
+    "lead": "Hver afsluttet handling med din konto: gentag den med de samme indstillinger, eller åbn den gemte fil.",
+    "retention": "Vi gemmer historikken i {days} dage. Kun navne, størrelser og indstillinger; aldrig filindhold eller adgangskoder.",
+    "clear": "Slet alt",
+    "confirmClear": "Slet hele historikken? Filerne i Mine filer bliver liggende.",
+    "empty": "Ingen handlinger endnu.",
+    "browse": "Se værktøjerne",
+    "files": "{first} og {count} mere",
+    "continue": "Fortsæt",
+    "inMyFiles": "I Mine filer",
+    "delete": "Slet {name} fra historikken",
+    "pagination": "Historiksider",
+    "prev": "Forrige",
+    "next": "Næste",
+    "pageOf": "Side {page} af {pages}",
+    "loadFailed": "Historikken kunne ikke indlæses.",
+    "resumed": "Indstillingerne fra den tidligere handling er gendannet. Upload filerne igen.",
+    "draftRestored": "Vi har gendannet de indstillinger, du efterlod her.",
+    "discard": "Kassér",
+    "status": {
+      "succeeded": "Fuldført",
+      "partial": "Delvis",
+      "failed": "Mislykkedes"
+    }
+  },
+  "account": {
+    "history": "Historik"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Vi gemmer ikke dine filer. Hver upload behandles i hukommelsen og kasseres, når resultatet er leveret.",
+        "Billedværktøjerne kører helt i browseren; intet uploades.",
+        "Vi bruger ingen sporingscookies. Kun dit temavalg gemmes, i din egen browser.",
+        "Tekniske serverlogs (dato, rute, svarkode) kan gemmes i op til 7 dage til fejlfinding.",
+        "Med en konto registrerer vi hver afsluttet handling (værktøj, filnavne og -størrelser, indstillinger uden adgangskoder og dato) i op til 90 dage. Du kan slette elementer eller hele historikken når som helst.",
+        "Indstillinger, du udfylder i et værktøj, gemmes kun i din browser, så du kan fortsætte efter genindlæsning af siden."
+      ]
+    }
+  }
+}

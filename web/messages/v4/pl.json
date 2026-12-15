@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "Plików: {count} — każdy jest przetwarzany osobno (po 2 naraz), a całość pobierasz jako ZIP. Maksymalnie {max}.",
+    "tooMany": "Maksymalnie {max} plików w partii.",
+    "summary": "Gotowe pliki: {ok} z {total}.",
+    "zip": "Pobierz wszystko jako ZIP ({count})",
+    "queued": "W kolejce",
+    "downloadOne": "Pobierz",
+    "progress": "Postęp partii"
+  },
+  "compare": {
+    "original": "Oryginał",
+    "revised": "Nowa wersja",
+    "run": "Porównaj",
+    "onlyPdf": "Wybierz pliki PDF.",
+    "noText": "W jednym z plików PDF nie znaleziono tekstu. Jeśli jest zeskanowany, najpierw użyj OCR.",
+    "unreadable": "Nie udało się odczytać jednego z plików PDF.",
+    "result": "Wynik porównania",
+    "summary": "{count, plural, one {# różnica} few {# różnice} other {# różnic}}",
+    "legend": "Legenda",
+    "added": "Dodano",
+    "removed": "Usunięto",
+    "changed": "Zmieniono",
+    "position": "{n} z {total}",
+    "prev": "Poprzednia różnica",
+    "next": "Następna różnica",
+    "zoomIn": "Powiększ",
+    "zoomOut": "Pomniejsz",
+    "page": "Strona {n}",
+    "emptyPage": "Strona bez tekstu",
+    "keys": "Skróty: N lub J — następna różnica, P lub K — poprzednia. Obie kolumny przewijają się razem."
+  },
+  "ops": {
+    "title": "Historia",
+    "lead": "Każda zakończona operacja na Twoim koncie: powtórz ją z tymi samymi opcjami lub otwórz zapisany plik.",
+    "retention": "Historię przechowujemy przez {days} dni. Tylko nazwy, rozmiary i opcje; nigdy zawartość plików ani hasła.",
+    "clear": "Usuń wszystko",
+    "confirmClear": "Usunąć całą historię? Pliki w Moich plikach pozostaną.",
+    "empty": "Brak operacji.",
+    "browse": "Zobacz narzędzia",
+    "files": "{first} i {count} więcej",
+    "continue": "Kontynuuj",
+    "inMyFiles": "W Moich plikach",
+    "delete": "Usuń {name} z historii",
+    "pagination": "Strony historii",
+    "prev": "Poprzednia",
+    "next": "Następna",
+    "pageOf": "Strona {page} z {pages}",
+    "loadFailed": "Nie udało się wczytać historii.",
+    "resumed": "Przywrócono opcje poprzedniej operacji. Prześlij pliki ponownie.",
+    "draftRestored": "Przywróciliśmy opcje, które tu zostawiłeś.",
+    "discard": "Odrzuć",
+    "status": {
+      "succeeded": "Zakończona",
+      "partial": "Częściowa",
+      "failed": "Nieudana"
+    }
+  },
+  "account": {
+    "history": "Historia"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Nie przechowujemy twoich plików. Każde przesłanie jest przetwarzane w pamięci i usuwane po dostarczeniu wyniku.",
+        "Narzędzia do obrazów działają w całości w przeglądarce; nic nie jest wysyłane.",
+        "Nie używamy śledzących plików cookie. Zapisywany jest tylko wybór motywu, w twojej przeglądarce.",
+        "Techniczne logi serwera (data, ścieżka, kod odpowiedzi) mogą być przechowywane do 7 dni w celu diagnozowania awarii.",
+        "Na koncie zapisujemy każdą zakończoną operację (narzędzie, nazwy i rozmiary plików, opcje bez haseł oraz datę) przez maksymalnie 90 dni. W każdej chwili możesz usunąć pozycje lub całą historię.",
+        "Opcje wpisane w narzędziu są zapisywane tylko w Twojej przeglądarce, aby można było wrócić do nich po odświeżeniu strony."
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} file: masing-masing diproses terpisah (2 sekaligus) dan Anda mengunduh semuanya dalam ZIP. Maksimal {max}.",
+    "tooMany": "Maksimal {max} file per batch.",
+    "summary": "{ok} dari {total} file siap.",
+    "zip": "Unduh semua sebagai ZIP ({count})",
+    "queued": "Dalam antrean",
+    "downloadOne": "Unduh",
+    "progress": "Progres batch"
+  },
+  "compare": {
+    "original": "Asli",
+    "revised": "Versi baru",
+    "run": "Bandingkan",
+    "onlyPdf": "Pilih file PDF.",
+    "noText": "Tidak ada teks di salah satu PDF. Jika hasil pindaian, jalankan OCR dulu.",
+    "unreadable": "Salah satu PDF tidak dapat dibaca.",
+    "result": "Hasil perbandingan",
+    "summary": "{count, plural, other {# perbedaan}}",
+    "legend": "Keterangan",
+    "added": "Ditambahkan",
+    "removed": "Dihapus",
+    "changed": "Diubah",
+    "position": "{n} dari {total}",
+    "prev": "Perbedaan sebelumnya",
+    "next": "Perbedaan berikutnya",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "page": "Halaman {n}",
+    "emptyPage": "Halaman tanpa teks",
+    "keys": "Pintasan: N atau J untuk perbedaan berikutnya, P atau K untuk sebelumnya. Kedua kolom bergulir bersama."
+  },
+  "ops": {
+    "title": "Riwayat",
+    "lead": "Setiap operasi yang selesai dengan akun Anda: ulangi dengan opsi yang sama atau buka file yang disimpan.",
+    "retention": "Kami menyimpan riwayat selama {days} hari. Hanya nama, ukuran, dan opsi; tidak pernah isi file atau kata sandi.",
+    "clear": "Hapus semua",
+    "confirmClear": "Hapus seluruh riwayat? File di File saya tetap ada.",
+    "empty": "Belum ada operasi.",
+    "browse": "Lihat alat",
+    "files": "{first} dan {count} lainnya",
+    "continue": "Lanjutkan",
+    "inMyFiles": "Di File saya",
+    "delete": "Hapus {name} dari riwayat",
+    "pagination": "Halaman riwayat",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "pageOf": "Halaman {page} dari {pages}",
+    "loadFailed": "Riwayat tidak dapat dimuat.",
+    "resumed": "Opsi dari operasi sebelumnya dipulihkan. Unggah file lagi.",
+    "draftRestored": "Kami memulihkan opsi yang Anda tinggalkan di sini.",
+    "discard": "Buang",
+    "status": {
+      "succeeded": "Selesai",
+      "partial": "Sebagian",
+      "failed": "Gagal"
+    }
+  },
+  "account": {
+    "history": "Riwayat"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Kami tidak menyimpan file Anda. Setiap unggahan diproses di memori dan dibuang setelah hasil diberikan.",
+        "Alat gambar berjalan sepenuhnya di browser; tidak ada yang diunggah.",
+        "Kami tidak memakai cookie pelacak. Hanya preferensi tema yang disimpan, di browser Anda sendiri.",
+        "Log teknis server (tanggal, rute, kode respons) dapat disimpan hingga 7 hari untuk mendiagnosis gangguan.",
+        "Dengan akun, kami mencatat setiap operasi yang selesai (alat, nama dan ukuran file, opsi tanpa kata sandi, dan tanggal) hingga 90 hari. Anda dapat menghapus item atau seluruh riwayat kapan saja.",
+        "Opsi yang Anda isi di sebuah alat hanya disimpan di browser Anda agar bisa dilanjutkan setelah memuat ulang halaman."
+      ]
+    }
+  }
+}

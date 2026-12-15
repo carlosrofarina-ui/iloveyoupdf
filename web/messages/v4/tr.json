@@ -1,0 +1,74 @@
+{
+  "batch": {
+    "hint": "{count} dosya: her biri ayrı işlenir (aynı anda 2) ve hepsini ZIP olarak indirirsiniz. En fazla {max}.",
+    "tooMany": "Toplu işlemde en fazla {max} dosya.",
+    "summary": "{total} dosyadan {ok} tanesi hazır.",
+    "zip": "Tümünü ZIP olarak indir ({count})",
+    "queued": "Sırada",
+    "downloadOne": "İndir",
+    "progress": "Toplu işlem ilerlemesi"
+  },
+  "compare": {
+    "original": "Orijinal",
+    "revised": "Yeni sürüm",
+    "run": "Karşılaştır",
+    "onlyPdf": "PDF dosyaları seçin.",
+    "noText": "PDF’lerden birinde metin bulunamadı. Taranmışsa önce OCR uygulayın.",
+    "unreadable": "PDF’lerden biri okunamadı.",
+    "result": "Karşılaştırma sonucu",
+    "summary": "{count, plural, other {# fark}}",
+    "legend": "Açıklama",
+    "added": "Eklendi",
+    "removed": "Kaldırıldı",
+    "changed": "Değişti",
+    "position": "{n} / {total}",
+    "prev": "Önceki fark",
+    "next": "Sonraki fark",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "page": "Sayfa {n}",
+    "emptyPage": "Metinsiz sayfa",
+    "keys": "Kısayollar: sonraki fark için N veya J, önceki için P veya K. İki sütun birlikte kayar."
+  },
+  "ops": {
+    "title": "Geçmiş",
+    "lead": "Hesabınızla tamamlanan her işlem: aynı seçeneklerle yeniden yapın veya kaydedilen dosyayı açın.",
+    "retention": "Geçmişi {days} gün saklıyoruz. Yalnızca adlar, boyutlar ve seçenekler; dosya içeriği veya parolalar asla.",
+    "clear": "Tümünü sil",
+    "confirmClear": "Tüm geçmiş silinsin mi? Dosyalarım’daki dosyalar kalır.",
+    "empty": "Henüz işlem yok.",
+    "browse": "Araçlara göz at",
+    "files": "{first} ve {count} tane daha",
+    "continue": "Devam et",
+    "inMyFiles": "Dosyalarım’da",
+    "delete": "{name} geçmişten sil",
+    "pagination": "Geçmiş sayfaları",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "pageOf": "Sayfa {page} / {pages}",
+    "loadFailed": "Geçmiş yüklenemedi.",
+    "resumed": "Önceki işlemin seçenekleri geri yüklendi. Dosyaları yeniden yükleyin.",
+    "draftRestored": "Burada bıraktığınız seçenekleri geri yükledik.",
+    "discard": "Vazgeç",
+    "status": {
+      "succeeded": "Tamamlandı",
+      "partial": "Kısmi",
+      "failed": "Başarısız"
+    }
+  },
+  "account": {
+    "history": "Geçmiş"
+  },
+  "pages": {
+    "privacy": {
+      "body": [
+        "Dosyalarınızı saklamayız. Her yükleme bellekte işlenir ve sonuç teslim edilince silinir.",
+        "Görsel araçları tamamen tarayıcınızda çalışır; hiçbir şey yüklenmez.",
+        "İzleme çerezi kullanmayız. Yalnızca tema tercihiniz kendi tarayıcınızda saklanır.",
+        "Arızaları teşhis etmek için teknik sunucu kayıtları (tarih, yol, yanıt kodu) 7 güne kadar tutulabilir.",
+        "Hesabınız varsa, tamamlanan her işlemi (araç, dosya adları ve boyutları, parolasız seçenekler ve tarih) 90 güne kadar kaydederiz. Öğeleri veya tüm geçmişi istediğiniz zaman silebilirsiniz.",
+        "Bir araçta doldurduğunuz seçenekler, sayfayı yeniledikten sonra devam edebilmeniz için yalnızca tarayıcınızda saklanır."
+      ]
+    }
+  }
+}
