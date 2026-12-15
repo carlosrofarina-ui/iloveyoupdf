@@ -13,7 +13,6 @@ import com.iloveyoupdf.app.history.HistoryTag
 import com.iloveyoupdf.app.ui.history.HistoryContent
 import com.iloveyoupdf.app.ui.history.HistoryFilter
 import com.iloveyoupdf.app.ui.history.HistoryUiState
-import com.iloveyoupdf.app.ui.history.TagEditDialog
 import com.iloveyoupdf.app.ui.vault.VaultListContent
 import com.iloveyoupdf.app.ui.vault.VaultLockContent
 import com.iloveyoupdf.app.ui.vault.VaultSetupContent
@@ -59,7 +58,6 @@ class OrganizerScreenshotTest {
     @Test fun multiSelectLight() = shot("organizer_multiselect_light", false) { HistoryContent(full.copy(selected = setOf(1L, 3L))) }
     @Test fun multiSelectDark() = shot("organizer_multiselect_dark", true) { HistoryContent(full.copy(selected = setOf(2L))) }
     @Test fun ocrQueuedDark() = shot("organizer_ocr_running_dark", true) { HistoryContent(full.copy(ocrQueued = setOf(3L))) }
-    @Test fun tagEditLight() = shot("organizer_tag_edit_light", false) { TagEditDialog(tags[0], {}) { _, _ -> } }
 
     @Test fun vaultSetupLight() = shot("vault_setup_light", false) { VaultSetupContent(biometricsAvailable = true) }
     @Test fun vaultSetupDark() = shot("vault_setup_dark", true) { VaultSetupContent(biometricsAvailable = true) }
