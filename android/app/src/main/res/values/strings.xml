@@ -976,4 +976,11 @@
     <string name="whats_new_links_desc">Toque em um link para ir a outra página ou abrir um site ou link de e-mail.</string>
     <string name="whats_new_reliability_title">Um leitor de PDF mais confiável</string>
     <string name="whats_new_reliability_desc">PDFs grandes usam menos memória. O zoom com dois dedos, o arrasto de anotações e a organização de páginas estão mais confiáveis; as falhas no Android 9 e 10 foram corrigidas.</string>
+    <string name="shortcut_scan_short">Escanear</string>
+    <string name="shortcut_scan_long">Escanear documento para PDF</string>
+    <string name="shortcut_sign_short">Assinar PDF</string>
+    <string name="shortcut_sign_long">Assinar um documento PDF</string>
+    <string name="shortcut_disabled">Atalho indisponível</string>
+    <string name="app_link_label">Abrir ferramenta no iloveyoupdf</string>
+    <string name="activity_document_label">Documento</string>
 </resources>

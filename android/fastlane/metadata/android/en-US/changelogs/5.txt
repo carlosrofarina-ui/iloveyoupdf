@@ -1,0 +1,5 @@
+• New: Flows — save tool sequences and run them in batch, with progress
+• Scanner with Book, ID, Receipt and Whiteboard modes, OCR after scanning, and shadow and finger removal
+• Translate PDF in the tool catalog
+• Tool links from iloveyoupdf.org open straight in the app
+• Shortcuts: Scan, Merge, Compress and Sign

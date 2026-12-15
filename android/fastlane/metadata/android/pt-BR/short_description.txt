@@ -1,0 +1,1 @@
+Escanear, juntar, comprimir e assinar PDF, com OCR e conversão de Word para PDF

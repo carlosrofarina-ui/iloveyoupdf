@@ -46,6 +46,7 @@
              MainActivity forwards every VIEW / SEND here. -->
         <activity
             android:name=".DocumentActivity"
+            android:label="@string/activity_document_label"
             android:exported="false"
             android:documentLaunchMode="intoExisting"
             android:autoRemoveFromRecents="true"
@@ -55,6 +56,7 @@
 
         <activity
             android:name=".MainActivity"
+            android:label="@string/app_name"
             android:exported="true"
             android:hardwareAccelerated="true"
             android:windowSoftInputMode="adjustResize"
@@ -62,6 +64,54 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Android App Links: https://iloveyoupdf.org/<locale>/<tool> opens the tool here
+                 (AppLinkRouter). Verified by web/public/.well-known/assetlinks.json. One path per
+                 tool so other site pages (login, files…) stay in the browser. -->
+            <intent-filter android:autoVerify="true" android:label="@string/app_link_label">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="iloveyoupdf.org" />
+                <data android:host="www.iloveyoupdf.org" />
+                <data android:pathPattern="/.*/merge-pdf" />
+                <data android:pathPattern="/.*/split-pdf" />
+                <data android:pathPattern="/.*/organize-pdf" />
+                <data android:pathPattern="/.*/rotate-pdf" />
+                <data android:pathPattern="/.*/remove-pages" />
+                <data android:pathPattern="/.*/extract-pages" />
+                <data android:pathPattern="/.*/workflows" />
+                <data android:pathPattern="/.*/compare-pdf" />
+                <data android:pathPattern="/.*/compress-pdf" />
+                <data android:pathPattern="/.*/repair-pdf" />
+                <data android:pathPattern="/.*/ocr-pdf" />
+                <data android:pathPattern="/.*/pdf-to-pdfa" />
+                <data android:pathPattern="/.*/compress-image" />
+                <data android:pathPattern="/.*/word-to-pdf" />
+                <data android:pathPattern="/.*/powerpoint-to-pdf" />
+                <data android:pathPattern="/.*/excel-to-pdf" />
+                <data android:pathPattern="/.*/scan-to-pdf" />
+                <data android:pathPattern="/.*/jpg-to-pdf" />
+                <data android:pathPattern="/.*/html-to-pdf" />
+                <data android:pathPattern="/.*/pdf-to-word" />
+                <data android:pathPattern="/.*/pdf-to-powerpoint" />
+                <data android:pathPattern="/.*/pdf-to-excel" />
+                <data android:pathPattern="/.*/pdf-to-jpg" />
+                <data android:pathPattern="/.*/extract-text" />
+                <data android:pathPattern="/.*/pdf-to-markdown" />
+                <data android:pathPattern="/.*/translate-pdf" />
+                <data android:pathPattern="/.*/edit-pdf" />
+                <data android:pathPattern="/.*/page-numbers" />
+                <data android:pathPattern="/.*/watermark" />
+                <data android:pathPattern="/.*/crop-pdf" />
+                <data android:pathPattern="/.*/sign-pdf" />
+                <data android:pathPattern="/.*/resize-image" />
+                <data android:pathPattern="/.*/convert-to-jpg" />
+                <data android:pathPattern="/.*/protect-pdf" />
+                <data android:pathPattern="/.*/unlock-pdf" />
+                <data android:pathPattern="/.*/redact-pdf" />
             </intent-filter>
 
             <!-- Deep links for app shortcuts -->

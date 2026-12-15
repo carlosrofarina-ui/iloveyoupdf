@@ -75,16 +75,16 @@ open class MainActivity : ComponentActivity() {
         // the system's own cross-fade would just stack on top of ours.
         com.chethan616.clearpdf.ui.utils.LocaleHelper.suppressActivityTransition(this)
 
-        // Map deep-link URIs from app shortcuts to nav routes
-        val shortcutRoute: String? = intent?.data?.host?.let { host ->
-            when (host) {
-                "open" -> "pdf_viewer"
-                "merge" -> "merge_pdf"
-                "compress" -> "compress_pdf"
-                "create" -> "create_pdf"
-                else -> null
-            }
+        // App shortcuts (iloveyoupdf://…) and App Links (https://iloveyoupdf.org/<locale>/<tool>)
+        // → nav route; a link's language is applied when the app has it (AppLinkRouter).
+        val appLink = intent?.takeIf { it.action == Intent.ACTION_VIEW }?.data?.let { uri ->
+            com.iloveyoupdf.app.links.AppLinkRouter.parse(uri.scheme, uri.host, uri.path)
         }
+        // applyLocale only touches AppCompat when the language really changes (no restart loop).
+        if (savedInstanceState == null) appLink?.locale?.let { tag ->
+            com.chethan616.clearpdf.ui.utils.LocaleHelper.applyLocale(this, tag)
+        }
+        val shortcutRoute: String? = appLink?.route
 
         // Share sheet (SEND / SEND_MULTIPLE of PDFs or images): remember the files and ask which
         // tool to use. "Abrir com" (VIEW) keeps opening the document directly, below.

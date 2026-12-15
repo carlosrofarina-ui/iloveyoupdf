@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.iloveyoupdf.app",
+      "sha256_cert_fingerprints": [
+        "38:5E:BD:15:99:3F:7A:60:37:B7:64:D6:5E:9A:64:39:60:CE:57:D2:F7:98:4F:C1:60:CF:1B:6A:54:62:91:A8"
+      ]
+    }
+  }
+]

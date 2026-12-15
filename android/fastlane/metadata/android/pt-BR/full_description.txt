@@ -1,0 +1,36 @@
+O iloveyoupdf reúne num só app tudo o que você precisa para trabalhar com PDF no celular: escanear documentos, juntar PDF, comprimir PDF, assinar PDF, fazer OCR e converter Word para PDF, sem complicação.
+
+<b>Escaneie documentos com qualidade</b>
+• Scanner de documentos com recorte automático dos 4 cantos ou em retângulo
+• Modos Livro, Identidade, Recibo e Quadro branco
+• Filtros de cor, tons de cinza e preto e branco; remoção de sombras, dobras e dedos
+• Várias páginas num único PDF, com OCR logo após escanear
+
+<b>Organize e otimize</b>
+• Juntar PDF (mesclar vários arquivos), dividir PDF, extrair e remover páginas, girar e reordenar
+• Comprimir PDF para enviar por e-mail ou WhatsApp
+• Reparar PDF e converter para PDF/A
+• OCR em 17 idiomas: transforme páginas escaneadas em texto pesquisável e copiável
+
+<b>Converta em segundos</b>
+• Word para PDF, Excel para PDF, PowerPoint para PDF, JPG para PDF e HTML para PDF
+• PDF para Word, PDF para Excel, PDF para PowerPoint, PDF para JPG e PDF para Markdown
+• Traduzir PDF entre português, inglês e espanhol
+
+<b>Edite e assine</b>
+• Assinar PDF: desenhe, digite ou use a foto da sua assinatura e posicione na página
+• Editor de PDF com texto, imagens, formas, caneta e formulários
+• Números de página, marca d'água e recorte de páginas
+• Proteger PDF com senha, desbloquear PDF e ocultar (tarjar) informações sensíveis
+
+<b>Feito para o dia a dia</b>
+• Compartilhe um PDF ou foto de qualquer app e escolha a ferramenta
+• Fluxos: salve uma sequência de ferramentas (por exemplo, escanear → OCR → comprimir) e rode em lote
+• Histórico e favoritos para reencontrar seus arquivos
+• Visualizador de PDF, Word, Excel, PowerPoint, texto e imagens
+• Tema claro e escuro, em português, inglês e espanhol
+
+<b>Privacidade</b>
+Muitas ferramentas rodam no próprio aparelho, sem enviar nada. As que precisam do servidor enviam o arquivo apenas para processar e o resultado volta para você. Sem cadastro obrigatório.
+
+Também disponível no navegador: https://iloveyoupdf.org. Os links das ferramentas do site abrem direto no app.
