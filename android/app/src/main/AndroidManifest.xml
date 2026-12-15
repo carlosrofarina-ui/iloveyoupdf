@@ -221,6 +221,19 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
+        <!-- Home-screen widget (Jetpack Glance): "Scan now" + latest generated files. -->
+        <receiver
+            android:name="com.iloveyoupdf.app.widget.QuickWidgetReceiver"
+            android:label="@string/widget_label"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/quick_widget_info" />
+        </receiver>
+
         <!-- FileProvider for camera capture -->
         <provider
             android:name="androidx.core.content.FileProvider"

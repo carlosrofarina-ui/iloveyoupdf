@@ -72,3 +72,10 @@ fun toolIcon(id: String): ImageVector = when (id) {
     "redact-pdf" -> Icons.Rounded.FormatStrikethrough
     else -> Icons.Rounded.PictureAsPdf
 }
+
+/** A tool's name outside Compose (launcher shortcuts); falls back to the id. */
+fun toolNameFor(context: android.content.Context, toolId: String): String {
+    val tool = ToolCatalog.byId(toolId) ?: return toolId
+    val id = msgRes("tool_${toolKey(tool)}_name") ?: return toolId
+    return context.getString(id)
+}

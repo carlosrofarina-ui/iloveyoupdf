@@ -201,5 +201,6 @@ dependencies {
 
     // Optional Office engine (powered by LibreOffice) — installer differs per distribution.
     implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.glance.appwidget)
     implementation(libs.xz)
 }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">Escanear y recientes</string>
+    <string name="widget_description">Escanea un documento con un toque y abre los últimos archivos generados.</string>
+    <string name="widget_title">iloveyoupdf</string>
+    <string name="widget_scan_now">Escanear ahora</string>
+    <string name="widget_scan_now_desc">Abrir el escáner de documentos</string>
+    <string name="widget_recent">Últimos archivos</string>
+    <string name="widget_see_all">Ver todos</string>
+    <string name="widget_see_all_desc">Abrir el historial de archivos</string>
+    <string name="widget_empty">Los archivos que crees aparecerán aquí.</string>
+    <string name="widget_open_file_desc">Abrir %1$s</string>
+    <string name="incoming_unsupported">\"%1$s\" no es PDF ni imagen y se ignoró.</string>
+    <string name="incoming_too_large">\"%1$s\" supera los 200 MB y se ignoró.</string>
+    <string name="incoming_no_permission">Sin permiso para leer \"%1$s\". Vuelve a compartirlo desde la app de origen.</string>
+    <string name="incoming_unreadable">No se pudo leer \"%1$s\".</string>
+</resources>

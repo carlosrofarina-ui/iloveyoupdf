@@ -34,6 +34,7 @@ object HistoryRepository {
                     if (generated) HistoryItem.SOURCE_GENERATED else HistoryItem.SOURCE_OPENED,
                     sizeBytes, app.contentResolver.getType(uri),
                 )
+                if (generated) com.iloveyoupdf.app.widget.QuickWidget.refresh(app)
                 if (store.get(id)?.hasText == false) index(app, id)
             }
         }

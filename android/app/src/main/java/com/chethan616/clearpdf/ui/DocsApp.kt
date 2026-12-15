@@ -206,6 +206,19 @@ fun DocsApp(shortcutRoute: String? = null, incomingPdfUri: android.net.Uri? = nu
     ) {
         val backdrop = rememberLayerBackdrop()
         val navController = rememberNavController()
+        // Every tool opened feeds the "recent tools" launcher shortcuts (max 3).
+        val appContext = LocalContext.current.applicationContext
+        LaunchedEffect(navController) {
+            navController.currentBackStackEntryFlow.collect { entry ->
+                val toolId = com.iloveyoupdf.app.shortcuts.RecentTools.toolIdForRoute(
+                    entry.destination.route?.replace("{toolId}", entry.arguments?.getString("toolId").orEmpty()),
+                    entry.arguments?.getString("toolId"),
+                )
+                if (toolId != null) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    com.iloveyoupdf.app.shortcuts.RecentTools.record(appContext, toolId)
+                }
+            }
+        }
         // A document window (#29) closes once its document does: back from the viewer lands on
         // Home, and instead of showing Home inside the document's window we close the window,
         // returning to the app that opened the file.

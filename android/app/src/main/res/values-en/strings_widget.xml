@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">Scan and recents</string>
+    <string name="widget_description">Scan a document in one tap and open your latest files.</string>
+    <string name="widget_title">iloveyoupdf</string>
+    <string name="widget_scan_now">Scan now</string>
+    <string name="widget_scan_now_desc">Open the document scanner</string>
+    <string name="widget_recent">Latest files</string>
+    <string name="widget_see_all">See all</string>
+    <string name="widget_see_all_desc">Open the file history</string>
+    <string name="widget_empty">Files you create will show up here.</string>
+    <string name="widget_open_file_desc">Open %1$s</string>
+    <string name="incoming_unsupported">\"%1$s\" is not a PDF or image and was skipped.</string>
+    <string name="incoming_too_large">\"%1$s\" is over 200 MB and was skipped.</string>
+    <string name="incoming_no_permission">No permission to read \"%1$s\". Share it again from the source app.</string>
+    <string name="incoming_unreadable">Could not read \"%1$s\".</string>
+</resources>

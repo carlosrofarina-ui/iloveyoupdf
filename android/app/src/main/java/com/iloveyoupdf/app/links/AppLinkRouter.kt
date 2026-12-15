@@ -41,6 +41,7 @@ object AppLinkRouter {
         "create" to "create_pdf",
         "scan" to ToolCatalog.Routes.SCAN,
         "sign" to ToolCatalog.Routes.SIGN,
+        "history" to "history",
     )
 
     /** Null when the link is not ours (another site, a file URI…). */

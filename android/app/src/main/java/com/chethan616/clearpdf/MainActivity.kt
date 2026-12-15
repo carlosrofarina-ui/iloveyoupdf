@@ -13,6 +13,9 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.chethan616.clearpdf.ui.DocsApp
 
 open class MainActivity : ComponentActivity() {
@@ -88,14 +91,30 @@ open class MainActivity : ComponentActivity() {
 
         // Share sheet (SEND / SEND_MULTIPLE of PDFs or images): remember the files and ask which
         // tool to use. "Abrir com" (VIEW) keeps opening the document directly, below.
-        val shared = if (intent?.action == Intent.ACTION_SEND || intent?.action == Intent.ACTION_SEND_MULTIPLE) {
-            com.iloveyoupdf.app.share.ShareRouting.urisOf(intent).map { uri ->
-                com.iloveyoupdf.app.share.SharedFile(queryDisplayName(uri) ?: "file", contentResolver.getType(uri) ?: intent.type, uri.toString())
-            }
+        // The files are copied into the cache first (the URI grant is temporary); refused ones
+        // (wrong type, too large, no permission) are explained in a toast.
+        val sharedUris = if (intent?.action == Intent.ACTION_SEND || intent?.action == Intent.ACTION_SEND_MULTIPLE) {
+            com.iloveyoupdf.app.share.ShareRouting.urisOf(intent)
         } else emptyList()
-        if (shared.isNotEmpty()) {
-            com.iloveyoupdf.app.share.SharedInbox.files = shared
-            setContent { DocsApp(shortcutRoute = com.iloveyoupdf.app.share.SHARE_ROUTE, incomingPdfUri = null, documentWindow = isDocumentWindow) }
+        if (sharedUris.isNotEmpty()) {
+            val fallbackMime = intent?.type
+            lifecycleScope.launch {
+                val result = withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    com.iloveyoupdf.app.share.IncomingFiles.import(applicationContext, sharedUris, fallbackMime)
+                }
+                result.problems.firstOrNull()?.let { (name, problem) ->
+                    val msg = when (problem) {
+                        com.iloveyoupdf.app.share.IncomingProblem.UNSUPPORTED_TYPE -> R.string.incoming_unsupported
+                        com.iloveyoupdf.app.share.IncomingProblem.TOO_LARGE -> R.string.incoming_too_large
+                        com.iloveyoupdf.app.share.IncomingProblem.NO_PERMISSION -> R.string.incoming_no_permission
+                        com.iloveyoupdf.app.share.IncomingProblem.UNREADABLE -> R.string.incoming_unreadable
+                    }
+                    android.widget.Toast.makeText(this@MainActivity, getString(msg, name), android.widget.Toast.LENGTH_LONG).show()
+                }
+                com.iloveyoupdf.app.share.SharedInbox.files = result.files
+                val route = if (result.files.isNotEmpty()) com.iloveyoupdf.app.share.SHARE_ROUTE else null
+                setContent { DocsApp(shortcutRoute = route, incomingPdfUri = null, documentWindow = isDocumentWindow) }
+            }
             return
         }
 
