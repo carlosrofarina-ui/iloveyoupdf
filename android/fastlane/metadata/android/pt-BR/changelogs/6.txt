@@ -1,5 +1,0 @@
-• Novo: Fluxos — salve sequências de ferramentas e rode em lote, com progresso
-• Scanner com modos Livro, Identidade, Recibo e Quadro branco, OCR após escanear e remoção de sombras e dedos
-• Traduzir PDF no catálogo de ferramentas
-• Links de ferramentas do iloveyoupdf.org abrem direto no app
-• Atalhos: Escanear, Juntar, Comprimir e Assinar

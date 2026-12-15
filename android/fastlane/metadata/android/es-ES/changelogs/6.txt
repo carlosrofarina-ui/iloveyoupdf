@@ -1,5 +1,0 @@
-• Nuevo: Flujos — guarda secuencias de herramientas y ejecútalas en lote, con progreso
-• Escáner con modos Libro, Identidad, Recibo y Pizarra, OCR tras escanear y eliminación de sombras y dedos
-• Traducir PDF en el catálogo de herramientas
-• Los enlaces de herramientas de iloveyoupdf.org se abren directamente en la app
-• Accesos directos: Escanear, Unir, Comprimir y Firmar

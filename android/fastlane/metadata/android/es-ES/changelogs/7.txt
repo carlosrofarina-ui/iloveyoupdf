@@ -1,0 +1,3 @@
+• Nuevo: Formularios PDF — rellena campos (con obligatorios y aplanado) o crea formularios sobre cualquier PDF
+• Abre y comparte PDF e imágenes desde otras apps directamente a las herramientas
+• Widget en la pantalla de inicio y accesos directos dinámicos con los archivos recientes

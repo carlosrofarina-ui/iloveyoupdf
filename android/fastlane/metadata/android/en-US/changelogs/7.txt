@@ -1,0 +1,3 @@
+• New: PDF Forms — fill in fields (with required checks and flattening) or create forms on any PDF
+• Open and share PDFs and images from other apps straight into the tools
+• Home screen widget and dynamic shortcuts with your recent files
