@@ -87,12 +87,12 @@ object ShareIntents {
     fun shareFiles(context: Context, files: List<File>, mime: String? = null) = guarded(context) {
         val uris = files.map { contentUri(context, it) }
         val type = mime ?: commonMime(files.map { mimeFor(it.name) })
-        context.startActivity(chooser(send(uris, type), context.getString(R.string.ilyp_share_title)))
+        context.startActivity(chooser(send(uris, type), context.getString(R.string.ilyp_share_file_title)))
     }
 
     fun shareUris(context: Context, uris: List<Uri>, mime: String) = guarded(context) {
         val list = uris.map { shareableUri(context, it) }
-        context.startActivity(chooser(send(list, mime), context.getString(R.string.ilyp_share_title)))
+        context.startActivity(chooser(send(list, mime), context.getString(R.string.ilyp_share_file_title)))
     }
 
     fun openWith(context: Context, uri: Uri, mime: String) = guarded(context) {

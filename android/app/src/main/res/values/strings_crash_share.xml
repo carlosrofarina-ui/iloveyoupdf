@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ilyp_share">Compartilhar</string>
-    <string name="ilyp_share_title">Compartilhar arquivo</string>
+    <string name="ilyp_share_file_title">Compartilhar arquivo</string>
     <string name="ilyp_open_with">Abrir com</string>
     <string name="ilyp_share_failed">Não foi possível compartilhar este arquivo.</string>
     <string name="ilyp_crash_title">O app fechou inesperadamente</string>
