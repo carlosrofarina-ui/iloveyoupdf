@@ -36,7 +36,7 @@ object ShareIntents {
         }
     }
 
-    /** Pure: one MIME type for several files (`image/*` for mixed images, `*` + `/*` when mixed). */
+    // Pure: one MIME type for several files: the type itself, "image/(any)" for mixed images, "(any)/(any)" otherwise.
     fun commonMime(mimes: List<String>): String {
         val distinct = mimes.distinct()
         if (distinct.size == 1) return distinct[0]
