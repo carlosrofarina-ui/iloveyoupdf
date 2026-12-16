@@ -20,6 +20,8 @@ class FilePathsTest {
     private val ctx = ApplicationProvider.getApplicationContext<Context>()
     private val authority get() = ctx.packageName + ".provider"
 
+    @org.junit.Before fun reset() = resetFileProviderCache()
+
     private fun uriFor(f: File) = FileProvider.getUriForFile(ctx, authority, f.apply { parentFile?.mkdirs(); writeText("x") })
 
     private fun refused(f: File) {
@@ -53,5 +55,14 @@ class FilePathsTest {
         refused(File(ctx.filesDir, "signature_vault/s1"))
         val ext = ctx.getExternalFilesDir(null)
         if (ext != null) refused(File(ext, "elsewhere/a.pdf"))
+    }
+}
+
+/** FileProvider caches its roots per authority in a static map; Robolectric gives each test a new dataDir. */
+internal fun resetFileProviderCache() {
+    runCatching {
+        val f = androidx.core.content.FileProvider::class.java.getDeclaredField("sCache").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        synchronized(f.get(null) as Any) { (f.get(null) as MutableMap<Any?, Any?>).clear() }
     }
 }
