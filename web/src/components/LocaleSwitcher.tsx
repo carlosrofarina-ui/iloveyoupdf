@@ -51,9 +51,11 @@ export function LocaleSwitcher() {
     <div ref={box} className="relative">
       <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open}
         aria-label={`${t("language")}: ${LOCALES[locale].name}`} data-testid="locale-button"
-        className="h-10 inline-flex items-center gap-2 rounded-full border border-ink/15 dark:border-white/20 px-3 text-sm font-medium hover:border-heart">
+        className="h-10 inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-ink/15 dark:border-white/20 px-2.5 sm:px-3 text-sm font-medium hover:border-heart">
         <Globe className="size-4 shrink-0" aria-hidden />
-        <span className="max-w-[6.5rem] truncate">{LOCALES[locale].name}</span>
+        {/* phones: the short code only, so the header fits 360–390 px with "Entrar" + theme */}
+        <span className="sm:hidden uppercase text-xs font-semibold">{locale.split("-")[0]}</span>
+        <span className="hidden sm:inline max-w-[6.5rem] truncate">{LOCALES[locale].name}</span>
       </button>
       {open && (
         <div role="dialog" aria-label={t("language")} onKeyDown={keys}
