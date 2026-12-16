@@ -1,0 +1,2 @@
+• Correções de segurança: arquivos recebidos de outros apps não acessam mais dados privados do app; backup sem assinaturas nem índice
+• Mais estabilidade com PDFs grandes: menos memória e sem travamentos

@@ -1,0 +1,2 @@
+• Correcciones de seguridad: los archivos recibidos de otras apps ya no acceden a datos privados de la app; la copia de seguridad omite firmas e índice
+• Más estabilidad con PDF grandes: menos memoria y sin bloqueos
