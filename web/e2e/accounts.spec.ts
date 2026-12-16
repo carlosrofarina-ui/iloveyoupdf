@@ -140,3 +140,27 @@ test("signature request end to end: owner and a signer without an account", asyn
   expect(audit).toMatch(/SHA-256 original\s+[0-9a-f]{64}/);
   expect(audit).toMatch(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC/);
 });
+
+test("delete my account: wrong password refused, then account and files gone, cross-site DELETE blocked", async ({ page }) => {
+  const email = newEmail("erase");
+  await register(page, email);
+  const origin = new URL(page.url()).origin;
+  // CSRF: a DELETE from another site is refused before anything happens
+  const csrf = await page.request.delete("/api/account/me", { data: { password: PASSWORD }, headers: { origin: "https://evil.example" } });
+  expect(csrf.status()).toBe(403);
+
+  const box = page.getByTestId("delete-account");
+  await box.scrollIntoViewIfNeeded();
+  await box.getByRole("button", { name: "I want to delete my account" }).click();
+  await page.getByTestId("delete-account-input").fill("wrong-pass-1");
+  await page.getByTestId("delete-account-submit").click();
+  await expect(box.getByRole("alert")).toHaveText("Wrong password.");
+  await page.getByTestId("delete-account-input").fill(PASSWORD);
+  await page.getByTestId("delete-account-submit").click();
+  await expect(page).toHaveURL(/\/en\?account=deleted$/);
+
+  // signed out, and the credentials no longer work
+  expect((await page.request.get("/api/history")).status()).toBe(401);
+  const again = await page.request.post("/api/account/register", { data: { email, password: PASSWORD }, headers: { origin } });
+  expect(again.status()).toBe(201);
+});

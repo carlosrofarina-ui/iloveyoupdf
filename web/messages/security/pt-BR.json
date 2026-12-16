@@ -1,0 +1,32 @@
+{
+  "pages": {
+    "privacy": {
+      "title": "Privacidade",
+      "body": [
+        "Ferramentas sem conta: cada arquivo enviado é processado em memória ou em arquivo temporário e apagado assim que o resultado é entregue (temporários do processador de PDF somem em até 2 horas). Várias ferramentas rodam inteiramente no seu navegador e não enviam nada.",
+        "Celular → computador e scanner ao vivo: as páginas ficam só na memória do servidor, até o computador baixar, a sessão terminar ou expirar (no máximo 1 hora).",
+        "Com conta: guardamos nome, e-mail, a senha em forma de hash (bcrypt), os arquivos que você salva em “Meus arquivos”, o histórico de operações (nomes de arquivo e opções, por 90 dias) e seus pedidos de assinatura, com nome, IP e navegador de quem assinou, para a trilha de auditoria.",
+        "Google Drive e Dropbox: se você conectar, guardamos os tokens de acesso cifrados (AES-256-GCM), só para importar e salvar os arquivos que você escolher. Desconectar apaga e revoga os tokens.",
+        "Cookies: só o de sessão do login e os de proteção do login, necessários para funcionar. Não usamos cookies de rastreamento nem de análise; a preferência de tema fica no seu navegador.",
+        "Você pode apagar arquivos, histórico e pedidos quando quiser, e excluir a conta em “Meus arquivos” → “Excluir minha conta”: tudo é apagado na hora, e as cópias de segurança do banco de dados somem em até 7 dias.",
+        "Registros técnicos do servidor (data, rota, código de resposta) ficam pouco tempo, com rotação automática, só para diagnosticar falhas."
+      ]
+    }
+  },
+  "erase": {
+    "title": "Excluir minha conta",
+    "lead": "Apaga sua conta, seus arquivos, o histórico, os pedidos de assinatura e as conexões com Drive e Dropbox. Não dá para desfazer.",
+    "start": "Quero excluir minha conta",
+    "password": "Digite sua senha para confirmar",
+    "confirm": "Digite seu e-mail ({email}) para confirmar",
+    "submit": "Excluir conta e dados",
+    "deleting": "Excluindo…",
+    "cancel": "Cancelar",
+    "errors": {
+      "wrong_password": "Senha incorreta.",
+      "confirm_mismatch": "O e-mail não confere.",
+      "rate_limited": "Muitas tentativas. Tente de novo em alguns minutos.",
+      "failed": "Não foi possível excluir agora. Tente de novo."
+    }
+  }
+}

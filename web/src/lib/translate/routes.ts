@@ -1,4 +1,5 @@
 import { fail, maxUploadBytes } from "@/lib/proxy";
+import { bodyTooLarge } from "@/lib/account/security";
 import { isLang, translateTexts, TranslateError } from "./libre";
 import { translatePdf, TooManyPages } from "./pdf";
 
@@ -15,6 +16,8 @@ const upstreamFail = (e: unknown) => {
 /** POST /api/translate-text — JSON { text, source?: "auto"|"pt"|"en"|"es", target } → { text, source, target }. */
 export async function handleTranslateText(req: Request, fetchImpl: typeof fetch = fetch): Promise<Response> {
   let body: { text?: unknown; source?: unknown; target?: unknown };
+  const big = bodyTooLarge(req, 1024 * 1024);
+  if (big) return big;
   try {
     body = await req.json();
   } catch {
@@ -34,7 +37,8 @@ export async function handleTranslateText(req: Request, fetchImpl: typeof fetch 
 
 /** POST /api/tools/translate (multipart: fileInput, sourceLang, targetLang) → translated PDF. */
 export async function handleTranslatePdf(req: Request, fetchImpl: typeof fetch = fetch): Promise<Response> {
-  if (Number(req.headers.get("content-length") ?? 0) > maxUploadBytes() + 1024 * 1024) return fail("too_large", 413);
+  const big = bodyTooLarge(req, maxUploadBytes() + 1024 * 1024);
+  if (big) return big;
   let form: FormData;
   try {
     form = await req.formData();

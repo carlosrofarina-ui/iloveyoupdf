@@ -8,6 +8,8 @@ export const users = pgTable("users", {
   emailVerified: timestamp("email_verified", { mode: "date" }),
   image: text("image"),
   passwordHash: text("password_hash"),
+  /** Sessions (JWTs) issued before this are refused: set when the password is reset. */
+  sessionsValidAfter: timestamp("sessions_valid_after", { mode: "date" }),
   createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 }, (t) => [uniqueIndex("users_email_idx").on(t.email)]);
 

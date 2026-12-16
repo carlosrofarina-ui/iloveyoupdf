@@ -80,7 +80,7 @@ export async function readPdf(bytes: Uint8Array): Promise<Evidence> {
       page.cleanup();
     }
   } finally {
-    await doc.destroy();
+    await doc.loadingTask.destroy();
   }
   return { codes, text: texts.join("\n"), textSource: "text" };
 }

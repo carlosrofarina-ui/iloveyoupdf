@@ -79,6 +79,22 @@ export async function resetPassword(raw: unknown, password: string): Promise<Res
   if (!uid) return "invalid_token";
   const passwordHash = await hashPassword(password);
   const u = await userById(uid);
-  await db().update(schema.users).set({ passwordHash, emailVerified: u?.emailVerified ?? new Date() }).where(eq(schema.users.id, uid));
+  // signs out every device that had a session (a stolen session does not survive the reset)
+  const sessionsValidAfter = new Date(Math.floor(Date.now() / 1000) * 1000);
+  await db().update(schema.users).set({ passwordHash, emailVerified: u?.emailVerified ?? new Date(), sessionsValidAfter }).where(eq(schema.users.id, uid));
   return "ok";
+}
+
+/**
+ * Is a session (JWT issued at `iat`, in seconds) still good? No when the user was deleted or reset the
+ * password afterwards. A database error keeps the session (an outage must not sign everyone out).
+ */
+export async function sessionStillValid(userId: string, iat: number | undefined): Promise<boolean> {
+  try {
+    const [u] = await db().select({ after: schema.users.sessionsValidAfter }).from(schema.users).where(eq(schema.users.id, userId)).limit(1);
+    if (!u) return false;
+    return !u.after || (typeof iat === "number" && iat * 1000 >= u.after.getTime());
+  } catch {
+    return true;
+  }
 }

@@ -1,7 +1,7 @@
 import { accountsEnabled } from "@/lib/db";
 import { jsonError } from "@/lib/account/api";
 import { byToken, signRequest, statusOf } from "@/lib/account/signreq";
-import { clientIp, RateLimiter, sameOrigin } from "@/lib/account/security";
+import { bodyTooLarge, clientIp, RateLimiter, sameOrigin } from "@/lib/account/security";
 import { notifyOwnerSigned } from "@/lib/account/signmail";
 
 export const runtime = "nodejs";
@@ -23,6 +23,9 @@ export async function POST(req: Request, { params }: Ctx) {
   if (!sameOrigin(req)) return jsonError("csrf", 403);
   const ip = clientIp(req);
   if (!limiter.hit(ip)) return jsonError("rate_limited", 429);
+  // typed name + signature PNG drawn on a canvas
+  const big = bodyTooLarge(req, 5 * 1024 * 1024);
+  if (big) return big;
   let form: FormData;
   try {
     form = await req.formData();

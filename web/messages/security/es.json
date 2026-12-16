@@ -1,0 +1,32 @@
+{
+  "pages": {
+    "privacy": {
+      "title": "Privacidad",
+      "body": [
+        "Herramientas sin cuenta: cada archivo enviado se procesa en memoria o en un archivo temporal y se borra en cuanto se entrega el resultado (los temporales del procesador de PDF desaparecen en hasta 2 horas). Varias herramientas funcionan por completo en tu navegador y no envían nada.",
+        "Móvil → computadora y escáner en vivo: las páginas quedan solo en la memoria del servidor, hasta que la computadora las descarga, la sesión termina o vence (como máximo 1 hora).",
+        "Con cuenta: guardamos nombre, correo, la contraseña como hash (bcrypt), los archivos que guardas en “Mis archivos”, el historial de operaciones (nombres de archivo y opciones, durante 90 días) y tus solicitudes de firma, con nombre, IP y navegador de quien firmó, para la auditoría.",
+        "Google Drive y Dropbox: si los conectas, guardamos los tokens de acceso cifrados (AES-256-GCM), solo para importar y guardar los archivos que elijas. Desconectar borra y revoca los tokens.",
+        "Cookies: solo la de sesión y las de protección del inicio de sesión, necesarias para funcionar. No usamos cookies de seguimiento ni de analítica; la preferencia de tema queda en tu navegador.",
+        "Puedes borrar archivos, historial y solicitudes cuando quieras, y eliminar la cuenta en “Mis archivos” → “Eliminar mi cuenta”: todo se borra al instante, y las copias de seguridad de la base de datos desaparecen en hasta 7 días.",
+        "Los registros técnicos del servidor (fecha, ruta, código de respuesta) se guardan poco tiempo, con rotación automática, solo para diagnosticar fallos."
+      ]
+    }
+  },
+  "erase": {
+    "title": "Eliminar mi cuenta",
+    "lead": "Borra tu cuenta, tus archivos, el historial, las solicitudes de firma y las conexiones con Drive y Dropbox. No se puede deshacer.",
+    "start": "Quiero eliminar mi cuenta",
+    "password": "Escribe tu contraseña para confirmar",
+    "confirm": "Escribe tu correo ({email}) para confirmar",
+    "submit": "Eliminar cuenta y datos",
+    "deleting": "Eliminando…",
+    "cancel": "Cancelar",
+    "errors": {
+      "wrong_password": "Contraseña incorrecta.",
+      "confirm_mismatch": "El correo no coincide.",
+      "rate_limited": "Demasiados intentos. Vuelve a intentarlo en unos minutos.",
+      "failed": "No se pudo eliminar ahora. Inténtalo de nuevo."
+    }
+  }
+}
