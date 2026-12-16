@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Brezilya faturaları ve boletoları",
+      "desc": "Brezilya faturalarını (NF-e, NFC-e fişleri) ve boletoları PDF, fotoğraf veya kamerayla okuyun; erişim anahtarı, CNPJ, tutar, tarihler ve ödeme satırını kontrol basamaklarıyla doğrulanmış bir CSV veya XLSX tabloya dökün."
+    }
+  },
+  "invoice": {
+    "drop": "Fatura ve boleto PDF’lerini veya fotoğraflarını sürükleyin",
+    "accepts": "NF-e DANFE, NFC-e fişleri ve boletolar: PDF, JPG veya PNG, birden fazla.",
+    "choose": "Dosya seç",
+    "camera": "Kamerayla tara",
+    "ocr": "OCR kullan",
+    "ocrHint": "metni olmayan fotoğraflar ve taranmış PDF’ler için (dosya yalnızca OCR için sunucumuza gider ve hemen silinir).",
+    "paste": "Kod yazın veya yapıştırın",
+    "pasteHint": "Ödeme satırı (linha digitável), barkod rakamları, 44 haneli erişim anahtarı veya NFC-e QR bağlantısı. Satır başına bir tane.",
+    "add": "Ekle",
+    "local": "Her şey tarayıcınızda okunur; SEFAZ’a veya başka bir servise sorulmaz. Tablo hiçbir yerde saklanmaz.",
+    "brazil": "Brezilya belgeleri için tasarlandı: boletolar (FEBRABAN), NF-e (model 55) ve NFC-e (model 65). Kodlar kontrol basamaklarıyla doğrulanır; metinden okunan alanlar kontrol etmeniz için işaretlenir.",
+    "reading": "{name} okunuyor…",
+    "badFile": "{name} PDF veya görsel değil.",
+    "unreadable": "{name} okunamadı.",
+    "ocrFailed": "{name} için OCR başarısız. Tekrar deneyin veya kodu yazın.",
+    "noneFound": "{name} içinde fatura veya boleto bulunamadı.",
+    "noneFoundTryOcr": "{name} içinde kod bulunamadı. “OCR kullan”ı işaretleyip tekrar deneyin veya kodu yazın.",
+    "typedOrigin": "yazıldı",
+    "cameraOrigin": "kamera",
+    "duplicate": "Bu belge zaten tabloda.",
+    "empty": "Okunan belgeler burada, her satırda bir tane, kontrol ve dışa aktarma için görünür.",
+    "rows": "{count, plural, one {# belge} other {# belge}}",
+    "xlsx": "XLSX indir",
+    "csv": "CSV indir",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "clear": "Temizle",
+    "remove": "Kaldır",
+    "confirm": "Kontrol edildi",
+    "lowLegend": "Kontrol edin: metinden okundu",
+    "toCheck": "{count, plural, one {Kontrol edilecek # alan} other {Kontrol edilecek # alan}}",
+    "closeCamera": "Kamerayı kapat",
+    "cameraError": "Kamera açılamadı. Tarayıcı iznini kontrol edin.",
+    "cameraHint": "Boleto barkoduna, DANFE barkoduna veya NFC-e QR’ına tutun. Tarama sürer: belgeleri art arda gösterin.",
+    "scanned": "{count, plural, =0 {Henüz okunmadı} one {# belge okundu} other {# belge okundu}}",
+    "done": "Bitti",
+    "err": {
+      "length": "{code}: geçersiz uzunluk. 44, 47 veya 48 rakam kullanın.",
+      "dv": "{code}: kontrol basamağı tutmuyor. Numarayı kontrol edin.",
+      "format": "{code}: biçim tanınmadı."
+    },
+    "source": {
+      "barcode": "Barkod",
+      "qr": "QR kod",
+      "text": "PDF metni",
+      "ocr": "OCR",
+      "manual": "Düzenlendi"
+    },
+    "conf": {
+      "high": "güvenilir",
+      "medium": "olası",
+      "low": "kontrol"
+    },
+    "status": {
+      "ok": "Geçerli",
+      "check": "Kontrol et"
+    },
+    "col": {
+      "type": "Tür",
+      "issuer": "Düzenleyen / alacaklı",
+      "issuerDoc": "Düzenleyen CNPJ/CPF",
+      "recipientDoc": "Alıcı CNPJ/CPF",
+      "total": "Tutar (R$)",
+      "date": "Düzenleme",
+      "dueDate": "Vade",
+      "number": "Numara",
+      "series": "Seri",
+      "model": "Model",
+      "uf": "Eyalet",
+      "key": "Erişim anahtarı / barkod",
+      "line": "Ödeme satırı",
+      "bank": "Banka",
+      "status": "Durum",
+      "origin": "Dosya"
+    }
+  }
+}

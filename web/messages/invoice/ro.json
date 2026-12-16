@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Facturi și boleto din Brazilia",
+      "desc": "Citește facturi braziliene (NF-e, bonuri NFC-e) și boleto din PDF, fotografii sau cu camera și creează un tabel CSV sau XLSX cu cheia de acces, CNPJ, suma, datele și linia de plată, verificate prin cifrele de control."
+    }
+  },
+  "invoice": {
+    "drop": "Trage aici PDF-uri sau fotografii cu facturi și boleto",
+    "accepts": "DANFE NF-e, bonuri NFC-e și boleto: PDF, JPG sau PNG, mai multe deodată.",
+    "choose": "Alege fișiere",
+    "camera": "Scanează cu camera",
+    "ocr": "Folosește OCR",
+    "ocrHint": "pentru fotografii și PDF-uri scanate fără text (fișierul ajunge pe serverul nostru doar pentru OCR și este șters imediat).",
+    "paste": "Scrie sau lipește coduri",
+    "pasteHint": "Linia de plată (linha digitável), cifrele codului de bare, cheia de acces de 44 de cifre sau linkul QR NFC-e. Câte unul pe rând.",
+    "add": "Adaugă",
+    "local": "Totul se citește în browser, fără interogări la SEFAZ sau alte servicii. Tabelul nu este salvat nicăieri.",
+    "brazil": "Creat pentru documente braziliene: boleto (FEBRABAN), NF-e (model 55) și NFC-e (model 65). Codurile sunt verificate prin cifrele de control; câmpurile citite din text sunt marcate pentru verificare.",
+    "reading": "Se citește {name}…",
+    "badFile": "{name} nu este PDF sau imagine.",
+    "unreadable": "Nu s-a putut citi {name}.",
+    "ocrFailed": "OCR a eșuat pentru {name}. Încearcă din nou sau scrie codul.",
+    "noneFound": "Nicio factură sau boleto găsit în {name}.",
+    "noneFoundTryOcr": "Niciun cod găsit în {name}. Bifează „Folosește OCR” și încearcă din nou sau scrie codul.",
+    "typedOrigin": "introdus",
+    "cameraOrigin": "cameră",
+    "duplicate": "Documentul este deja în tabel.",
+    "empty": "Documentele citite apar aici, câte unul pe rând, gata de verificat și exportat.",
+    "rows": "{count, plural, one {# document} few {# documente} other {# de documente}}",
+    "xlsx": "Descarcă XLSX",
+    "csv": "Descarcă CSV",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "clear": "Golește",
+    "remove": "Elimină",
+    "confirm": "Verificat",
+    "lowLegend": "Verifică: citit din text",
+    "toCheck": "{count, plural, one {# câmp de verificat} few {# câmpuri de verificat} other {# de câmpuri de verificat}}",
+    "closeCamera": "Închide camera",
+    "cameraError": "Camera nu a putut fi deschisă. Verifică permisiunea browserului.",
+    "cameraHint": "Îndreaptă camera spre codul de bare al boleto-ului, al DANFE sau spre QR-ul NFC-e. Scanarea continuă: arată documentele unul după altul.",
+    "scanned": "{count, plural, =0 {Nimic citit încă} one {# document citit} few {# documente citite} other {# de documente citite}}",
+    "done": "Gata",
+    "err": {
+      "length": "{code}: lungime invalidă. Folosește 44, 47 sau 48 de cifre.",
+      "dv": "{code}: cifra de control nu se potrivește. Verifică numărul.",
+      "format": "{code}: format nerecunoscut."
+    },
+    "source": {
+      "barcode": "Cod de bare",
+      "qr": "Cod QR",
+      "text": "Text PDF",
+      "ocr": "OCR",
+      "manual": "Editat"
+    },
+    "conf": {
+      "high": "sigur",
+      "medium": "probabil",
+      "low": "de verificat"
+    },
+    "status": {
+      "ok": "Valid",
+      "check": "De verificat"
+    },
+    "col": {
+      "type": "Tip",
+      "issuer": "Emitent / beneficiar",
+      "issuerDoc": "CNPJ/CPF emitent",
+      "recipientDoc": "CNPJ/CPF destinatar",
+      "total": "Sumă (R$)",
+      "date": "Emisă",
+      "dueDate": "Scadență",
+      "number": "Număr",
+      "series": "Serie",
+      "model": "Model",
+      "uf": "Stat",
+      "key": "Cheie de acces / cod de bare",
+      "line": "Linie de plată",
+      "bank": "Bancă",
+      "status": "Stare",
+      "origin": "Fișier"
+    }
+  }
+}

@@ -81,6 +81,8 @@
     <string name="ilyp_tool_translate_pdf_desc">Traduza o texto do PDF entre português, inglês e espanhol mantendo o layout.</string>
     <string name="ilyp_tool_pdf_forms_name">Formulários PDF</string>
     <string name="ilyp_tool_pdf_forms_desc">Preencha formulários PDF ou crie campos preenchíveis (texto, caixas, opções, datas e assinatura) direto no navegador.</string>
+    <string name="ilyp_tool_invoice_reader_name">Notas e boletos</string>
+    <string name="ilyp_tool_invoice_reader_desc">Leia notas fiscais (NF-e, NFC-e/cupom) e boletos brasileiros em PDF, foto ou pela câmera e monte uma planilha CSV ou XLSX com chave, CNPJ, valor, datas e linha digitável, validados pelos dígitos verificadores.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir depois das páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ex.: 2,5 cria partes 1–2, 3–5 e o resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>

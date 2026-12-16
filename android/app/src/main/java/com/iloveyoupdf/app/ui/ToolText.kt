@@ -70,6 +70,7 @@ fun toolIcon(id: String): ImageVector = when (id) {
     "protect-pdf" -> Icons.Rounded.Lock
     "unlock-pdf" -> Icons.Rounded.LockOpen
     "redact-pdf" -> Icons.Rounded.FormatStrikethrough
+    "invoice-reader" -> Icons.Rounded.ReceiptLong
     else -> Icons.Rounded.PictureAsPdf
 }
 

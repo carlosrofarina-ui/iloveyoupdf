@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "브라질 세금계산서와 보레투",
+      "desc": "브라질 세금계산서(NF-e, NFC-e 영수증)와 보레투를 PDF, 사진 또는 카메라로 읽고 접근 키, CNPJ, 금액, 날짜, 결제 라인을 검증 숫자로 확인해 CSV 또는 XLSX 표로 만듭니다."
+    }
+  },
+  "invoice": {
+    "drop": "세금계산서와 보레투 PDF나 사진을 여기에 끌어다 놓으세요",
+    "accepts": "NF-e DANFE, NFC-e 영수증, 보레투: PDF, JPG, PNG를 한 번에 여러 개.",
+    "choose": "파일 선택",
+    "camera": "카메라로 스캔",
+    "ocr": "OCR 사용",
+    "ocrHint": "텍스트가 없는 사진과 스캔 PDF용(OCR을 위해서만 파일을 서버로 보내고 바로 삭제합니다).",
+    "paste": "코드 입력 또는 붙여넣기",
+    "pasteHint": "결제 라인(linha digitável), 바코드 숫자, 44자리 접근 키 또는 NFC-e QR 링크. 한 줄에 하나씩.",
+    "add": "추가",
+    "local": "모든 내용은 브라우저에서 읽으며 SEFAZ나 다른 서비스에 조회하지 않습니다. 표는 어디에도 저장되지 않습니다.",
+    "brazil": "브라질 문서 전용: 보레투(FEBRABAN), NF-e(모델 55), NFC-e(모델 65). 코드는 검증 숫자로 확인하고, 텍스트에서 읽은 항목은 확인하도록 표시합니다.",
+    "reading": "{name} 읽는 중…",
+    "badFile": "{name}은(는) PDF나 이미지가 아닙니다.",
+    "unreadable": "{name}을(를) 읽을 수 없습니다.",
+    "ocrFailed": "{name} OCR에 실패했습니다. 다시 시도하거나 코드를 입력하세요.",
+    "noneFound": "{name}에서 세금계산서나 보레투를 찾지 못했습니다.",
+    "noneFoundTryOcr": "{name}에서 코드를 찾지 못했습니다. “OCR 사용”을 켜고 다시 시도하거나 코드를 입력하세요.",
+    "typedOrigin": "입력",
+    "cameraOrigin": "카메라",
+    "duplicate": "이 문서는 이미 표에 있습니다.",
+    "empty": "읽은 문서는 여기에 한 줄씩 표시되어 확인하고 내보낼 수 있습니다.",
+    "rows": "{count, plural, other {문서 #개}}",
+    "xlsx": "XLSX 다운로드",
+    "csv": "CSV 다운로드",
+    "copy": "복사",
+    "copied": "복사됨",
+    "clear": "지우기",
+    "remove": "삭제",
+    "confirm": "확인함",
+    "lowLegend": "확인 필요: 텍스트에서 읽음",
+    "toCheck": "{count, plural, other {확인할 항목 #개}}",
+    "closeCamera": "카메라 닫기",
+    "cameraError": "카메라를 열 수 없습니다. 브라우저 권한을 확인하세요.",
+    "cameraHint": "보레투 바코드, DANFE 바코드 또는 NFC-e QR을 비추세요. 스캔이 계속되니 문서를 차례로 보여 주세요.",
+    "scanned": "{count, plural, =0 {아직 읽은 문서 없음} other {문서 #개 읽음}}",
+    "done": "완료",
+    "err": {
+      "length": "{code}: 길이가 올바르지 않습니다. 44, 47 또는 48자리를 사용하세요.",
+      "dv": "{code}: 검증 숫자가 맞지 않습니다. 번호를 확인하세요.",
+      "format": "{code}: 형식을 인식할 수 없습니다."
+    },
+    "source": {
+      "barcode": "바코드",
+      "qr": "QR 코드",
+      "text": "PDF 텍스트",
+      "ocr": "OCR",
+      "manual": "편집됨"
+    },
+    "conf": {
+      "high": "신뢰",
+      "medium": "추정",
+      "low": "확인 필요"
+    },
+    "status": {
+      "ok": "유효",
+      "check": "확인 필요"
+    },
+    "col": {
+      "type": "유형",
+      "issuer": "발행자 / 수취인",
+      "issuerDoc": "발행자 CNPJ/CPF",
+      "recipientDoc": "수신자 CNPJ/CPF",
+      "total": "금액(R$)",
+      "date": "발행일",
+      "dueDate": "만기일",
+      "number": "번호",
+      "series": "시리즈",
+      "model": "모델",
+      "uf": "주",
+      "key": "접근 키 / 바코드",
+      "line": "결제 라인",
+      "bank": "은행",
+      "status": "상태",
+      "origin": "파일"
+    }
+  }
+}

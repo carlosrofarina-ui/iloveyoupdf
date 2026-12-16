@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Braziliaanse facturen en boletos",
+      "desc": "Lees Braziliaanse facturen (NF-e, NFC-e-bonnen) en boletos uit pdf’s, foto’s of met de camera en maak een CSV- of XLSX-sheet met toegangssleutel, CNPJ, bedrag, datums en betaalregel, gecontroleerd met hun controlecijfers."
+    }
+  },
+  "invoice": {
+    "drop": "Sleep pdf’s of foto’s van facturen en boletos hierheen",
+    "accepts": "NF-e-DANFE, NFC-e-bonnen en boletos: pdf, jpg of png, meerdere tegelijk.",
+    "choose": "Bestanden kiezen",
+    "camera": "Scannen met camera",
+    "ocr": "OCR gebruiken",
+    "ocrHint": "voor foto’s en gescande pdf’s zonder tekst (het bestand gaat alleen voor OCR naar onze server en wordt daarna verwijderd).",
+    "paste": "Codes typen of plakken",
+    "pasteHint": "Betaalregel (linha digitável), barcodecijfers, toegangssleutel van 44 cijfers of NFC-e-QR-link. Eén per regel.",
+    "add": "Toevoegen",
+    "local": "Alles wordt in je browser gelezen, zonder SEFAZ of andere diensten te raadplegen. De tabel wordt nergens opgeslagen.",
+    "brazil": "Gemaakt voor Braziliaanse documenten: boletos (FEBRABAN), NF-e (model 55) en NFC-e (model 65). Codes worden gecontroleerd met hun controlecijfers; uit tekst gelezen velden worden gemarkeerd om te controleren.",
+    "reading": "{name} lezen…",
+    "badFile": "{name} is geen pdf of afbeelding.",
+    "unreadable": "Kon {name} niet lezen.",
+    "ocrFailed": "OCR mislukt voor {name}. Probeer opnieuw of typ de code.",
+    "noneFound": "Geen factuur of boleto gevonden in {name}.",
+    "noneFoundTryOcr": "Geen code gevonden in {name}. Vink ‘OCR gebruiken’ aan en probeer opnieuw, of typ de code.",
+    "typedOrigin": "getypt",
+    "cameraOrigin": "camera",
+    "duplicate": "Dit document staat al in de tabel.",
+    "empty": "Gelezen documenten verschijnen hier, één per rij, klaar om te controleren en te exporteren.",
+    "rows": "{count, plural, one {# document} other {# documenten}}",
+    "xlsx": "XLSX downloaden",
+    "csv": "CSV downloaden",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "clear": "Wissen",
+    "remove": "Verwijderen",
+    "confirm": "Gecontroleerd",
+    "lowLegend": "Controleren: uit tekst gelezen",
+    "toCheck": "{count, plural, one {# veld te controleren} other {# velden te controleren}}",
+    "closeCamera": "Camera sluiten",
+    "cameraError": "Kon de camera niet openen. Controleer de browsertoestemming.",
+    "cameraHint": "Richt op de barcode van de boleto, die van de DANFE of de QR van de NFC-e. Het scannen gaat door: toon het ene document na het andere.",
+    "scanned": "{count, plural, =0 {Nog niets gelezen} one {# document gelezen} other {# documenten gelezen}}",
+    "done": "Klaar",
+    "err": {
+      "length": "{code}: ongeldige lengte. Gebruik 44, 47 of 48 cijfers.",
+      "dv": "{code}: controlecijfer klopt niet. Controleer het nummer.",
+      "format": "{code}: formaat niet herkend."
+    },
+    "source": {
+      "barcode": "Barcode",
+      "qr": "QR-code",
+      "text": "Pdf-tekst",
+      "ocr": "OCR",
+      "manual": "Bewerkt"
+    },
+    "conf": {
+      "high": "betrouwbaar",
+      "medium": "waarschijnlijk",
+      "low": "controleren"
+    },
+    "status": {
+      "ok": "Geldig",
+      "check": "Controleren"
+    },
+    "col": {
+      "type": "Type",
+      "issuer": "Uitgever / begunstigde",
+      "issuerDoc": "CNPJ/CPF uitgever",
+      "recipientDoc": "CNPJ/CPF ontvanger",
+      "total": "Bedrag (R$)",
+      "date": "Uitgegeven",
+      "dueDate": "Vervaldatum",
+      "number": "Nummer",
+      "series": "Serie",
+      "model": "Model",
+      "uf": "Staat",
+      "key": "Toegangssleutel / barcode",
+      "line": "Betaalregel",
+      "bank": "Bank",
+      "status": "Status",
+      "origin": "Bestand"
+    }
+  }
+}

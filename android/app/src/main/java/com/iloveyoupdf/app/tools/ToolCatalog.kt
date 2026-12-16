@@ -92,6 +92,8 @@ object ToolCatalog {
         const val EDIT = "edit_pdf"
         /** Fill / create AcroForm fields (com.iloveyoupdf.app.ui.forms). */
         const val FORMS = "pdf_forms"
+        /** Invoices (NF-e/NFC-e) and boletos → spreadsheet (com.iloveyoupdf.app.ui.invoice). */
+        const val INVOICE = "invoice_reader"
         /** Saved tool sequences (DocsNavGraph ROUTE_FLOWS). */
         const val FLOWS = "flows"
     }
@@ -134,6 +136,8 @@ object ToolCatalog {
         pdf("pdf-to-jpg", ToolGroup.FROM_PDF, out = "zip", fields = listOf(Field.Select("dpi", listOf("72", "150", "300"), "150"))),
         pdf("extract-text", ToolGroup.FROM_PDF, out = "txt"),
         pdf("pdf-to-markdown", ToolGroup.FROM_PDF, Runner.Local(Routes.EXTRACT_TEXT), out = "md"),
+        // codes checked by their DVs + fixed text rules, on the device (PdfBox, ML Kit), like the site in the browser
+        Tool("invoice-reader", ToolGroup.FROM_PDF, PDF_MIME + IMG_MIME, PDF_EXT + IMG_EXT, 1, 50, Runner.Local(Routes.INVOICE), out = "xlsx"),
         // the site's own route (pdf.js + LibreTranslate), not Stirling
         pdf("translate-pdf", ToolGroup.FROM_PDF, fields = listOf(
             Field.Select("sourceLang", listOf("auto", "pt", "en", "es"), "auto"),

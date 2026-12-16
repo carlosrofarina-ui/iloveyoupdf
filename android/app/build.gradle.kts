@@ -209,6 +209,8 @@ dependencies {
     // "Enviar para o computador": Google's code scanner reads the site's QR with its own UI, so
     // the app needs no camera permission for it (Play services downloads the module on demand).
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
+    // "Notas e boletos": reads boleto (ITF), DANFE (Code 128) and NFC-e (QR) codes in picked photos/PDF pages, on the device
+    implementation("com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1")
     // Vault: files encrypted at rest with Tink (streaming AEAD), keyset wrapped by an Android
     // Keystore master key. Apache-2.0, fully offline.
     implementation("com.google.crypto.tink:tink-android:1.15.0")

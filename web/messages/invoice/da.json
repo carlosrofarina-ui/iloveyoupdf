@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Brasilianske fakturaer og boletos",
+      "desc": "Læs brasilianske fakturaer (NF-e, NFC-e-kvitteringer) og boletos fra pdf, foto eller kamera, og lav et CSV- eller XLSX-ark med adgangsnøgle, CNPJ, beløb, datoer og betalingslinje, kontrolleret med kontrolcifre."
+    }
+  },
+  "invoice": {
+    "drop": "Træk pdf’er eller fotos af fakturaer og boletos hertil",
+    "accepts": "NF-e-DANFE, NFC-e-kvitteringer og boletos: pdf, jpg eller png, flere ad gangen.",
+    "choose": "Vælg filer",
+    "camera": "Scan med kamera",
+    "ocr": "Brug OCR",
+    "ocrHint": "til fotos og scannede pdf’er uden tekst (filen sendes kun til vores server til OCR og slettes straks).",
+    "paste": "Skriv eller indsæt koder",
+    "pasteHint": "Betalingslinje (linha digitável), stregkodecifre, 44-cifret adgangsnøgle eller NFC-e-QR-link. Én pr. linje.",
+    "add": "Tilføj",
+    "local": "Alt læses i din browser uden at spørge SEFAZ eller andre tjenester. Tabellen gemmes ingen steder.",
+    "brazil": "Lavet til brasilianske dokumenter: boletos (FEBRABAN), NF-e (model 55) og NFC-e (model 65). Koder kontrolleres med kontrolcifre; felter læst fra tekst markeres, så du kan tjekke dem.",
+    "reading": "Læser {name}…",
+    "badFile": "{name} er hverken pdf eller billede.",
+    "unreadable": "Kunne ikke læse {name}.",
+    "ocrFailed": "OCR mislykkedes for {name}. Prøv igen eller skriv koden.",
+    "noneFound": "Ingen faktura eller boleto fundet i {name}.",
+    "noneFoundTryOcr": "Ingen kode fundet i {name}. Sæt flueben i “Brug OCR” og prøv igen, eller skriv koden.",
+    "typedOrigin": "indtastet",
+    "cameraOrigin": "kamera",
+    "duplicate": "Dokumentet er allerede i tabellen.",
+    "empty": "Læste dokumenter vises her, ét pr. række, klar til tjek og eksport.",
+    "rows": "{count, plural, one {# dokument} other {# dokumenter}}",
+    "xlsx": "Hent XLSX",
+    "csv": "Hent CSV",
+    "copy": "Kopiér",
+    "copied": "Kopieret",
+    "clear": "Ryd",
+    "remove": "Fjern",
+    "confirm": "Tjekket",
+    "lowLegend": "Tjek: læst fra tekst",
+    "toCheck": "{count, plural, one {# felt at tjekke} other {# felter at tjekke}}",
+    "closeCamera": "Luk kamera",
+    "cameraError": "Kunne ikke åbne kameraet. Tjek browserens tilladelse.",
+    "cameraHint": "Ret mod boletoens stregkode, DANFE’ens stregkode eller NFC-e’ens QR. Scanningen fortsætter: vis dokumenterne ét efter ét.",
+    "scanned": "{count, plural, =0 {Intet læst endnu} one {# dokument læst} other {# dokumenter læst}}",
+    "done": "Færdig",
+    "err": {
+      "length": "{code}: ugyldig længde. Brug 44, 47 eller 48 cifre.",
+      "dv": "{code}: kontrolcifferet passer ikke. Tjek nummeret.",
+      "format": "{code}: formatet genkendes ikke."
+    },
+    "source": {
+      "barcode": "Stregkode",
+      "qr": "QR-kode",
+      "text": "Pdf-tekst",
+      "ocr": "OCR",
+      "manual": "Redigeret"
+    },
+    "conf": {
+      "high": "sikker",
+      "medium": "sandsynlig",
+      "low": "tjek"
+    },
+    "status": {
+      "ok": "Gyldig",
+      "check": "Tjek"
+    },
+    "col": {
+      "type": "Type",
+      "issuer": "Udsteder / betalingsmodtager",
+      "issuerDoc": "Udsteders CNPJ/CPF",
+      "recipientDoc": "Modtagers CNPJ/CPF",
+      "total": "Beløb (R$)",
+      "date": "Udstedt",
+      "dueDate": "Forfaldsdato",
+      "number": "Nummer",
+      "series": "Serie",
+      "model": "Model",
+      "uf": "Delstat",
+      "key": "Adgangsnøgle / stregkode",
+      "line": "Betalingslinje",
+      "bank": "Bank",
+      "status": "Status",
+      "origin": "Fil"
+    }
+  }
+}

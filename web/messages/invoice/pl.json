@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Brazylijskie faktury i boleto",
+      "desc": "Odczytuj brazylijskie faktury (NF-e, paragony NFC-e) i boleto z PDF, zdjęć lub aparatem i twórz arkusz CSV lub XLSX z kluczem dostępu, CNPJ, kwotą, datami i linią płatności, sprawdzonymi cyframi kontrolnymi."
+    }
+  },
+  "invoice": {
+    "drop": "Przeciągnij PDF-y lub zdjęcia faktur i boleto",
+    "accepts": "DANFE NF-e, paragony NFC-e i boleto: PDF, JPG lub PNG, kilka naraz.",
+    "choose": "Wybierz pliki",
+    "camera": "Skanuj aparatem",
+    "ocr": "Użyj OCR",
+    "ocrHint": "dla zdjęć i skanów PDF bez tekstu (plik trafia na nasz serwer tylko do OCR i jest zaraz usuwany).",
+    "paste": "Wpisz lub wklej kody",
+    "pasteHint": "Linia płatności (linha digitável), cyfry kodu kreskowego, 44-cyfrowy klucz dostępu lub link QR NFC-e. Jeden w wierszu.",
+    "add": "Dodaj",
+    "local": "Wszystko jest odczytywane w przeglądarce, bez odpytywania SEFAZ ani innych usług. Tabela nie jest nigdzie zapisywana.",
+    "brazil": "Narzędzie dla dokumentów brazylijskich: boleto (FEBRABAN), NF-e (model 55) i NFC-e (model 65). Kody są sprawdzane cyframi kontrolnymi; pola odczytane z tekstu są oznaczone do sprawdzenia.",
+    "reading": "Odczyt {name}…",
+    "badFile": "{name} nie jest PDF-em ani obrazem.",
+    "unreadable": "Nie udało się odczytać {name}.",
+    "ocrFailed": "OCR pliku {name} nie powiódł się. Spróbuj ponownie lub wpisz kod.",
+    "noneFound": "Nie znaleziono faktury ani boleto w {name}.",
+    "noneFoundTryOcr": "Nie znaleziono kodu w {name}. Zaznacz „Użyj OCR” i spróbuj ponownie lub wpisz kod.",
+    "typedOrigin": "wpisany",
+    "cameraOrigin": "aparat",
+    "duplicate": "Ten dokument jest już w tabeli.",
+    "empty": "Odczytane dokumenty pojawią się tutaj, po jednym w wierszu, do sprawdzenia i eksportu.",
+    "rows": "{count, plural, one {# dokument} few {# dokumenty} many {# dokumentów} other {# dokumentu}}",
+    "xlsx": "Pobierz XLSX",
+    "csv": "Pobierz CSV",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "clear": "Wyczyść",
+    "remove": "Usuń",
+    "confirm": "Sprawdzone",
+    "lowLegend": "Sprawdź: odczytane z tekstu",
+    "toCheck": "{count, plural, one {# pole do sprawdzenia} few {# pola do sprawdzenia} many {# pól do sprawdzenia} other {# pola do sprawdzenia}}",
+    "closeCamera": "Zamknij aparat",
+    "cameraError": "Nie udało się otworzyć aparatu. Sprawdź uprawnienia przeglądarki.",
+    "cameraHint": "Skieruj na kod kreskowy boleto, kod DANFE lub QR NFC-e. Skanowanie trwa: pokazuj dokumenty jeden po drugim.",
+    "scanned": "{count, plural, =0 {Jeszcze nic} one {# dokument odczytany} few {# dokumenty odczytane} many {# dokumentów odczytanych} other {# dokumentu odczytanego}}",
+    "done": "Gotowe",
+    "err": {
+      "length": "{code}: zła długość. Użyj 44, 47 lub 48 cyfr.",
+      "dv": "{code}: cyfra kontrolna się nie zgadza. Sprawdź numer.",
+      "format": "{code}: nierozpoznany format."
+    },
+    "source": {
+      "barcode": "Kod kreskowy",
+      "qr": "Kod QR",
+      "text": "Tekst PDF",
+      "ocr": "OCR",
+      "manual": "Edytowane"
+    },
+    "conf": {
+      "high": "pewne",
+      "medium": "prawdopodobne",
+      "low": "sprawdź"
+    },
+    "status": {
+      "ok": "Poprawny",
+      "check": "Sprawdź"
+    },
+    "col": {
+      "type": "Typ",
+      "issuer": "Wystawca / odbiorca płatności",
+      "issuerDoc": "CNPJ/CPF wystawcy",
+      "recipientDoc": "CNPJ/CPF nabywcy",
+      "total": "Kwota (R$)",
+      "date": "Wystawiono",
+      "dueDate": "Termin płatności",
+      "number": "Numer",
+      "series": "Seria",
+      "model": "Model",
+      "uf": "Stan",
+      "key": "Klucz dostępu / kod kreskowy",
+      "line": "Linia płatności",
+      "bank": "Bank",
+      "status": "Status",
+      "origin": "Plik"
+    }
+  }
+}

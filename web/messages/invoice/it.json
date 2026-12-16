@@ -1,0 +1,85 @@
+{
+  "tools": {
+    "invoice-reader": {
+      "name": "Fatture e boleto brasiliani",
+      "desc": "Leggi fatture brasiliane (NF-e, scontrini NFC-e) e boleto da PDF, foto o fotocamera e crea un foglio CSV o XLSX con chiave d’accesso, CNPJ, importo, date e linea di pagamento, verificati dalle cifre di controllo."
+    }
+  },
+  "invoice": {
+    "drop": "Trascina PDF o foto di fatture e boleto",
+    "accepts": "DANFE di NF-e, scontrini NFC-e e boleto: PDF, JPG o PNG, più file insieme.",
+    "choose": "Scegli file",
+    "camera": "Scansiona con la fotocamera",
+    "ocr": "Usa OCR",
+    "ocrHint": "per foto e PDF scansionati senza testo (il file va al nostro server solo per l’OCR e poi viene eliminato).",
+    "paste": "Digita o incolla codici",
+    "pasteHint": "Linea di pagamento (linha digitável), cifre del codice a barre, chiave d’accesso di 44 cifre o link QR NFC-e. Uno per riga.",
+    "add": "Aggiungi",
+    "local": "Tutto viene letto nel browser, senza interrogare la SEFAZ né altri servizi. La tabella non viene salvata da nessuna parte.",
+    "brazil": "Pensato per documenti brasiliani: boleto (FEBRABAN), NF-e (modello 55) e NFC-e (modello 65). I codici sono verificati dalle cifre di controllo; i campi letti dal testo sono evidenziati da controllare.",
+    "reading": "Lettura di {name}…",
+    "badFile": "{name} non è un PDF né un’immagine.",
+    "unreadable": "Impossibile leggere {name}.",
+    "ocrFailed": "OCR non riuscito per {name}. Riprova o digita il codice.",
+    "noneFound": "Nessuna fattura o boleto trovato in {name}.",
+    "noneFoundTryOcr": "Nessun codice trovato in {name}. Spunta “Usa OCR” e riprova, oppure digita il codice.",
+    "typedOrigin": "digitato",
+    "cameraOrigin": "fotocamera",
+    "duplicate": "Questo documento è già nella tabella.",
+    "empty": "I documenti letti compaiono qui, uno per riga, pronti da controllare ed esportare.",
+    "rows": "{count, plural, one {# documento} other {# documenti}}",
+    "xlsx": "Scarica XLSX",
+    "csv": "Scarica CSV",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "clear": "Svuota",
+    "remove": "Rimuovi",
+    "confirm": "Controllato",
+    "lowLegend": "Da controllare: letto dal testo",
+    "toCheck": "{count, plural, one {# campo da controllare} other {# campi da controllare}}",
+    "closeCamera": "Chiudi fotocamera",
+    "cameraError": "Impossibile aprire la fotocamera. Controlla il permesso del browser.",
+    "cameraHint": "Inquadra il codice a barre del boleto, quello del DANFE o il QR della NFC-e. La lettura continua: mostra un documento dopo l’altro.",
+    "scanned": "{count, plural, =0 {Nessuno letto} one {# documento letto} other {# documenti letti}}",
+    "done": "Fine",
+    "err": {
+      "length": "{code}: lunghezza non valida. Usa 44, 47 o 48 cifre.",
+      "dv": "{code}: la cifra di controllo non corrisponde. Controlla il numero.",
+      "format": "{code}: formato non riconosciuto."
+    },
+    "source": {
+      "barcode": "Codice a barre",
+      "qr": "Codice QR",
+      "text": "Testo del PDF",
+      "ocr": "OCR",
+      "manual": "Modificato"
+    },
+    "conf": {
+      "high": "affidabile",
+      "medium": "probabile",
+      "low": "controllare"
+    },
+    "status": {
+      "ok": "Valido",
+      "check": "Controllare"
+    },
+    "col": {
+      "type": "Tipo",
+      "issuer": "Emittente / beneficiario",
+      "issuerDoc": "CNPJ/CPF emittente",
+      "recipientDoc": "CNPJ/CPF destinatario",
+      "total": "Importo (R$)",
+      "date": "Emissione",
+      "dueDate": "Scadenza",
+      "number": "Numero",
+      "series": "Serie",
+      "model": "Modello",
+      "uf": "Stato",
+      "key": "Chiave d’accesso / codice a barre",
+      "line": "Linea di pagamento",
+      "bank": "Banca",
+      "status": "Stato verifica",
+      "origin": "File"
+    }
+  }
+}

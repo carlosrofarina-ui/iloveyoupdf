@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_invoice_typed_origin">digitado</string>
+    <string name="ilyp_invoice_camera_origin">câmera</string>
+    <string name="ilyp_invoice_err_length">%1$s: tamanho inválido. Use 44, 47 ou 48 dígitos.</string>
+    <string name="ilyp_invoice_err_dv">%1$s: dígito verificador não confere. Confira o número.</string>
+    <string name="ilyp_invoice_err_format">%1$s: formato não reconhecido.</string>
+    <string name="ilyp_invoice_duplicate">Esse documento já está na lista.</string>
+    <string name="ilyp_invoice_bad_file">%1$s não é PDF nem imagem.</string>
+    <string name="ilyp_invoice_unreadable">Não foi possível ler %1$s.</string>
+    <string name="ilyp_invoice_none_found">Nenhuma nota ou boleto encontrado em %1$s.</string>
+    <string name="ilyp_invoice_status_ok">Válido</string>
+    <string name="ilyp_invoice_status_check">Conferir</string>
+    <string name="ilyp_invoice_camera_unavailable">O leitor de códigos não está disponível neste aparelho. Escolha uma foto ou digite o código.</string>
+    <string name="ilyp_invoice_saved">Planilha salva em Downloads/iloveyoupdf e em Meus PDFs</string>
+    <string name="ilyp_invoice_clear">Limpar</string>
+    <string name="ilyp_invoice_brazil">Feito para documentos brasileiros: boletos (FEBRABAN), NF-e (modelo 55) e NFC-e (modelo 65). Códigos são conferidos pelos dígitos verificadores; campos lidos do texto ficam marcados para conferir.</string>
+    <string name="ilyp_invoice_camera">Ler com a câmera</string>
+    <string name="ilyp_invoice_choose">Fotos ou PDFs</string>
+    <string name="ilyp_invoice_reading">Lendo %1$s…</string>
+    <string name="ilyp_invoice_paste">Digite ou cole códigos</string>
+    <string name="ilyp_invoice_paste_hint">Linha digitável, código de barras, chave de 44 dígitos ou link do QR. Um por linha.</string>
+    <string name="ilyp_invoice_add">Adicionar</string>
+    <string name="ilyp_invoice_local">Tudo é lido no aparelho, sem internet e sem consultar a SEFAZ.</string>
+    <string name="ilyp_invoice_empty">Leia vários documentos de uma vez: cada um vira uma linha da planilha.</string>
+    <string name="ilyp_invoice_share_xlsx">Compartilhar XLSX</string>
+    <string name="ilyp_invoice_save">Salvar planilha</string>
+    <string name="ilyp_invoice_remove">Remover</string>
+    <string name="ilyp_invoice_source_barcode">Código de barras</string>
+    <string name="ilyp_invoice_source_qr">QR Code</string>
+    <string name="ilyp_invoice_source_text">Texto do PDF</string>
+    <string name="ilyp_invoice_source_ocr">OCR no aparelho</string>
+    <string name="ilyp_invoice_source_manual">Digitado ou editado</string>
+    <string name="ilyp_invoice_low_legend">confira</string>
+    <string name="ilyp_invoice_confirm">Conferido</string>
+    <string name="ilyp_invoice_col_type">Tipo</string>
+    <string name="ilyp_invoice_col_issuer">Emitente / beneficiário</string>
+    <string name="ilyp_invoice_col_issuer_doc">CNPJ/CPF emitente</string>
+    <string name="ilyp_invoice_col_recipient_doc">CNPJ/CPF destinatário</string>
+    <string name="ilyp_invoice_col_total">Valor (R$)</string>
+    <string name="ilyp_invoice_col_date">Emissão</string>
+    <string name="ilyp_invoice_col_due_date">Vencimento</string>
+    <string name="ilyp_invoice_col_number">Número</string>
+    <string name="ilyp_invoice_col_series">Série</string>
+    <string name="ilyp_invoice_col_model">Modelo</string>
+    <string name="ilyp_invoice_col_uf">UF</string>
+    <string name="ilyp_invoice_col_key">Chave / código de barras</string>
+    <string name="ilyp_invoice_col_line">Linha digitável</string>
+    <string name="ilyp_invoice_col_bank">Banco</string>
+    <string name="ilyp_invoice_col_status">Situação</string>
+    <string name="ilyp_invoice_col_origin">Arquivo</string>
+    <plurals name="ilyp_invoice_rows">
+        <item quantity="one">%d documento</item>
+        <item quantity="other">%d documentos</item>
+    </plurals>
+    <plurals name="ilyp_invoice_to_check">
+        <item quantity="one">%d campo para conferir</item>
+        <item quantity="other">%d campos para conferir</item>
+    </plurals>
+    <plurals name="ilyp_invoice_scanned">
+        <item quantity="one">%d documento lido</item>
+        <item quantity="other">%d documentos lidos</item>
+    </plurals>
+</resources>

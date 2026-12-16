@@ -81,6 +81,8 @@
     <string name="ilyp_tool_translate_pdf_desc">Traduce el texto del PDF entre portugués, inglés y español manteniendo el diseño.</string>
     <string name="ilyp_tool_pdf_forms_name">Formularios PDF</string>
     <string name="ilyp_tool_pdf_forms_desc">Rellena formularios PDF o crea campos rellenables (texto, casillas, opciones, fechas y firma) en el navegador.</string>
+    <string name="ilyp_tool_invoice_reader_name">Facturas y boletos de Brasil</string>
+    <string name="ilyp_tool_invoice_reader_desc">Lee notas fiscales brasileñas (NF-e, NFC-e/cupón) y boletos en PDF, foto o con la cámara y arma una hoja CSV o XLSX con clave, CNPJ, valor, fechas y línea digitable, validados por sus dígitos verificadores.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir después de las páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ej.: 2,5 crea partes 1–2, 3–5 y el resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>
