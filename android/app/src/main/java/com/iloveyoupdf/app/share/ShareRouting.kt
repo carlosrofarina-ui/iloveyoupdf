@@ -72,6 +72,14 @@ object ShareRouting {
     /** The URIs of a SEND / SEND_MULTIPLE intent (or the data of a VIEW). */
     fun urisOf(intent: Intent?): List<Uri> {
         intent ?: return emptyList()
+        return rawUrisOf(intent)
+    }
+
+    /** [urisOf] minus URIs that point into this app's private storage ([IncomingUriGuard]). */
+    fun safeUrisOf(context: android.content.Context, intent: Intent?): List<Uri> =
+        urisOf(intent).filter { IncomingUriGuard.isAllowed(context, it) }
+
+    private fun rawUrisOf(intent: Intent): List<Uri> {
         return when (intent.action) {
             Intent.ACTION_SEND -> listOfNotNull(stream(intent))
             Intent.ACTION_SEND_MULTIPLE -> streams(intent)

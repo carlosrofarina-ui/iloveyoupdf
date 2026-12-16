@@ -25,7 +25,7 @@ object PdfImageRegions {
         PdfBox.ensureInitialized(context)
         val out = HashMap<Int, List<RectF>>()
         context.contentResolver.openInputStream(uri)?.use { stream ->
-            PDDocument.load(stream).use { doc ->
+            com.kyant.pdfcore.io.PdfLoad.load(stream).use { doc ->
                 for (i in pages) {
                     if (i !in 0 until doc.numberOfPages) continue
                     out[i] = runCatching { page(doc.getPage(i)) }.getOrDefault(emptyList())

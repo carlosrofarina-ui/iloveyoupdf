@@ -1,10 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Only the folders whose files the app really hands out (share, open-with, tool results).
+     Never the cache root: cache/vault_open (decrypted vault copies), pdfbox-tmp, office-*,
+     ocr_cache and fontconfig stay unreachable through the FileProvider. Adding a folder that
+     getUriForFile must serve? List it here (FilePathsTest checks the list). -->
 <paths>
-    <cache-path name="scan_images" path="/" />
+    <cache-path name="c_converted_pdfs" path="converted_pdfs/" />
+    <cache-path name="c_decrypted_pdfs" path="decrypted_pdfs/" />
+    <cache-path name="c_docs" path="docs/" />
+    <cache-path name="c_edited_images" path="edited_images/" />
+    <cache-path name="c_flows" path="flows/" />
+    <cache-path name="c_forms" path="forms/" />
+    <cache-path name="c_image_tools" path="image_tools/" />
+    <cache-path name="c_imported_pdfs" path="imported_pdfs/" />
+    <cache-path name="c_incoming" path="incoming/" />
+    <cache-path name="c_office_pdf" path="office-pdf/" />
+    <cache-path name="c_pdf_images" path="pdf_images/" />
+    <cache-path name="c_photo_word" path="photo-word/" />
+    <cache-path name="c_results" path="results/" />
+    <cache-path name="c_shared" path="shared/" />
+    <cache-path name="c_sheets" path="sheets/" />
+    <cache-path name="c_sign" path="sign/" />
+    <cache-path name="c_split" path="split/" />
+    <cache-path name="c_translate" path="translate/" />
     <files-path name="ilyp_scans" path="scans/" />
-    <!-- Offline-queue results and the document mirror (fallback when there is no external dir):
-         shared from History/Recents, so FileProvider must know them. -->
     <files-path name="queue_results" path="queue-results/" />
     <files-path name="mirrored" path="mirrored/" />
-    <external-files-path name="external_files" path="." />
+    <external-files-path name="ext_downloads" path="Download/" />
+    <external-files-path name="ext_documents" path="Documents/" />
 </paths>

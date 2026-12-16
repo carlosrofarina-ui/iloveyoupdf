@@ -31,7 +31,7 @@ object PdfFormService {
         PdfBox.ensureInitialized(context)
         val fields = mutableListOf<FormField>()
         context.contentResolver.openInputStream(uri)?.use { input ->
-            PDDocument.load(input).use { doc ->
+            com.kyant.pdfcore.io.PdfLoad.load(input).use { doc ->
                 val acro = doc.documentCatalog?.acroForm ?: return emptyList()
                 acro.fields?.forEach { collect(it, fields) }
             }
@@ -69,7 +69,7 @@ object PdfFormService {
         PdfBox.ensureInitialized(context)
         var written = 0
         context.contentResolver.openInputStream(sourceUri)?.use { input ->
-            PDDocument.load(input).use { doc ->
+            com.kyant.pdfcore.io.PdfLoad.load(input).use { doc ->
                 val acro = doc.documentCatalog?.acroForm ?: throw IllegalStateException("This PDF has no form fields")
                 acro.fields?.forEach { written += applyValue(it, values) }
                 if (flatten && written > 0) runCatching { acro.flatten() }

@@ -64,6 +64,7 @@ class ShareIntentsTest {
     }
 
     @Test fun appFilesBecomeFileProviderUris() {
+        resetFileProviderCache()
         val ctx = ApplicationProvider.getApplicationContext<Context>()
         val queued = File(ctx.filesDir, "queue-results/r.pdf").apply { parentFile!!.mkdirs(); writeText("x") }
         val cached = File(ctx.cacheDir, "results/r.pdf").apply { parentFile!!.mkdirs(); writeText("x") }

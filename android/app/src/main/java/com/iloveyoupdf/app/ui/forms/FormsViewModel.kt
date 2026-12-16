@@ -97,7 +97,7 @@ class FormsViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Reads pages and fields of [file] into a fresh state. Blocking. */
     private fun load(file: File, name: String, tab: FormsTab = FormsTab.FILL): FormsState {
-        val (pages, fields) = PDDocument.load(file).use { doc ->
+        val (pages, fields) = com.kyant.pdfcore.io.PdfLoad.load(file).use { doc ->
             doc.pages.map { p ->
                 val b = p.cropBox ?: p.mediaBox
                 if (p.rotation % 180 == 0) b.width to b.height else b.height to b.width

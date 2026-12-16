@@ -29,7 +29,7 @@ object PdfEditExport {
         val inputStream = context.contentResolver.openInputStream(source)
             ?: throw IllegalStateException("Cannot open source PDF")
 
-        com.tom_roush.pdfbox.pdmodel.PDDocument.load(inputStream).use { pdDoc ->
+        com.kyant.pdfcore.io.PdfLoad.load(inputStream).use { pdDoc ->
             // Form values first: the fields regenerate their own appearances in the form's fonts,
             // and any markup is then drawn above them.
             val formValues = overlaysByPage.values.flatten().filterIsInstance<ExportOverlay.FormValue>()

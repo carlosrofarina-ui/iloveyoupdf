@@ -65,7 +65,7 @@ class PdfMergerImpl : PdfMerger {
             for ((src, pages) in sources) {
                 val input = context.contentResolver.openInputStream(src.uri)
                     ?: throw IllegalStateException("Cannot read ${src.name}")
-                val doc = input.use { PDDocument.load(it) }
+                val doc = input.use { com.kyant.pdfcore.io.PdfLoad.load(it) }
                 opened += doc
                 for (i in pages) {
                     if (i in 0 until doc.numberOfPages) {

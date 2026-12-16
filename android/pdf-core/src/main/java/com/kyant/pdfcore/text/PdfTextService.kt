@@ -59,7 +59,7 @@ class PdfTextServiceImpl : PdfTextService {
         PdfBox.ensureInitialized(context)
         return runCatching {
             context.contentResolver.openInputStream(uri)?.use { stream ->
-                PDDocument.load(stream).use { doc ->
+                com.kyant.pdfcore.io.PdfLoad.load(stream).use { doc ->
                     if (pageIndex !in 0 until doc.numberOfPages) return@runCatching emptyList()
                     extractPageBlocks(doc, pageIndex)
                 }
@@ -78,7 +78,7 @@ class PdfTextServiceImpl : PdfTextService {
         val lower = query.trim().lowercase()
         return runCatching {
             context.contentResolver.openInputStream(uri)?.use { stream ->
-                PDDocument.load(stream).use { doc ->
+                com.kyant.pdfcore.io.PdfLoad.load(stream).use { doc ->
                     buildList {
                         for (pageIdx in 0 until min(doc.numberOfPages, pageCount)) {
                             extractPageBlocks(doc, pageIdx).forEach { block ->

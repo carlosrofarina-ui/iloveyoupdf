@@ -16,7 +16,7 @@ object PdfOutline {
     fun read(context: Context, uri: Uri): List<OutlineEntry> = runCatching {
         com.kyant.pdfcore.internal.PdfBox.ensureInitialized(context)
         context.contentResolver.openInputStream(uri)?.use { input ->
-            PDDocument.load(input).use { read(it) }
+            com.kyant.pdfcore.io.PdfLoad.load(input).use { read(it) }
         }.orEmpty()
     }.getOrDefault(emptyList())
 

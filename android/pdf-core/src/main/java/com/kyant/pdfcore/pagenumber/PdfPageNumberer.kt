@@ -38,7 +38,7 @@ object PdfPageNumberer {
         val font = PDType1Font.HELVETICA
 
         context.contentResolver.openInputStream(sourceUri)?.use { input ->
-            PDDocument.load(input).use { doc ->
+            com.kyant.pdfcore.io.PdfLoad.load(input).use { doc ->
                 val total = doc.numberOfPages
                 for (i in 0 until total) {
                     val page = doc.getPage(i)

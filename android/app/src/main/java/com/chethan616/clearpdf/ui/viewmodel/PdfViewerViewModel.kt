@@ -936,7 +936,7 @@ class PdfViewerViewModel(private val openPdfUseCase: OpenPdfUseCase) : ViewModel
     fun extractAllText(context: Context, pdf: Uri): String {
         com.kyant.pdfcore.internal.PdfBox.ensureInitialized(context)
         return context.contentResolver.openInputStream(pdf)?.use { input ->
-            com.tom_roush.pdfbox.pdmodel.PDDocument.load(input).use { d ->
+            com.kyant.pdfcore.io.PdfLoad.load(input).use { d ->
                 com.tom_roush.pdfbox.text.PDFTextStripper().apply { sortByPosition = true }.getText(d)
             }
         }.orEmpty()

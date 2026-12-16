@@ -36,7 +36,7 @@ object PdfSearchableStamper {
         val font = PDType1Font.HELVETICA
 
         context.contentResolver.openInputStream(sourceUri)?.use { input ->
-            PDDocument.load(input).use { doc ->
+            com.kyant.pdfcore.io.PdfLoad.load(input).use { doc ->
                 for ((pageIndex, words) in wordsByPage) {
                     if (words.isEmpty() || pageIndex !in 0 until doc.numberOfPages) continue
                     val page = doc.getPage(pageIndex)

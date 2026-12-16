@@ -96,7 +96,7 @@ class PdfConverterImpl : PdfConverter {
         val input = context.contentResolver.openInputStream(source.uri)
             ?: throw IllegalArgumentException("Cannot open source")
         return input.use { stream ->
-            PDDocument.load(stream).use { doc ->
+            com.kyant.pdfcore.io.PdfLoad.load(stream).use { doc ->
                 PDFTextStripper().apply { sortByPosition = true }.getText(doc)
             }
         }

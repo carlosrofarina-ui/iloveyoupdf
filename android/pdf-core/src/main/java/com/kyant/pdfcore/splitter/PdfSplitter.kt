@@ -30,7 +30,7 @@ class PdfSplitterImpl : PdfSplitter {
         val input = context.contentResolver.openInputStream(source.uri)
             ?: throw IllegalArgumentException("Cannot open source")
         input.use { stream ->
-            PDDocument.load(stream).use { doc ->
+            com.kyant.pdfcore.io.PdfLoad.load(stream).use { doc ->
                 for (i in 0 until doc.numberOfPages) {
                     PDDocument().use { single ->
                         single.importPage(doc.getPage(i))
@@ -59,7 +59,7 @@ class PdfSplitterImpl : PdfSplitter {
                 ?: throw IllegalArgumentException("Cannot open source")
             input.use { stream ->
                 // The source stays open until the output is saved: importPage shares its resources.
-                PDDocument.load(stream).use { doc ->
+                com.kyant.pdfcore.io.PdfLoad.load(stream).use { doc ->
                     for (i in pages) {
                         if (i in 0 until doc.numberOfPages) {
                             output.importPage(doc.getPage(i))

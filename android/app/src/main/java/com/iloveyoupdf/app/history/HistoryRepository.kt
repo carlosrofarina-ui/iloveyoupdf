@@ -117,7 +117,7 @@ object HistoryRepository {
         return runCatching {
             PDFBoxResourceLoader.init(context.applicationContext)
             context.contentResolver.openInputStream(uri)?.use { input ->
-                PDDocument.load(input).use { doc ->
+                com.kyant.pdfcore.io.PdfLoad.load(input).use { doc ->
                     PDFTextStripper().apply { startPage = 1; endPage = minOf(doc.numberOfPages, MAX_INDEX_PAGES) }.getText(doc)
                 }
             }.orEmpty()
