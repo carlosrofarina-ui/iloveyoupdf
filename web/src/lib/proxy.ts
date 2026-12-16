@@ -48,13 +48,16 @@ export async function proxyTool(toolId: string, req: Request, fetchImpl: typeof 
   const built = buildUpstreamForm(toolId, input);
   if ("error" in built) return fail(built.error, built.status);
   const base = process.env.STIRLING_URL ?? "http://localhost:8080";
+  const url = base.replace(/\/$/, "") + built.endpoint;
+  const call = () => fetchImpl(url, {
+    method: "POST",
+    body: built.form,
+    signal: AbortSignal.timeout(Number(process.env.STIRLING_TIMEOUT_MS ?? 300_000)),
+  });
+  if (built.out in OFFICE) return proxyOffice(toolId, built.out as OfficeKind, call);
   let res: Response;
   try {
-    res = await fetchImpl(base.replace(/\/$/, "") + built.endpoint, {
-      method: "POST",
-      body: built.form,
-      signal: AbortSignal.timeout(Number(process.env.STIRLING_TIMEOUT_MS ?? 300_000)),
-    });
+    res = await call();
   } catch {
     return fail("unavailable", 503);
   }
@@ -71,4 +74,76 @@ export async function proxyTool(toolId: string, req: Request, fetchImpl: typeof 
   const cd = res.headers.get("content-disposition");
   headers.set("content-disposition", cd ?? `attachment; filename="iloveyoupdf-${toolId}.${built.out}"`);
   return new Response(res.body, { status: 200, headers });
+}
+
+type OfficeKind = "docx" | "pptx" | "xlsx";
+const OFFICE: Record<OfficeKind, { entry: RegExp; type: string }> = {
+  docx: { entry: /^word\/document\.xml$/, type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
+  pptx: { entry: /^ppt\//, type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" },
+  xlsx: { entry: /^xl\//, type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+};
+
+/** True if buf is a complete zip (end-of-central-directory found) whose central directory lists the part the format needs. */
+export function officeZipOk(buf: Uint8Array, kind: OfficeKind): boolean {
+  if (buf.length < 22 || buf[0] !== 0x50 || buf[1] !== 0x4b || buf[2] !== 3 || buf[3] !== 4) return false;
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 22 - 0xffff); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) return false;
+  const count = dv.getUint16(eocd + 10, true);
+  let p = dv.getUint32(eocd + 16, true);
+  const dec = new TextDecoder();
+  for (let n = 0; n < count; n++) {
+    if (p + 46 > eocd || dv.getUint32(p, true) !== 0x02014b50) return false;
+    const nameLen = dv.getUint16(p + 28, true), extra = dv.getUint16(p + 30, true), comment = dv.getUint16(p + 32, true);
+    if (OFFICE[kind].entry.test(dec.decode(buf.subarray(p + 46, p + 46 + nameLen)))) return true;
+    p += 46 + nameLen + extra + comment;
+  }
+  return false;
+}
+
+/**
+ * Office outputs (PDF→Word/PowerPoint/Excel) are buffered and validated before answering, so the user never
+ * gets a 200 with a broken file. One retry on a network error, a 5xx or an invalid body; 4xx is not retried.
+ */
+async function proxyOffice(toolId: string, kind: OfficeKind, call: () => Promise<Response>): Promise<Response> {
+  let last: Response = fail("upstream", 502);
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    let res: Response;
+    try {
+      res = await call();
+    } catch (e) {
+      console.warn(`[proxy] ${toolId} attempt ${attempt}: fetch failed: ${(e as Error).message}`);
+      last = fail("unavailable", 503);
+      continue;
+    }
+    if (res.status === 204) return fail("no_tables", 422);
+    if (res.status >= 400 && res.status < 500) return fail("bad_type", 502);
+    let buf: Uint8Array;
+    try {
+      buf = new Uint8Array(await res.arrayBuffer());
+    } catch (e) {
+      console.warn(`[proxy] ${toolId} attempt ${attempt}: body read failed: ${(e as Error).message}`);
+      last = fail("upstream", 502);
+      continue;
+    }
+    if (res.ok && officeZipOk(buf, kind)) {
+      const cd = res.headers.get("content-disposition");
+      return new Response(buf as BodyInit, {
+        status: 200,
+        headers: {
+          "content-type": OFFICE[kind].type,
+          "content-length": String(buf.length),
+          "cache-control": "no-store",
+          "content-disposition": cd ?? `attachment; filename="iloveyoupdf-${toolId}.${kind}"`,
+        },
+      });
+    }
+    const head = Array.from(buf.subarray(0, 16), (b) => b.toString(16).padStart(2, "0")).join("");
+    console.warn(`[proxy] ${toolId} attempt ${attempt}: invalid ${kind} from Stirling: status=${res.status} type=${res.headers.get("content-type")} bytes=${buf.length} head=${head}`);
+    last = fail("upstream", 502);
+  }
+  return last;
 }
