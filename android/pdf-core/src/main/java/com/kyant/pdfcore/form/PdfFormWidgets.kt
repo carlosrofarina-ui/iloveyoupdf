@@ -70,7 +70,7 @@ object PdfFormWidgets {
         PdfBox.ensureInitialized(context)
         return runCatching {
             context.contentResolver.openInputStream(uri)?.use { input ->
-                PDDocument.load(input).use { doc -> read(doc) }
+                com.kyant.pdfcore.io.PdfLoad.load(input).use { doc -> read(doc) }
             } ?: emptyMap()
         }.getOrDefault(emptyMap())
     }

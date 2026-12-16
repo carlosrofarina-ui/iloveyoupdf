@@ -48,7 +48,7 @@ class PdfEditorImpl : PdfEditor {
             input.use { stream ->
                 // importPage shares the source's fonts and images, so the source has to stay open
                 // until the output is saved ("COSStream has been closed" otherwise).
-                PDDocument.load(stream).use { doc ->
+                com.kyant.pdfcore.io.PdfLoad.load(stream).use { doc ->
                     for (orig in order) {
                         if (orig !in 0 until doc.numberOfPages) continue
                         val srcPage = doc.getPage(orig)

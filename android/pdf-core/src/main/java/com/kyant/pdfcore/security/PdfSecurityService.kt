@@ -20,7 +20,7 @@ object PdfSecurityService {
         PdfBox.ensureInitialized(context)
         return try {
             context.contentResolver.openInputStream(uri)?.use { stream ->
-                PDDocument.load(stream).use { document -> document.isEncrypted }
+                com.kyant.pdfcore.io.PdfLoad.load(stream).use { document -> document.isEncrypted }
             } ?: false
         } catch (error: Exception) {
             if (isPasswordError(error)) true else throw error
@@ -34,7 +34,7 @@ object PdfSecurityService {
         val output = File(outputDirectory, "unlocked_${System.currentTimeMillis()}.pdf")
         try {
             context.contentResolver.openInputStream(uri)?.use { input ->
-                PDDocument.load(input, password).use { document ->
+                com.kyant.pdfcore.io.PdfLoad.load(input, password).use { document ->
                     document.setAllSecurityToBeRemoved(true)
                     output.outputStream().use { document.save(it) }
                 }
@@ -52,7 +52,7 @@ object PdfSecurityService {
         PdfBox.ensureInitialized(context)
         try {
             context.contentResolver.openInputStream(sourceUri)?.use { input ->
-                PDDocument.load(input, password).use { document ->
+                com.kyant.pdfcore.io.PdfLoad.load(input, password).use { document ->
                     document.setAllSecurityToBeRemoved(true)
                     context.contentResolver.openOutputStream(destinationUri)?.use { output ->
                         document.save(output)
@@ -71,7 +71,7 @@ object PdfSecurityService {
         PdfBox.ensureInitialized(context)
         try {
             context.contentResolver.openInputStream(sourceUri)?.use { input ->
-                PDDocument.load(input).use { document ->
+                com.kyant.pdfcore.io.PdfLoad.load(input).use { document ->
                     val permissions = AccessPermission().apply {
                         setCanPrint(true)
                         setCanModify(false)

@@ -141,7 +141,7 @@ class InvoiceViewModel(app: Application) : AndroidViewModel(app) {
         context.contentResolver.openInputStream(uri)!!.use { input -> file.outputStream().use { input.copyTo(it) } }
         try {
             PDFBoxResourceLoader.init(context.applicationContext)
-            val text = PDDocument.load(file).use { doc -> PDFTextStripper().apply { sortByPosition = true; endPage = minOf(doc.numberOfPages, 20) }.getText(doc) }
+            val text = com.kyant.pdfcore.io.PdfLoad.load(file).use { doc -> PDFTextStripper().apply { sortByPosition = true; endPage = minOf(doc.numberOfPages, 20) }.getText(doc) }
             val codes = mutableListOf<Code>()
             val pages = mutableListOf<Bitmap>()
             ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->

@@ -44,7 +44,7 @@ object PdfWatermarker {
         val alpha = opacity.coerceIn(0.05f, 1f)
 
         context.contentResolver.openInputStream(sourceUri)?.use { input ->
-            PDDocument.load(input).use { doc ->
+            com.kyant.pdfcore.io.PdfLoad.load(input).use { doc ->
                 if (sanitized.isNotBlank()) {
                     val font = PDType1Font.HELVETICA_BOLD
                     for (i in 0 until doc.numberOfPages) {
@@ -109,7 +109,7 @@ object PdfWatermarker {
         val ratio = bitmap.height.toFloat() / bitmap.width.toFloat().coerceAtLeast(1f)
 
         context.contentResolver.openInputStream(sourceUri)?.use { input ->
-            PDDocument.load(input).use { doc ->
+            com.kyant.pdfcore.io.PdfLoad.load(input).use { doc ->
                 val image = LosslessFactory.createFromImage(doc, bitmap)
                 for (i in 0 until doc.numberOfPages) {
                     val page = doc.getPage(i)

@@ -40,7 +40,7 @@ object PdfTextEditPreview {
         try {
             val saved = runCatching {
                 context.contentResolver.openInputStream(uri)?.use { input ->
-                    PDDocument.load(input).use { doc ->
+                    com.kyant.pdfcore.io.PdfLoad.load(input).use { doc ->
                         if (pageIndex !in 0 until doc.numberOfPages) return@use false
                         PdfTextEditor.applyEdits(doc, pageIndex, edits)
                         // Only the edited page: a smaller file to write and for the renderer to open.

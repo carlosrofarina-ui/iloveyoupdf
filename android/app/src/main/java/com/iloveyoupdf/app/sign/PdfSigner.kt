@@ -22,12 +22,12 @@ class PdfSigner(private val context: Context) {
 
     fun pageBoxes(pdf: File): List<PdfPageBox> {
         PDFBoxResourceLoader.init(context.applicationContext)
-        return PDDocument.load(pdf).use { doc -> doc.pages.map { it.box() } }
+        return com.kyant.pdfcore.io.PdfLoad.load(pdf).use { doc -> doc.pages.map { it.box() } }
     }
 
     fun sign(pdf: File, placements: List<Placement>, out: OutputStream) {
         PDFBoxResourceLoader.init(context.applicationContext)
-        PDDocument.load(pdf).use { doc ->
+        com.kyant.pdfcore.io.PdfLoad.load(pdf).use { doc ->
             val images = HashMap<Bitmap, com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject>()
             for ((index, group) in placements.groupBy { it.page }) {
                 val page = doc.getPage(index)

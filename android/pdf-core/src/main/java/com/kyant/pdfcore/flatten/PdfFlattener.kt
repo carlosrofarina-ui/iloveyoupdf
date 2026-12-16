@@ -19,7 +19,7 @@ object PdfFlattener {
         PdfBox.ensureInitialized(context)
         var fieldCount = 0
         context.contentResolver.openInputStream(sourceUri)?.use { input ->
-            PDDocument.load(input).use { doc ->
+            com.kyant.pdfcore.io.PdfLoad.load(input).use { doc ->
                 val acroForm = doc.documentCatalog?.acroForm
                 if (acroForm != null) {
                     fieldCount = acroForm.fields?.size ?: 0

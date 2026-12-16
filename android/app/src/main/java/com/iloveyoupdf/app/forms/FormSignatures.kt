@@ -68,7 +68,7 @@ object FormSignatures {
 
     /** [PdfForms.fill] plus the chosen signatures (drawn before a flatten). */
     fun fill(src: File, values: Map<String, String>, flatten: Boolean, signatures: Map<String, Bitmap>, out: OutputStream) {
-        PDDocument.load(src).use { doc ->
+        com.kyant.pdfcore.io.PdfLoad.load(src).use { doc ->
             stampFields(doc, signatures)
             PdfForms.fill(doc, values, flatten)
             doc.save(out)
@@ -77,7 +77,7 @@ object FormSignatures {
 
     /** [PdfForms.create] plus the chosen signatures on the new signature fields. */
     fun create(src: File, fields: List<NewField>, signatures: Map<Long, Bitmap>, out: OutputStream) {
-        PDDocument.load(src).use { doc ->
+        com.kyant.pdfcore.io.PdfLoad.load(src).use { doc ->
             PdfForms.create(doc, fields)
             stampNew(doc, fields, signatures)
             doc.save(out)

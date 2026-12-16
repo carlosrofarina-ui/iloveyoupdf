@@ -7,6 +7,7 @@ import com.iloveyoupdf.app.crash.CrashReporter
 class IlypApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        com.kyant.pdfcore.io.PdfLoad.tempDir = java.io.File(cacheDir, "pdfbox-tmp").apply { mkdirs() }
         CrashReporter.install(this)
     }
 }

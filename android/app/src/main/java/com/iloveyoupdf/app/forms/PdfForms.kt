@@ -116,7 +116,7 @@ object PdfForms {
 
     // ---- read ----
 
-    fun read(file: File): List<FormInfo> = PDDocument.load(file).use { read(it) }
+    fun read(file: File): List<FormInfo> = com.kyant.pdfcore.io.PdfLoad.load(file).use { read(it) }
 
     fun read(doc: PDDocument): List<FormInfo> {
         val form = doc.documentCatalog.acroForm ?: return emptyList()
@@ -169,7 +169,7 @@ object PdfForms {
 
     /** Fills [values] into the form; with [flatten], burns them into the pages and drops the fields. */
     fun fill(src: File, values: Map<String, String>, flatten: Boolean, out: OutputStream) {
-        PDDocument.load(src).use { doc ->
+        com.kyant.pdfcore.io.PdfLoad.load(src).use { doc ->
             fill(doc, values, flatten)
             doc.save(out)
         }
@@ -208,7 +208,7 @@ object PdfForms {
     // ---- create ----
 
     fun create(src: File, fields: List<NewField>, out: OutputStream) {
-        PDDocument.load(src).use { doc ->
+        com.kyant.pdfcore.io.PdfLoad.load(src).use { doc ->
             create(doc, fields)
             doc.save(out)
         }
