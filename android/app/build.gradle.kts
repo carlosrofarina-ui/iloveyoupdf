@@ -49,8 +49,8 @@ android {
         applicationId = "com.iloveyoupdf.app"
         minSdk = 23
         targetSdk = 36
-        versionCode = 11
-        versionName = "0.9.0"
+        versionCode = 12
+        versionName = "0.9.1"
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
         // One universal APK for phones (ARM 32/64) and x86_64 emulators; 32-bit x86 is dropped.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
