@@ -1,0 +1,2 @@
+• Celular como scanner ao vivo do computador: aponte a câmera e as páginas chegam na hora
+• Notas e boletos: leia NF-e, NFC-e e boletos pela câmera, foto ou PDF e gere planilha XLSX/CSV

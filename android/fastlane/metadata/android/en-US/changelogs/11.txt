@@ -1,0 +1,2 @@
+• Phone as a live scanner for your computer: point the camera and pages arrive instantly
+• Invoices & boletos: read Brazilian NF-e, NFC-e and boletos by camera, photo or PDF and export an XLSX/CSV sheet
