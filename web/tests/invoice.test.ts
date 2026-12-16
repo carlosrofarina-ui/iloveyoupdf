@@ -248,7 +248,7 @@ describe("export", () => {
   });
   it("CSV with BOM, ';', decimal comma and quoting", () => {
     const csv = toCsv({ header: ["a", "b", "c"], rows: [["x;y", 1234.5, "=SUM(A1)"]] });
-    expect(csv).toBe('﻿a;b;c\r\n"x;y";1234,5;"=SUM(A1)"\r\n');
+    expect(csv).toBe('\uFEFFa;b;c\r\n"x;y";1234,5;"=SUM(A1)"\r\n');
     expect(toTsv(sheet).split("\n")).toHaveLength(2);
   });
   it("XLSX is a valid stored ZIP with the sheet inside", () => {

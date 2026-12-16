@@ -142,7 +142,7 @@ class InvoiceTest {
         val sheet = InvoiceReader.sheet(rows, Column.entries.map { it.name } + "ORIGIN") { if (it) "Válido" else "Conferir" }
         assertEquals(1234.56, sheet.rows[0][Column.TOTAL.ordinal])
         assertEquals("10/12/2026", sheet.rows[0][Column.DATE.ordinal])
-        assertEquals("﻿a;b;c\r\n\"x;y\";1234,5;\"=SUM(A1)\"\r\n", InvoiceExport.csv(Sheet(listOf("a", "b", "c"), listOf(listOf("x;y", 1234.5, "=SUM(A1)")))))
+        assertEquals("\uFEFFa;b;c\r\n\"x;y\";1234,5;\"=SUM(A1)\"\r\n", InvoiceExport.csv(Sheet(listOf("a", "b", "c"), listOf(listOf("x;y", 1234.5, "=SUM(A1)")))))
         val names = mutableListOf<String>(); var xml = ""
         ZipInputStream(ByteArrayInputStream(InvoiceExport.xlsx(sheet))).use { z ->
             while (true) { val e = z.nextEntry ?: break; names += e.name; val body = z.readBytes().toString(Charsets.UTF_8); if (e.name.endsWith("sheet1.xml")) xml = body }

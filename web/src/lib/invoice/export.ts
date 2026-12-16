@@ -13,7 +13,7 @@ const csvCell = (v: string | number | null, sep: string) => {
 /** CSV with BOM so Excel opens UTF-8 correctly. Values starting with = + - @ are quoted (no formulas). */
 export function toCsv(sheet: Sheet, sep = ";"): string {
   const lines = [sheet.header, ...sheet.rows].map((r) => r.map((v) => csvCell(v, sep)).join(sep));
-  return "﻿" + lines.join("\r\n") + "\r\n";
+  return "\uFEFF" + lines.join("\r\n") + "\r\n";
 }
 
 export function toTsv(sheet: Sheet): string {

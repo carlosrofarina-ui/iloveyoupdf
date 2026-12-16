@@ -18,7 +18,7 @@ object InvoiceExport {
 
     /** With BOM so Excel reads UTF-8; values starting with = + - @ are quoted (never formulas). */
     fun csv(sheet: Sheet, sep: Char = ';'): String =
-        "﻿" + (listOf(sheet.header) + sheet.rows).joinToString("\r\n") { r -> r.joinToString(sep.toString()) { csvCell(it, sep) } } + "\r\n"
+        "\uFEFF" + (listOf(sheet.header) + sheet.rows).joinToString("\r\n") { r -> r.joinToString(sep.toString()) { csvCell(it, sep) } } + "\r\n"
 
     private fun xml(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
         .filter { it == '\t' || it == '\n' || it == '\r' || it >= ' ' }
