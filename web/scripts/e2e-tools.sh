@@ -33,8 +33,10 @@ t() {
 }
 check() { local n=$1; shift; "$@" && return 0; printf 'FAIL  %-20s content check: %s\n' "$n" "$*"; fail=$((fail+1)); pass=$((pass-1)); failed+=("$n(content)"); }
 pages() { pdfinfo "$1" 2>/dev/null | awk '/^Pages:/{print $2}'; }
-has() { pdftotext -raw "$1" - 2>/dev/null | grep -qi -- "$2"; }
-zhas() { unzip -l "$1" 2>/dev/null | grep -qiE -- "$2"; }
+# No "grep -q" after a pipe: with pipefail, grep -q exits on the first match, the producer dies of SIGPIPE (141)
+# and the check fails at random (more often on a busy host). grep without -q reads the whole input.
+has() { pdftotext -raw "$1" - 2>/dev/null | grep -i -- "$2" >/dev/null; }
+zhas() { unzip -l "$1" 2>/dev/null | grep -iE -- "$2" >/dev/null; }
 
 PDF=$FX/sample.pdf; P=(-F "fileInput=@$PDF")
 echo "Site proxy: $BASE"
