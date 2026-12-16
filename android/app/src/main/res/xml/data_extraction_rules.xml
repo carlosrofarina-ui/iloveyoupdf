@@ -1,16 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- See backup_rules.xml: the vault is excluded from cloud backup and device transfer. -->
+<!-- See backup_rules.xml: the vault, saved signatures, the Meus PDFs index and crash reports are excluded from cloud backup and device transfer. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="vault/" />
         <exclude domain="database" path="ilyp_vault.db" />
         <exclude domain="sharedpref" path="ilyp_vault_keyset.xml" />
         <exclude domain="sharedpref" path="ilyp_vault_lock.xml" />
+        <exclude domain="file" path="signature_vault/" />
+        <exclude domain="file" path="crash/" />
+        <exclude domain="database" path="ilyp_history.db" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="vault/" />
         <exclude domain="database" path="ilyp_vault.db" />
         <exclude domain="sharedpref" path="ilyp_vault_keyset.xml" />
         <exclude domain="sharedpref" path="ilyp_vault_lock.xml" />
+        <exclude domain="file" path="signature_vault/" />
+        <exclude domain="file" path="crash/" />
+        <exclude domain="database" path="ilyp_history.db" />
     </device-transfer>
 </data-extraction-rules>

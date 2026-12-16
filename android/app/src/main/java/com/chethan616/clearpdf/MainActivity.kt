@@ -90,7 +90,7 @@ open class MainActivity : ComponentActivity() {
         // The files are copied into the cache first (the URI grant is temporary); refused ones
         // (wrong type, too large, no permission) are explained in a toast.
         val sharedUris = if (intent?.action == Intent.ACTION_SEND || intent?.action == Intent.ACTION_SEND_MULTIPLE) {
-            com.iloveyoupdf.app.share.ShareRouting.urisOf(intent)
+            com.iloveyoupdf.app.share.ShareRouting.safeUrisOf(this@MainActivity, intent)
         } else emptyList()
         if (sharedUris.isNotEmpty()) {
             val fallbackMime = intent?.type
@@ -131,6 +131,7 @@ open class MainActivity : ComponentActivity() {
             }
             else -> null
         }?.takeIf { uri -> isSupportedDocumentIntent(intent?.type, uri.toString()) }
+            ?.takeIf { uri -> com.iloveyoupdf.app.share.IncomingUriGuard.isAllowed(this, uri) }
             ?.takeUnless {
                 // The last launch died less than a minute ago: don't feed it the same document
                 // again (that is how one bad file became "o app apresenta falhas contínuas").
@@ -173,6 +174,7 @@ open class MainActivity : ComponentActivity() {
         intent ?: return false
         return when (intent.action) {
             Intent.ACTION_VIEW -> intent.data?.scheme.let { it == "content" || it == "file" } &&
+                intent.data?.let { com.iloveyoupdf.app.share.IncomingUriGuard.isAllowed(this, it) } == true &&
                 isSupportedDocumentIntent(intent.type, intent.data.toString())
             // shared files stay in this window and get the "choose a tool" screen
             else -> false
