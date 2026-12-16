@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireUser } from "@/components/account/guard";
 import { FilesBrowser } from "@/components/account/FilesBrowser";
 import { VerifyBanner } from "@/components/account/MailForms";
+import { DeleteAccount } from "@/components/account/DeleteAccount";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <p className="mt-2 text-lg text-ink/80 dark:text-white/75 max-w-2xl">{t("lead")}</p>
       <VerifyBanner />
       <FilesBrowser />
+      <DeleteAccount />
     </div>
   );
 }

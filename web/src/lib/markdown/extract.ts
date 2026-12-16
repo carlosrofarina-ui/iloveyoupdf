@@ -28,7 +28,7 @@ export async function extractPages(pdfjs: PdfJs, data: Uint8Array): Promise<Page
       page.cleanup();
     }
   } finally {
-    await doc.destroy();
+    await doc.loadingTask.destroy();
   }
   return pages;
 }

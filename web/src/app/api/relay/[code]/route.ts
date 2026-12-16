@@ -1,4 +1,6 @@
 import { addFile, endSession, getSession, isCode, maxFileBytes } from "@/lib/relay/store";
+import { clientIp, rateLimit } from "@/lib/live/store";
+import { bodyTooLarge } from "@/lib/account/security";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,7 +23,9 @@ export async function POST(req: Request, { params }: Ctx) {
   // navigator.sendBeacon (page closed) can only POST
   if (new URL(req.url).searchParams.has("end")) { if (isCode(code)) endSession(code); return new Response(null, { status: 204 }); }
   if (!isCode(code) || !getSession(code)) return Response.json({ error: "not_found" }, { status: 404 });
-  if (Number(req.headers.get("content-length") ?? 0) > maxFileBytes() + 64 * 1024) return Response.json({ error: "too_large" }, { status: 413 });
+  if (!rateLimit(`relay-up:${clientIp(req)}`, 120, 60_000)) return Response.json({ error: "rate_limited" }, { status: 429 });
+  const big = bodyTooLarge(req, maxFileBytes() + 64 * 1024);
+  if (big) return big;
   let file: FormDataEntryValue | null;
   try {
     file = (await req.formData()).get("file");

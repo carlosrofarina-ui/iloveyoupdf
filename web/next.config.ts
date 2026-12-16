@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { securityHeaders } from "./src/lib/security/headers";
 
 const maxMb = Number(process.env.MAX_UPLOAD_MB ?? 100);
 
@@ -14,6 +15,9 @@ const nextConfig: NextConfig = {
   // Brand images in public/ are not content-hashed: cache a week, then revalidate in the background
   async headers() {
     return [{
+      source: "/:path*",
+      headers: securityHeaders(process.env.NODE_ENV !== "production"),
+    }, {
       source: "/:file(logo-light|logo-dark|brand-symbol|icon-192|icon-512|icon-maskable-512).:ext(png|webp)",
       headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
     }];

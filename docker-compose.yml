@@ -132,6 +132,8 @@ services:
       DATA_DIR: /data
     volumes:
       - user-data:/data
+    # relay e scanner ao vivo guardam páginas em memória (RELAY_TOTAL_MB + LIVE_TOTAL_MB): teto para não derrubar a VPS
+    mem_limit: ${WEB_MEM_LIMIT:-2048m}
     depends_on:
       stirling:
         condition: service_healthy

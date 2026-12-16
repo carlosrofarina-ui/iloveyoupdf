@@ -1,5 +1,6 @@
 import { addPage, clientIp, maxPageBytes, rateLimit } from "@/lib/live/store";
 import { fail, noStore, secretOf } from "@/lib/live/http";
+import { bodyTooLarge } from "@/lib/account/security";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,7 +12,8 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request, { params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
   if (!rateLimit(`live-up:${clientIp(req)}`, 120, 60_000)) return fail("rate_limited");
-  if (Number(req.headers.get("content-length") ?? 0) > maxPageBytes()) return fail("too_large");
+  const big = bodyTooLarge(req, maxPageBytes());
+  if (big) return big.status === 413 ? fail("too_large") : big;
   let data: Uint8Array;
   try {
     data = new Uint8Array(await req.arrayBuffer());

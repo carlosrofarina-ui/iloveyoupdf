@@ -7,7 +7,7 @@ export interface Me {
   google: boolean;
   /** SMTP configured: password reset, e-mail verification, signing links by e-mail */
   mail: boolean;
-  user: { id: string; name: string | null; email: string | null; verified: boolean } | null;
+  user: { id: string; name: string | null; email: string | null; verified: boolean; hasPassword?: boolean } | null;
   cloud: { enabled: Provider[]; connected: Provider[]; drivePicker: boolean };
 }
 const OFF: Me = { enabled: false, google: false, mail: false, user: null, cloud: { enabled: [], connected: [], drivePicker: false } };

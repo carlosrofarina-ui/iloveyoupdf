@@ -8,12 +8,8 @@
 (seguranca) {
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		X-Frame-Options "DENY"
-		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
-		# Next.js injeta scripts inline; pdf.js usa worker (blob:) e WebAssembly.
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		# CSP, X-Frame-Options, nosniff, Referrer-Policy e Permissions-Policy vêm do próprio site
+		# (web/src/lib/security/headers.ts); repetir aqui faria o navegador aplicar duas CSPs.
 		-Server
 	}
 }
@@ -37,6 +33,26 @@
 			key {remote_host}
 			events {$RATE_LIMIT_EVENTS:30}
 			window {$RATE_LIMIT_WINDOW:1m}
+		}
+		# Login, cadastro, senha e assinatura por link: tentativas por IP (o site também limita por e-mail).
+		zone contas {
+			match {
+				path /api/auth/callback/* /api/auth/signin/* /api/account/* /api/sign/*
+				method POST
+			}
+			key {remote_host}
+			events 30
+			window 5m
+		}
+		# Celular → computador e scanner ao vivo: criação de sessões.
+		zone sessoes {
+			match {
+				path /api/relay /api/live
+				method POST
+			}
+			key {remote_host}
+			events 20
+			window 10m
 		}
 	}
 

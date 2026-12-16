@@ -1,4 +1,5 @@
 import { getTool } from "./tools";
+import { bodyTooLarge } from "./account/security";
 
 export type ErrorCode = "unknown_tool" | "no_file" | "too_many_files" | "too_large" | "bad_type" | "missing_field" | "upstream" | "unavailable" | "bad_request" | "no_tables";
 
@@ -37,8 +38,8 @@ export function buildUpstreamForm(toolId: string, input: FormData): { error: Err
 }
 
 export async function proxyTool(toolId: string, req: Request, fetchImpl: typeof fetch = fetch): Promise<Response> {
-  const len = Number(req.headers.get("content-length") ?? 0);
-  if (len > maxUploadBytes() + 1024 * 1024) return fail("too_large", 413);
+  const big = bodyTooLarge(req, maxUploadBytes() + 1024 * 1024);
+  if (big) return big;
   let input: FormData;
   try {
     input = await req.formData();
@@ -71,9 +72,19 @@ export async function proxyTool(toolId: string, req: Request, fetchImpl: typeof 
     "content-type": res.headers.get("content-type") ?? "application/octet-stream",
     "cache-control": "no-store",
   });
-  const cd = res.headers.get("content-disposition");
-  headers.set("content-disposition", cd ?? `attachment; filename="iloveyoupdf-${toolId}.${built.out}"`);
+  headers.set("content-disposition", attachment(res.headers.get("content-disposition"), `iloveyoupdf-${toolId}.${built.out}`));
+  headers.set("x-content-type-options", "nosniff");
   return new Response(res.body, { status: 200, headers });
+}
+
+/**
+ * Results are always downloads, never rendered on our origin (an HTML/SVG result shown inline would run
+ * as our site). Stirling's file name is kept; "inline" becomes "attachment".
+ */
+export function attachment(upstream: string | null, fallback: string): string {
+  const m = upstream && !/[\r\n]/.test(upstream) ? /^\s*(?:inline|attachment)\s*;(.+)$/i.exec(upstream) : null;
+  if (m) return `attachment;${m[1]}`;
+  return `attachment; filename="${fallback.replace(/[^\w.-]/g, "_")}"`;
 }
 
 type OfficeKind = "docx" | "pptx" | "xlsx";
@@ -130,14 +141,14 @@ async function proxyOffice(toolId: string, kind: OfficeKind, call: () => Promise
       continue;
     }
     if (res.ok && officeZipOk(buf, kind)) {
-      const cd = res.headers.get("content-disposition");
       return new Response(buf as BodyInit, {
         status: 200,
         headers: {
           "content-type": OFFICE[kind].type,
           "content-length": String(buf.length),
           "cache-control": "no-store",
-          "content-disposition": cd ?? `attachment; filename="iloveyoupdf-${toolId}.${kind}"`,
+          "content-disposition": attachment(res.headers.get("content-disposition"), `iloveyoupdf-${toolId}.${kind}`),
+          "x-content-type-options": "nosniff",
         },
       });
     }

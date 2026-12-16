@@ -1,0 +1,32 @@
+{
+  "pages": {
+    "privacy": {
+      "title": "Конфиденциальность",
+      "body": [
+        "Tools without an account: each uploaded file is processed in memory or in a temporary file and deleted as soon as the result is delivered (the PDF engine's temporary files are gone within 2 hours). Several tools run entirely in your browser and upload nothing.",
+        "Phone → computer and live scanner: pages stay only in the server's memory until the computer downloads them or the session ends or expires (1 hour at most).",
+        "With an account: we keep your name, e-mail, your password as a hash (bcrypt), the files you save in “My files”, the operation history (file names and options, for 90 days) and your signature requests, including the signer's name, IP and browser, for the audit trail.",
+        "Google Drive and Dropbox: if you connect them, we keep encrypted access tokens (AES-256-GCM), only to import and save the files you pick. Disconnecting deletes and revokes the tokens.",
+        "Cookies: only the sign-in session cookie and the sign-in protection cookies, which are needed for it to work. We use no tracking or analytics cookies; your theme preference stays in your browser.",
+        "You can delete files, history and requests at any time, and delete your account in “My files” → “Delete my account”: everything is deleted at once, and database backups expire within 7 days.",
+        "Technical server logs (date, route, response code) are kept briefly, with automatic rotation, only to diagnose failures."
+      ]
+    }
+  },
+  "erase": {
+    "title": "Delete my account",
+    "lead": "Deletes your account, your files, the history, signature requests and the Drive and Dropbox connections. This cannot be undone.",
+    "start": "I want to delete my account",
+    "password": "Enter your password to confirm",
+    "confirm": "Type your e-mail ({email}) to confirm",
+    "submit": "Delete account and data",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "errors": {
+      "wrong_password": "Wrong password.",
+      "confirm_mismatch": "The e-mail does not match.",
+      "rate_limited": "Too many attempts. Try again in a few minutes.",
+      "failed": "Could not delete right now. Please try again."
+    }
+  }
+}

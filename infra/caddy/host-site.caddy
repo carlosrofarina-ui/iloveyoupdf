@@ -6,11 +6,8 @@
 (iloveyoupdf_seguranca) {
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-		X-Content-Type-Options "nosniff"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		X-Frame-Options "DENY"
-		Permissions-Policy "camera=(self), microphone=(), geolocation=()"
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'self' blob:; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		# CSP, X-Frame-Options, nosniff, Referrer-Policy e Permissions-Policy vêm do próprio site
+		# (web/src/lib/security/headers.ts); repetir aqui faria o navegador aplicar duas CSPs.
 		-Server
 	}
 }
@@ -33,6 +30,26 @@ iloveyoupdf.org {
 				key {remote_host}
 				events 30
 				window 1m
+			}
+			# login, cadastro, senha e assinatura por link (o site também limita por e-mail)
+			zone iloveyoupdf_contas {
+				match {
+					path /api/auth/callback/* /api/auth/signin/* /api/account/* /api/sign/*
+					method POST
+				}
+				key {remote_host}
+				events 30
+				window 5m
+			}
+			# criação de sessões do celular → computador e do scanner ao vivo
+			zone iloveyoupdf_sessoes {
+				match {
+					path /api/relay /api/live
+					method POST
+				}
+				key {remote_host}
+				events 20
+				window 10m
 			}
 		}
 		# SSE do scanner ao vivo: repassa cada evento na hora (sem buffer) e sem timeout de leitura.

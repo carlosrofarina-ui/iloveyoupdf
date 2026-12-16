@@ -32,10 +32,36 @@ export class RateLimiter {
 export const loginLimiter = new RateLimiter(Number(process.env.LOGIN_MAX_ATTEMPTS ?? 5), 15 * 60_000);
 export const ipLimiter = new RateLimiter(30, 15 * 60_000);
 export const signupLimiter = new RateLimiter(Number(process.env.SIGNUP_MAX_PER_HOUR ?? 5), 60 * 60_000);
+/**
+ * Login: failed tries per e-mail from any IP (20 every 15 minutes). The per-IP limits above trust the
+ * client address, which a direct client can forge; this one does not depend on it.
+ */
+export const emailLoginLimiter = new RateLimiter(Number(process.env.LOGIN_MAX_PER_EMAIL ?? 20), 15 * 60_000);
 
+/**
+ * Client address for rate limits. A reverse proxy (Caddy) sets or appends the address it saw, so the
+ * entry to trust is the LAST one; the first entries are whatever the client sent and can be forged.
+ * Next.js only fills X-Forwarded-For with the socket address when the header is absent.
+ */
 export function clientIp(req: Request | { headers: Headers }): string {
   const h = req.headers;
-  return (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "").trim() || "unknown";
+  const xff = h.get("x-forwarded-for")?.split(",").map((s) => s.trim()).filter(Boolean);
+  return (xff?.at(-1) ?? h.get("x-real-ip") ?? "").trim() || "unknown";
+}
+
+/**
+ * Upload guard, before the body is read: 413 when the declared size is over `max`, 411 when the body
+ * is streamed without a Content-Length (it could not be bounded before buffering). Null = fine.
+ */
+export function bodyTooLarge(req: Request, max: number): Response | null {
+  const len = req.headers.get("content-length");
+  if (len === null) {
+    if (req.headers.get("transfer-encoding")) return Response.json({ error: "length_required" }, { status: 411 });
+    return null;
+  }
+  const n = Number(len);
+  if (!Number.isFinite(n) || n < 0) return Response.json({ error: "bad_request" }, { status: 400 });
+  return n > max ? Response.json({ error: "too_large" }, { status: 413 }) : null;
 }
 
 /**

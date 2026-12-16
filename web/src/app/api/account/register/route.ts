@@ -1,6 +1,6 @@
 import { accountsEnabled } from "@/lib/db";
 import { registerUser } from "@/lib/account/users";
-import { clientIp, sameOrigin, signupLimiter } from "@/lib/account/security";
+import { bodyTooLarge, clientIp, sameOrigin, signupLimiter } from "@/lib/account/security";
 import { jsonError } from "@/lib/account/api";
 import { sendVerification } from "@/lib/account/email";
 import { normEmail } from "@/lib/account/security";
@@ -12,6 +12,8 @@ export const dynamic = "force-dynamic";
 export async function POST(req: Request) {
   if (!accountsEnabled()) return jsonError("accounts_disabled", 404);
   if (!sameOrigin(req)) return jsonError("csrf", 403);
+  const big = bodyTooLarge(req, 64 * 1024);
+  if (big) return big;
   if (!signupLimiter.hit(clientIp(req))) return jsonError("rate_limited", 429);
   let body: { name?: unknown; email?: unknown; password?: unknown; locale?: unknown };
   try {

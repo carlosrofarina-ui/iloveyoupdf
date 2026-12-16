@@ -39,7 +39,7 @@ describe("account security", () => {
   });
 
   it("takes the client IP from the proxy headers", () => {
-    expect(clientIp(new Request("http://x", { headers: { "x-forwarded-for": "1.2.3.4, 10.0.0.1" } }))).toBe("1.2.3.4");
+    expect(clientIp(new Request("http://x", { headers: { "x-forwarded-for": "1.2.3.4, 10.0.0.1" } }))).toBe("10.0.0.1");
     expect(clientIp(new Request("http://x"))).toBe("unknown");
   });
 });

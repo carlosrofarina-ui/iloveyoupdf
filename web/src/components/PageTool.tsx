@@ -37,7 +37,7 @@ export default function PageTool({ toolId }: { toolId: "remove-pages" | "extract
     const data = new Uint8Array(await f.arrayBuffer());
     try {
       const pdfjs = await loadPdfjs();
-      await docRef.current?.destroy();
+      await docRef.current?.loadingTask.destroy();
       const doc = await pdfjs.getDocument({ data: data.slice() }).promise;
       docRef.current = doc;
       setFile(f); setBytes(data);
@@ -89,7 +89,7 @@ export default function PageTool({ toolId }: { toolId: "remove-pages" | "extract
   useEffect(() => {
     const handed = takeHandoff();
     if (handed[0]) open(handed[0]);
-    return () => { docRef.current?.destroy(); };
+    return () => { docRef.current?.loadingTask.destroy(); };
   }, [open]);
 
   useEffect(() => () => { if (result) URL.revokeObjectURL(result.url); }, [result]);
@@ -129,7 +129,7 @@ export default function PageTool({ toolId }: { toolId: "remove-pages" | "extract
     }
   };
 
-  const reset = () => { queue.current.clear(); docRef.current?.destroy(); docRef.current = null; setFile(null); setBytes(null); setThumbs([]); setSelected([]); setText(""); setResult(null); setError(null); };
+  const reset = () => { queue.current.clear(); docRef.current?.loadingTask.destroy(); docRef.current = null; setFile(null); setBytes(null); setThumbs([]); setSelected([]); setText(""); setResult(null); setError(null); };
   const chip = "rounded-full border-2 border-ink/15 dark:border-white/20 px-4 py-2 text-sm font-semibold hover:border-heart hover:text-heart-deep dark:hover:text-coral";
 
   return (

@@ -4,8 +4,9 @@ import Google from "next-auth/providers/google";
 import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { accountsEnabled, db, schema } from "@/lib/db";
 import { checkCredentials } from "@/lib/account/users";
-import { clientIp, ipLimiter, loginLimiter, normEmail } from "@/lib/account/security";
+import { clientIp, emailLoginLimiter, ipLimiter, loginLimiter, normEmail } from "@/lib/account/security";
 import { googleEnabled, googleSignIn, markVerified } from "@/lib/account/google";
+import { sessionStillValid } from "@/lib/account/email";
 
 export { googleEnabled };
 
@@ -25,9 +26,9 @@ function config(): NextAuthConfig {
           if (!email || !password) return null;
           const ip = clientIp(req);
           // rate limit: too many tries → same answer as a wrong password
-          if (!ipLimiter.hit(ip) || !loginLimiter.hit(`${ip}|${email}`)) return null;
+          if (!ipLimiter.hit(ip) || !loginLimiter.hit(`${ip}|${email}`) || !emailLoginLimiter.hit(email)) return null;
           const user = await checkCredentials(email, password);
-          if (user) loginLimiter.reset(`${ip}|${email}`);
+          if (user) { loginLimiter.reset(`${ip}|${email}`); emailLoginLimiter.reset(email); }
           return user;
         },
       }),
@@ -47,8 +48,13 @@ function config(): NextAuthConfig {
         if (account?.provider !== "google") return true;
         return accountsEnabled() ? googleSignIn(profile) : false;
       },
-      jwt({ token, user }) {
-        if (user?.id) token.uid = user.id;
+      async jwt({ token, user }) {
+        if (user?.id) {
+          token.uid = user.id;
+          return token;
+        }
+        // deleted account or password reset since this session was issued → signed out
+        if (typeof token.uid === "string" && accountsEnabled() && !(await sessionStillValid(token.uid, token.iat))) return null;
         return token;
       },
       session({ session, token }) {
