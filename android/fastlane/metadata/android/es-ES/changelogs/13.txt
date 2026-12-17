@@ -1,0 +1,2 @@
+• Escáner: corregido el error "No se pudieron abrir o procesar las imágenes": cámara y galería vuelven a generar el PDF.
+• Foto → texto y herramientas de imagen vuelven a abrir imágenes; los errores explican el motivo y permiten compartir el informe.
