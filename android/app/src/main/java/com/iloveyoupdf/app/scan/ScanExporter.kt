@@ -27,13 +27,18 @@ class ScanExporter(private val context: Context, private val outDir: File) {
         val writer = ScanPdfWriter(context)
         val arranged = arrange(pages, mode, settings.bookRightToLeft)
         fun writeFile(file: File, group: List<() -> Bitmap>) {
-            val bitmaps = group.map { it() }
+            // page by page (never every bitmap at once); OCR failing (no ML Kit model yet,
+            // Play services missing) only leaves that page without the text layer
             val recognize = ocr?.takeIf { settings.ocr }
-            val words: List<List<InvisibleWord>>? = recognize?.let { f ->
-                bitmaps.map { bmp -> runCatching { f(bmp) }.getOrElse { emptyList() } }
+            val words = try {
+                file.outputStream().use { out ->
+                    writer.writeLazy(group, settings.format, settings.quality, out, recognize?.let { f -> { _, bmp -> f(bmp) } })
+                }
+            } catch (e: Throwable) {
+                file.delete()
+                throw e
             }
-            file.outputStream().use { writer.write(bitmaps, settings.format, settings.quality, it, words) }
-            val text = words?.joinToString("\n\n") { OcrText.plainText(it) }?.trim()
+            val text = words.takeIf { recognize != null }?.joinToString("\n\n") { OcrText.plainText(it) }?.trim()
             if (!text.isNullOrEmpty()) File(file.parentFile, file.nameWithoutExtension + ".txt").writeText(text)
         }
         return when (settings.mode) {

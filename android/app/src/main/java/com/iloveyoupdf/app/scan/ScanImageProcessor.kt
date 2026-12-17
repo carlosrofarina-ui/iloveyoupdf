@@ -20,15 +20,35 @@ import kotlin.math.roundToInt
 object ScanImageProcessor {
 
     /** Decodes [uri] at most [maxSide] px on the long side, honouring EXIF rotation. */
-    fun decode(context: Context, uri: Uri, maxSide: Int = 2400): Bitmap? {
+    fun decode(context: Context, uri: Uri, maxSide: Int = 2400): Bitmap? =
+        runCatching { decodeOrThrow(context, uri, maxSide) }.getOrNull()
+
+    /**
+     * Like [decode], but says why it failed ([ScanFailure]). With `inJustDecodeBounds` the decoder
+     * always returns null (it only fills the options), so the size is read from [bounds], never from
+     * the return value: treating that null as "unreadable" made every camera and gallery image fail
+     * (v0.9.1: "Não foi possível abrir ou gerar as imagens"). Out of memory → retried at half size.
+     */
+    fun decodeOrThrow(context: Context, uri: Uri, maxSide: Int = 2400): Bitmap {
         val resolver = context.contentResolver
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return null
+        val opened = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds); true }
+        if (opened != true) throw ScanFailure(ScanFailure.Kind.READ, "no input stream")
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw ScanFailure(ScanFailure.Kind.FORMAT, "mime=${bounds.outMimeType}")
         var sample = 1
         while (max(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxSide) sample *= 2
-        val bmp = resolver.openInputStream(uri)?.use {
-            BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
-        } ?: return null
+        var bmp: Bitmap? = null
+        var lastOom: OutOfMemoryError? = null
+        while (bmp == null && sample <= 64) {
+            try {
+                bmp = resolver.openInputStream(uri)?.use {
+                    BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
+                } ?: throw ScanFailure(ScanFailure.Kind.FORMAT, "mime=${bounds.outMimeType}")
+            } catch (e: OutOfMemoryError) {
+                lastOom = e; sample *= 2
+            }
+        }
+        if (bmp == null) throw ScanFailure(ScanFailure.Kind.MEMORY, "decode ${bounds.outWidth}x${bounds.outHeight}", lastOom)
         val degrees = runCatching {
             resolver.openInputStream(uri)?.use { androidx.exifinterface.media.ExifInterface(it).rotationDegrees }
         }.getOrNull() ?: 0

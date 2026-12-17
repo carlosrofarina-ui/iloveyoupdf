@@ -34,6 +34,19 @@ class ScanPdfWriter(private val context: Context) {
         pages: List<Bitmap>, format: PageFormat, quality: ImageQuality, out: OutputStream,
         words: List<List<InvisibleWord>>? = null,
     ) {
+        writeLazy(pages.map { b -> { b } }, format, quality, out, words?.let { w -> { i, _ -> w.getOrNull(i).orEmpty() } })
+    }
+
+    /**
+     * One page at a time: each bitmap is made, recognized ([ocr]), written into the PDF and
+     * dropped before the next one, so a 30-page scan of 50 MP photos never holds every page in
+     * memory at once. Returns the recognized words of each page (empty without [ocr]).
+     */
+    fun writeLazy(
+        pages: List<() -> Bitmap>, format: PageFormat, quality: ImageQuality, out: OutputStream,
+        ocr: ((Int, Bitmap) -> List<InvisibleWord>)? = null,
+    ): List<List<InvisibleWord>> {
+        val allWords = mutableListOf<List<InvisibleWord>>()
         PDFBoxResourceLoader.init(context.applicationContext)
         PDDocument().use { doc ->
             val symbolBmp = BitmapFactory.decodeResource(context.resources, R.drawable.ilyp_watermark_symbol)
@@ -43,21 +56,28 @@ class ScanPdfWriter(private val context: Context) {
                 nonStrokingAlphaConstant = WatermarkLayout.OPACITY
                 strokingAlphaConstant = WatermarkLayout.OPACITY
             }
-            for ((index, bitmap) in pages.withIndex()) {
+            for ((index, make) in pages.withIndex()) {
+                val bitmap = make()
                 val size = format.pageSize(bitmap.width, bitmap.height)
                 val page = PDPage(PDRectangle(size.width, size.height))
                 doc.addPage(page)
                 val layout = WatermarkLayout.compute(size)
-                val image = JPEGFactory.createFromImage(doc, opaque(bitmap), quality.jpeg)
+                val words = ocr?.let { f -> runCatching { f(index, bitmap) }.getOrElse { emptyList() } }.orEmpty()
+                allWords += words
+                val flat = opaque(bitmap)
+                val image = JPEGFactory.createFromImage(doc, flat, quality.jpeg)
+                // only our own white-flattened copy is freed: the page bitmap may be the on-screen preview
+                if (flat !== bitmap) flat.recycle()
                 PDPageContentStream(doc, page).use { cs ->
-                    val r = WatermarkLayout.fit(bitmap.width, bitmap.height, layout.content)
+                    val r = WatermarkLayout.fit(image.width, image.height, layout.content)
                     cs.drawImage(image, r.left, r.bottom, r.width, r.height)
-                    words?.getOrNull(index)?.let { drawInvisibleText(cs, it, r) }
+                    if (words.isNotEmpty()) drawInvisibleText(cs, words, r)
                     drawWatermark(cs, layout, symbol, font, alpha)
                 }
             }
             doc.save(out)
         }
+        return allWords
     }
 
     private fun drawWatermark(

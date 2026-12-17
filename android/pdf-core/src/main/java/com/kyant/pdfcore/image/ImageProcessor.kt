@@ -46,8 +46,9 @@ object ImageProcessor {
         scalePercent: Int
     ): Result {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        // inJustDecodeBounds: decodeStream always returns null; only the options tell if it worked.
         context.contentResolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-            ?: throw IllegalStateException("Unable to read image")
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw IllegalStateException("Unable to read image")
         val srcW = bounds.outWidth
         val srcH = bounds.outHeight
         if (srcW <= 0 || srcH <= 0) throw IllegalStateException("Unsupported image")

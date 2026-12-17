@@ -49,6 +49,23 @@ object CrashReporter {
         File(d, STAMP).writeText(now.toString())
     }
 
+    private const val HANDLED = "last-error.txt"
+
+    /**
+     * An error the app caught and showed (e.g. the scanner could not make the PDF): same report
+     * format, kept apart from crashes, so it never blocks reopening a document. [where] is a fixed
+     * tag ("scanner/export"); no document content, URIs or paths go in (sanitized).
+     */
+    fun saveHandled(context: Context, where: String, error: Throwable, now: Long = System.currentTimeMillis()): String {
+        val report = "Where: $where\n" + format(error, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, Build.MANUFACTURER, Build.MODEL, Build.VERSION.RELEASE, Build.VERSION.SDK_INT, now)
+        runCatching { File(dir(context).apply { mkdirs() }, HANDLED).writeText(report) }
+        return report
+    }
+
+    /** The last caught-error report ([saveHandled]), or null. */
+    fun lastHandled(context: Context): String? =
+        runCatching { File(dir(context), HANDLED).takeIf { it.isFile }?.readText() }.getOrNull()
+
     /** The saved report, or null. */
     fun pending(context: Context): String? =
         runCatching { File(dir(context), FILE).takeIf { it.isFile }?.readText() }.getOrNull()

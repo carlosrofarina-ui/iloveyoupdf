@@ -70,4 +70,8 @@
     <string name="ilyp_scan_ocr">Texto buscable (OCR)</string>
     <string name="ilyp_scan_ocr_on">Activado</string>
     <string name="ilyp_scan_ocr_off">Desactivado</string>
+    <string name="ilyp_scan_error_read">No se pudo abrir la imagen: el archivo ya no está accesible. Elígela de nuevo.</string>
+    <string name="ilyp_scan_error_format">Este formato de imagen no se puede leer en este dispositivo. Prueba JPG o PNG.</string>
+    <string name="ilyp_scan_error_memory">La imagen es demasiado grande para la memoria del dispositivo. Prueba menos páginas o menor calidad.</string>
+    <string name="ilyp_scan_error_storage">No se pudo guardar el PDF: revisa el espacio libre del dispositivo.</string>
 </resources>
