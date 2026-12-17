@@ -1,0 +1,2 @@
+• Scanner: corrigido o erro "Não foi possível abrir ou gerar as imagens" — câmera e galeria voltam a gerar o PDF.
+• Foto → texto e ferramentas de imagem voltam a abrir imagens; mensagens de erro dizem o motivo e permitem compartilhar o relatório.

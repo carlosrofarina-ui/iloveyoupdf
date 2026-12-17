@@ -1,0 +1,2 @@
+• Scanner: fixed "Couldn't open or process the images" — camera and gallery create the PDF again.
+• Photo → text and image tools open images again; error messages say why and let you share a report.
