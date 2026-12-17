@@ -74,4 +74,18 @@
     <string name="ilyp_scan_error_format">Este formato de imagem não pôde ser lido neste aparelho. Tente JPG ou PNG.</string>
     <string name="ilyp_scan_error_memory">Imagem grande demais para a memória do aparelho. Tente menos páginas ou qualidade menor.</string>
     <string name="ilyp_scan_error_storage">Não foi possível salvar o PDF: verifique o espaço livre no aparelho.</string>
+    <string name="ilyp_scan_crop_detect">Detectar de novo</string>
+    <string name="ilyp_scan_crop_full">Página inteira</string>
+    <string name="ilyp_scan_crop_none">Nenhuma página encontrada. Ajuste os cantos à mão.</string>
+    <string name="ilyp_scan_crop_more">Mais opções</string>
+    <string name="ilyp_scan_crop_less">Menos opções</string>
+    <string name="ilyp_scan_crop_c0">Canto superior esquerdo</string>
+    <string name="ilyp_scan_crop_c1">Canto superior direito</string>
+    <string name="ilyp_scan_crop_c2">Canto inferior direito</string>
+    <string name="ilyp_scan_crop_c3">Canto inferior esquerdo</string>
+    <string name="ilyp_scan_crop_up">Mover para cima</string>
+    <string name="ilyp_scan_crop_down">Mover para baixo</string>
+    <string name="ilyp_scan_crop_left">Mover para a esquerda</string>
+    <string name="ilyp_scan_crop_right">Mover para a direita</string>
+    <string name="ilyp_scan_crop_area">Área do recorte. Arraste os cantos, os lados ou o meio; pinça para ampliar.</string>
 </resources>
