@@ -1,2 +1,2 @@
-- Easier scanner cropping: full-screen photo, bigger corners with a magnifier, side handles, move the crop and pinch to zoom.
-- New "Detect again" and "Whole page" buttons, with better page detection.
+• Easier scanner cropping: full-screen photo, bigger corners with a magnifier, side handles, move the crop and pinch to zoom.
+• New "Detect again" and "Whole page" buttons, with better page detection.

@@ -1,2 +1,2 @@
-- Recorte do scanner mais fácil: foto em tela cheia, cantos maiores com lupa, alças nos lados, mover o recorte e pinça para zoom.
-- Novos botões "Detectar de novo" e "Página inteira", com detecção de página melhor.
+• Recorte do scanner mais fácil: foto em tela cheia, cantos maiores com lupa, alças nos lados, mover o recorte e pinça para zoom.
+• Novos botões "Detectar de novo" e "Página inteira", com detecção de página melhor.
