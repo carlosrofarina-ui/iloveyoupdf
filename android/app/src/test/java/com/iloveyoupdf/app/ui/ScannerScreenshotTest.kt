@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.iloveyoupdf.app.scan.ExportSettings
 import com.iloveyoupdf.app.scan.ImageQuality
@@ -95,6 +96,31 @@ class ScannerScreenshotTest {
     @Test fun cornersDark() = shot("scanner_crop_corners_dark", true) { Editor(CropMode.CORNERS) }
     @Test fun rectLight() = shot("scanner_crop_rect_light", false) { Editor(CropMode.RECT) }
     @Test fun rectDark() = shot("scanner_crop_rect_dark", true) { Editor(CropMode.RECT) }
+
+    @Test fun cornersExpandedLight() = shot("scanner_crop_options_light", false) {
+        PageEditor(pages[0].source, pages[0].edit, pageCount = 3, onCancel = {}, onApply = { _, _ -> }, initialExpanded = true)
+    }
+
+    /** "Detectar de novo" on the fake photo: the detected outline sits on the sheet. */
+    @Test fun detectedLight() = shot("scanner_crop_detected_light", false) {
+        val src = photo(0)
+        val q = com.iloveyoupdf.app.scan.ScanImageProcessor.detectPage(src)!!
+        PageEditor(src, PageEdit(crop = q), pageCount = 1, onCancel = {}, onApply = { _, _ -> })
+    }
+
+    /** Dragging a corner: handle grows and the loupe appears, away from the finger. */
+    @Test fun draggingCornerDark() {
+        shot("scanner_crop_drag_dark", true) { Editor(CropMode.CORNERS) }
+        val root = compose.onRoot()
+        root.performTouchInput {
+            // tl corner of the page sits near the top-left of the photo area
+            down(androidx.compose.ui.geometry.Offset(width * 0.17f, height * 0.13f))
+            moveBy(androidx.compose.ui.geometry.Offset(12f, 10f))
+        }
+        val dir = File(System.getProperty("roborazzi.output.dir") ?: "build/screenshots")
+        root.captureRoboImage(File(dir, "scanner_crop_drag_dark.png").absolutePath)
+        root.performTouchInput { up() }
+    }
 
     @Test fun processingLight() = shot("scanner_processing_light", false) { ScannerContent(ScannerState(pages, busy = true)) }
     @Test fun processingDark() = shot("scanner_processing_dark", true) { ScannerContent(ScannerState(pages, busy = true)) }

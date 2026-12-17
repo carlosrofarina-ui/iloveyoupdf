@@ -97,6 +97,12 @@ import com.iloveyoupdf.app.scan.PageEdit
 import com.iloveyoupdf.app.scan.PageFormat
 import com.iloveyoupdf.app.scan.Pt
 import com.iloveyoupdf.app.scan.Quad
+import com.iloveyoupdf.app.scan.CropGeometry
+import kotlinx.coroutines.launch
+import androidx.compose.material.icons.rounded.CropFree
+import androidx.compose.material.icons.rounded.DocumentScanner
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import com.iloveyoupdf.app.scan.Cleanup
 import com.iloveyoupdf.app.scan.ScanFilter
 import com.iloveyoupdf.app.scan.ScanMode
@@ -438,7 +444,10 @@ private fun BottomAction(state: ScannerState, ink: Color, sub: Color, card: Colo
 
 enum class CropMode { CORNERS, RECT }
 
-/** Edits one page: crop (4 corners with perspective, or rectangle), rotate, filter; for this page or all. */
+/**
+ * Edits one page: crop (4 corners with perspective, or rectangle), rotate, filter; for this page or
+ * all. The photo takes all the free space; filters and cleanups fold away under "Mais opções".
+ */
 @Composable
 fun PageEditor(
     source: android.graphics.Bitmap,
@@ -447,10 +456,17 @@ fun PageEditor(
     onCancel: () -> Unit,
     onApply: (PageEdit, Boolean) -> Unit,
     initialMode: CropMode = CropMode.CORNERS,
+    initialExpanded: Boolean = false,
 ) {
     val (ink, sub, card) = palette()
+    val context = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val reduceMotion = com.iloveyoupdf.app.ui.motion.LocalReduceMotion.current
     var edit by remember { mutableStateOf(initial) }
     var mode by remember { mutableStateOf(initialMode) }
+    var expanded by remember { mutableStateOf(initialExpanded) }
+    var detecting by remember { mutableStateOf(false) }
+    val notFound = stringResource(R.string.ilyp_scan_crop_none)
     val image = remember(source) { source.asImage() }
     // the whole look (mode, cleanups, filter) on the uncropped page, computed off the main thread
     val filtered by androidx.compose.runtime.produceState(image, source, edit.filter, edit.cleanups, edit.mode) {
@@ -458,42 +474,92 @@ fun PageEditor(
             ScanImageProcessor.filter(ScanImageProcessor.enhance(source, edit.copy(crop = Quad.FULL, rotation = 0)), edit.filter).asImage()
         }
     }
-    Column(Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background).statusBarsPadding()) {
+    fun fit(q: Quad) = if (mode == CropMode.RECT) CropGeometry.boundingRect(q) else q
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onCancel) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.ilyp_scan_cancel), tint = ink) }
             Text(stringResource(R.string.ilyp_scan_edit), color = ink, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            IconButton(onClick = { edit = PageEdit() }) { Icon(Icons.Rounded.Refresh, stringResource(R.string.ilyp_scan_reset), tint = ink) }
+            IconButton(onClick = { edit = PageEdit(); mode = CropMode.CORNERS }) { Icon(Icons.Rounded.Refresh, stringResource(R.string.ilyp_scan_reset), tint = ink) }
             IconButton(onClick = { edit = edit.rotated() }) { Icon(Icons.Rounded.RotateRight, stringResource(R.string.ilyp_scan_rotate), tint = ink) }
         }
-        Box(Modifier.weight(1f).fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) {
-            CropView(filtered, image.width, image.height, edit.crop, edit.rotation, mode) { edit = edit.copy(crop = it) }
-        }
-        Column(Modifier.fillMaxWidth().background(card).navigationBarsPadding().padding(16.dp, 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            ChoiceRow(R.string.ilyp_scan_crop, listOf(CropMode.CORNERS to R.string.ilyp_scan_crop_corners, CropMode.RECT to R.string.ilyp_scan_crop_rect), mode, ink) {
-                mode = it
-                if (it == CropMode.RECT) edit = edit.copy(crop = edit.crop.boundingRect())
-            }
-            ChoiceRow(
-                R.string.ilyp_scan_filter,
-                listOf(ScanFilter.ORIGINAL to R.string.ilyp_scan_filter_original, ScanFilter.ENHANCED to R.string.ilyp_scan_filter_enhanced, ScanFilter.GRAYSCALE to R.string.ilyp_scan_filter_gray, ScanFilter.BLACK_WHITE to R.string.ilyp_scan_filter_bw),
-                edit.filter, ink,
-            ) { edit = edit.copy(filter = it) }
-            Text(stringResource(R.string.ilyp_scan_cleanup), color = ink, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(
-                    Cleanup.CREASES to R.string.ilyp_scan_cleanup_creases,
-                    Cleanup.BLEED_THROUGH to R.string.ilyp_scan_cleanup_bleed,
-                    Cleanup.MOIRE to R.string.ilyp_scan_cleanup_moire,
-                    Cleanup.SHADOWS to R.string.ilyp_scan_cleanup_shadows,
-                ).forEach { (c, label) ->
+        CropView(
+            filtered, edit.crop, edit.rotation, rect = mode == CropMode.RECT,
+            onCrop = { edit = edit.copy(crop = it) },
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+        )
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)).background(card)
+                .navigationBarsPadding().padding(16.dp, 10.dp, 16.dp, 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                listOf(CropMode.CORNERS to R.string.ilyp_scan_crop_corners, CropMode.RECT to R.string.ilyp_scan_crop_rect).forEach { (m, label) ->
                     FilterChip(
-                        selected = c in edit.cleanups, onClick = { edit = edit.toggled(c) },
+                        selected = mode == m,
+                        onClick = { mode = m; if (m == CropMode.RECT) edit = edit.copy(crop = CropGeometry.boundingRect(edit.crop)) },
                         label = { Text(stringResource(label)) },
                         colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Brand.Red, selectedLabelColor = Color.White, labelColor = ink),
                     )
                 }
+                androidx.compose.material3.AssistChip(
+                    enabled = !detecting,
+                    onClick = {
+                        detecting = true
+                        scope.launch {
+                            val q = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { ScanImageProcessor.detectPage(source) }
+                            detecting = false
+                            if (q != null) edit = edit.copy(crop = fit(q)) else Toast.makeText(context, notFound, Toast.LENGTH_LONG).show()
+                        }
+                    },
+                    label = { Text(stringResource(R.string.ilyp_scan_crop_detect)) },
+                    leadingIcon = { Icon(Icons.Rounded.DocumentScanner, null, Modifier.size(18.dp), tint = Brand.Red) },
+                    colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(labelColor = ink),
+                )
+                androidx.compose.material3.AssistChip(
+                    onClick = { edit = edit.copy(crop = Quad.FULL) },
+                    label = { Text(stringResource(R.string.ilyp_scan_crop_full)) },
+                    leadingIcon = { Icon(Icons.Rounded.CropFree, null, Modifier.size(18.dp), tint = Brand.Red) },
+                    colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(labelColor = ink),
+                )
             }
-            Spacer(Modifier.height(4.dp))
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { expanded = !expanded }.padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(if (expanded) R.string.ilyp_scan_crop_less else R.string.ilyp_scan_crop_more),
+                    color = sub, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f),
+                )
+                Icon(if (expanded) Icons.Rounded.ExpandMore else Icons.Rounded.ExpandLess, null, tint = sub)
+            }
+            androidx.compose.animation.AnimatedVisibility(
+                expanded,
+                enter = if (reduceMotion) androidx.compose.animation.EnterTransition.None else androidx.compose.animation.expandVertically(),
+                exit = if (reduceMotion) androidx.compose.animation.ExitTransition.None else androidx.compose.animation.shrinkVertically(),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ChoiceRow(
+                        R.string.ilyp_scan_filter,
+                        listOf(ScanFilter.ORIGINAL to R.string.ilyp_scan_filter_original, ScanFilter.ENHANCED to R.string.ilyp_scan_filter_enhanced, ScanFilter.GRAYSCALE to R.string.ilyp_scan_filter_gray, ScanFilter.BLACK_WHITE to R.string.ilyp_scan_filter_bw),
+                        edit.filter, ink,
+                    ) { edit = edit.copy(filter = it) }
+                    Text(stringResource(R.string.ilyp_scan_cleanup), color = ink, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(
+                            Cleanup.CREASES to R.string.ilyp_scan_cleanup_creases,
+                            Cleanup.BLEED_THROUGH to R.string.ilyp_scan_cleanup_bleed,
+                            Cleanup.MOIRE to R.string.ilyp_scan_cleanup_moire,
+                            Cleanup.SHADOWS to R.string.ilyp_scan_cleanup_shadows,
+                        ).forEach { (c, label) ->
+                            FilterChip(
+                                selected = c in edit.cleanups, onClick = { edit = edit.toggled(c) },
+                                label = { Text(stringResource(label)) },
+                                colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Brand.Red, selectedLabelColor = Color.White, labelColor = ink),
+                            )
+                        }
+                    }
+                }
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (pageCount > 1) {
                     OutlinedButton(onClick = { onApply(edit, true) }, modifier = Modifier.weight(1f).height(52.dp), shape = RoundedCornerShape(16.dp), border = BorderStroke(1.5.dp, Brand.Red)) {
@@ -508,72 +574,9 @@ fun PageEditor(
 
 private fun android.graphics.Bitmap.asImage(): ImageBitmap = asImageBitmap()
 
-private fun Quad.boundingRect(): Quad {
-    val xs = points.map { it.x }; val ys = points.map { it.y }
-    return Quad.rect(xs.min(), ys.min(), xs.max(), ys.max())
-}
-
 /** Moves corner [i] to [p]; in RECT mode the neighbours follow so it stays a rectangle. */
-internal fun Quad.moveCorner(i: Int, p: Pt, mode: CropMode): Quad {
-    val c = Pt(p.x.coerceIn(0f, 1f), p.y.coerceIn(0f, 1f))
-    if (mode == CropMode.CORNERS) return when (i) { 0 -> copy(tl = c); 1 -> copy(tr = c); 2 -> copy(br = c); else -> copy(bl = c) }
-    return when (i) {
-        0 -> Quad.rect(c.x, c.y, br.x, br.y)
-        1 -> Quad.rect(bl.x, c.y, c.x, bl.y)
-        2 -> Quad.rect(tl.x, tl.y, c.x, c.y)
-        else -> Quad.rect(c.x, tr.y, tr.x, c.y)
-    }
-}
-
-/** The page with its crop outline and four draggable corner handles; rotation shows as a turned view. */
-@Composable
-private fun CropView(image: ImageBitmap, w: Int, h: Int, crop: Quad, rotation: Int, mode: CropMode, onCrop: (Quad) -> Unit) {
-    var box by remember { mutableStateOf(IntSize.Zero) }
-    var dragging by remember { mutableStateOf(-1) }
-    val current by androidx.compose.runtime.rememberUpdatedState(crop)
-    val modeNow by androidx.compose.runtime.rememberUpdatedState(mode)
-    Box(
-        Modifier.aspectRatio(w.toFloat() / h).onSizeChanged { box = it }
-            .graphicsLayer {
-                rotationZ = rotation.toFloat()
-                // A quarter turn swaps width and height: shrink so the turned page still fits.
-                val s = if (rotation % 180 != 0) minOf(w.toFloat() / h, h.toFloat() / w) else 1f
-                scaleX = s; scaleY = s
-            }
-            .pointerInput(Unit) {
-                detectDragGestures(
-                    onDragStart = { o ->
-                        val pts = current.points.map { Offset(it.x * box.width, it.y * box.height) }
-                        dragging = pts.indices.minBy { (pts[it] - o).getDistance() }
-                            .takeIf { (pts[it] - o).getDistance() < 64.dp.toPx() } ?: -1
-                    },
-                    onDragEnd = { dragging = -1 },
-                ) { change, _ ->
-                    if (dragging >= 0 && box.width > 0) {
-                        val p = change.position
-                        onCrop(current.moveCorner(dragging, Pt(p.x / box.width, p.y / box.height), modeNow))
-                    }
-                }
-            },
-    ) {
-        Image(image, null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
-        Canvas(Modifier.fillMaxSize()) {
-            val pts = crop.points.map { Offset(it.x * size.width, it.y * size.height) }
-            val outline = Path().apply { moveTo(pts[0].x, pts[0].y); pts.drop(1).forEach { lineTo(it.x, it.y) }; close() }
-            val shade = Path().apply {
-                addRect(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height))
-                addPath(outline)
-                fillType = androidx.compose.ui.graphics.PathFillType.EvenOdd
-            }
-            drawPath(shade, Color.Black.copy(alpha = 0.45f))
-            drawPath(outline, Brand.Red, style = Stroke(2.dp.toPx()))
-            pts.forEach {
-                drawCircle(Color.White, 11.dp.toPx(), it)
-                drawCircle(Brand.Red, 11.dp.toPx(), it, style = Stroke(3.dp.toPx()))
-            }
-        }
-    }
-}
+internal fun Quad.moveCorner(i: Int, p: Pt, mode: CropMode): Quad =
+    CropGeometry.dragCorner(this, i, p, rect = mode == CropMode.RECT)
 
 /** The reason in red and, when there is a technical report, "Compartilhar relatório". */
 @Composable

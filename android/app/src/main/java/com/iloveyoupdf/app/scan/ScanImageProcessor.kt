@@ -122,6 +122,14 @@ object ScanImageProcessor {
         return ScanEnhance.findScreen(px, w, h)
     }
 
+    /** The page in [src] (or, failing that, a bright screen), as a crop; null when none stands out. */
+    fun detectPage(src: Bitmap): Quad? {
+        val w = src.width; val h = src.height
+        val px = IntArray(w * h)
+        src.getPixels(px, 0, w, 0, 0, w, h)
+        return DocumentDetect.find(px, w, h) ?: ScanEnhance.findScreen(px, w, h)
+    }
+
     fun rotate(src: Bitmap, degrees: Int): Bitmap =
         Bitmap.createBitmap(src, 0, 0, src.width, src.height, Matrix().apply { postRotate(degrees.toFloat()) }, true)
 

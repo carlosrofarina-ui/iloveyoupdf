@@ -74,4 +74,18 @@
     <string name="ilyp_scan_error_format">This image format can\'t be read on this device. Try JPG or PNG.</string>
     <string name="ilyp_scan_error_memory">The image is too large for this device\'s memory. Try fewer pages or a lower quality.</string>
     <string name="ilyp_scan_error_storage">Couldn\'t save the PDF: check the free space on the device.</string>
+    <string name="ilyp_scan_crop_detect">Detect again</string>
+    <string name="ilyp_scan_crop_full">Whole page</string>
+    <string name="ilyp_scan_crop_none">No page found. Adjust the corners by hand.</string>
+    <string name="ilyp_scan_crop_more">More options</string>
+    <string name="ilyp_scan_crop_less">Fewer options</string>
+    <string name="ilyp_scan_crop_c0">Top-left corner</string>
+    <string name="ilyp_scan_crop_c1">Top-right corner</string>
+    <string name="ilyp_scan_crop_c2">Bottom-right corner</string>
+    <string name="ilyp_scan_crop_c3">Bottom-left corner</string>
+    <string name="ilyp_scan_crop_up">Move up</string>
+    <string name="ilyp_scan_crop_down">Move down</string>
+    <string name="ilyp_scan_crop_left">Move left</string>
+    <string name="ilyp_scan_crop_right">Move right</string>
+    <string name="ilyp_scan_crop_area">Crop area. Drag the corners, the sides or the middle; pinch to zoom.</string>
 </resources>
