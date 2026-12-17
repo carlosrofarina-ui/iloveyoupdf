@@ -1,0 +1,2 @@
+- Recorte del escáner más fácil: foto a pantalla completa, esquinas más grandes con lupa, asas en los lados, mover el recorte y pellizcar para ampliar.
+- Nuevos botones "Detectar de nuevo" y "Página entera", con mejor detección de página.
