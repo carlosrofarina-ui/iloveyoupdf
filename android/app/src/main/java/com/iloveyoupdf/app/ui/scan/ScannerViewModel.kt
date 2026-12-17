@@ -11,6 +11,7 @@ import com.iloveyoupdf.app.scan.ExportSettings
 import com.iloveyoupdf.app.scan.ImageQuality
 import com.iloveyoupdf.app.scan.PageEdit
 import com.iloveyoupdf.app.scan.ScanExporter
+import com.iloveyoupdf.app.scan.ScanFailure
 import com.iloveyoupdf.app.scan.ScanImageProcessor
 import com.iloveyoupdf.app.scan.ScanMode
 import com.iloveyoupdf.app.relaysend.LiveLink
@@ -51,7 +52,10 @@ data class ScannerState(
     val editingId: Long? = null,
     val busy: Boolean = false,
     val results: List<File> = emptyList(),
-    val error: Boolean = false,
+    /** Why the last add/export failed (null: no error); picks the message shown in red. */
+    val error: ScanFailure.Kind? = null,
+    /** Technical report of that failure (sanitized), for "Compartilhar relatório". */
+    val errorReport: String? = null,
     /** "Enviar ao vivo para o computador": null when off. */
     val live: LiveUi? = null,
 )
@@ -70,19 +74,24 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
         if (uris.isEmpty()) return
         viewModelScope.launch {
             _state.update { it.copy(busy = true) }
+            var failure: Throwable? = null
             val decoded = withContext(Dispatchers.IO) {
                 val mode = _state.value.mode
                 uris.mapNotNull { uri ->
-                    ScanImageProcessor.decode(getApplication(), uri, PREVIEW_SIDE)?.let { src ->
+                    runCatching {
+                        val src = ScanImageProcessor.decodeOrThrow(getApplication(), uri, PREVIEW_SIDE)
                         ScanPage(ids.getAndIncrement(), uri, src, editFor(src, PageEdit(), mode))
-                    }
+                    }.onFailure { failure = it }.getOrNull()
                 }
             }
+            val report = failure?.let { report("scanner/add", it) }
             _state.update { s ->
                 val pages = if (replaceId != null) {
                     s.pages.flatMap { if (it.id == replaceId) decoded.take(1).map { n -> n.copy(edit = it.edit).withEdit(it.edit) } else listOf(it) }
                 } else s.pages + decoded
-                s.copy(pages = pages, busy = false, results = emptyList(), error = decoded.isEmpty())
+                // some images failed but others were added: still say so (they are missing)
+                s.copy(pages = pages, busy = false, results = emptyList(),
+                    error = failure?.let { ScanFailure.kindOf(it) }, errorReport = report)
             }
             // live: every confirmed page goes to the computer at once (a retake is sent as a new page)
             if (liveJob?.isActive == true) decoded.forEach { toEncode.trySend(it) }
@@ -132,8 +141,8 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
         val s = _state.value
         if (s.pages.isEmpty() || s.busy) return
         viewModelScope.launch {
-            _state.update { it.copy(busy = true, error = false) }
-            val files = withContext(Dispatchers.Default) {
+            _state.update { it.copy(busy = true, error = null, errorReport = null) }
+            val result = withContext(Dispatchers.Default) {
                 runCatching {
                     val app = getApplication<Application>()
                     // kept (not cache): the history lists every scan until the user deletes it
@@ -142,8 +151,15 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
                         s.pages.map { page ->
                             {
                                 // Full-resolution source for the PDF, downscaled by the chosen quality.
-                                val full = page.uri?.let { ScanImageProcessor.decode(app, it, FULL_SIDE) } ?: page.source
-                                ScanImageProcessor.apply(full, page.edit, s.settings.quality)
+                                // Out of memory on a huge photo → once more at half the size.
+                                try {
+                                    val full = page.uri?.let { ScanImageProcessor.decodeOrThrow(app, it, FULL_SIDE) } ?: page.source
+                                    ScanImageProcessor.apply(full, page.edit, s.settings.quality)
+                                } catch (_: OutOfMemoryError) {
+                                    System.gc()
+                                    val half = page.uri?.let { ScanImageProcessor.decodeOrThrow(app, it, FULL_SIDE / 2) } ?: page.source
+                                    ScanImageProcessor.apply(half, page.edit, s.settings.quality)
+                                }
                             }
                         },
                         s.settings,
@@ -155,14 +171,25 @@ class ScannerViewModel(app: Application) : AndroidViewModel(app) {
                             }
                         },
                     )
-                }.getOrNull()
+                }
             }
+            val files = result.getOrNull()
+            val failure = result.exceptionOrNull()
             files?.forEach { f ->
                 com.iloveyoupdf.app.history.HistoryRepository.record(getApplication(), android.net.Uri.fromFile(f), f.name, generated = true, sizeBytes = f.length())
             }
-            _state.update { it.copy(busy = false, results = files.orEmpty(), error = files == null) }
+            val report = failure?.let { report("scanner/export", it) }
+            _state.update {
+                it.copy(busy = false, results = files.orEmpty(), error = failure?.let(ScanFailure::kindOf), errorReport = report)
+            }
         }
     }
+
+    /** Logs the real error (stack trace only, sanitized) for "Compartilhar relatório". */
+    private fun report(where: String, error: Throwable): String? = runCatching {
+        android.util.Log.w("ilyp-scan", "$where failed", error)
+        com.iloveyoupdf.app.crash.CrashReporter.saveHandled(getApplication(), where, error)
+    }.getOrNull()
 
     // ── live sending (site: "Escanear com o celular") ──
 

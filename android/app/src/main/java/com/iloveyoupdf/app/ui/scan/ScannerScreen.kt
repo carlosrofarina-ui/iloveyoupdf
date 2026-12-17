@@ -203,7 +203,7 @@ fun ScannerContent(
         }
         state.live?.let { LiveBanner(it, onStopLive) }
         if (state.pages.isEmpty()) {
-            EmptyScanner(state.busy, state.error, onCamera, onGallery)
+            EmptyScanner(state.busy, state.error, state.errorReport, onCamera, onGallery)
             return@Column
         }
         LazyColumn(
@@ -228,7 +228,7 @@ fun ScannerContent(
 
 /** The empty state: a blank sheet framed by crop brackets — the scanner's visual motif. */
 @Composable
-private fun EmptyScanner(busy: Boolean, error: Boolean, onCamera: () -> Unit, onGallery: () -> Unit) {
+private fun EmptyScanner(busy: Boolean, error: com.iloveyoupdf.app.scan.ScanFailure.Kind?, report: String?, onCamera: () -> Unit, onGallery: () -> Unit) {
     val (ink, sub, card) = palette()
     Column(Modifier.fillMaxSize().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.height(12.dp))
@@ -249,9 +249,9 @@ private fun EmptyScanner(busy: Boolean, error: Boolean, onCamera: () -> Unit, on
         Text(stringResource(R.string.ilyp_scan_empty_title), color = ink, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
         Text(stringResource(R.string.ilyp_scan_empty_body), color = sub, fontSize = 15.sp, textAlign = TextAlign.Center, lineHeight = 21.sp)
-        if (error) {
+        if (error != null) {
             Spacer(Modifier.height(8.dp))
-            Text(stringResource(R.string.ilyp_scan_error), color = Brand.Red, fontSize = 14.sp, textAlign = TextAlign.Center)
+            ScanErrorNote(error, report)
         }
         Spacer(Modifier.weight(1f))
         GradientButton(stringResource(R.string.ilyp_scan_camera), Icons.Rounded.CameraAlt, onCamera, Modifier.fillMaxWidth())
@@ -425,7 +425,7 @@ private fun BottomAction(state: ScannerState, ink: Color, sub: Color, card: Colo
                 com.iloveyoupdf.app.ui.components.ShareCtaButton(onClick = onShare, modifier = Modifier.weight(1f), label = stringResource(R.string.ilyp_scan_share), fill = true)
             }
         } else {
-            if (state.error) Text(stringResource(R.string.ilyp_scan_error), color = Brand.Red, fontSize = 13.sp)
+            state.error?.let { ScanErrorNote(it, state.errorReport) }
             GradientButton(
                 stringResource(if (state.busy) R.string.ilyp_scan_creating else R.string.ilyp_scan_create), null,
                 onCreate, Modifier.fillMaxWidth(), enabled = !state.busy,
@@ -571,6 +571,32 @@ private fun CropView(image: ImageBitmap, w: Int, h: Int, crop: Quad, rotation: I
                 drawCircle(Color.White, 11.dp.toPx(), it)
                 drawCircle(Brand.Red, 11.dp.toPx(), it, style = Stroke(3.dp.toPx()))
             }
+        }
+    }
+}
+
+/** The reason in red and, when there is a technical report, "Compartilhar relatório". */
+@Composable
+internal fun ScanErrorNote(kind: com.iloveyoupdf.app.scan.ScanFailure.Kind, report: String?) {
+    val context = LocalContext.current
+    val msg = when (kind) {
+        com.iloveyoupdf.app.scan.ScanFailure.Kind.READ -> R.string.ilyp_scan_error_read
+        com.iloveyoupdf.app.scan.ScanFailure.Kind.FORMAT -> R.string.ilyp_scan_error_format
+        com.iloveyoupdf.app.scan.ScanFailure.Kind.MEMORY -> R.string.ilyp_scan_error_memory
+        com.iloveyoupdf.app.scan.ScanFailure.Kind.STORAGE -> R.string.ilyp_scan_error_storage
+        com.iloveyoupdf.app.scan.ScanFailure.Kind.OTHER -> R.string.ilyp_scan_error
+    }
+    val subject = stringResource(R.string.ilyp_crash_share_subject)
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+        Text(stringResource(msg), color = Brand.Red, fontSize = 14.sp, textAlign = TextAlign.Center)
+        if (report != null) {
+            androidx.compose.material3.TextButton(onClick = {
+                runCatching {
+                    context.startActivity(android.content.Intent.createChooser(
+                        com.iloveyoupdf.app.crash.CrashReporter.shareIntent(report, subject), null,
+                    ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            }) { Text(stringResource(R.string.ilyp_crash_share), color = Brand.Red, fontWeight = FontWeight.SemiBold) }
         }
     }
 }
