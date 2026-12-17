@@ -114,7 +114,7 @@ class ScannerScreenshotTest {
         val root = compose.onRoot()
         root.performTouchInput {
             // tl corner of the page sits near the top-left of the photo area
-            down(androidx.compose.ui.geometry.Offset(width * 0.17f, height * 0.13f))
+            down(androidx.compose.ui.geometry.Offset(width * 0.15f, height * 0.20f))
             moveBy(androidx.compose.ui.geometry.Offset(12f, 10f))
         }
         val dir = File(System.getProperty("roborazzi.output.dir") ?: "build/screenshots")

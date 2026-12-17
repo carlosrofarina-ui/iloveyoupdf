@@ -249,7 +249,7 @@ private fun DrawScope.drawCrop(crop: Quad, grab: Grab?, grown: Float, k: Float) 
     val pts = crop.points.map { Offset(it.x * size.width, it.y * size.height) }
     val outline = Path().apply { moveTo(pts[0].x, pts[0].y); pts.drop(1).forEach { lineTo(it.x, it.y) }; close() }
     val shade = Path().apply {
-        addRect(Rect(-size.width, -size.height, size.width * 2, size.height * 2))
+        addRect(Rect(0f, 0f, size.width, size.height))
         addPath(outline)
         fillType = PathFillType.EvenOdd
     }
