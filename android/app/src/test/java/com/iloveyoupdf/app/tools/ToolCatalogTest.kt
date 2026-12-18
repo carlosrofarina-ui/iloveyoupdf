@@ -24,7 +24,7 @@ class ToolCatalogTest {
 
     @Test fun `every tool of the site is in the app, in the same group, with the same limits`() {
         assertNotNull("web/src/lib/tools.ts not found", webTools)
-        assertEquals(40, webEntries.size)
+        assertEquals(46, webEntries.size)
         for (w in webEntries) {
             val t = ToolCatalog.byId(w["id"]!!)
             assertNotNull("missing ${w["id"]}", t)
@@ -34,6 +34,16 @@ class ToolCatalogTest {
             assertEquals(w["id"], w["out"], t.out)
         }
         assertEquals(webEntries.size, ToolCatalog.tools.size)
+    }
+
+    @Test fun `document conversions accept supported sources only`() {
+        for ((id, ext) in mapOf("epub-to-pdf" to "EPUB", "markdown-to-pdf" to "md", "eml-to-pdf" to "eml",
+            "csv-to-pdf" to "tsv", "pdf-to-epub" to "pdf", "pdf-to-html" to "pdf")) {
+            val tool = ToolCatalog.byId(id)!!
+            assertTrue(tool.usesServer)
+            assertTrue(tool.accepts("example.$ext"))
+            assertFalse(tool.accepts("example.msg"))
+        }
     }
 
     @Test fun `field names and defaults match the site`() {
