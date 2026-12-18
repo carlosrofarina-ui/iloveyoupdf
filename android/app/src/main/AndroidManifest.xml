@@ -120,6 +120,13 @@
                 <data android:pathPattern="/.*/pdf-to-markdown" />
                 <data android:pathPattern="/.*/invoice-reader" />
                 <data android:pathPattern="/.*/xml-to-danfe" />
+                <data android:pathPattern="/.*/heic-to-pdf" />
+                <data android:pathPattern="/.*/heic-to-jpg" />
+                <data android:pathPattern="/.*/webp-to-pdf" />
+                <data android:pathPattern="/.*/webp-to-png" />
+                <data android:pathPattern="/.*/tiff-to-pdf" />
+                <data android:pathPattern="/.*/pdf-to-png" />
+                <data android:pathPattern="/.*/pdf-to-svg" />
                 <data android:pathPattern="/.*/translate-pdf" />
                 <data android:pathPattern="/.*/edit-pdf" />
                 <data android:pathPattern="/.*/pdf-forms" />

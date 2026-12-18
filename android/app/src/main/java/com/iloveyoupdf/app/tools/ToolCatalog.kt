@@ -57,6 +57,10 @@ object ToolCatalog {
     private val PDF_EXT = listOf("pdf")
     private val IMG_MIME = listOf("image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp")
     private val IMG_EXT = listOf("jpg", "jpeg", "png", "webp", "gif", "bmp")
+    private val HEIC_MIME = listOf("image/heic", "image/heif", "image/heic-sequence", "image/heif-sequence")
+    private val HEIC_EXT = listOf("heic", "heif")
+    private val WEBP_MIME = listOf("image/webp")
+    private val TIFF_MIME = listOf("image/tiff")
     private val WORD_MIME = listOf(
         "application/msword",
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -98,6 +102,9 @@ object ToolCatalog {
         const val DANFE = "xml_to_danfe"
         /** Saved tool sequences (DocsNavGraph ROUTE_FLOWS). */
         const val FLOWS = "flows"
+        /** Image conversions on the device (com.iloveyoupdf.app.ui.convert), one route per tool. */
+        const val CONVERT_PREFIX = "convert/"
+        fun convert(id: String) = CONVERT_PREFIX + id
     }
 
     private fun pdf(id: String, group: ToolGroup, runner: Runner = Runner.Server, out: String = "pdf", min: Int = 1, max: Int = 1, fields: List<Field> = emptyList()) =
@@ -132,6 +139,11 @@ object ToolCatalog {
         Tool("jpg-to-pdf", ToolGroup.TO_PDF, IMG_MIME, IMG_EXT, 1, 50, Runner.Local(Routes.IMAGES_TO_PDF)),
         // NF-e/NFC-e XML → DANFE preview, drawn on the device with PdfBox (the site does it in the browser)
         Tool("xml-to-danfe", ToolGroup.TO_PDF, listOf("text/xml", "application/xml"), listOf("xml"), 1, 50, Runner.Local(Routes.DANFE)),
+        // HEIC with ImageDecoder (Android 9+), WebP with BitmapFactory, both on the device; TIFF goes to the
+        // server (Stirling img→pdf), since Android has no TIFF decoder. The site does all three in the browser.
+        Tool("heic-to-pdf", ToolGroup.TO_PDF, HEIC_MIME, HEIC_EXT, 1, 50, Runner.Local(Routes.convert("heic-to-pdf"))),
+        Tool("webp-to-pdf", ToolGroup.TO_PDF, WEBP_MIME, listOf("webp"), 1, 50, Runner.Local(Routes.convert("webp-to-pdf"))),
+        Tool("tiff-to-pdf", ToolGroup.TO_PDF, TIFF_MIME, listOf("tif", "tiff"), 1, 50, Runner.Server),
         Tool("html-to-pdf", ToolGroup.TO_PDF, listOf("text/html", "application/zip"), listOf("html", "htm", "zip"), 1, 1, Runner.Server),
         Tool("epub-to-pdf", ToolGroup.TO_PDF, listOf("application/epub+zip"), listOf("epub"), 1, 1, Runner.Server, listOf(
             Field.Select("includeTableOfContents", listOf("true", "false"), "true"),
@@ -156,6 +168,12 @@ object ToolCatalog {
         pdf("pdf-to-powerpoint", ToolGroup.FROM_PDF, out = "pptx"),
         pdf("pdf-to-excel", ToolGroup.FROM_PDF, out = "xlsx"),
         pdf("pdf-to-jpg", ToolGroup.FROM_PDF, out = "zip", fields = listOf(Field.Select("dpi", listOf("72", "150", "300"), "150"))),
+        // rendered with PdfRenderer on the device; SVG text from PdfBox
+        pdf("pdf-to-png", ToolGroup.FROM_PDF, Runner.Local(Routes.convert("pdf-to-png")), out = "zip", fields = listOf(
+            Field.Input("pageRange", Field.Kind.TEXT),
+            Field.Select("dpi", listOf("72", "150", "300", "600"), "150"),
+        )),
+        pdf("pdf-to-svg", ToolGroup.FROM_PDF, Runner.Local(Routes.convert("pdf-to-svg")), out = "zip", fields = listOf(Field.Input("pageRange", Field.Kind.TEXT))),
         pdf("extract-text", ToolGroup.FROM_PDF, out = "txt"),
         pdf("pdf-to-markdown", ToolGroup.FROM_PDF, Runner.Local(Routes.EXTRACT_TEXT), out = "md"),
         // codes checked by their DVs + fixed text rules, on the device (PdfBox, ML Kit), like the site in the browser
@@ -192,6 +210,9 @@ object ToolCatalog {
         )),
         Tool("resize-image", ToolGroup.EDIT, IMG_MIME, IMG_EXT, 1, 20, Runner.Local(Routes.IMAGE_TOOLS), out = "jpg"),
         Tool("convert-to-jpg", ToolGroup.EDIT, IMG_MIME, IMG_EXT, 1, 20, Runner.Local(Routes.IMAGE_TOOLS), out = "jpg"),
+        Tool("heic-to-jpg", ToolGroup.EDIT, HEIC_MIME, HEIC_EXT, 1, 50, Runner.Local(Routes.convert("heic-to-jpg")), out = "jpg",
+            fields = listOf(Field.Select("quality", listOf("0.8", "0.6", "0.4"), "0.8"))),
+        Tool("webp-to-png", ToolGroup.EDIT, WEBP_MIME, listOf("webp"), 1, 50, Runner.Local(Routes.convert("webp-to-png")), out = "png"),
         // Segurança
         pdf("protect-pdf", ToolGroup.SECURITY, Runner.Local(Routes.ENCRYPT)),
         pdf("unlock-pdf", ToolGroup.SECURITY, Runner.Local(Routes.DECRYPT)),

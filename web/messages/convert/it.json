@@ -1,5 +1,33 @@
 {
   "tools": {
+    "heic-to-pdf": {
+      "name": "Da HEIC a PDF",
+      "desc": "Converti le foto HEIC dell'iPhone in un PDF, anche molte insieme, nel browser: restano sul tuo dispositivo."
+    },
+    "heic-to-jpg": {
+      "name": "Da HEIC a JPG",
+      "desc": "Trasforma le foto HEIC/HEIF dell'iPhone in JPG compatibile con ogni dispositivo, in blocco e nel browser."
+    },
+    "webp-to-pdf": {
+      "name": "Da WebP a PDF",
+      "desc": "Unisci immagini WebP in un PDF, una pagina per immagine, senza caricare nulla."
+    },
+    "webp-to-png": {
+      "name": "Da WebP a PNG",
+      "desc": "Converti immagini WebP in PNG senza perdita di qualità, mantenendo la trasparenza, nel browser."
+    },
+    "tiff-to-pdf": {
+      "name": "Da TIFF a PDF",
+      "desc": "Converti TIFF a una o più pagine (anche fax e scanner) in PDF, nel browser."
+    },
+    "pdf-to-png": {
+      "name": "Da PDF a PNG",
+      "desc": "Salva le pagine scelte di un PDF come immagini PNG, con risoluzione regolabile, in uno ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "Da PDF a SVG",
+      "desc": "Converti ogni pagina di un PDF in un file SVG con testo selezionabile, nel browser."
+    },
     "epub-to-pdf": {
       "name": "EPUB in PDF",
       "desc": "Converti un e-book EPUB in PDF, con indice e numeri di pagina facoltativi."
@@ -26,6 +54,13 @@
     }
   },
   "fields": {
+    "pageRange": {
+      "label": "Pagine",
+      "hint": "Lascia vuoto per tutte. Esempio: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (massima)"
+    },
     "includeTableOfContents": {
       "label": "Indice",
       "true": "Includi",
@@ -70,14 +105,19 @@
       "true": "Monospaziato"
     }
   },
-  "toolNotes": {
-    "eml-to-pdf": "Solo file .eml. I messaggi .msg di Outlook non sono supportati: in Outlook salva prima l'e-mail come .eml (o trascinala sul desktop).",
-    "pdf-to-html": "Ricevi un unico file HTML con le immagini incorporate; uno ZIP solo quando la pagina richiede file separati."
-  },
-  "errors": {
-    "invalid_output": "Il file generato non ha superato la convalida. Riprova."
-  },
   "convert": {
+    "accepted": "Accetta: {types}. Tutto viene convertito nel tuo browser.",
+    "converting": "Conversione {done} di {total}…",
+    "loadingDecoder": "Caricamento del lettore HEIC (solo la prima volta)…",
+    "pageCount": "{count, plural, one {# pagina} other {# pagine}}",
+    "selected": "{count, plural, one {# pagina scelta} other {# pagine scelte}}",
+    "badPages": "Pagine non valide. Usa ad esempio 1-3,5 (il file ha {count} pagine).",
+    "failed": "Impossibile convertire: {name}.",
+    "partial": "Alcuni file non sono stati convertiti: {name}.",
+    "ready": "{count, plural, one {Fatto: # file} other {Fatto: # file}}",
+    "downloadZip": "Scarica tutto (ZIP)",
+    "files": "File generati",
+    "svgNote": "Ogni SVG contiene la pagina come immagine con il testo reale sopra (selezionabile e ricercabile). Disegni e forme non diventano vettori modificabili.",
     "generate": "Crea PDF",
     "pages": "{count, plural, one {# pagina} other {# pagine}}",
     "md": {
@@ -107,5 +147,12 @@
         "pipe": "barra verticale"
       }
     }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Solo file .eml. I messaggi .msg di Outlook non sono supportati: in Outlook salva prima l'e-mail come .eml (o trascinala sul desktop).",
+    "pdf-to-html": "Ricevi un unico file HTML con le immagini incorporate; uno ZIP solo quando la pagina richiede file separati."
+  },
+  "errors": {
+    "invalid_output": "Il file generato non ha superato la convalida. Riprova."
   }
 }

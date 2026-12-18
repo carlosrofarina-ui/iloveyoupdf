@@ -1,5 +1,33 @@
 {
   "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC na PDF",
+      "desc": "Zamień zdjęcia HEIC z iPhone'a na jeden PDF, wiele naraz, w przeglądarce: zdjęcia nie opuszczają urządzenia."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC na JPG",
+      "desc": "Zamień zdjęcia HEIC/HEIF z iPhone'a na JPG działający wszędzie, hurtowo i w przeglądarce."
+    },
+    "webp-to-pdf": {
+      "name": "WebP na PDF",
+      "desc": "Połącz obrazy WebP w PDF, jedna strona na obraz, bez wysyłania czegokolwiek."
+    },
+    "webp-to-png": {
+      "name": "WebP na PNG",
+      "desc": "Zamień obrazy WebP na PNG bez utraty jakości, z zachowaniem przezroczystości, w przeglądarce."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF na PDF",
+      "desc": "Zamień jedno- i wielostronicowe pliki TIFF (także z faksu i skanera) na PDF w przeglądarce."
+    },
+    "pdf-to-png": {
+      "name": "PDF na PNG",
+      "desc": "Zapisz wybrane strony PDF jako obrazy PNG w wybranej rozdzielczości, w pliku ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF na SVG",
+      "desc": "Zamień każdą stronę PDF na plik SVG z zaznaczalnym tekstem, w przeglądarce."
+    },
     "epub-to-pdf": {
       "name": "EPUB do PDF",
       "desc": "Zamień e-book EPUB na PDF, z opcjonalnym spisem treści i numerami stron."
@@ -26,6 +54,13 @@
     }
   },
   "fields": {
+    "pageRange": {
+      "label": "Strony",
+      "hint": "Zostaw puste dla wszystkich. Przykład: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (maksymalna)"
+    },
     "includeTableOfContents": {
       "label": "Spis treści",
       "true": "Dodaj",
@@ -70,14 +105,19 @@
       "true": "O stałej szerokości"
     }
   },
-  "toolNotes": {
-    "eml-to-pdf": "Tylko pliki .eml. Wiadomości .msg z Outlooka nie są obsługiwane: w Outlooku najpierw zapisz e-mail jako .eml (lub przeciągnij go na pulpit).",
-    "pdf-to-html": "Dostajesz jeden plik HTML z osadzonymi obrazami; ZIP tylko wtedy, gdy strona potrzebuje osobnych plików."
-  },
-  "errors": {
-    "invalid_output": "Wygenerowany plik nie przeszedł weryfikacji. Spróbuj ponownie."
-  },
   "convert": {
+    "accepted": "Akceptowane: {types}. Wszystko jest konwertowane w przeglądarce.",
+    "converting": "Konwersja {done} z {total}…",
+    "loadingDecoder": "Wczytywanie czytnika HEIC (tylko za pierwszym razem)…",
+    "pageCount": "{count, plural, one {# strona} few {# strony} many {# stron} other {# strony}}",
+    "selected": "{count, plural, one {# wybrana strona} few {# wybrane strony} many {# wybranych stron} other {# wybranej strony}}",
+    "badPages": "Nieprawidłowe strony. Użyj np. 1-3,5 (plik ma stron: {count}).",
+    "failed": "Nie udało się przekonwertować: {name}.",
+    "partial": "Niektórych plików nie udało się przekonwertować: {name}.",
+    "ready": "{count, plural, one {Gotowe: # plik} few {Gotowe: # pliki} many {Gotowe: # plików} other {Gotowe: # pliku}}",
+    "downloadZip": "Pobierz wszystko (ZIP)",
+    "files": "Utworzone pliki",
+    "svgNote": "Każdy SVG zawiera stronę jako obraz z prawdziwym tekstem na wierzchu (do zaznaczania i wyszukiwania). Rysunki i kształty nie stają się edytowalnymi wektorami.",
     "generate": "Utwórz PDF",
     "pages": "{count, plural, one {# strona} few {# strony} many {# stron} other {# strony}}",
     "md": {
@@ -107,5 +147,12 @@
         "pipe": "pionowa kreska"
       }
     }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Tylko pliki .eml. Wiadomości .msg z Outlooka nie są obsługiwane: w Outlooku najpierw zapisz e-mail jako .eml (lub przeciągnij go na pulpit).",
+    "pdf-to-html": "Dostajesz jeden plik HTML z osadzonymi obrazami; ZIP tylko wtedy, gdy strona potrzebuje osobnych plików."
+  },
+  "errors": {
+    "invalid_output": "Wygenerowany plik nie przeszedł weryfikacji. Spróbuj ponownie."
   }
 }

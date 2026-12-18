@@ -73,6 +73,10 @@ fun toolIcon(id: String): ImageVector = when (id) {
     "invoice-reader" -> Icons.Rounded.ReceiptLong
     "xml-to-danfe" -> Icons.Rounded.DataObject
     "sanitize-pdf" -> Icons.Rounded.CleaningServices
+    "heic-to-pdf", "heic-to-jpg" -> Icons.Rounded.PhotoCamera
+    "webp-to-pdf", "webp-to-png", "pdf-to-png" -> Icons.Rounded.Image
+    "tiff-to-pdf" -> Icons.Rounded.Layers
+    "pdf-to-svg" -> Icons.Rounded.Gesture
     else -> Icons.Rounded.PictureAsPdf
 }
 

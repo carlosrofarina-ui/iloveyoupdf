@@ -1,5 +1,33 @@
 {
   "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC-ből PDF",
+      "desc": "iPhone HEIC-fotók egyetlen PDF-be, többet egyszerre, a böngészőben: a fotók nem hagyják el az eszközt."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC-ből JPG",
+      "desc": "Alakítsa az iPhone HEIC/HEIF-fotóit bármely eszközön megnyitható JPG-vé, csoportosan és a böngészőben."
+    },
+    "webp-to-pdf": {
+      "name": "WebP-ből PDF",
+      "desc": "Fűzzön össze WebP-képeket PDF-be, képenként egy oldallal, feltöltés nélkül."
+    },
+    "webp-to-png": {
+      "name": "WebP-ből PNG",
+      "desc": "Alakítsa a WebP-képeket minőségvesztés nélkül, az átlátszóság megtartásával PNG-vé, a böngészőben."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF-ből PDF",
+      "desc": "Alakítsa az egy- vagy többoldalas TIFF-fájlokat (fax és szkenner is) PDF-be a böngészőben."
+    },
+    "pdf-to-png": {
+      "name": "PDF-ből PNG",
+      "desc": "Mentse a kiválasztott PDF-oldalakat PNG-képként a kívánt felbontásban, ZIP-be."
+    },
+    "pdf-to-svg": {
+      "name": "PDF-ből SVG",
+      "desc": "Alakítsa a PDF minden oldalát kijelölhető szövegű SVG-fájllá, a böngészőben."
+    },
     "epub-to-pdf": {
       "name": "EPUB-ből PDF",
       "desc": "Alakíts EPUB e-könyvet PDF-fé, igény szerint tartalomjegyzékkel és oldalszámokkal."
@@ -26,6 +54,13 @@
     }
   },
   "fields": {
+    "pageRange": {
+      "label": "Oldalak",
+      "hint": "Hagyja üresen az összeshez. Példa: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (maximális)"
+    },
     "includeTableOfContents": {
       "label": "Tartalomjegyzék",
       "true": "Legyen",
@@ -70,14 +105,19 @@
       "true": "Rögzített szélességű"
     }
   },
-  "toolNotes": {
-    "eml-to-pdf": "Csak .eml fájlok. Az Outlook .msg üzenetei nem támogatottak: Outlookban előbb mentsd az e-mailt .eml formátumba (vagy húzd az asztalra).",
-    "pdf-to-html": "Egyetlen HTML-fájlt kapsz beágyazott képekkel; ZIP-et csak akkor, ha az oldalnak külön fájlok kellenek."
-  },
-  "errors": {
-    "invalid_output": "A létrehozott fájl nem ment át az ellenőrzésen. Próbáld újra."
-  },
   "convert": {
+    "accepted": "Elfogadott: {types}. Minden a böngészőjében alakul át.",
+    "converting": "Átalakítás: {done}/{total}…",
+    "loadingDecoder": "A HEIC-olvasó betöltése (csak először)…",
+    "pageCount": "{count, plural, one {# oldal} other {# oldal}}",
+    "selected": "{count, plural, one {# oldal kiválasztva} other {# oldal kiválasztva}}",
+    "badPages": "Érvénytelen oldalak. Használja például: 1-3,5 (a fájl {count} oldalas).",
+    "failed": "Nem sikerült átalakítani: {name}.",
+    "partial": "Néhány fájlt nem sikerült átalakítani: {name}.",
+    "ready": "{count, plural, one {Kész: # fájl} other {Kész: # fájl}}",
+    "downloadZip": "Összes letöltése (ZIP)",
+    "files": "Létrehozott fájlok",
+    "svgNote": "Minden SVG képként tartalmazza az oldalt, rajta a valódi szöveggel (kijelölhető és kereshető). A rajzok és alakzatok nem válnak szerkeszthető vektorokká.",
     "generate": "PDF készítése",
     "pages": "{count, plural, one {# oldal} other {# oldal}}",
     "md": {
@@ -107,5 +147,12 @@
         "pipe": "függőleges vonal"
       }
     }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Csak .eml fájlok. Az Outlook .msg üzenetei nem támogatottak: Outlookban előbb mentsd az e-mailt .eml formátumba (vagy húzd az asztalra).",
+    "pdf-to-html": "Egyetlen HTML-fájlt kapsz beágyazott képekkel; ZIP-et csak akkor, ha az oldalnak külön fájlok kellenek."
+  },
+  "errors": {
+    "invalid_output": "A létrehozott fájl nem ment át az ellenőrzésen. Próbáld újra."
   }
 }

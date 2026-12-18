@@ -1,5 +1,33 @@
 {
   "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC を PDF に",
+      "desc": "iPhone の HEIC 写真を 1 つの PDF にまとめて変換。ブラウザ内で処理するので写真は端末の外に出ません。"
+    },
+    "heic-to-jpg": {
+      "name": "HEIC を JPG に",
+      "desc": "iPhone の HEIC/HEIF 写真を、どの端末でも開ける JPG にブラウザで一括変換します。"
+    },
+    "webp-to-pdf": {
+      "name": "WebP を PDF に",
+      "desc": "WebP 画像を 1 画像 1 ページで PDF にまとめます。アップロードは不要です。"
+    },
+    "webp-to-png": {
+      "name": "WebP を PNG に",
+      "desc": "WebP 画像を画質を落とさず、透明度を保ったまま PNG にブラウザで変換します。"
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF を PDF に",
+      "desc": "単一・複数ページの TIFF（FAX やスキャナーのものも）をブラウザで PDF に変換します。"
+    },
+    "pdf-to-png": {
+      "name": "PDF を PNG に",
+      "desc": "選んだ PDF のページを好みの解像度の PNG 画像として ZIP で保存します。"
+    },
+    "pdf-to-svg": {
+      "name": "PDF を SVG に",
+      "desc": "PDF の各ページを、テキストを選択できる SVG ファイルにブラウザで変換します。"
+    },
     "epub-to-pdf": {
       "name": "EPUBをPDFに",
       "desc": "EPUB電子書籍をPDFに変換します。目次とページ番号も付けられます。"
@@ -26,6 +54,13 @@
     }
   },
   "fields": {
+    "pageRange": {
+      "label": "ページ",
+      "hint": "空欄ですべて。例: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi（最高）"
+    },
     "includeTableOfContents": {
       "label": "目次",
       "true": "付ける",
@@ -70,14 +105,19 @@
       "true": "等幅"
     }
   },
-  "toolNotes": {
-    "eml-to-pdf": ".emlファイルのみ対応です。Outlookの.msgメッセージには対応していません。先にOutlookでメールを.emlとして保存（またはデスクトップにドラッグ）してください。",
-    "pdf-to-html": "画像を埋め込んだHTMLファイルが1つ届きます。ページに別ファイルが必要な場合のみZIPになります。"
-  },
-  "errors": {
-    "invalid_output": "生成したファイルが検証に通りませんでした。もう一度お試しください。"
-  },
   "convert": {
+    "accepted": "対応形式: {types}。すべてブラウザ内で変換します。",
+    "converting": "変換中 {done}/{total}…",
+    "loadingDecoder": "HEIC リーダーを読み込み中（初回のみ）…",
+    "pageCount": "{count, plural, one {# ページ} other {# ページ}}",
+    "selected": "{count, plural, one {# ページを選択} other {# ページを選択}}",
+    "badPages": "ページの指定が正しくありません。例: 1-3,5（このファイルは {count} ページです）。",
+    "failed": "変換できませんでした: {name}。",
+    "partial": "一部のファイルを変換できませんでした: {name}。",
+    "ready": "{count, plural, one {完了: # ファイル} other {完了: # ファイル}}",
+    "downloadZip": "すべてダウンロード（ZIP）",
+    "files": "作成されたファイル",
+    "svgNote": "各 SVG はページを画像として含み、その上に実際のテキスト（選択・検索可能）を重ねています。図形や描画は編集可能なベクターにはなりません。",
     "generate": "PDFを作成",
     "pages": "{count, plural, other {#ページ}}",
     "md": {
@@ -107,5 +147,12 @@
         "pipe": "縦棒"
       }
     }
+  },
+  "toolNotes": {
+    "eml-to-pdf": ".emlファイルのみ対応です。Outlookの.msgメッセージには対応していません。先にOutlookでメールを.emlとして保存（またはデスクトップにドラッグ）してください。",
+    "pdf-to-html": "画像を埋め込んだHTMLファイルが1つ届きます。ページに別ファイルが必要な場合のみZIPになります。"
+  },
+  "errors": {
+    "invalid_output": "生成したファイルが検証に通りませんでした。もう一度お試しください。"
   }
 }

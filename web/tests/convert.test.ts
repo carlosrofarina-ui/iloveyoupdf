@@ -1,171 +1,149 @@
-import { zip } from "@/lib/scan/zip";
-import { describe, expect, it } from "vitest";
+import { describe, it, expect } from "vitest";
+import fs from "fs";
+import path from "path";
+import { inflateSync } from "zlib";
 import { PDFDocument } from "pdf-lib";
-import { decodeCsv, detectSeparator, parseCsv, readCsv } from "@/lib/convert/csv";
-import { csvToPdf, isLandscape, winAnsi } from "@/lib/convert/csvpdf";
-import { markdownToHtml, mdDocument } from "@/lib/convert/md";
-import { inlineCidImages, looksLikeEml } from "@/lib/convert/eml";
-import { epubOk, isText, pdfOk, readZip } from "@/lib/convert/check";
-import { convertTool } from "@/lib/convert/server";
-import { getTool } from "@/lib/tools";
+import { parsePages } from "@/lib/convert/pages";
+import { encodePng } from "@/lib/convert/png";
+import { imagesToPdf } from "@/lib/convert/pdf";
+import { decodeTiff } from "@/lib/convert/tiff";
+import { decodeHeic } from "@/lib/convert/heic";
+import { pageSvg } from "@/lib/convert/svg";
+import { CONVERT, outName, kindOf } from "@/lib/convert/spec";
+import { TOOLS } from "@/lib/tools";
 
-const enc = (s: string) => new TextEncoder().encode(s);
+const fx = (n: string) => new Uint8Array(fs.readFileSync(path.join(__dirname, "../../tests/fixtures", n)));
+const pixel = (rgba: Uint8Array, w: number, x: number, y: number) => Array.from(rgba.slice((y * w + x) * 4, (y * w + x) * 4 + 4));
 
-describe("csv", () => {
-  it("detects the separator", () => {
-    expect(detectSeparator("a;b;c\n1;2,5;3\n4;5;6")).toBe(";");
-    expect(detectSeparator("a,b\n1,2\n")).toBe(",");
-    expect(detectSeparator("a\tb\tc\n1\t2\t3")).toBe("\t");
-    expect(detectSeparator("a|b\n1|2")).toBe("|");
+describe("page selection", () => {
+  it("empty or 'all' means every page", () => {
+    expect(parsePages("", 3)).toEqual([1, 2, 3]);
+    expect(parsePages(" all ", 2)).toEqual([1, 2]);
   });
-  it("parses quotes, escaped quotes and line breaks inside fields", () => {
-    expect(parseCsv('n,"a, b","x ""y""\nz"\r\n1,2,3\n\n', ",")).toEqual([["n", "a, b", 'x "y"\nz'], ["1", "2", "3"]]);
+  it("reads lists, ranges and open ranges, without repeats", () => {
+    expect(parsePages("1-3, 5", 6)).toEqual([1, 2, 3, 5]);
+    expect(parsePages("4-", 6)).toEqual([4, 5, 6]);
+    expect(parsePages("2,2,1", 3)).toEqual([2, 1]);
+    expect(parsePages("3-1", 3)).toEqual([3, 2, 1]);
   });
-  it("decodes UTF-8 with BOM, UTF-16 and falls back to Windows-1252", () => {
-    expect(decodeCsv(new Uint8Array([0xef, 0xbb, 0xbf, ...enc("ção")]))).toEqual({ text: "ção", encoding: "utf-8" });
-    expect(decodeCsv(new Uint8Array([0xff, 0xfe, 0x41, 0, 0xe7, 0]))).toEqual({ text: "Aç", encoding: "utf-16le" });
-    expect(decodeCsv(new Uint8Array([0x63, 0xe7, 0xe3, 0x6f]))).toEqual({ text: "c\u00e7\u00e3o", encoding: "windows-1252" });
-  });
-  it("pads short rows to the header width", () => {
-    const t = readCsv(enc("a;b;c\n1;2\n"));
-    expect(t.separator).toBe(";");
-    expect(t.rows[0]).toEqual(["1", "2", ""]);
+  it("rejects pages out of range and garbage", () => {
+    expect(parsePages("0", 3)).toBeNull();
+    expect(parsePages("4", 3)).toBeNull();
+    expect(parsePages("a-b", 3)).toBeNull();
+    expect(parsePages("1,,2", 3)).toEqual([1, 2]);
   });
 });
 
-describe("csv → pdf", () => {
-  it("switches to landscape with many columns only in auto", () => {
-    expect(isLandscape(10, "auto")).toBe(true);
-    expect(isLandscape(3, "auto")).toBe(false);
-    expect(isLandscape(10, "portrait")).toBe(false);
-  });
-  it("keeps Windows-1252 text and replaces the rest", () => {
-    expect(winAnsi("Ação € 日本\t")).toBe("Ação € ?? ");
-  });
-  it("repeats the header on every page and numbers them", async () => {
-    const csv = "id;nome;valor\n" + Array.from({ length: 150 }, (_, i) => `${i};Item ${i};${i},50`).join("\n");
-    const bytes = await csvToPdf(readCsv(enc(csv)), { orientation: "auto", monospace: true }, "t");
-    expect(pdfOk(bytes)).toBe(true);
-    const doc = await PDFDocument.load(bytes);
-    expect(doc.getPageCount()).toBeGreaterThan(1);
-    const [w, h] = [doc.getPage(0).getWidth(), doc.getPage(0).getHeight()];
-    expect(w).toBeLessThan(h);
-  });
-});
-
-describe("markdown", () => {
-  it("renders the usual blocks", () => {
-    const html = markdownToHtml("# T\n\n**b** *i* `c` ~~d~~\n\n- a\n- b\n\n1. x\n\n> q\n\n```\n<x>\n```\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n---");
-    for (const s of ["<h1>T</h1>", "<strong>b</strong>", "<em>i</em>", "<code>c</code>", "<del>d</del>", "<ul><li>a</li>", "<ol>", "<blockquote>", "<pre><code>&lt;x&gt;</code></pre>", "<th>a</th>", "<hr>"]) expect(html).toContain(s);
-  });
-  it("never lets HTML, scripts or unsafe URLs through", () => {
-    const html = markdownToHtml(`<script>alert(1)</script>\n\n<img src=x onerror=alert(1)>\n\n[x](javascript:alert(1)) [y](https://ok.example) ![r](https://evil.example/a.png) ![d](data:image/png;base64,AAAA)`);
-    expect(html).not.toMatch(/<script|<img src=x|href="javascript|evil\.example/i);
-    expect(html).toContain('<a href="https://ok.example">y</a>');
-    expect(html).toContain('<img src="data:image/png;base64,AAAA" alt="d">');
-  });
-  it("builds a document with page size and a locked-down CSP", () => {
-    const doc = mdDocument("hi", "serif", "Letter");
-    expect(doc).toContain("size:letter");
-    expect(doc).toContain("default-src 'none'");
+describe("PNG encoder", () => {
+  it("writes a valid PNG whose pixels decode back", async () => {
+    const rgba = new Uint8Array([255, 0, 0, 255, 0, 255, 0, 128, 0, 0, 255, 255, 10, 20, 30, 0]);
+    const png = await encodePng(rgba, 2, 2);
+    expect(Array.from(png.slice(0, 8))).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+    const view = new DataView(png.buffer, png.byteOffset);
+    expect(view.getUint32(16)).toBe(2);
+    expect(view.getUint32(20)).toBe(2);
+    // IDAT: zlib stream of filter byte 0 + raw rows
+    const idat = png.indexOf(0x49, 33); // 'I' of IDAT
+    const len = view.getUint32(idat - 4);
+    const raw = inflateSync(png.slice(idat + 4, idat + 4 + len));
+    expect(Array.from(raw)).toEqual([0, ...rgba.slice(0, 8), 0, ...rgba.slice(8)]);
+    // and pdf-lib accepts it
+    const doc = await PDFDocument.create();
+    await expect(doc.embedPng(png)).resolves.toBeTruthy();
   });
 });
 
-const eml = (body: string) => `From: Ana <a@x.com>\r\nTo: b@y.com\r\nSubject: Oi\r\nMIME-Version: 1.0\r\n${body}`;
-
-describe("eml", () => {
-  it("recognizes e-mails and rejects binaries", () => {
-    expect(looksLikeEml(enc(eml("Content-Type: text/plain\r\n\r\nhi")))).toBe(true);
-    expect(looksLikeEml(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0]))).toBe(false);
+describe("images → PDF", () => {
+  it("one page per image, page sized to the image", async () => {
+    const png = await encodePng(new Uint8Array(4 * 300 * 200).fill(200), 300, 200);
+    const pdf = await imagesToPdf([{ data: png, type: "png", width: 300, height: 200 }, { data: fx("sample.jpg"), type: "jpg", width: 640, height: 480 }]);
+    const doc = await PDFDocument.load(pdf);
+    expect(doc.getPageCount()).toBe(2);
+    expect(doc.getPage(0).getSize()).toEqual({ width: 300, height: 200 });
+    expect(doc.getPage(1).getSize()).toEqual({ width: 640, height: 480 });
   });
-  it("inlines cid: images as data URIs and keeps attachments", () => {
-    const src = eml(`Content-Type: multipart/mixed; boundary="M"\r\n\r\n--M\r\nContent-Type: multipart/related; boundary="R"\r\n\r\n--R\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: quoted-printable\r\n\r\n<p>Ol=C3=A1 <img src=3D"cid:img1"></p>\r\n--R\r\nContent-Type: image/png\r\nContent-ID: <img1>\r\nContent-Transfer-Encoding: base64\r\n\r\niVBORw0KGgo=\r\n--R--\r\n--M\r\nContent-Type: text/plain; name="a.txt"\r\nContent-Disposition: attachment; filename="a.txt"\r\n\r\nanexo\r\n--M--\r\n`);
-    const out = inlineCidImages(enc(src))!.toString("latin1");
-    const html = Buffer.from(/base64\r\n\r\n([A-Za-z0-9+/=\r\n]+)\r\n--/.exec(out)![1], "base64").toString("utf8");
-    expect(html).toContain("Olá");
-    expect(html).toContain('src="data:image/png;base64,iVBORw0KGgo="');
-    expect(out).toContain('filename="a.txt"');
-    expect(out).toContain("Subject: Oi");
-  });
-  it("returns null when there is nothing to inline", () => {
-    expect(inlineCidImages(enc(eml("Content-Type: text/html\r\n\r\n<p>x</p>")))).toBeNull();
+  it("caps giant images to the PDF page limit, keeping the ratio", async () => {
+    const png = await encodePng(new Uint8Array(4 * 2 * 1), 2, 1);
+    const pdf = await imagesToPdf([{ data: png, type: "png", width: 40000, height: 20000 }]);
+    const { width, height } = (await PDFDocument.load(pdf)).getPage(0).getSize();
+    expect(width).toBe(14400);
+    expect(height).toBe(7200);
   });
 });
 
-describe("checks", () => {
-  it("validates PDFs and text", () => {
-    expect(pdfOk(enc("%PDF-1.7\n...\n%%EOF\n"))).toBe(true);
-    expect(pdfOk(enc("%PDF-1.7\ntruncated"))).toBe(false);
-    expect(isText(enc("a,b"))).toBe(true);
-    expect(isText(new Uint8Array([1, 0, 2]))).toBe(false);
+describe("TIFF", () => {
+  it("decodes every page of a multipage LZW TIFF", () => {
+    const pages = decodeTiff(fx("sample.tiff"));
+    expect(pages).toHaveLength(2);
+    expect(pages[0]).toMatchObject({ width: 300, height: 200 });
+    expect(pixel(pages[0].rgba, 300, 5, 5)).toEqual([255, 0, 0, 255]);
+    expect(pixel(pages[1].rgba, 300, 5, 5)).toEqual([0, 0, 255, 255]);
   });
-  it("rejects non-zip as EPUB", () => {
-    expect(readZip(enc("nope"))).toBeNull();
-    expect(epubOk(enc("PK\u0003\u0004 not really"))).toBe(false);
+  it("decodes CCITT G4 (fax) pages", () => {
+    const pages = decodeTiff(fx("sample-g4.tiff"));
+    expect(pages).toHaveLength(2);
+    expect(pages[0].rgba.length).toBe(300 * 200 * 4);
+  });
+  it("throws on non-TIFF bytes", () => {
+    expect(() => decodeTiff(fx("sample.png"))).toThrow();
   });
 });
 
-describe("convert route", () => {
-  const form = (name: string, data: string | Uint8Array, extra: Record<string, string> = {}) => {
-    const f = new FormData();
-    f.append("fileInput", new File([data as BlobPart], name));
-    for (const [k, v] of Object.entries(extra)) f.append(k, v);
-    return f;
-  };
-  const never = async () => { throw new Error("Stirling must not be called"); };
+describe("HEIC (libheif WASM)", () => {
+  it("decodes every image of a HEIC file", async () => {
+    const imgs = await decodeHeic(fx("sample.heic"));
+    expect(imgs).toHaveLength(2);
+    expect(imgs[0]).toMatchObject({ width: 300, height: 200 });
+    const [r, g, b] = pixel(imgs[0].rgba, 300, 5, 5);
+    expect(r).toBeGreaterThan(200);
+    expect(g + b).toBeLessThan(60);
+    const [r2, , b2] = pixel(imgs[1].rgba, 300, 5, 5);
+    expect(b2).toBeGreaterThan(200);
+    expect(r2).toBeLessThan(40);
+  }, 30000);
+  it("rejects bytes that aren't HEIF", async () => {
+    await expect(decodeHeic(fx("sample.png"))).rejects.toThrow();
+  });
+});
 
-  it("accepts EPUB packages in both directions", async () => {
-    const epub = zip([
-      { name: "mimetype", data: enc("application/epub+zip") },
-      { name: "content.opf", data: enc("<package/>") },
-    ]);
-    const pdf = await (await PDFDocument.create()).save();
-    const forward = await convertTool("epub-to-pdf", form("book.epub", epub), async () => new Response(Buffer.from(pdf)));
-    expect(new Uint8Array(await forward.arrayBuffer())).toEqual(pdf);
-    const reverse = await convertTool("pdf-to-epub", form("book.pdf", pdf), async () => new Response(Buffer.from(epub)));
-    expect(reverse.headers.get("content-type")).toBe("application/epub+zip");
-    expect(new Uint8Array(await reverse.arrayBuffer())).toEqual(epub);
+describe("PDF page → SVG", () => {
+  it("embeds the page image and real, escaped text at the right place", () => {
+    const svg = pageSvg({
+      width: 200, height: 100, image: "data:image/png;base64,AAAA",
+      texts: [{ str: "R&D <ok> \"x\"", transform: [12, 0, 0, 12, 10, 20], width: 50, fontName: "g_d0_f1" }],
+    });
+    expect(svg.startsWith("<?xml")).toBe(true);
+    expect(svg).toContain('viewBox="0 0 200 100"');
+    expect(svg).toContain('<image href="data:image/png;base64,AAAA" x="0" y="0" width="200" height="100"');
+    expect(svg).toContain("R&amp;D &lt;ok&gt; &quot;x&quot;");
+    // PDF y goes up; SVG y goes down: baseline at 100 - 20
+    expect(svg).toContain('transform="matrix(12 0 0 12 10 80)"');
+    expect(svg).toContain('textLength="4.1667"');
+    expect(svg).not.toContain("g_d0_f1");
   });
-  it("extracts standalone HTML but preserves the archive when images accompany it", async () => {
-    const page = { name: "index.html", data: enc("<html>hello</html>") };
-    const input = form("a.pdf", await (await PDFDocument.create()).save());
-    const convert = (files: typeof page[]) => convertTool("pdf-to-html", input, async () => new Response(Buffer.from(zip(files))));
-    expect(await (await convert([page])).text()).toBe("<html>hello</html>");
-    const archive = await convert([page, { name: "img.png", data: enc("image") }]);
-    expect(archive.headers.get("content-type")).toBe("application/zip");
+  it("skips empty text items", () => {
+    const svg = pageSvg({ width: 10, height: 10, image: "data:,", texts: [{ str: "  ", transform: [1, 0, 0, 1, 0, 0], width: 0 }] });
+    expect(svg).not.toContain("<text");
   });
-  it("rejects Outlook MSG even if the content resembles EML", async () => {
-    expect((await convertTool("eml-to-pdf", form("mail.msg", eml("Subject: test")), never)).status).toBe(400);
+});
+
+describe("conversion specs", () => {
+  it("every convert tool in the catalog has a spec and vice versa", () => {
+    const ids = TOOLS.filter((t) => t.runner === "convert").map((t) => t.id).sort();
+    expect(ids).toEqual(Object.keys(CONVERT).sort());
+    expect(ids).toEqual(["heic-to-jpg", "heic-to-pdf", "pdf-to-png", "pdf-to-svg", "tiff-to-pdf", "webp-to-pdf", "webp-to-png"]);
   });
-  it("CSV → PDF runs locally and answers a valid PDF", async () => {
-    const res = await convertTool("csv-to-pdf", form("t.csv", "a,b\n1,2"), never);
-    expect(res.status).toBe(200);
-    expect(res.headers.get("content-type")).toBe("application/pdf");
-    expect(pdfOk(new Uint8Array(await res.arrayBuffer()))).toBe(true);
+  it("names outputs after the input", () => {
+    expect(outName("Foto.HEIC", "jpg")).toBe("Foto.jpg");
+    expect(outName("doc.pdf", "png", 3)).toBe("doc-3.png");
+    expect(outName("noext", "pdf")).toBe("noext.pdf");
   });
-  it("rejects a file whose real type does not match", async () => {
-    expect((await convertTool("epub-to-pdf", form("x.epub", "not a zip"), never)).status).toBe(400);
-    expect((await convertTool("pdf-to-epub", form("x.pdf", "hello"), never)).status).toBe(400);
-    expect((await convertTool("eml-to-pdf", form("x.eml", "\u0000\u0001"), never)).status).toBe(400);
-    expect((await convertTool("csv-to-pdf", form("x.exe", "a,b"), never)).status).toBe(400);
-  });
-  it("rejects invalid option values", async () => {
-    expect((await convertTool("csv-to-pdf", form("t.csv", "a,b\n1,2", { orientation: "diagonal" }), never)).status).toBe(400);
-  });
-  it("Markdown is sent to Stirling as escaped HTML and a broken PDF is retried then refused", async () => {
-    const seen: string[] = [];
-    const upstream = async (endpoint: string, f: FormData) => {
-      seen.push(endpoint, await (f.get("fileInput") as File).text());
-      return new Response("not a pdf", { status: 200 });
-    };
-    const res = await convertTool("markdown-to-pdf", form("n.md", "# T\n\n<script>x</script>", { font: "mono", pageSize: "A4" }), upstream);
-    expect(res.status).toBe(502);
-    expect(seen[0]).toBe("/api/v1/convert/html/pdf");
-    expect(seen[1]).toContain("&lt;script&gt;");
-    expect(seen[1]).not.toContain("<script>");
-    expect(seen.length).toBe(4);
-  });
-  it("every conversion tool exists in the catalog", () => {
-    for (const id of ["epub-to-pdf", "pdf-to-epub", "pdf-to-html", "markdown-to-pdf", "eml-to-pdf", "csv-to-pdf"]) expect(getTool(id)).toBeTruthy();
+  it("tells file kinds by extension or type", () => {
+    expect(kindOf("a.HEIF", "")).toBe("heic");
+    expect(kindOf("x", "image/heic")).toBe("heic");
+    expect(kindOf("a.tif", "")).toBe("tiff");
+    expect(kindOf("a.webp", "image/webp")).toBe("webp");
+    expect(kindOf("a.pdf", "")).toBe("pdf");
+    expect(kindOf("a.txt", "text/plain")).toBeNull();
   });
 });

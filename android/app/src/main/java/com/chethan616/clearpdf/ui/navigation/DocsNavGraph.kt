@@ -528,6 +528,15 @@ fun DocsNavGraph(
             }
         }
 
+        // HEIC/WebP → PDF/JPG/PNG and PDF → PNG/SVG on the device, one route per tool
+        for (convertId in com.iloveyoupdf.app.convert.Convert.SPECS.keys) {
+            composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.convert(convertId)) {
+                com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                    com.iloveyoupdf.app.ui.convert.ConvertScreen(convertId, onBack = { navController.popBackStack() })
+                }
+            }
+        }
+
         composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.FORMS) {
             com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
                 com.iloveyoupdf.app.ui.forms.FormsScreen(onBack = { navController.popBackStack() })

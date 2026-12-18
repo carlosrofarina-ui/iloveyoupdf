@@ -1,5 +1,33 @@
 {
   "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC PDF:ksi",
+      "desc": "Muunna iPhonen HEIC-kuvat yhdeksi PDF:ksi, monta kerralla, suoraan selaimessa: kuvat eivät poistu laitteeltasi."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC JPG:ksi",
+      "desc": "Muunna iPhonen HEIC/HEIF-kuvat kaikkialla toimivaksi JPG:ksi, erissä ja selaimessa."
+    },
+    "webp-to-pdf": {
+      "name": "WebP PDF:ksi",
+      "desc": "Yhdistä WebP-kuvat PDF:ksi, yksi sivu kuvaa kohden, ilman latausta palvelimelle."
+    },
+    "webp-to-png": {
+      "name": "WebP PNG:ksi",
+      "desc": "Muunna WebP-kuvat PNG:ksi laatua menettämättä ja läpinäkyvyys säilyttäen, selaimessa."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF PDF:ksi",
+      "desc": "Muunna yksi- tai monisivuiset TIFF-tiedostot (myös faksit ja skannaukset) PDF:ksi selaimessa."
+    },
+    "pdf-to-png": {
+      "name": "PDF PNG:ksi",
+      "desc": "Tallenna valitut PDF-sivut PNG-kuviksi haluamallasi tarkkuudella ZIP-tiedostoon."
+    },
+    "pdf-to-svg": {
+      "name": "PDF SVG:ksi",
+      "desc": "Muunna PDF:n jokainen sivu SVG-tiedostoksi, jonka tekstin voi valita, selaimessa."
+    },
     "epub-to-pdf": {
       "name": "EPUB PDF:ksi",
       "desc": "Muunna EPUB-e-kirja PDF:ksi, halutessasi sisällysluettelon ja sivunumeroiden kanssa."
@@ -26,6 +54,13 @@
     }
   },
   "fields": {
+    "pageRange": {
+      "label": "Sivut",
+      "hint": "Jätä tyhjäksi, niin kaikki. Esimerkki: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (suurin)"
+    },
     "includeTableOfContents": {
       "label": "Sisällysluettelo",
       "true": "Mukaan",
@@ -70,14 +105,19 @@
       "true": "Tasalevyinen"
     }
   },
-  "toolNotes": {
-    "eml-to-pdf": "Vain .eml-tiedostot. Outlookin .msg-viestejä ei tueta: tallenna sähköposti ensin Outlookissa .eml-muotoon (tai vedä se työpöydälle).",
-    "pdf-to-html": "Saat yhden HTML-tiedoston upotettuine kuvineen; ZIPin vain, jos sivu tarvitsee erillisiä tiedostoja."
-  },
-  "errors": {
-    "invalid_output": "Luotu tiedosto ei läpäissyt tarkistusta. Yritä uudelleen."
-  },
   "convert": {
+    "accepted": "Hyväksytään: {types}. Kaikki muunnetaan selaimessasi.",
+    "converting": "Muunnetaan {done}/{total}…",
+    "loadingDecoder": "Ladataan HEIC-lukijaa (vain ensimmäisellä kerralla)…",
+    "pageCount": "{count, plural, one {# sivu} other {# sivua}}",
+    "selected": "{count, plural, one {# sivu valittu} other {# sivua valittu}}",
+    "badPages": "Virheelliset sivut. Käytä esimerkiksi 1-3,5 (tiedostossa on {count} sivua).",
+    "failed": "Muuntaminen epäonnistui: {name}.",
+    "partial": "Joitakin tiedostoja ei voitu muuntaa: {name}.",
+    "ready": "{count, plural, one {Valmis: # tiedosto} other {Valmis: # tiedostoa}}",
+    "downloadZip": "Lataa kaikki (ZIP)",
+    "files": "Luodut tiedostot",
+    "svgNote": "Jokainen SVG sisältää sivun kuvana ja oikean tekstin sen päällä (valittavissa ja haettavissa). Piirrokset ja muodot eivät muutu muokattaviksi vektoreiksi.",
     "generate": "Luo PDF",
     "pages": "{count, plural, one {# sivu} other {# sivua}}",
     "md": {
@@ -107,5 +147,12 @@
         "pipe": "pystyviiva"
       }
     }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Vain .eml-tiedostot. Outlookin .msg-viestejä ei tueta: tallenna sähköposti ensin Outlookissa .eml-muotoon (tai vedä se työpöydälle).",
+    "pdf-to-html": "Saat yhden HTML-tiedoston upotettuine kuvineen; ZIPin vain, jos sivu tarvitsee erillisiä tiedostoja."
+  },
+  "errors": {
+    "invalid_output": "Luotu tiedosto ei läpäissyt tarkistusta. Yritä uudelleen."
   }
 }

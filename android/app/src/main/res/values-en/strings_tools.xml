@@ -99,6 +99,20 @@
     <string name="ilyp_tool_eml_to_pdf_desc">Convert an .eml email into a PDF with sender, recipients, date, subject, body and the list of attachments.</string>
     <string name="ilyp_tool_csv_to_pdf_name">CSV to PDF</string>
     <string name="ilyp_tool_csv_to_pdf_desc">Turn a CSV file into a paginated PDF table, with the header repeated on every page.</string>
+    <string name="ilyp_tool_heic_to_pdf_name">HEIC to PDF</string>
+    <string name="ilyp_tool_heic_to_pdf_desc">Turn iPhone HEIC photos into one PDF, many at once, right in your browser: your photos never leave your device.</string>
+    <string name="ilyp_tool_heic_to_jpg_name">HEIC to JPG</string>
+    <string name="ilyp_tool_heic_to_jpg_desc">Convert iPhone HEIC/HEIF photos to JPG that opens on any device, in bulk and in your browser.</string>
+    <string name="ilyp_tool_webp_to_pdf_name">WebP to PDF</string>
+    <string name="ilyp_tool_webp_to_pdf_desc">Combine WebP images into a PDF, one page per image, without uploading anything.</string>
+    <string name="ilyp_tool_webp_to_png_name">WebP to PNG</string>
+    <string name="ilyp_tool_webp_to_png_desc">Convert WebP images to PNG with no quality loss, keeping transparency, in your browser.</string>
+    <string name="ilyp_tool_tiff_to_pdf_name">TIFF to PDF</string>
+    <string name="ilyp_tool_tiff_to_pdf_desc">Convert single- or multi-page TIFF files (fax and scanner ones too) to PDF in your browser.</string>
+    <string name="ilyp_tool_pdf_to_png_name">PDF to PNG</string>
+    <string name="ilyp_tool_pdf_to_png_desc">Save the PDF pages you choose as PNG images at the resolution you pick, in a ZIP.</string>
+    <string name="ilyp_tool_pdf_to_svg_name">PDF to SVG</string>
+    <string name="ilyp_tool_pdf_to_svg_desc">Convert each page of a PDF into an SVG file with selectable text, in your browser.</string>
     <string name="ilyp_field_pageNumbers_label">Split after pages</string>
     <string name="ilyp_field_pageNumbers_hint">E.g. 2,5 makes parts 1–2, 3–5 and the rest</string>
     <string name="ilyp_field_customMode_label">Mode</string>
@@ -136,6 +150,7 @@
     <string name="ilyp_field_dpi_72">72 dpi (screen)</string>
     <string name="ilyp_field_dpi_150">150 dpi</string>
     <string name="ilyp_field_dpi_300">300 dpi (print)</string>
+    <string name="ilyp_field_dpi_600">600 dpi (maximum)</string>
     <string name="ilyp_field_position_label">Position</string>
     <string name="ilyp_field_position_8">Bottom center</string>
     <string name="ilyp_field_position_2">Top center</string>
@@ -217,6 +232,8 @@
     <string name="ilyp_field_monospace_label">Font</string>
     <string name="ilyp_field_monospace_false">Proportional</string>
     <string name="ilyp_field_monospace_true">Monospace</string>
+    <string name="ilyp_field_pageRange_label">Pages</string>
+    <string name="ilyp_field_pageRange_hint">Leave empty for all. Example: 1-3,5</string>
     <string name="ilyp_error_unknown_tool">This tool doesn’t exist.</string>
     <string name="ilyp_error_no_file">Choose a file to continue.</string>
     <string name="ilyp_error_too_many_files">Too many files for this tool. Remove some and try again.</string>

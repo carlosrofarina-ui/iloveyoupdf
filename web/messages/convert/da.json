@@ -1,5 +1,33 @@
 {
   "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC til PDF",
+      "desc": "Lav iPhone-billeder i HEIC om til én PDF, mange ad gangen, direkte i browseren: billederne forlader ikke din enhed."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC til JPG",
+      "desc": "Konverter iPhone-billeder i HEIC/HEIF til JPG, der virker overalt, i bunker og i browseren."
+    },
+    "webp-to-pdf": {
+      "name": "WebP til PDF",
+      "desc": "Saml WebP-billeder i en PDF, én side pr. billede, uden upload."
+    },
+    "webp-to-png": {
+      "name": "WebP til PNG",
+      "desc": "Konverter WebP-billeder til PNG uden kvalitetstab og med bevaret gennemsigtighed, i browseren."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF til PDF",
+      "desc": "Konverter TIFF med én eller flere sider (også fax og scanner) til PDF i browseren."
+    },
+    "pdf-to-png": {
+      "name": "PDF til PNG",
+      "desc": "Gem valgte PDF-sider som PNG-billeder i den ønskede opløsning, i en ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF til SVG",
+      "desc": "Konverter hver side i en PDF til en SVG-fil med markerbar tekst, i browseren."
+    },
     "epub-to-pdf": {
       "name": "EPUB til PDF",
       "desc": "Konvertér en EPUB-e-bog til PDF med valgfri indholdsfortegnelse og sidetal."
@@ -26,6 +54,13 @@
     }
   },
   "fields": {
+    "pageRange": {
+      "label": "Sider",
+      "hint": "Lad stå tomt for alle. Eksempel: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (maksimum)"
+    },
     "includeTableOfContents": {
       "label": "Indholdsfortegnelse",
       "true": "Medtag",
@@ -70,14 +105,19 @@
       "true": "Fast bredde"
     }
   },
-  "toolNotes": {
-    "eml-to-pdf": "Kun .eml-filer. Outlook-.msg-beskeder understøttes ikke: gem først e-mailen som .eml i Outlook (eller træk den til skrivebordet).",
-    "pdf-to-html": "Du får én HTML-fil med indlejrede billeder; kun en ZIP, når siden har brug for separate filer."
-  },
-  "errors": {
-    "invalid_output": "Den oprettede fil bestod ikke kontrollen. Prøv igen."
-  },
   "convert": {
+    "accepted": "Accepterer: {types}. Alt konverteres i din browser.",
+    "converting": "Konverterer {done} af {total}…",
+    "loadingDecoder": "Indlæser HEIC-læseren (kun første gang)…",
+    "pageCount": "{count, plural, one {# side} other {# sider}}",
+    "selected": "{count, plural, one {# side valgt} other {# sider valgt}}",
+    "badPages": "Ugyldige sider. Brug for eksempel 1-3,5 (filen har {count} sider).",
+    "failed": "Kunne ikke konvertere: {name}.",
+    "partial": "Nogle filer kunne ikke konverteres: {name}.",
+    "ready": "{count, plural, one {Færdig: # fil} other {Færdig: # filer}}",
+    "downloadZip": "Download alle (ZIP)",
+    "files": "Oprettede filer",
+    "svgNote": "Hver SVG indeholder siden som billede med den rigtige tekst ovenpå (kan markeres og søges i). Tegninger og figurer bliver ikke til redigerbare vektorer.",
     "generate": "Opret PDF",
     "pages": "{count, plural, one {# side} other {# sider}}",
     "md": {
@@ -107,5 +147,12 @@
         "pipe": "lodret streg"
       }
     }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Kun .eml-filer. Outlook-.msg-beskeder understøttes ikke: gem først e-mailen som .eml i Outlook (eller træk den til skrivebordet).",
+    "pdf-to-html": "Du får én HTML-fil med indlejrede billeder; kun en ZIP, når siden har brug for separate filer."
+  },
+  "errors": {
+    "invalid_output": "Den oprettede fil bestod ikke kontrollen. Prøv igen."
   }
 }

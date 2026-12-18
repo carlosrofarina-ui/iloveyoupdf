@@ -1,5 +1,33 @@
 {
   "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC sang PDF",
+      "desc": "Chuyển nhiều ảnh HEIC từ iPhone thành một PDF ngay trong trình duyệt: ảnh không rời khỏi thiết bị."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC sang JPG",
+      "desc": "Chuyển ảnh HEIC/HEIF từ iPhone sang JPG mở được trên mọi thiết bị, hàng loạt và trong trình duyệt."
+    },
+    "webp-to-pdf": {
+      "name": "WebP sang PDF",
+      "desc": "Gộp ảnh WebP thành PDF, mỗi ảnh một trang, không cần tải lên."
+    },
+    "webp-to-png": {
+      "name": "WebP sang PNG",
+      "desc": "Chuyển ảnh WebP sang PNG không giảm chất lượng, giữ độ trong suốt, trong trình duyệt."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF sang PDF",
+      "desc": "Chuyển TIFF một hoặc nhiều trang (cả fax và máy quét) sang PDF trong trình duyệt."
+    },
+    "pdf-to-png": {
+      "name": "PDF sang PNG",
+      "desc": "Lưu các trang PDF đã chọn thành ảnh PNG với độ phân giải tùy chọn, trong tệp ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF sang SVG",
+      "desc": "Chuyển từng trang PDF thành tệp SVG có văn bản chọn được, trong trình duyệt."
+    },
     "epub-to-pdf": {
       "name": "EPUB sang PDF",
       "desc": "Chuyển sách điện tử EPUB sang PDF, có thể kèm mục lục và số trang."
@@ -26,6 +54,13 @@
     }
   },
   "fields": {
+    "pageRange": {
+      "label": "Trang",
+      "hint": "Để trống để chọn tất cả. Ví dụ: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (tối đa)"
+    },
     "includeTableOfContents": {
       "label": "Mục lục",
       "true": "Bao gồm",
@@ -70,14 +105,19 @@
       "true": "Đơn cách"
     }
   },
-  "toolNotes": {
-    "eml-to-pdf": "Chỉ nhận tệp .eml. Không hỗ trợ thư .msg của Outlook: trong Outlook, hãy lưu email thành .eml (hoặc kéo ra màn hình nền) trước.",
-    "pdf-to-html": "Bạn nhận một tệp HTML có nhúng hình ảnh; chỉ nhận ZIP khi trang cần các tệp riêng."
-  },
-  "errors": {
-    "invalid_output": "Tệp tạo ra không vượt qua kiểm tra. Vui lòng thử lại."
-  },
   "convert": {
+    "accepted": "Hỗ trợ: {types}. Mọi thứ được chuyển đổi trong trình duyệt của bạn.",
+    "converting": "Đang chuyển {done}/{total}…",
+    "loadingDecoder": "Đang tải bộ đọc HEIC (chỉ lần đầu)…",
+    "pageCount": "{count, plural, one {# trang} other {# trang}}",
+    "selected": "{count, plural, one {Đã chọn # trang} other {Đã chọn # trang}}",
+    "badPages": "Trang không hợp lệ. Hãy dùng ví dụ 1-3,5 (tệp có {count} trang).",
+    "failed": "Không thể chuyển đổi: {name}.",
+    "partial": "Một số tệp không chuyển đổi được: {name}.",
+    "ready": "{count, plural, one {Xong: # tệp} other {Xong: # tệp}}",
+    "downloadZip": "Tải tất cả (ZIP)",
+    "files": "Tệp đã tạo",
+    "svgNote": "Mỗi SVG chứa trang dưới dạng ảnh, có văn bản thật ở trên (chọn và tìm kiếm được). Hình vẽ và hình khối không trở thành vector chỉnh sửa được.",
     "generate": "Tạo PDF",
     "pages": "{count, plural, other {# trang}}",
     "md": {
@@ -107,5 +147,12 @@
         "pipe": "gạch đứng"
       }
     }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Chỉ nhận tệp .eml. Không hỗ trợ thư .msg của Outlook: trong Outlook, hãy lưu email thành .eml (hoặc kéo ra màn hình nền) trước.",
+    "pdf-to-html": "Bạn nhận một tệp HTML có nhúng hình ảnh; chỉ nhận ZIP khi trang cần các tệp riêng."
+  },
+  "errors": {
+    "invalid_output": "Tệp tạo ra không vượt qua kiểm tra. Vui lòng thử lại."
   }
 }
