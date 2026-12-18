@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Fjern tomme sider",
+      "desc": "Finn og fjern tomme sider, også i skanninger med støv eller mørke kanter, og se først hva som fjernes."
+    },
+    "remove-duplicate-pages": {
+      "name": "Fjern duplikatsider",
+      "desc": "Finn gjentatte sider via tekst eller bilde, og velg hvilke som blir i hver gruppe."
+    },
+    "split-pdf-by-size": {
+      "name": "Del PDF etter størrelse",
+      "desc": "Del en PDF i deler på høyst X MB for e-post eller portaler, og last ned alt som ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Del PDF etter bokmerker",
+      "desc": "Del en PDF i én fil per kapittel ut fra bokmerkene, hver fil navngitt etter tittelen."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# side} other {# sider}}",
+    "other": "Annen PDF",
+    "badPdf": "Denne PDF-en kunne ikke leses. Den kan være skadet eller passordbeskyttet.",
+    "analyzing": "Analyserer side {n} av {total}…",
+    "sensitivity": "Følsomhet",
+    "sens_low": "Lav: bare helt hvite sider",
+    "sens_medium": "Middels: ignorerer støv og skannerkanter",
+    "sens_high": "Høy: også nesten tomme sider",
+    "sensHint": "Sider med markerbar tekst regnes aldri som tomme.",
+    "blankFound": "{count, plural, =0 {Fant ingen tomme sider.} one {# tom side fjernes.} other {# tomme sider fjernes.}}",
+    "blankHint": "Trykk på en side for å endre valget før du fjerner.",
+    "dupFound": "{count, plural, =0 {Fant ingen duplikatsider.} one {# gruppe med duplikatsider.} other {# grupper med duplikatsider.}}",
+    "dupHint": "I hver gruppe beholdes første side. Trykk på sider for å velge andre.",
+    "group": "Gruppe {n}: sider {pages}",
+    "byText": "Samme tekst",
+    "byImage": "Samme bilde",
+    "page": "Side {n}",
+    "willRemove": "Fjernes",
+    "keeps": "Beholdes",
+    "runRemove": "{count, plural, =0 {Ingenting å fjerne} one {Fjern # side} other {Fjern # sider}}",
+    "nothing": "Ingen sider er merket for fjerning.",
+    "keepOne": "Alle sider er merket. Behold minst én.",
+    "sizeLabel": "Største størrelse per del",
+    "sizeHint": "Filen er {size}. Bruk 10 MB for e-post eller portalens grense.",
+    "sizeBad": "Skriv inn et tall større enn null.",
+    "splitting": "Deler… {pct} %",
+    "runSize": "Del i deler på høyst {mb} MB",
+    "partsDone": "{count, plural, one {# del opprettet.} other {# deler opprettet.}}",
+    "partRow": "Del {n}: {pages, plural, one {# side} other {# sider}}, {size}",
+    "oversized": "{count, plural, one {Side {pages} er alene større enn {mb} MB og ligger i en egen del.} other {Sidene {pages} er hver for seg større enn {mb} MB og ligger i egne deler.}} Komprimer PDF-en først hvis grensen er streng.",
+    "noBookmarks": "Denne PDF-en har ingen bokmerker (innholdsfortegnelsen på siden), så det er ingenting å dele ved. Bruk Del PDF etter sider, eller eksporter PDF-en med bokmerker fra det opprinnelige programmet.",
+    "level": "Bokmerkenivå",
+    "levelN": "Nivå {n}",
+    "levelHint": "Nivå 1 deler ved kapitler; dypere nivåer deler også ved avsnitt.",
+    "files": "{count, plural, one {# fil} other {# filer}}",
+    "front": "Før første bokmerke",
+    "range": "sider {from}–{to}",
+    "runBookmarks": "{count, plural, one {Del i # fil} other {Del i # filer}}"
+  }
+}

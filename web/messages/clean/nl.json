@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Lege pagina's verwijderen",
+      "desc": "Vind en verwijder lege pagina's, ook in scans met stof of donkere randen, en zie vooraf wat er weggaat."
+    },
+    "remove-duplicate-pages": {
+      "name": "Dubbele pagina's verwijderen",
+      "desc": "Vind herhaalde pagina's op tekst of beeld en kies per groep welke blijven."
+    },
+    "split-pdf-by-size": {
+      "name": "PDF splitsen op grootte",
+      "desc": "Splits een PDF in delen van maximaal X MB voor e-mail of portalen en download alles als ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "PDF splitsen op bladwijzers",
+      "desc": "Splits een PDF in één bestand per hoofdstuk met de bladwijzers, elk bestand genoemd naar de titel."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# pagina} other {# pagina's}}",
+    "other": "Andere PDF",
+    "badPdf": "Deze PDF kon niet worden gelezen. Hij is mogelijk beschadigd of met een wachtwoord beveiligd.",
+    "analyzing": "Pagina {n} van {total} analyseren…",
+    "sensitivity": "Gevoeligheid",
+    "sens_low": "Laag: alleen volledig witte pagina's",
+    "sens_medium": "Gemiddeld: negeert stof en scanranden",
+    "sens_high": "Hoog: ook bijna lege pagina's",
+    "sensHint": "Pagina's met selecteerbare tekst gelden nooit als leeg.",
+    "blankFound": "{count, plural, =0 {Geen lege pagina's gevonden.} one {# lege pagina wordt verwijderd.} other {# lege pagina's worden verwijderd.}}",
+    "blankHint": "Tik op een pagina om de keuze te wijzigen voordat je verwijdert.",
+    "dupFound": "{count, plural, =0 {Geen dubbele pagina's gevonden.} one {# groep dubbele pagina's.} other {# groepen dubbele pagina's.}}",
+    "dupHint": "In elke groep blijft de eerste pagina. Tik op pagina's om andere te kiezen.",
+    "group": "Groep {n}: pagina's {pages}",
+    "byText": "Zelfde tekst",
+    "byImage": "Zelfde beeld",
+    "page": "Pagina {n}",
+    "willRemove": "Weg",
+    "keeps": "Blijft",
+    "runRemove": "{count, plural, =0 {Niets te verwijderen} one {# pagina verwijderen} other {# pagina's verwijderen}}",
+    "nothing": "Geen pagina's gemarkeerd om te verwijderen.",
+    "keepOne": "Alle pagina's zijn gemarkeerd. Houd er minstens één.",
+    "sizeLabel": "Maximale grootte per deel",
+    "sizeHint": "Het bestand is {size}. Gebruik 10 MB voor e-mail of de limiet van het portaal.",
+    "sizeBad": "Vul een getal groter dan nul in.",
+    "splitting": "Splitsen… {pct}%",
+    "runSize": "Splitsen in delen tot {mb} MB",
+    "partsDone": "{count, plural, one {# deel gemaakt.} other {# delen gemaakt.}}",
+    "partRow": "Deel {n}: {pages, plural, one {# pagina} other {# pagina's}}, {size}",
+    "oversized": "{count, plural, one {Pagina {pages} is alleen al groter dan {mb} MB en staat in een eigen deel.} other {Pagina's {pages} zijn elk alleen al groter dan {mb} MB en staan elk in een eigen deel.}} Comprimeer de PDF eerst als de limiet streng is.",
+    "noBookmarks": "Deze PDF heeft geen bladwijzers (de inhoudsopgave aan de zijkant), dus er is niets om op te splitsen. Gebruik PDF splitsen op pagina's of exporteer de PDF met bladwijzers vanuit het oorspronkelijke programma.",
+    "level": "Bladwijzerniveau",
+    "levelN": "Niveau {n}",
+    "levelHint": "Niveau 1 splitst op hoofdstukken; diepere niveaus splitsen ook op secties.",
+    "files": "{count, plural, one {# bestand} other {# bestanden}}",
+    "front": "Vóór de eerste bladwijzer",
+    "range": "pagina's {from}–{to}",
+    "runBookmarks": "{count, plural, one {Splitsen in # bestand} other {Splitsen in # bestanden}}"
+  }
+}

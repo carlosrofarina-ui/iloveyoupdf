@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Remove blank pages",
+      "desc": "Find and remove blank pages, even in scans with dust or dark edges, and see what will go before you remove it."
+    },
+    "remove-duplicate-pages": {
+      "name": "Remove duplicate pages",
+      "desc": "Find repeated pages by their text or image and choose which ones to keep in each group."
+    },
+    "split-pdf-by-size": {
+      "name": "Split PDF by size",
+      "desc": "Split a PDF into parts of up to X MB for email or upload portals, and download them all in a ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Split PDF by bookmarks",
+      "desc": "Split a PDF into one file per chapter using its bookmarks, with each file named after its title."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "other": "Another PDF",
+    "badPdf": "This PDF could not be read. It may be damaged or password-protected.",
+    "analyzing": "Analyzing page {n} of {total}…",
+    "sensitivity": "Sensitivity",
+    "sens_low": "Low: only completely white pages",
+    "sens_medium": "Medium: ignores dust and scan edges",
+    "sens_high": "High: also nearly empty pages",
+    "sensHint": "Pages with any selectable text are never treated as blank.",
+    "blankFound": "{count, plural, =0 {No blank pages found.} one {# blank page will be removed.} other {# blank pages will be removed.}}",
+    "blankHint": "Tap a page to change the choice before removing.",
+    "dupFound": "{count, plural, =0 {No duplicate pages found.} one {# group of duplicate pages.} other {# groups of duplicate pages.}}",
+    "dupHint": "The first page of each group is kept. Tap pages to choose others.",
+    "group": "Group {n}: pages {pages}",
+    "byText": "Same text",
+    "byImage": "Same image",
+    "page": "Page {n}",
+    "willRemove": "Removed",
+    "keeps": "Kept",
+    "runRemove": "{count, plural, =0 {Nothing to remove} one {Remove # page} other {Remove # pages}}",
+    "nothing": "No pages are marked for removal.",
+    "keepOne": "Every page is marked. Keep at least one.",
+    "sizeLabel": "Maximum size of each part",
+    "sizeHint": "The file is {size}. Use 10 MB for email or your portal's limit.",
+    "sizeBad": "Enter a number greater than zero.",
+    "splitting": "Splitting… {pct}%",
+    "runSize": "Split into parts of up to {mb} MB",
+    "partsDone": "{count, plural, one {# part created.} other {# parts created.}}",
+    "partRow": "Part {n}: {pages, plural, one {# page} other {# pages}}, {size}",
+    "oversized": "{count, plural, one {Page {pages} alone is over {mb} MB, so it is in a part of its own.} other {Pages {pages} are each over {mb} MB alone, so each is in a part of its own.}} Compress the PDF first if the limit is strict.",
+    "noBookmarks": "This PDF has no bookmarks (the side outline), so there is nowhere to split. Use Split PDF by page numbers, or export the PDF with bookmarks from the original program.",
+    "level": "Bookmark level",
+    "levelN": "Level {n}",
+    "levelHint": "Level 1 splits at chapters; deeper levels also split at sections.",
+    "files": "{count, plural, one {# file} other {# files}}",
+    "front": "Before the first bookmark",
+    "range": "pages {from}–{to}",
+    "runBookmarks": "{count, plural, one {Split into # file} other {Split into # files}}"
+  }
+}

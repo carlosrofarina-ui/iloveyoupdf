@@ -113,6 +113,14 @@
     <string name="ilyp_tool_pdf_to_png_desc">Guarda las páginas que elijas de un PDF como imágenes PNG, con resolución ajustable, en un ZIP.</string>
     <string name="ilyp_tool_pdf_to_svg_name">PDF a SVG</string>
     <string name="ilyp_tool_pdf_to_svg_desc">Convierte cada página de un PDF en un archivo SVG con el texto seleccionable, en el navegador.</string>
+    <string name="ilyp_tool_remove_blank_pages_name">Eliminar páginas en blanco</string>
+    <string name="ilyp_tool_remove_blank_pages_desc">Encuentra y elimina páginas en blanco, incluso de documentos escaneados con polvo o bordes, viendo antes qué se va a quitar.</string>
+    <string name="ilyp_tool_remove_duplicate_pages_name">Eliminar páginas duplicadas</string>
+    <string name="ilyp_tool_remove_duplicate_pages_desc">Encuentra páginas repetidas por el texto o la imagen y elige cuáles se quedan en cada grupo.</string>
+    <string name="ilyp_tool_split_pdf_by_size_name">Dividir PDF por tamaño</string>
+    <string name="ilyp_tool_split_pdf_by_size_desc">Divide un PDF en partes de hasta X MB para enviarlo por correo o portales, y descarga todo en un ZIP.</string>
+    <string name="ilyp_tool_split_pdf_by_bookmarks_name">Dividir PDF por marcadores</string>
+    <string name="ilyp_tool_split_pdf_by_bookmarks_desc">Separa un PDF en un archivo por capítulo usando los marcadores del índice, con el título en el nombre de cada archivo.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir después de las páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ej.: 2,5 crea partes 1–2, 3–5 y el resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>

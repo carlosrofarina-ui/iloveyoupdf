@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Buang halaman kosong",
+      "desc": "Cari dan buang halaman kosong, walaupun dalam imbasan berhabuk atau bertepi gelap, dan lihat dahulu apa yang akan dibuang."
+    },
+    "remove-duplicate-pages": {
+      "name": "Buang halaman pendua",
+      "desc": "Cari halaman berulang melalui teks atau imej dan pilih yang disimpan dalam setiap kumpulan."
+    },
+    "split-pdf-by-size": {
+      "name": "Pisahkan PDF mengikut saiz",
+      "desc": "Pisahkan PDF kepada bahagian maksimum X MB untuk e-mel atau portal, dan muat turun semuanya dalam ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Pisahkan PDF mengikut penanda buku",
+      "desc": "Pisahkan PDF kepada satu fail bagi setiap bab menggunakan penanda buku, dinamakan mengikut tajuk."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# halaman} other {# halaman}}",
+    "other": "PDF lain",
+    "badPdf": "PDF ini tidak dapat dibaca. Ia mungkin rosak atau dilindungi kata laluan.",
+    "analyzing": "Menganalisis halaman {n} daripada {total}…",
+    "sensitivity": "Kepekaan",
+    "sens_low": "Rendah: hanya halaman putih sepenuhnya",
+    "sens_medium": "Sederhana: abaikan habuk dan tepi imbasan",
+    "sens_high": "Tinggi: juga halaman yang hampir kosong",
+    "sensHint": "Halaman yang ada teks boleh dipilih tidak pernah dianggap kosong.",
+    "blankFound": "{count, plural, =0 {Tiada halaman kosong ditemui.} one {# halaman kosong akan dibuang.} other {# halaman kosong akan dibuang.}}",
+    "blankHint": "Ketik halaman untuk menukar pilihan sebelum membuang.",
+    "dupFound": "{count, plural, =0 {Tiada halaman pendua ditemui.} one {# kumpulan halaman pendua.} other {# kumpulan halaman pendua.}}",
+    "dupHint": "Halaman pertama setiap kumpulan disimpan. Ketik halaman untuk memilih yang lain.",
+    "group": "Kumpulan {n}: halaman {pages}",
+    "byText": "Teks sama",
+    "byImage": "Imej sama",
+    "page": "Halaman {n}",
+    "willRemove": "Dibuang",
+    "keeps": "Disimpan",
+    "runRemove": "{count, plural, =0 {Tiada apa untuk dibuang} one {Buang # halaman} other {Buang # halaman}}",
+    "nothing": "Tiada halaman ditandakan untuk dibuang.",
+    "keepOne": "Semua halaman ditandakan. Simpan sekurang-kurangnya satu.",
+    "sizeLabel": "Saiz maksimum setiap bahagian",
+    "sizeHint": "Saiz fail {size}. Gunakan 10 MB untuk e-mel atau had portal.",
+    "sizeBad": "Masukkan nombor lebih besar daripada sifar.",
+    "splitting": "Memisahkan… {pct}%",
+    "runSize": "Pisahkan kepada bahagian hingga {mb} MB",
+    "partsDone": "{count, plural, one {# bahagian dicipta.} other {# bahagian dicipta.}}",
+    "partRow": "Bahagian {n}: {pages, plural, one {# halaman} other {# halaman}}, {size}",
+    "oversized": "{count, plural, one {Halaman {pages} sendiri melebihi {mb} MB, jadi ia dalam bahagian tersendiri.} other {Halaman {pages} masing-masing melebihi {mb} MB, jadi setiap satu dalam bahagian tersendiri.}} Mampatkan PDF dahulu jika hadnya ketat.",
+    "noBookmarks": "PDF ini tiada penanda buku (kandungan di sisi), jadi tiada tempat untuk dipisahkan. Gunakan Pisahkan PDF mengikut halaman, atau eksport PDF dengan penanda buku daripada program asal.",
+    "level": "Tahap penanda buku",
+    "levelN": "Tahap {n}",
+    "levelHint": "Tahap 1 memisahkan mengikut bab; tahap lebih dalam juga mengikut seksyen.",
+    "files": "{count, plural, one {# fail} other {# fail}}",
+    "front": "Sebelum penanda buku pertama",
+    "range": "halaman {from}–{to}",
+    "runBookmarks": "{count, plural, one {Pisahkan kepada # fail} other {Pisahkan kepada # fail}}"
+  }
+}

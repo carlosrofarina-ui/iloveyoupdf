@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Rimuovi pagine bianche",
+      "desc": "Trova e rimuovi le pagine bianche, anche nelle scansioni con polvere o bordi scuri, vedendo prima cosa verrà tolto."
+    },
+    "remove-duplicate-pages": {
+      "name": "Rimuovi pagine duplicate",
+      "desc": "Trova le pagine ripetute dal testo o dall'immagine e scegli quali tenere in ogni gruppo."
+    },
+    "split-pdf-by-size": {
+      "name": "Dividi PDF per dimensione",
+      "desc": "Dividi un PDF in parti fino a X MB per e-mail o portali e scarica tutto in uno ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Dividi PDF per segnalibri",
+      "desc": "Separa un PDF in un file per capitolo usando i segnalibri, con il titolo nel nome di ogni file."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# pagina} other {# pagine}}",
+    "other": "Altro PDF",
+    "badPdf": "Impossibile leggere questo PDF. Potrebbe essere danneggiato o protetto da password.",
+    "analyzing": "Analisi della pagina {n} di {total}…",
+    "sensitivity": "Sensibilità",
+    "sens_low": "Bassa: solo pagine completamente bianche",
+    "sens_medium": "Media: ignora polvere e bordi di scansione",
+    "sens_high": "Alta: anche pagine quasi vuote",
+    "sensHint": "Le pagine con testo selezionabile non sono mai considerate bianche.",
+    "blankFound": "{count, plural, =0 {Nessuna pagina bianca trovata.} one {Verrà rimossa # pagina bianca.} other {Verranno rimosse # pagine bianche.}}",
+    "blankHint": "Tocca una pagina per cambiare la scelta prima di rimuovere.",
+    "dupFound": "{count, plural, =0 {Nessuna pagina duplicata trovata.} one {# gruppo di pagine duplicate.} other {# gruppi di pagine duplicate.}}",
+    "dupHint": "In ogni gruppo resta la prima pagina. Tocca le pagine per sceglierne altre.",
+    "group": "Gruppo {n}: pagine {pages}",
+    "byText": "Stesso testo",
+    "byImage": "Stessa immagine",
+    "page": "Pagina {n}",
+    "willRemove": "Esce",
+    "keeps": "Resta",
+    "runRemove": "{count, plural, =0 {Niente da rimuovere} one {Rimuovi # pagina} other {Rimuovi # pagine}}",
+    "nothing": "Nessuna pagina segnata da rimuovere.",
+    "keepOne": "Tutte le pagine sono segnate. Tienine almeno una.",
+    "sizeLabel": "Dimensione massima di ogni parte",
+    "sizeHint": "Il file pesa {size}. Usa 10 MB per l'e-mail o il limite del portale.",
+    "sizeBad": "Inserisci un numero maggiore di zero.",
+    "splitting": "Divisione… {pct}%",
+    "runSize": "Dividi in parti fino a {mb} MB",
+    "partsDone": "{count, plural, one {# parte creata.} other {# parti create.}}",
+    "partRow": "Parte {n}: {pages, plural, one {# pagina} other {# pagine}}, {size}",
+    "oversized": "{count, plural, one {La pagina {pages} da sola supera {mb} MB ed è in una parte a sé.} other {Le pagine {pages} da sole superano {mb} MB e sono ciascuna in una parte a sé.}} Comprimi prima il PDF se il limite è rigido.",
+    "noBookmarks": "Questo PDF non ha segnalibri (l'indice laterale), quindi non c'è dove dividere. Usa Dividi PDF per pagine o esporta il PDF con segnalibri dal programma d'origine.",
+    "level": "Livello del segnalibro",
+    "levelN": "Livello {n}",
+    "levelHint": "Il livello 1 divide per capitoli; i livelli più profondi dividono anche per sezioni.",
+    "files": "{count, plural, one {# file} other {# file}}",
+    "front": "Prima del primo segnalibro",
+    "range": "pagine {from}–{to}",
+    "runBookmarks": "{count, plural, one {Dividi in # file} other {Dividi in # file}}"
+  }
+}

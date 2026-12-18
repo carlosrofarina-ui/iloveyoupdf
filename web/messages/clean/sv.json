@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Ta bort tomma sidor",
+      "desc": "Hitta och ta bort tomma sidor, även i skanningar med damm eller mörka kanter, och se först vad som tas bort."
+    },
+    "remove-duplicate-pages": {
+      "name": "Ta bort dubblettsidor",
+      "desc": "Hitta upprepade sidor via text eller bild och välj vilka som ska vara kvar i varje grupp."
+    },
+    "split-pdf-by-size": {
+      "name": "Dela PDF efter storlek",
+      "desc": "Dela en PDF i delar på högst X MB för e-post eller portaler och ladda ner allt som ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Dela PDF efter bokmärken",
+      "desc": "Dela en PDF i en fil per kapitel med hjälp av bokmärkena, varje fil namngiven efter rubriken."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# sida} other {# sidor}}",
+    "other": "Annan PDF",
+    "badPdf": "Den här PDF:en kunde inte läsas. Den kan vara skadad eller lösenordsskyddad.",
+    "analyzing": "Analyserar sida {n} av {total}…",
+    "sensitivity": "Känslighet",
+    "sens_low": "Låg: bara helt vita sidor",
+    "sens_medium": "Medel: ignorerar damm och skanningskanter",
+    "sens_high": "Hög: även nästan tomma sidor",
+    "sensHint": "Sidor med markerbar text räknas aldrig som tomma.",
+    "blankFound": "{count, plural, =0 {Inga tomma sidor hittades.} one {# tom sida tas bort.} other {# tomma sidor tas bort.}}",
+    "blankHint": "Tryck på en sida för att ändra valet innan du tar bort.",
+    "dupFound": "{count, plural, =0 {Inga dubblettsidor hittades.} one {# grupp med dubblettsidor.} other {# grupper med dubblettsidor.}}",
+    "dupHint": "I varje grupp behålls första sidan. Tryck på sidor för att välja andra.",
+    "group": "Grupp {n}: sidor {pages}",
+    "byText": "Samma text",
+    "byImage": "Samma bild",
+    "page": "Sida {n}",
+    "willRemove": "Tas bort",
+    "keeps": "Behålls",
+    "runRemove": "{count, plural, =0 {Inget att ta bort} one {Ta bort # sida} other {Ta bort # sidor}}",
+    "nothing": "Inga sidor är markerade för borttagning.",
+    "keepOne": "Alla sidor är markerade. Behåll minst en.",
+    "sizeLabel": "Största storlek per del",
+    "sizeHint": "Filen är {size}. Använd 10 MB för e-post eller portalens gräns.",
+    "sizeBad": "Ange ett tal större än noll.",
+    "splitting": "Delar… {pct} %",
+    "runSize": "Dela i delar på högst {mb} MB",
+    "partsDone": "{count, plural, one {# del skapad.} other {# delar skapade.}}",
+    "partRow": "Del {n}: {pages, plural, one {# sida} other {# sidor}}, {size}",
+    "oversized": "{count, plural, one {Sida {pages} är ensam större än {mb} MB och ligger i en egen del.} other {Sidorna {pages} är var för sig större än {mb} MB och ligger i egna delar.}} Komprimera PDF:en först om gränsen är strikt.",
+    "noBookmarks": "Den här PDF:en saknar bokmärken (sidans innehållsförteckning), så det finns inget att dela vid. Använd Dela PDF efter sidor eller exportera PDF:en med bokmärken från originalprogrammet.",
+    "level": "Bokmärkesnivå",
+    "levelN": "Nivå {n}",
+    "levelHint": "Nivå 1 delar vid kapitel; djupare nivåer delar även vid avsnitt.",
+    "files": "{count, plural, one {# fil} other {# filer}}",
+    "front": "Före första bokmärket",
+    "range": "sidor {from}–{to}",
+    "runBookmarks": "{count, plural, one {Dela i # fil} other {Dela i # filer}}"
+  }
+}

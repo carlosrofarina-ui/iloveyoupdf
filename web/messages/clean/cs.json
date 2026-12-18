@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Odstranit prázdné stránky",
+      "desc": "Najděte a odstraňte prázdné stránky i ve skenech s prachem nebo tmavými okraji a předem uvidíte, co zmizí."
+    },
+    "remove-duplicate-pages": {
+      "name": "Odstranit duplicitní stránky",
+      "desc": "Najděte opakované stránky podle textu nebo obrázku a v každé skupině zvolte, které zůstanou."
+    },
+    "split-pdf-by-size": {
+      "name": "Rozdělit PDF podle velikosti",
+      "desc": "Rozdělte PDF na části o velikosti nejvýše X MB pro e-mail či portály a stáhněte vše v ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Rozdělit PDF podle záložek",
+      "desc": "Rozdělte PDF podle záložek na soubor pro každou kapitolu, pojmenovaný podle nadpisu."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# strana} other {# stran}}",
+    "other": "Jiné PDF",
+    "badPdf": "Toto PDF nelze přečíst. Může být poškozené nebo chráněné heslem.",
+    "analyzing": "Analýza strany {n} z {total}…",
+    "sensitivity": "Citlivost",
+    "sens_low": "Nízká: jen zcela bílé stránky",
+    "sens_medium": "Střední: ignoruje prach a okraje skenu",
+    "sens_high": "Vysoká: i téměř prázdné stránky",
+    "sensHint": "Stránky s označitelným textem se nikdy nepovažují za prázdné.",
+    "blankFound": "{count, plural, =0 {Nenalezeny žádné prázdné stránky.} one {Bude odstraněna # prázdná stránka.} other {Počet prázdných stránek k odstranění: #.}}",
+    "blankHint": "Klepnutím na stránku změníte volbu před odstraněním.",
+    "dupFound": "{count, plural, =0 {Nenalezeny žádné duplicitní stránky.} one {# skupina duplicitních stránek.} other {Počet skupin duplicitních stránek: #.}}",
+    "dupHint": "V každé skupině zůstává první stránka. Klepnutím na stránky zvolíte jiné.",
+    "group": "Skupina {n}: strany {pages}",
+    "byText": "Stejný text",
+    "byImage": "Stejný obrázek",
+    "page": "Strana {n}",
+    "willRemove": "Odstraní se",
+    "keeps": "Zůstane",
+    "runRemove": "{count, plural, =0 {Není co odstranit} one {Odstranit # stránku} other {Odstranit stránky: #}}",
+    "nothing": "Žádná stránka není označena k odstranění.",
+    "keepOne": "Všechny stránky jsou označené. Ponechte alespoň jednu.",
+    "sizeLabel": "Maximální velikost části",
+    "sizeHint": "Soubor má {size}. Pro e-mail použijte 10 MB nebo limit portálu.",
+    "sizeBad": "Zadejte číslo větší než nula.",
+    "splitting": "Rozdělování… {pct} %",
+    "runSize": "Rozdělit na části do {mb} MB",
+    "partsDone": "{count, plural, one {Vytvořena # část.} other {Vytvořené části: #.}}",
+    "partRow": "Část {n}: {pages, plural, one {# strana} other {stran: #}}, {size}",
+    "oversized": "{count, plural, one {Strana {pages} sama přesahuje {mb} MB, a proto je ve vlastní části.} other {Strany {pages} samy přesahují {mb} MB, a proto je každá ve vlastní části.}} Pokud je limit pevný, nejprve PDF zkomprimujte.",
+    "noBookmarks": "Toto PDF nemá záložky (boční obsah), takže není kde dělit. Použijte Rozdělit PDF podle stran nebo PDF vyexportujte se záložkami z původního programu.",
+    "level": "Úroveň záložek",
+    "levelN": "Úroveň {n}",
+    "levelHint": "Úroveň 1 dělí podle kapitol; hlubší úrovně dělí i podle oddílů.",
+    "files": "{count, plural, one {# soubor} other {souborů: #}}",
+    "front": "Před první záložkou",
+    "range": "strany {from}–{to}",
+    "runBookmarks": "{count, plural, one {Rozdělit na # soubor} other {Rozdělit na soubory: #}}"
+  }
+}

@@ -77,6 +77,10 @@ fun toolIcon(id: String): ImageVector = when (id) {
     "webp-to-pdf", "webp-to-png", "pdf-to-png" -> Icons.Rounded.Image
     "tiff-to-pdf" -> Icons.Rounded.Layers
     "pdf-to-svg" -> Icons.Rounded.Gesture
+    "remove-blank-pages" -> Icons.Rounded.LayersClear
+    "remove-duplicate-pages" -> Icons.Rounded.FilterNone
+    "split-pdf-by-size" -> Icons.Rounded.Scale
+    "split-pdf-by-bookmarks" -> Icons.Rounded.Bookmarks
     else -> Icons.Rounded.PictureAsPdf
 }
 

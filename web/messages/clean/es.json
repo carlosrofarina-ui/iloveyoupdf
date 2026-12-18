@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Eliminar páginas en blanco",
+      "desc": "Encuentra y elimina páginas en blanco, incluso de documentos escaneados con polvo o bordes, viendo antes qué se va a quitar."
+    },
+    "remove-duplicate-pages": {
+      "name": "Eliminar páginas duplicadas",
+      "desc": "Encuentra páginas repetidas por el texto o la imagen y elige cuáles se quedan en cada grupo."
+    },
+    "split-pdf-by-size": {
+      "name": "Dividir PDF por tamaño",
+      "desc": "Divide un PDF en partes de hasta X MB para enviarlo por correo o portales, y descarga todo en un ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Dividir PDF por marcadores",
+      "desc": "Separa un PDF en un archivo por capítulo usando los marcadores del índice, con el título en el nombre de cada archivo."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# página} other {# páginas}}",
+    "other": "Otro PDF",
+    "badPdf": "No se pudo leer este PDF. Puede estar dañado o protegido con contraseña.",
+    "analyzing": "Analizando página {n} de {total}…",
+    "sensitivity": "Sensibilidad",
+    "sens_low": "Baja: solo páginas totalmente blancas",
+    "sens_medium": "Media: tolera polvo y bordes de escaneo",
+    "sens_high": "Alta: también páginas casi vacías",
+    "sensHint": "Las páginas con cualquier texto seleccionable nunca se consideran en blanco.",
+    "blankFound": "{count, plural, =0 {No se encontraron páginas en blanco.} one {Se eliminará # página en blanco.} other {Se eliminarán # páginas en blanco.}}",
+    "blankHint": "Toca una página para cambiar la elección antes de eliminar.",
+    "dupFound": "{count, plural, =0 {No se encontraron páginas duplicadas.} one {# grupo de páginas duplicadas.} other {# grupos de páginas duplicadas.}}",
+    "dupHint": "En cada grupo se queda la primera página. Toca las páginas para elegir otras.",
+    "group": "Grupo {n}: páginas {pages}",
+    "byText": "Mismo texto",
+    "byImage": "Misma imagen",
+    "page": "Página {n}",
+    "willRemove": "Sale",
+    "keeps": "Se queda",
+    "runRemove": "{count, plural, =0 {Nada que eliminar} one {Eliminar # página} other {Eliminar # páginas}}",
+    "nothing": "No hay páginas marcadas para eliminar.",
+    "keepOne": "Todas las páginas están marcadas. Deja al menos una.",
+    "sizeLabel": "Tamaño máximo de cada parte",
+    "sizeHint": "El archivo pesa {size}. Usa 10 MB para correo o el límite del portal.",
+    "sizeBad": "Escribe un número mayor que cero.",
+    "splitting": "Dividiendo… {pct}%",
+    "runSize": "Dividir en partes de hasta {mb} MB",
+    "partsDone": "{count, plural, one {# parte creada.} other {# partes creadas.}}",
+    "partRow": "Parte {n}: {pages, plural, one {# página} other {# páginas}}, {size}",
+    "oversized": "{count, plural, one {La página {pages} sola supera {mb} MB y quedó en una parte propia.} other {Las páginas {pages} solas superan {mb} MB y quedaron en partes propias.}} Comprime el PDF antes si el límite es estricto.",
+    "noBookmarks": "Este PDF no tiene marcadores (el índice lateral), así que no hay dónde dividir. Usa Dividir PDF por páginas o genera el PDF con marcadores en el programa de origen.",
+    "level": "Nivel del marcador",
+    "levelN": "Nivel {n}",
+    "levelHint": "El nivel 1 divide por capítulos; los niveles mayores también dividen por secciones.",
+    "files": "{count, plural, one {# archivo} other {# archivos}}",
+    "front": "Antes del primer marcador",
+    "range": "páginas {from}–{to}",
+    "runBookmarks": "{count, plural, one {Dividir en # archivo} other {Dividir en # archivos}}"
+  }
+}
