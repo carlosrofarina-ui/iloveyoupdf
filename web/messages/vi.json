@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — công cụ PDF miễn phí",
-    "description": "Gộp, tách, nén, chuyển đổi và bảo vệ PDF ngay trên trình duyệt. Không cần đăng ký, không lưu tệp."
+    "title": "I Love You PDF - Công cụ PDF trực tuyến",
+    "description": "Gộp, tách, nén, chuyển đổi và bảo vệ PDF ngay trên trình duyệt. Miễn phí, trực tuyến, không cần đăng ký."
   },
   "nav": {
     "skip": "Bỏ qua đến nội dung",
@@ -11,12 +11,12 @@
     "terms": "Điều khoản",
     "theme": "Chuyển giao diện sáng/tối",
     "language": "Ngôn ngữ",
-    "home": "Trang chủ iloveyoupdf",
+    "home": "Trang chủ I Love You PDF",
     "languageSearch": "Tìm ngôn ngữ",
     "noLanguage": "Không tìm thấy ngôn ngữ"
   },
   "home": {
-    "headline": "PDF của bạn, đúng như bạn cần.",
+    "headline": "Công cụ PDF trực tuyến",
     "sub": "33 công cụ để quét, gộp, tách, chuyển đổi, ký và bảo vệ tài liệu. Tệp được xử lý rồi xóa ngay.",
     "drop": "Thả tệp vào đây để xem bạn có thể làm gì với nó",
     "dropButton": "hoặc chọn tệp",
@@ -68,7 +68,7 @@
       "q4": "Có dùng được trên điện thoại không?",
       "a4": "Có. Trang web tự điều chỉnh theo màn hình và Trình quét dùng camera điện thoại. Ngoài ra còn có ứng dụng Android.",
       "q5": "Có thật sự miễn phí không?",
-      "a5": "Có. iloveyoupdf miễn phí và mã nguồn mở trên GitHub."
+      "a5": "Có. I Love You PDF miễn phí và mã nguồn mở trên GitHub."
     }
   },
   "groups": {

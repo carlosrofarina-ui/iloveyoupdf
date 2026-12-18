@@ -1,5 +1,6 @@
 import { LOCALE_CODES } from "@/i18n/locales";
 
+export const SITE_NAME = "I Love You PDF";
 export const BRAND = "iloveyoupdf";
 export const DEFAULT_LOCALE = "pt-BR";
 export const TITLE_MAX = 60;

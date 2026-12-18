@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — ücretsiz PDF araçları",
-    "description": "PDF’leri tarayıcınızda birleştirin, bölün, sıkıştırın, dönüştürün ve koruyun. Kayıt yok, saklanan dosya yok."
+    "title": "I Love You PDF - Çevrimiçi PDF araçları",
+    "description": "PDF’leri tarayıcınızda birleştirin, bölün, sıkıştırın, dönüştürün ve koruyun. Ücretsiz, çevrimiçi ve kayıt gerektirmez."
   },
   "nav": {
     "skip": "İçeriğe geç",
@@ -11,12 +11,12 @@
     "terms": "Koşullar",
     "theme": "Açık/koyu temayı değiştir",
     "language": "Dil",
-    "home": "iloveyoupdf ana sayfa",
+    "home": "I Love You PDF ana sayfa",
     "languageSearch": "Dil ara",
     "noLanguage": "Dil bulunamadı"
   },
   "home": {
-    "headline": "PDF’iniz, tam ihtiyacınız olduğu gibi.",
+    "headline": "Çevrimiçi PDF araçları",
     "sub": "Belgeleri taramak, birleştirmek, bölmek, dönüştürmek, imzalamak ve korumak için 33 araç. Dosyalar işlenir ve hemen silinir.",
     "drop": "Neler yapabileceğinizi görmek için buraya bir dosya bırakın",
     "dropButton": "veya bir dosya seçin",
@@ -68,7 +68,7 @@
       "q4": "Telefonda çalışır mı?",
       "a4": "Evet. Site ekranınıza uyum sağlar ve Tarayıcı telefonunuzun kamerasını kullanır. Bir Android uygulaması da var.",
       "q5": "Gerçekten ücretsiz mi?",
-      "a5": "Evet. iloveyoupdf ücretsizdir ve kodu GitHub’da açıktır."
+      "a5": "Evet. I Love You PDF ücretsizdir ve kodu GitHub’da açıktır."
     }
   },
   "groups": {

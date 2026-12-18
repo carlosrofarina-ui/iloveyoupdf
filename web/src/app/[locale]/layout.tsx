@@ -8,7 +8,7 @@ import { clientMessages } from "@/i18n/client-messages";
 import { isRtl } from "@/i18n/locales";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { BRAND, siteUrl } from "@/lib/seo";
+import { BRAND, SITE_NAME, siteUrl } from "@/lib/seo";
 import "../globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin", "latin-ext", "vietnamese"], variable: "--font-bricolage", weight: ["600", "800"] });
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
     metadataBase: new URL(siteUrl()),
-    applicationName: BRAND,
+    applicationName: SITE_NAME,
     formatDetection: { telephone: false },
     title: { default: t("title"), template: `%s · ${BRAND}` },
     description: t("description"),

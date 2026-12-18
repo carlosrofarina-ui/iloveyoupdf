@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — darmowe narzędzia PDF",
-    "description": "Łącz, dziel, kompresuj, konwertuj i zabezpieczaj pliki PDF w przeglądarce. Bez rejestracji, bez przechowywania plików."
+    "title": "I Love You PDF - Narzędzia PDF online",
+    "description": "Łącz, dziel, kompresuj, konwertuj i zabezpieczaj pliki PDF w przeglądarce. Za darmo, online i bez rejestracji."
   },
   "nav": {
     "skip": "Przejdź do treści",
@@ -11,12 +11,12 @@
     "terms": "Warunki",
     "theme": "Przełącz jasny/ciemny motyw",
     "language": "Język",
-    "home": "Strona główna iloveyoupdf",
+    "home": "Strona główna I Love You PDF",
     "languageSearch": "Szukaj języka",
     "noLanguage": "Nie znaleziono języka"
   },
   "home": {
-    "headline": "Twój PDF, tak jak go potrzebujesz.",
+    "headline": "Narzędzia PDF online",
     "sub": "33 narzędzia do skanowania, łączenia, dzielenia, konwertowania, podpisywania i zabezpieczania dokumentów. Pliki są przetwarzane i od razu usuwane.",
     "drop": "Upuść tu plik, aby zobaczyć, co możesz z nim zrobić",
     "dropButton": "lub wybierz plik",
@@ -68,7 +68,7 @@
       "q4": "Czy działa na telefonie?",
       "a4": "Tak. Strona dopasowuje się do ekranu, a Skaner używa aparatu telefonu. Jest też aplikacja na Androida.",
       "q5": "Czy to naprawdę za darmo?",
-      "a5": "Tak. iloveyoupdf jest darmowe, a jego kod jest otwarty na GitHubie."
+      "a5": "Tak. I Love You PDF jest darmowe, a jego kod jest otwarty na GitHubie."
     }
   },
   "groups": {

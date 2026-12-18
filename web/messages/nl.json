@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — gratis PDF-tools",
-    "description": "PDF’s samenvoegen, splitsen, comprimeren, converteren en beveiligen in je browser. Zonder account, zonder opgeslagen bestanden."
+    "title": "I Love You PDF - Online PDF-tools",
+    "description": "PDF’s samenvoegen, splitsen, comprimeren, converteren en beveiligen in je browser. Gratis, online en zonder registratie."
   },
   "nav": {
     "skip": "Naar inhoud",
@@ -11,12 +11,12 @@
     "terms": "Voorwaarden",
     "theme": "Licht/donker thema wisselen",
     "language": "Taal",
-    "home": "iloveyoupdf startpagina",
+    "home": "I Love You PDF startpagina",
     "languageSearch": "Taal zoeken",
     "noLanguage": "Geen taal gevonden"
   },
   "home": {
-    "headline": "Je PDF, zoals jij hem nodig hebt.",
+    "headline": "Online PDF-tools",
     "sub": "33 tools om documenten te scannen, samen te voegen, te splitsen, te converteren, te ondertekenen en te beveiligen. Bestanden worden verwerkt en meteen verwijderd.",
     "drop": "Sleep hier een bestand naartoe om te zien wat je ermee kunt",
     "dropButton": "of kies een bestand",
@@ -68,7 +68,7 @@
       "q4": "Werkt het op telefoons?",
       "a4": "Ja. De site past zich aan je scherm aan en de Scanner gebruikt de camera van je telefoon. Er is ook een Android-app.",
       "q5": "Is het echt gratis?",
-      "a5": "Ja. iloveyoupdf is gratis en de code staat open op GitHub."
+      "a5": "Ja. I Love You PDF is gratis en de code staat open op GitHub."
     }
   },
   "groups": {

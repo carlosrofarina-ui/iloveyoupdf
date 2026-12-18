@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — bezplatné nástroje pro PDF",
-    "description": "Spojujte, rozdělujte, komprimujte, převádějte a chraňte PDF v prohlížeči. Bez registrace, žádné uložené soubory."
+    "title": "I Love You PDF - Online nástroje pro PDF",
+    "description": "Spojujte, rozdělujte, komprimujte, převádějte a chraňte PDF v prohlížeči. Zdarma, online a bez registrace."
   },
   "nav": {
     "skip": "Přejít na obsah",
@@ -11,12 +11,12 @@
     "terms": "Podmínky",
     "theme": "Přepnout světlý/tmavý motiv",
     "language": "Jazyk",
-    "home": "Domovská stránka iloveyoupdf",
+    "home": "Domovská stránka I Love You PDF",
     "languageSearch": "Hledat jazyk",
     "noLanguage": "Jazyk nenalezen"
   },
   "home": {
-    "headline": "Vaše PDF přesně tak, jak ho potřebujete.",
+    "headline": "Online nástroje pro PDF",
     "sub": "33 nástrojů pro skenování, spojování, rozdělování, převod, podepisování a ochranu dokumentů. Soubory se zpracují a hned smažou.",
     "drop": "Přetáhněte sem soubor a uvidíte, co s ním můžete dělat",
     "dropButton": "nebo vyberte soubor",
@@ -68,7 +68,7 @@
       "q4": "Funguje to v telefonu?",
       "a4": "Ano. Web se přizpůsobí obrazovce a Skener používá fotoaparát telefonu. K dispozici je i aplikace pro Android.",
       "q5": "Je to opravdu zdarma?",
-      "a5": "Ano. iloveyoupdf je zdarma a jeho kód je otevřený na GitHubu."
+      "a5": "Ano. I Love You PDF je zdarma a jeho kód je otevřený na GitHubu."
     }
   },
   "groups": {

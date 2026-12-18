@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — alat PDF gratis",
-    "description": "Gabungkan, pisahkan, kompres, konversi, dan lindungi PDF di browser. Tanpa daftar, tanpa file yang disimpan."
+    "title": "I Love You PDF - Alat PDF online",
+    "description": "Gabungkan, pisahkan, kompres, konversi, dan lindungi PDF di browser. Gratis, online, tanpa daftar."
   },
   "nav": {
     "skip": "Lewati ke konten",
@@ -11,12 +11,12 @@
     "terms": "Ketentuan",
     "theme": "Ganti tema terang/gelap",
     "language": "Bahasa",
-    "home": "Beranda iloveyoupdf",
+    "home": "Beranda I Love You PDF",
     "languageSearch": "Cari bahasa",
     "noLanguage": "Bahasa tidak ditemukan"
   },
   "home": {
-    "headline": "PDF Anda, sesuai kebutuhan Anda.",
+    "headline": "Alat PDF online",
     "sub": "33 alat untuk memindai, menggabungkan, memisahkan, mengonversi, menandatangani, dan melindungi dokumen. File diproses lalu langsung dibuang.",
     "drop": "Letakkan file di sini untuk melihat apa yang bisa Anda lakukan",
     "dropButton": "atau pilih file",
@@ -68,7 +68,7 @@
       "q4": "Apakah berfungsi di ponsel?",
       "a4": "Ya. Situs menyesuaikan layar Anda dan Pemindai memakai kamera ponsel. Ada juga aplikasi Android.",
       "q5": "Benar-benar gratis?",
-      "a5": "Ya. iloveyoupdf gratis dan kodenya terbuka di GitHub."
+      "a5": "Ya. I Love You PDF gratis dan kodenya terbuka di GitHub."
     }
   },
   "groups": {

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — free PDF tools",
-    "description": "Merge, split, compress, convert and protect PDFs in your browser. No sign-up, no stored files."
+    "title": "I Love You PDF - Online PDF tools",
+    "description": "Merge, split, compress, convert and sign PDFs for free with I Love You PDF. Use online tools in your browser without installing software or signing up."
   },
   "nav": {
     "skip": "Skip to content",
@@ -11,12 +11,12 @@
     "terms": "Terms",
     "theme": "Toggle light/dark theme",
     "language": "Language",
-    "home": "iloveyoupdf home",
+    "home": "I Love You PDF home",
     "languageSearch": "Search languages",
     "noLanguage": "No language found"
   },
   "home": {
-    "headline": "Your PDF, the way you need it.",
+    "headline": "Online PDF tools",
     "sub": "33 tools to scan, merge, split, convert, sign and protect documents. Files are processed and discarded right away.",
     "drop": "Drop a file here to see what you can do with it",
     "dropButton": "or choose a file",
@@ -68,7 +68,7 @@
       "q4": "Does it work on phones?",
       "a4": "Yes. The site adapts to your screen and the Scanner uses your phone's camera. There is also an Android app.",
       "q5": "Is it really free?",
-      "a5": "Yes. iloveyoupdf is free and its code is open on GitHub."
+      "a5": "Yes. I Love You PDF is free and its code is open on GitHub."
     }
   },
   "groups": {

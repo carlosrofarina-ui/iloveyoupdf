@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — gratis PDF-værktøjer",
-    "description": "Flet, opdel, komprimer, konverter og beskyt PDF’er i browseren. Ingen tilmelding, ingen gemte filer."
+    "title": "I Love You PDF - Online PDF-værktøjer",
+    "description": "Flet, opdel, komprimer, konverter og beskyt PDF’er i browseren. Gratis, online og uden tilmelding."
   },
   "nav": {
     "skip": "Spring til indhold",
@@ -11,12 +11,12 @@
     "terms": "Vilkår",
     "theme": "Skift lyst/mørkt tema",
     "language": "Sprog",
-    "home": "iloveyoupdf forside",
+    "home": "I Love You PDF forside",
     "languageSearch": "Søg efter sprog",
     "noLanguage": "Intet sprog fundet"
   },
   "home": {
-    "headline": "Din PDF, præcis som du har brug for den.",
+    "headline": "Online PDF-værktøjer",
     "sub": "33 værktøjer til at scanne, flette, opdele, konvertere, underskrive og beskytte dokumenter. Filerne behandles og slettes med det samme.",
     "drop": "Slip en fil her for at se, hvad du kan gøre med den",
     "dropButton": "eller vælg en fil",
@@ -68,7 +68,7 @@
       "q4": "Virker det på mobilen?",
       "a4": "Ja. Siden tilpasser sig skærmen, og Scanneren bruger mobilens kamera. Der er også en Android-app.",
       "q5": "Er det virkelig gratis?",
-      "a5": "Ja. iloveyoupdf er gratis, og koden er åben på GitHub."
+      "a5": "Ja. I Love You PDF er gratis, og koden er åben på GitHub."
     }
   },
   "groups": {
