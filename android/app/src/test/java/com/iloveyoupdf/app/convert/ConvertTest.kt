@@ -46,7 +46,7 @@ class ConvertTest {
         assertTrue(595 * s * 842 * s <= 40_000_001)
     }
 
-    @Test fun `every on-device conversion is a local tool of the catalog; TIFF goes to the server`() {
+    @Test fun `every on-device conversion is a local tool of the catalog and TIFF goes to the server`() {
         for ((id, _) in Convert.SPECS) {
             val t = ToolCatalog.byId(id)!!
             assertEquals(Runner.Local(ToolCatalog.Routes.convert(id)), t.runner)
