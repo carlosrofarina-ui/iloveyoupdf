@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUB PDF:ksi",
+      "desc": "Muunna EPUB-e-kirja PDF:ksi, halutessasi sisällysluettelon ja sivunumeroiden kanssa."
+    },
+    "pdf-to-epub": {
+      "name": "PDF EPUBiksi",
+      "desc": "Tee PDF:stä EPUB-e-kirja, joka mukautuu puhelimeen, tablettiin ja lukulaitteeseen."
+    },
+    "pdf-to-html": {
+      "name": "PDF HTML:ksi",
+      "desc": "Muunna PDF verkkosivuksi (HTML) upotettujen kuvien kanssa."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown PDF:ksi",
+      "desc": "Liitä tai lataa Markdown, katso esikatselu reaaliajassa ja lataa siisti PDF."
+    },
+    "eml-to-pdf": {
+      "name": "Sähköposti PDF:ksi",
+      "desc": "Muunna .eml-sähköposti PDF:ksi, jossa on lähettäjä, vastaanottajat, päivämäärä, aihe, teksti ja liitteiden luettelo."
+    },
+    "csv-to-pdf": {
+      "name": "CSV PDF:ksi",
+      "desc": "Tee CSV-tiedostosta sivutettu PDF-taulukko, jonka otsikkorivi toistuu joka sivulla."
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "Sisällysluettelo",
+      "true": "Mukaan",
+      "false": "Ei mukaan"
+    },
+    "includePageNumbers": {
+      "label": "Sivunumerot",
+      "true": "Lisää",
+      "false": "Älä lisää"
+    },
+    "targetDevice": {
+      "label": "Optimoi kohteelle",
+      "TABLET_PHONE_IMAGES": "Puhelimet ja tabletit (kuvien kanssa)",
+      "KINDLE_EINK_TEXT": "E-ink-lukulaitteet (vain teksti)"
+    },
+    "font": {
+      "label": "Fontti",
+      "sans": "Groteski",
+      "serif": "Antiikva",
+      "mono": "Tasalevyinen"
+    },
+    "pageSize": {
+      "label": "Sivukoko",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Viestin kuvat",
+      "true": "Ota upotetut kuvat mukaan",
+      "false": "Jätä pois",
+      "hint": "Liitteet luetellaan aina PDF:n lopussa."
+    },
+    "orientation": {
+      "label": "Suunta",
+      "auto": "Automaattinen (vaaka, kun sarakkeita on paljon)",
+      "portrait": "Pysty",
+      "landscape": "Vaaka"
+    },
+    "monospace": {
+      "label": "Fontti",
+      "false": "Suhteellinen",
+      "true": "Tasalevyinen"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Vain .eml-tiedostot. Outlookin .msg-viestejä ei tueta: tallenna sähköposti ensin Outlookissa .eml-muotoon (tai vedä se työpöydälle).",
+    "pdf-to-html": "Saat yhden HTML-tiedoston upotettuine kuvineen; ZIPin vain, jos sivu tarvitsee erillisiä tiedostoja."
+  },
+  "errors": {
+    "invalid_output": "Luotu tiedosto ei läpäissyt tarkistusta. Yritä uudelleen."
+  },
+  "convert": {
+    "generate": "Luo PDF",
+    "pages": "{count, plural, one {# sivu} other {# sivua}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Avaa .md-tiedosto",
+      "preview": "Reaaliaikainen esikatselu",
+      "placeholder": "Kirjoita tai liitä Markdown tähän…",
+      "sample": "# Asiakirjasi\n\nKirjoita **Markdownia** vasemmalle ja näe sivu tässä.\n\n- Luettelot ja taulukot\n- `Koodi` ja lainaukset",
+      "safe": "Esikatselu ja PDF tehdään samasta HTML:stä, jossa kaikki teksti on suojattu: ei skriptejä eikä upotettua HTML:ää, ja kuvia vain tiedostoon upotettuina.",
+      "empty": "Kirjoita tai avaa ensin Markdownia.",
+      "edit": "Jatka muokkausta"
+    },
+    "csv": {
+      "drop": "Vedä CSV-tiedosto tähän",
+      "hint": "CSV, TSV tai TXT, erottimena pilkku, puolipiste, sarkain tai pystyviiva. Merkistö ja erotin tunnistetaan automaattisesti.",
+      "change": "Valitse toinen tiedosto",
+      "encoding": "Merkistö",
+      "separator": "Erotin",
+      "size": "Koko",
+      "dims": "{rows} riviä × {cols} saraketta",
+      "previewNote": "Näytetään {count} ensimmäistä riviä.",
+      "empty": "Tiedostossa ei ole rivejä.",
+      "sep": {
+        "comma": "pilkku",
+        "semicolon": "puolipiste",
+        "tab": "sarkain",
+        "pipe": "pystyviiva"
+      }
+    }
+  }
+}

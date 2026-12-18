@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUB til PDF",
+      "desc": "Konvertér en EPUB-e-bog til PDF med valgfri indholdsfortegnelse og sidetal."
+    },
+    "pdf-to-epub": {
+      "name": "PDF til EPUB",
+      "desc": "Lav en PDF om til en EPUB-e-bog, der tilpasser sig telefon, tablet og e-bogslæser."
+    },
+    "pdf-to-html": {
+      "name": "PDF til HTML",
+      "desc": "Konvertér en PDF til en webside (HTML) med indlejrede billeder."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown til PDF",
+      "desc": "Indsæt eller upload Markdown, se en live forhåndsvisning og download en pæn PDF."
+    },
+    "eml-to-pdf": {
+      "name": "E-mail til PDF",
+      "desc": "Konvertér en .eml-e-mail til PDF med afsender, modtagere, dato, emne, tekst og listen over vedhæftede filer."
+    },
+    "csv-to-pdf": {
+      "name": "CSV til PDF",
+      "desc": "Lav en CSV-fil om til en sideopdelt PDF-tabel med overskriftsrækken gentaget på hver side."
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "Indholdsfortegnelse",
+      "true": "Medtag",
+      "false": "Medtag ikke"
+    },
+    "includePageNumbers": {
+      "label": "Sidetal",
+      "true": "Tilføj",
+      "false": "Tilføj ikke"
+    },
+    "targetDevice": {
+      "label": "Optimér til",
+      "TABLET_PHONE_IMAGES": "Telefoner og tablets (med billeder)",
+      "KINDLE_EINK_TEXT": "E-ink-læsere (kun tekst)"
+    },
+    "font": {
+      "label": "Skrifttype",
+      "sans": "Uden seriffer",
+      "serif": "Med seriffer",
+      "mono": "Fast bredde"
+    },
+    "pageSize": {
+      "label": "Sidestørrelse",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Billeder i beskeden",
+      "true": "Medtag indlejrede billeder",
+      "false": "Udelad dem",
+      "hint": "Vedhæftede filer står altid nederst i PDF'en."
+    },
+    "orientation": {
+      "label": "Retning",
+      "auto": "Automatisk (liggende ved mange kolonner)",
+      "portrait": "Stående",
+      "landscape": "Liggende"
+    },
+    "monospace": {
+      "label": "Skrifttype",
+      "false": "Proportional",
+      "true": "Fast bredde"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Kun .eml-filer. Outlook-.msg-beskeder understøttes ikke: gem først e-mailen som .eml i Outlook (eller træk den til skrivebordet).",
+    "pdf-to-html": "Du får én HTML-fil med indlejrede billeder; kun en ZIP, når siden har brug for separate filer."
+  },
+  "errors": {
+    "invalid_output": "Den oprettede fil bestod ikke kontrollen. Prøv igen."
+  },
+  "convert": {
+    "generate": "Opret PDF",
+    "pages": "{count, plural, one {# side} other {# sider}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Åbn .md-fil",
+      "preview": "Live forhåndsvisning",
+      "placeholder": "Skriv eller indsæt Markdown her…",
+      "sample": "# Dit dokument\n\nSkriv **Markdown** til venstre og se siden her.\n\n- Lister og tabeller\n- `Kode` og citater",
+      "safe": "Forhåndsvisningen og PDF'en laves af den samme HTML, hvor al tekst er gjort sikker: ingen scripts eller indlejret HTML, og kun billeder, der er indlejret i filen.",
+      "empty": "Skriv eller åbn noget Markdown først.",
+      "edit": "Fortsæt redigering"
+    },
+    "csv": {
+      "drop": "Træk en CSV-fil hertil",
+      "hint": "CSV, TSV eller TXT adskilt af kommaer, semikoloner, tabulatorer eller lodrette streger. Tegnsæt og skilletegn findes automatisk.",
+      "change": "Vælg en anden fil",
+      "encoding": "Tegnsæt",
+      "separator": "Skilletegn",
+      "size": "Størrelse",
+      "dims": "{rows} rækker × {cols} kolonner",
+      "previewNote": "Viser de første {count} rækker.",
+      "empty": "Filen har ingen rækker.",
+      "sep": {
+        "comma": "komma",
+        "semicolon": "semikolon",
+        "tab": "tabulator",
+        "pipe": "lodret streg"
+      }
+    }
+  }
+}

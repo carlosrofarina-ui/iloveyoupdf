@@ -5,7 +5,7 @@ export type Field =
   | { name: string; kind: "select"; choices: string[]; default: string }
   | { name: string; kind: "text" | "password" | "number"; default?: string; required?: boolean; send?: string };
 
-export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms" | "invoice" | "danfe" | "sanitize";
+export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms" | "invoice" | "danfe" | "sanitize" | "mdpdf" | "csv";
 
 export interface Tool {
   id: string;
@@ -74,6 +74,27 @@ export const TOOLS: Tool[] = [
   { id: "xml-to-danfe", group: "toPdf", accept: "text/xml,application/xml,.xml", min: 1, max: 50, runner: "danfe", out: "pdf", fields: [] },
   { id: "html-to-pdf", group: "toPdf", accept: ".html,.htm,.zip", min: 1, max: 1, runner: "server", out: "pdf",
     endpoint: "/api/v1/convert/html/pdf", fixed: { zoom: "1" }, fields: [] },
+  // Conversões de documentos (lib/convert/server.ts): tipo real conferido, Stirling 3.5.0 quando há endpoint, saída validada
+  { id: "epub-to-pdf", group: "toPdf", accept: ".epub,application/epub+zip", min: 1, max: 1, runner: "server", out: "pdf",
+    fields: [
+      { name: "includeTableOfContents", kind: "select", choices: ["true", "false"], default: "true" },
+      { name: "includePageNumbers", kind: "select", choices: ["true", "false"], default: "true" },
+    ] },
+  // Prévia ao vivo no navegador; o PDF sai do mesmo HTML (escapado, sem scripts) pelo Stirling
+  { id: "markdown-to-pdf", group: "toPdf", accept: ".md,.markdown,.txt,text/markdown,text/plain", min: 1, max: 1, runner: "mdpdf", out: "pdf",
+    fields: [
+      { name: "font", kind: "select", choices: ["sans", "serif", "mono"], default: "sans" },
+      { name: "pageSize", kind: "select", choices: ["A4", "Letter"], default: "A4" },
+    ] },
+  // Só EML: não há leitor de MSG (Outlook) leve e de licença permissiva
+  { id: "eml-to-pdf", group: "toPdf", accept: ".eml,message/rfc822", min: 1, max: 1, runner: "server", out: "pdf",
+    fields: [{ name: "inlineImages", kind: "select", choices: ["true", "false"], default: "true" }] },
+  // No navegador (pdf-lib); a mesma rotina roda no servidor para o app
+  { id: "csv-to-pdf", group: "toPdf", accept: ".csv,.tsv,.txt,text/csv,text/tab-separated-values", min: 1, max: 1, runner: "csv", out: "pdf",
+    fields: [
+      { name: "orientation", kind: "select", choices: ["auto", "portrait", "landscape"], default: "auto" },
+      { name: "monospace", kind: "select", choices: ["false", "true"], default: "false" },
+    ] },
   // Converter de PDF
   { id: "pdf-to-word", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "docx",
     endpoint: "/api/v1/convert/pdf/word", fixed: { outputFormat: "docx" }, fields: [] },
@@ -86,6 +107,10 @@ export const TOOLS: Tool[] = [
     fields: [{ name: "dpi", kind: "select", choices: ["72", "150", "300"], default: "150" }] },
   { id: "extract-text", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "txt",
     endpoint: "/api/v1/convert/pdf/text", fixed: { outputFormat: "txt" }, fields: [] },
+  { id: "pdf-to-epub", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "epub",
+    fields: [{ name: "targetDevice", kind: "select", choices: ["TABLET_PHONE_IMAGES", "KINDLE_EINK_TEXT"], default: "TABLET_PHONE_IMAGES" }] },
+  // Página única com as imagens embutidas; ZIP só quando o Stirling devolve recursos à parte
+  { id: "pdf-to-html", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "html", fields: [] },
   // Rota própria (/api/tools/translate-pdf): pdf.js + LibreTranslate, não Stirling
   { id: "translate-pdf", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
     fields: [

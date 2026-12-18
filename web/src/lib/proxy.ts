@@ -1,5 +1,6 @@
 import { getTool } from "./tools";
 import { bodyTooLarge } from "./account/security";
+import { CONVERT_TOOLS, convertTool } from "./convert/server";
 
 export type ErrorCode = "unknown_tool" | "no_file" | "too_many_files" | "too_large" | "bad_type" | "missing_field" | "upstream" | "unavailable" | "bad_request" | "no_tables";
 
@@ -46,14 +47,18 @@ export async function proxyTool(toolId: string, req: Request, fetchImpl: typeof 
   } catch {
     return fail("bad_request", 400);
   }
+  const base = process.env.STIRLING_URL ?? "http://localhost:8080";
+  const timeout = () => AbortSignal.timeout(Number(process.env.STIRLING_TIMEOUT_MS ?? 300_000));
+  if (CONVERT_TOOLS.has(toolId)) {
+    return convertTool(toolId, input, (endpoint, form) => fetchImpl(base.replace(/\/$/, "") + endpoint, { method: "POST", body: form, signal: timeout() }));
+  }
   const built = buildUpstreamForm(toolId, input);
   if ("error" in built) return fail(built.error, built.status);
-  const base = process.env.STIRLING_URL ?? "http://localhost:8080";
   const url = base.replace(/\/$/, "") + built.endpoint;
   const call = () => fetchImpl(url, {
     method: "POST",
     body: built.form,
-    signal: AbortSignal.timeout(Number(process.env.STIRLING_TIMEOUT_MS ?? 300_000)),
+    signal: timeout(),
   });
   if (built.out in OFFICE) return proxyOffice(toolId, built.out as OfficeKind, call);
   if (toolId === "sanitize-pdf") return proxySanitize(call, built.form.get("removeEmbeddedFiles") === "true");

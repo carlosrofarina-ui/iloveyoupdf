@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUB ke PDF",
+      "desc": "Ubah e-book EPUB menjadi PDF, dengan daftar isi dan nomor halaman opsional."
+    },
+    "pdf-to-epub": {
+      "name": "PDF ke EPUB",
+      "desc": "Ubah PDF menjadi e-book EPUB yang menyesuaikan diri dengan ponsel, tablet, dan e-reader."
+    },
+    "pdf-to-html": {
+      "name": "PDF ke HTML",
+      "desc": "Ubah PDF menjadi halaman web (HTML) dengan gambar tersemat."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown ke PDF",
+      "desc": "Tempel atau unggah Markdown, lihat pratinjau langsung, dan unduh PDF yang rapi."
+    },
+    "eml-to-pdf": {
+      "name": "Email ke PDF",
+      "desc": "Ubah email .eml menjadi PDF berisi pengirim, penerima, tanggal, subjek, isi, dan daftar lampiran."
+    },
+    "csv-to-pdf": {
+      "name": "CSV ke PDF",
+      "desc": "Ubah file CSV menjadi tabel PDF berhalaman dengan baris judul di setiap halaman."
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "Daftar isi",
+      "true": "Sertakan",
+      "false": "Jangan sertakan"
+    },
+    "includePageNumbers": {
+      "label": "Nomor halaman",
+      "true": "Tambahkan",
+      "false": "Jangan tambahkan"
+    },
+    "targetDevice": {
+      "label": "Optimalkan untuk",
+      "TABLET_PHONE_IMAGES": "Ponsel dan tablet (dengan gambar)",
+      "KINDLE_EINK_TEXT": "Pembaca e-ink (hanya teks)"
+    },
+    "font": {
+      "label": "Font",
+      "sans": "Sans-serif",
+      "serif": "Serif",
+      "mono": "Monospace"
+    },
+    "pageSize": {
+      "label": "Ukuran halaman",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Gambar dalam pesan",
+      "true": "Sertakan gambar sisipan",
+      "false": "Abaikan",
+      "hint": "Lampiran selalu dicantumkan di akhir PDF."
+    },
+    "orientation": {
+      "label": "Orientasi",
+      "auto": "Otomatis (lanskap jika banyak kolom)",
+      "portrait": "Potret",
+      "landscape": "Lanskap"
+    },
+    "monospace": {
+      "label": "Font",
+      "false": "Proporsional",
+      "true": "Monospace"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Hanya file .eml. Pesan .msg dari Outlook tidak didukung: di Outlook, simpan dulu email sebagai .eml (atau seret ke desktop).",
+    "pdf-to-html": "Anda mendapat satu file HTML dengan gambar tersemat; ZIP hanya jika halaman membutuhkan file terpisah."
+  },
+  "errors": {
+    "invalid_output": "File yang dibuat tidak lolos validasi. Silakan coba lagi."
+  },
+  "convert": {
+    "generate": "Buat PDF",
+    "pages": "{count, plural, other {# halaman}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Buka file .md",
+      "preview": "Pratinjau langsung",
+      "placeholder": "Ketik atau tempel Markdown di sini…",
+      "sample": "# Dokumen Anda\n\nKetik **Markdown** di kiri dan lihat halamannya di sini.\n\n- Daftar dan tabel\n- `Kode` dan kutipan",
+      "safe": "Pratinjau dan PDF dibuat dari HTML yang sama, dengan semua teks diamankan: tanpa skrip atau HTML sisipan, dan gambar hanya jika tersemat di file.",
+      "empty": "Tulis atau buka Markdown terlebih dulu.",
+      "edit": "Lanjut mengedit"
+    },
+    "csv": {
+      "drop": "Seret file CSV ke sini",
+      "hint": "CSV, TSV, atau TXT yang dipisahkan koma, titik koma, tab, atau garis tegak. Encoding dan pemisah dideteksi otomatis.",
+      "change": "Pilih file lain",
+      "encoding": "Encoding",
+      "separator": "Pemisah",
+      "size": "Ukuran",
+      "dims": "{rows} baris × {cols} kolom",
+      "previewNote": "Menampilkan {count} baris pertama.",
+      "empty": "File ini tidak memiliki baris.",
+      "sep": {
+        "comma": "koma",
+        "semicolon": "titik koma",
+        "tab": "tab",
+        "pipe": "garis tegak"
+      }
+    }
+  }
+}

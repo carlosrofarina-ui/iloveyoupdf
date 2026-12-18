@@ -18,3 +18,5 @@ export const InvoiceLoader = dynamic(() => import("./InvoiceTool"), { ssr: false
 export const FormsLoader = dynamic(() => import("./PdfForms"), { ssr: false, loading: box("h-72") });
 export const FlowLoader = dynamic(() => import("./FlowRunner"), { ssr: false, loading });
 export const CompareLoader = dynamic(() => import("./CompareTool"), { ssr: false, loading: box("h-72") });
+export const MdPdfLoader = dynamic(() => import("./MdPdfTool"), { ssr: false, loading: box("h-[34rem]") });
+export const CsvLoader = dynamic(() => import("./CsvTool"), { ssr: false, loading });

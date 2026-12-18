@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUB 轉 PDF",
+      "desc": "將 EPUB 電子書轉換為 PDF，可選擇加入目錄和頁碼。"
+    },
+    "pdf-to-epub": {
+      "name": "PDF 轉 EPUB",
+      "desc": "把 PDF 變成可在手機、平板和電子閱讀器上自動重排的 EPUB 電子書。"
+    },
+    "pdf-to-html": {
+      "name": "PDF 轉 HTML",
+      "desc": "將 PDF 轉換為內嵌圖片的網頁（HTML）。"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown 轉 PDF",
+      "desc": "貼上或上傳 Markdown，即時預覽並下載排版整齊的 PDF。"
+    },
+    "eml-to-pdf": {
+      "name": "郵件轉 PDF",
+      "desc": "將 .eml 郵件轉換為 PDF，包含寄件者、收件者、日期、主旨、內文和附件清單。"
+    },
+    "csv-to-pdf": {
+      "name": "CSV 轉 PDF",
+      "desc": "把 CSV 檔案變成分頁的 PDF 表格，每頁都重複標題列。"
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "目錄",
+      "true": "加入",
+      "false": "不加入"
+    },
+    "includePageNumbers": {
+      "label": "頁碼",
+      "true": "加入",
+      "false": "不加入"
+    },
+    "targetDevice": {
+      "label": "最佳化目標",
+      "TABLET_PHONE_IMAGES": "手機和平板（含圖片）",
+      "KINDLE_EINK_TEXT": "電子紙閱讀器（僅文字）"
+    },
+    "font": {
+      "label": "字型",
+      "sans": "無襯線",
+      "serif": "襯線",
+      "mono": "等寬"
+    },
+    "pageSize": {
+      "label": "頁面尺寸",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "郵件中的圖片",
+      "true": "包含內嵌圖片",
+      "false": "不包含",
+      "hint": "附件一律列在 PDF 結尾。"
+    },
+    "orientation": {
+      "label": "方向",
+      "auto": "自動（欄位多時橫向）",
+      "portrait": "直向",
+      "landscape": "橫向"
+    },
+    "monospace": {
+      "label": "字型",
+      "false": "比例字型",
+      "true": "等寬"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "僅支援 .eml 檔案。不支援 Outlook 的 .msg 郵件：請先在 Outlook 中將郵件另存為 .eml（或拖曳到桌面）。",
+    "pdf-to-html": "您會得到一個內嵌圖片的 HTML 檔案；只有在頁面需要個別檔案時才會提供 ZIP。"
+  },
+  "errors": {
+    "invalid_output": "產生的檔案未通過驗證，請再試一次。"
+  },
+  "convert": {
+    "generate": "產生 PDF",
+    "pages": "{count, plural, other {# 頁}}",
+    "md": {
+      "source": "Markdown",
+      "open": "開啟 .md 檔案",
+      "preview": "即時預覽",
+      "placeholder": "在此輸入或貼上 Markdown…",
+      "sample": "# 你的文件\n\n在左側輸入 **Markdown**，在這裡查看頁面。\n\n- 清單和表格\n- `程式碼`和引文",
+      "safe": "預覽和 PDF 來自同一份 HTML，所有文字都經過安全處理：沒有指令碼或嵌入的 HTML，圖片只顯示檔案中內嵌的。",
+      "empty": "請先撰寫或開啟 Markdown。",
+      "edit": "繼續編輯"
+    },
+    "csv": {
+      "drop": "將 CSV 檔案拖曳到這裡",
+      "hint": "以逗號、分號、Tab 或直線分隔的 CSV、TSV 或 TXT。編碼和分隔符號會自動偵測。",
+      "change": "選擇其他檔案",
+      "encoding": "編碼",
+      "separator": "分隔符號",
+      "size": "大小",
+      "dims": "{rows} 列 × {cols} 欄",
+      "previewNote": "顯示前 {count} 列。",
+      "empty": "此檔案沒有任何資料列。",
+      "sep": {
+        "comma": "逗號",
+        "semicolon": "分號",
+        "tab": "Tab",
+        "pipe": "直線"
+      }
+    }
+  }
+}

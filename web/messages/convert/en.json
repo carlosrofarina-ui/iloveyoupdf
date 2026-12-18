@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUB to PDF",
+      "desc": "Convert an EPUB e-book into a PDF, with an optional table of contents and page numbers."
+    },
+    "pdf-to-epub": {
+      "name": "PDF to EPUB",
+      "desc": "Turn a PDF into an EPUB e-book that reflows on phones, tablets and e-readers."
+    },
+    "pdf-to-html": {
+      "name": "PDF to HTML",
+      "desc": "Convert a PDF into a web page (HTML) with its images embedded."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown to PDF",
+      "desc": "Paste or upload Markdown, see a live preview and download a clean PDF."
+    },
+    "eml-to-pdf": {
+      "name": "Email to PDF",
+      "desc": "Convert an .eml email into a PDF with sender, recipients, date, subject, body and the list of attachments."
+    },
+    "csv-to-pdf": {
+      "name": "CSV to PDF",
+      "desc": "Turn a CSV file into a paginated PDF table, with the header repeated on every page."
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "Table of contents",
+      "true": "Include",
+      "false": "Don't include"
+    },
+    "includePageNumbers": {
+      "label": "Page numbers",
+      "true": "Add",
+      "false": "Don't add"
+    },
+    "targetDevice": {
+      "label": "Optimize for",
+      "TABLET_PHONE_IMAGES": "Phones and tablets (with images)",
+      "KINDLE_EINK_TEXT": "E-ink readers (text only)"
+    },
+    "font": {
+      "label": "Font",
+      "sans": "Sans-serif",
+      "serif": "Serif",
+      "mono": "Monospace"
+    },
+    "pageSize": {
+      "label": "Page size",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Images in the message",
+      "true": "Include inline images",
+      "false": "Leave them out",
+      "hint": "Attachments are always listed at the end of the PDF."
+    },
+    "orientation": {
+      "label": "Orientation",
+      "auto": "Automatic (landscape for many columns)",
+      "portrait": "Portrait",
+      "landscape": "Landscape"
+    },
+    "monospace": {
+      "label": "Font",
+      "false": "Proportional",
+      "true": "Monospace"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Only .eml files. Outlook .msg messages are not supported: in Outlook, save the email as .eml (or drag it to your desktop) first.",
+    "pdf-to-html": "You get one HTML file with the images embedded; a ZIP only when the page needs separate files."
+  },
+  "errors": {
+    "invalid_output": "The generated file did not pass validation. Please try again."
+  },
+  "convert": {
+    "generate": "Create PDF",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Open .md file",
+      "preview": "Live preview",
+      "placeholder": "Type or paste Markdown here…",
+      "sample": "# Your document\n\nType **Markdown** on the left and see the page here.\n\n- Lists and tables\n- `Code` and quotes",
+      "safe": "The preview and the PDF come from the same HTML, with all text escaped: no scripts or embedded HTML, and images only when embedded in the file.",
+      "empty": "Write or open some Markdown first.",
+      "edit": "Keep editing"
+    },
+    "csv": {
+      "drop": "Drop a CSV file here",
+      "hint": "CSV, TSV or TXT separated by commas, semicolons, tabs or pipes. Encoding and separator are detected automatically.",
+      "change": "Choose another file",
+      "encoding": "Encoding",
+      "separator": "Separator",
+      "size": "Size",
+      "dims": "{rows} rows × {cols} columns",
+      "previewNote": "Showing the first {count} rows.",
+      "empty": "This file has no rows.",
+      "sep": {
+        "comma": "comma",
+        "semicolon": "semicolon",
+        "tab": "tab",
+        "pipe": "pipe"
+      }
+    }
+  }
+}

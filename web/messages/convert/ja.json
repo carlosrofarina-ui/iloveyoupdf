@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUBをPDFに",
+      "desc": "EPUB電子書籍をPDFに変換します。目次とページ番号も付けられます。"
+    },
+    "pdf-to-epub": {
+      "name": "PDFをEPUBに",
+      "desc": "PDFを、スマートフォン・タブレット・電子書籍リーダーに合わせて表示が変わるEPUBにします。"
+    },
+    "pdf-to-html": {
+      "name": "PDFをHTMLに",
+      "desc": "PDFを画像埋め込み済みのWebページ（HTML）に変換します。"
+    },
+    "markdown-to-pdf": {
+      "name": "MarkdownをPDFに",
+      "desc": "Markdownを貼り付けるかアップロードし、ライブプレビューを見ながらきれいなPDFをダウンロード。"
+    },
+    "eml-to-pdf": {
+      "name": "メールをPDFに",
+      "desc": ".emlメールを、差出人・宛先・日付・件名・本文・添付ファイル一覧付きのPDFに変換します。"
+    },
+    "csv-to-pdf": {
+      "name": "CSVをPDFに",
+      "desc": "CSVファイルを、各ページに見出し行が付くページ分割されたPDFの表にします。"
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "目次",
+      "true": "付ける",
+      "false": "付けない"
+    },
+    "includePageNumbers": {
+      "label": "ページ番号",
+      "true": "付ける",
+      "false": "付けない"
+    },
+    "targetDevice": {
+      "label": "最適化の対象",
+      "TABLET_PHONE_IMAGES": "スマートフォン・タブレット（画像あり）",
+      "KINDLE_EINK_TEXT": "E Ink端末（テキストのみ）"
+    },
+    "font": {
+      "label": "フォント",
+      "sans": "ゴシック体",
+      "serif": "明朝体",
+      "mono": "等幅"
+    },
+    "pageSize": {
+      "label": "用紙サイズ",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "メッセージ内の画像",
+      "true": "インライン画像を含める",
+      "false": "含めない",
+      "hint": "添付ファイルは常にPDFの最後に一覧表示されます。"
+    },
+    "orientation": {
+      "label": "向き",
+      "auto": "自動（列が多いと横向き）",
+      "portrait": "縦",
+      "landscape": "横"
+    },
+    "monospace": {
+      "label": "フォント",
+      "false": "プロポーショナル",
+      "true": "等幅"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": ".emlファイルのみ対応です。Outlookの.msgメッセージには対応していません。先にOutlookでメールを.emlとして保存（またはデスクトップにドラッグ）してください。",
+    "pdf-to-html": "画像を埋め込んだHTMLファイルが1つ届きます。ページに別ファイルが必要な場合のみZIPになります。"
+  },
+  "errors": {
+    "invalid_output": "生成したファイルが検証に通りませんでした。もう一度お試しください。"
+  },
+  "convert": {
+    "generate": "PDFを作成",
+    "pages": "{count, plural, other {#ページ}}",
+    "md": {
+      "source": "Markdown",
+      "open": ".mdファイルを開く",
+      "preview": "ライブプレビュー",
+      "placeholder": "ここにMarkdownを入力または貼り付け…",
+      "sample": "# あなたのドキュメント\n\n左側に**Markdown**を入力すると、ここにページが表示されます。\n\n- リストと表\n- `コード`と引用",
+      "safe": "プレビューとPDFは同じHTMLから作られ、テキストはすべて安全に処理されます。スクリプトや埋め込みHTMLは使われず、画像はファイルに埋め込まれたものだけです。",
+      "empty": "先にMarkdownを書くか開いてください。",
+      "edit": "編集を続ける"
+    },
+    "csv": {
+      "drop": "ここにCSVファイルをドロップ",
+      "hint": "カンマ・セミコロン・タブ・縦棒区切りのCSV、TSV、TXT。文字コードと区切り文字は自動で判定します。",
+      "change": "別のファイルを選ぶ",
+      "encoding": "文字コード",
+      "separator": "区切り文字",
+      "size": "サイズ",
+      "dims": "{rows}行 × {cols}列",
+      "previewNote": "最初の{count}行を表示しています。",
+      "empty": "このファイルには行がありません。",
+      "sep": {
+        "comma": "カンマ",
+        "semicolon": "セミコロン",
+        "tab": "タブ",
+        "pipe": "縦棒"
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUB in PDF",
+      "desc": "Wandeln Sie ein EPUB-E-Book in ein PDF um, optional mit Inhaltsverzeichnis und Seitenzahlen."
+    },
+    "pdf-to-epub": {
+      "name": "PDF in EPUB",
+      "desc": "Machen Sie aus einem PDF ein EPUB-E-Book, das sich an Handy, Tablet und E-Reader anpasst."
+    },
+    "pdf-to-html": {
+      "name": "PDF in HTML",
+      "desc": "Wandeln Sie ein PDF in eine Webseite (HTML) mit eingebetteten Bildern um."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown in PDF",
+      "desc": "Markdown einfügen oder hochladen, Live-Vorschau ansehen und ein sauberes PDF herunterladen."
+    },
+    "eml-to-pdf": {
+      "name": "E-Mail in PDF",
+      "desc": "Wandeln Sie eine .eml-E-Mail in ein PDF mit Absender, Empfängern, Datum, Betreff, Text und Anhangsliste um."
+    },
+    "csv-to-pdf": {
+      "name": "CSV in PDF",
+      "desc": "Machen Sie aus einer CSV-Datei eine PDF-Tabelle mit Seitenumbruch und wiederholter Kopfzeile."
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "Inhaltsverzeichnis",
+      "true": "Einfügen",
+      "false": "Nicht einfügen"
+    },
+    "includePageNumbers": {
+      "label": "Seitenzahlen",
+      "true": "Hinzufügen",
+      "false": "Nicht hinzufügen"
+    },
+    "targetDevice": {
+      "label": "Optimieren für",
+      "TABLET_PHONE_IMAGES": "Handys und Tablets (mit Bildern)",
+      "KINDLE_EINK_TEXT": "E-Ink-Reader (nur Text)"
+    },
+    "font": {
+      "label": "Schrift",
+      "sans": "Serifenlos",
+      "serif": "Mit Serifen",
+      "mono": "Festbreite"
+    },
+    "pageSize": {
+      "label": "Seitenformat",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Bilder der Nachricht",
+      "true": "Eingebettete Bilder einfügen",
+      "false": "Weglassen",
+      "hint": "Anhänge werden immer am Ende des PDFs aufgelistet."
+    },
+    "orientation": {
+      "label": "Ausrichtung",
+      "auto": "Automatisch (Querformat bei vielen Spalten)",
+      "portrait": "Hochformat",
+      "landscape": "Querformat"
+    },
+    "monospace": {
+      "label": "Schrift",
+      "false": "Proportional",
+      "true": "Festbreite"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Nur .eml-Dateien. Outlook-.msg-Nachrichten werden nicht unterstützt: Speichern Sie die E-Mail in Outlook zuerst als .eml (oder ziehen Sie sie auf den Desktop).",
+    "pdf-to-html": "Sie erhalten eine HTML-Datei mit eingebetteten Bildern; ein ZIP nur, wenn die Seite separate Dateien braucht."
+  },
+  "errors": {
+    "invalid_output": "Die erzeugte Datei hat die Prüfung nicht bestanden. Bitte erneut versuchen."
+  },
+  "convert": {
+    "generate": "PDF erstellen",
+    "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+    "md": {
+      "source": "Markdown",
+      "open": ".md-Datei öffnen",
+      "preview": "Live-Vorschau",
+      "placeholder": "Markdown hier eingeben oder einfügen…",
+      "sample": "# Ihr Dokument\n\nTippen Sie links **Markdown** und sehen Sie hier die Seite.\n\n- Listen und Tabellen\n- `Code` und Zitate",
+      "safe": "Vorschau und PDF entstehen aus demselben HTML, in dem jeder Text maskiert ist: keine Skripte, kein eingebettetes HTML und Bilder nur, wenn sie in der Datei eingebettet sind.",
+      "empty": "Schreiben oder öffnen Sie zuerst Markdown.",
+      "edit": "Weiter bearbeiten"
+    },
+    "csv": {
+      "drop": "CSV-Datei hierher ziehen",
+      "hint": "CSV, TSV oder TXT, getrennt durch Komma, Semikolon, Tabulator oder senkrechten Strich. Kodierung und Trennzeichen werden automatisch erkannt.",
+      "change": "Andere Datei wählen",
+      "encoding": "Kodierung",
+      "separator": "Trennzeichen",
+      "size": "Größe",
+      "dims": "{rows} Zeilen × {cols} Spalten",
+      "previewNote": "Die ersten {count} Zeilen werden angezeigt.",
+      "empty": "Diese Datei enthält keine Zeilen.",
+      "sep": {
+        "comma": "Komma",
+        "semicolon": "Semikolon",
+        "tab": "Tabulator",
+        "pipe": "senkrechter Strich"
+      }
+    }
+  }
+}

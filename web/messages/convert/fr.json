@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUB en PDF",
+      "desc": "Convertissez un livre numérique EPUB en PDF, avec table des matières et numéros de page en option."
+    },
+    "pdf-to-epub": {
+      "name": "PDF en EPUB",
+      "desc": "Transformez un PDF en livre EPUB qui s'adapte aux téléphones, tablettes et liseuses."
+    },
+    "pdf-to-html": {
+      "name": "PDF en HTML",
+      "desc": "Convertissez un PDF en page web (HTML) avec ses images intégrées."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown en PDF",
+      "desc": "Collez ou importez du Markdown, voyez l'aperçu en direct et téléchargez un PDF propre."
+    },
+    "eml-to-pdf": {
+      "name": "E-mail en PDF",
+      "desc": "Convertissez un e-mail .eml en PDF avec expéditeur, destinataires, date, objet, corps et liste des pièces jointes."
+    },
+    "csv-to-pdf": {
+      "name": "CSV en PDF",
+      "desc": "Transformez un fichier CSV en tableau PDF paginé, avec l'en-tête répété sur chaque page."
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "Table des matières",
+      "true": "Inclure",
+      "false": "Ne pas inclure"
+    },
+    "includePageNumbers": {
+      "label": "Numéros de page",
+      "true": "Ajouter",
+      "false": "Ne pas ajouter"
+    },
+    "targetDevice": {
+      "label": "Optimiser pour",
+      "TABLET_PHONE_IMAGES": "Téléphones et tablettes (avec images)",
+      "KINDLE_EINK_TEXT": "Liseuses e-ink (texte seul)"
+    },
+    "font": {
+      "label": "Police",
+      "sans": "Sans empattement",
+      "serif": "Avec empattement",
+      "mono": "Chasse fixe"
+    },
+    "pageSize": {
+      "label": "Format de page",
+      "A4": "A4",
+      "Letter": "Lettre US"
+    },
+    "inlineImages": {
+      "label": "Images du message",
+      "true": "Inclure les images intégrées",
+      "false": "Les laisser de côté",
+      "hint": "Les pièces jointes sont toujours listées à la fin du PDF."
+    },
+    "orientation": {
+      "label": "Orientation",
+      "auto": "Automatique (paysage si beaucoup de colonnes)",
+      "portrait": "Portrait",
+      "landscape": "Paysage"
+    },
+    "monospace": {
+      "label": "Police",
+      "false": "Proportionnelle",
+      "true": "Chasse fixe"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Fichiers .eml uniquement. Les messages .msg d'Outlook ne sont pas pris en charge : dans Outlook, enregistrez d'abord l'e-mail en .eml (ou glissez-le sur le bureau).",
+    "pdf-to-html": "Vous obtenez un seul fichier HTML avec les images intégrées ; un ZIP uniquement si la page a besoin de fichiers séparés."
+  },
+  "errors": {
+    "invalid_output": "Le fichier généré n'a pas passé la validation. Réessayez."
+  },
+  "convert": {
+    "generate": "Créer le PDF",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Ouvrir un fichier .md",
+      "preview": "Aperçu en direct",
+      "placeholder": "Saisissez ou collez du Markdown ici…",
+      "sample": "# Votre document\n\nSaisissez du **Markdown** à gauche et voyez la page ici.\n\n- Listes et tableaux\n- `Code` et citations",
+      "safe": "L'aperçu et le PDF proviennent du même HTML, avec tout le texte échappé : aucun script ni HTML intégré, et des images seulement si elles sont intégrées au fichier.",
+      "empty": "Écrivez ou ouvrez d'abord du Markdown.",
+      "edit": "Continuer à modifier"
+    },
+    "csv": {
+      "drop": "Déposez un fichier CSV ici",
+      "hint": "CSV, TSV ou TXT séparés par virgules, points-virgules, tabulations ou barres verticales. L'encodage et le séparateur sont détectés automatiquement.",
+      "change": "Choisir un autre fichier",
+      "encoding": "Encodage",
+      "separator": "Séparateur",
+      "size": "Taille",
+      "dims": "{rows} lignes × {cols} colonnes",
+      "previewNote": "Affichage des {count} premières lignes.",
+      "empty": "Ce fichier ne contient aucune ligne.",
+      "sep": {
+        "comma": "virgule",
+        "semicolon": "point-virgule",
+        "tab": "tabulation",
+        "pipe": "barre verticale"
+      }
+    }
+  }
+}

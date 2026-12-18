@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUB para PDF",
+      "desc": "Converta um e-book EPUB em PDF, com sumário e números de página opcionais."
+    },
+    "pdf-to-epub": {
+      "name": "PDF para EPUB",
+      "desc": "Transforme um PDF em e-book EPUB que se ajusta à tela do celular, do tablet e do leitor digital."
+    },
+    "pdf-to-html": {
+      "name": "PDF para HTML",
+      "desc": "Converta um PDF em página web (HTML) com as imagens embutidas."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown para PDF",
+      "desc": "Cole ou envie Markdown, veja a prévia ao vivo e baixe um PDF bem formatado."
+    },
+    "eml-to-pdf": {
+      "name": "E-mail para PDF",
+      "desc": "Converta um e-mail .eml em PDF com remetente, destinatários, data, assunto, corpo e a lista de anexos."
+    },
+    "csv-to-pdf": {
+      "name": "CSV para PDF",
+      "desc": "Transforme um arquivo CSV em tabela PDF paginada, com o cabeçalho repetido em todas as páginas."
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "Sumário",
+      "true": "Incluir",
+      "false": "Não incluir"
+    },
+    "includePageNumbers": {
+      "label": "Números de página",
+      "true": "Numerar",
+      "false": "Sem números"
+    },
+    "targetDevice": {
+      "label": "Otimizar para",
+      "TABLET_PHONE_IMAGES": "Celular e tablet (com imagens)",
+      "KINDLE_EINK_TEXT": "Leitor e-ink (só texto)"
+    },
+    "font": {
+      "label": "Fonte",
+      "sans": "Sem serifa",
+      "serif": "Com serifa",
+      "mono": "Monoespaçada"
+    },
+    "pageSize": {
+      "label": "Tamanho da página",
+      "A4": "A4",
+      "Letter": "Carta (Letter)"
+    },
+    "inlineImages": {
+      "label": "Imagens da mensagem",
+      "true": "Incluir imagens do corpo",
+      "false": "Deixar de fora",
+      "hint": "Os anexos sempre aparecem listados no fim do PDF."
+    },
+    "orientation": {
+      "label": "Orientação",
+      "auto": "Automática (paisagem com muitas colunas)",
+      "portrait": "Retrato",
+      "landscape": "Paisagem"
+    },
+    "monospace": {
+      "label": "Fonte",
+      "false": "Proporcional",
+      "true": "Monoespaçada"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Somente arquivos .eml. Mensagens .msg do Outlook não são aceitas: no Outlook, salve o e-mail como .eml (ou arraste-o para a área de trabalho) antes.",
+    "pdf-to-html": "Você recebe um único arquivo HTML com as imagens embutidas; um ZIP só quando a página precisa de arquivos à parte."
+  },
+  "errors": {
+    "invalid_output": "O arquivo gerado não passou na validação. Tente de novo."
+  },
+  "convert": {
+    "generate": "Gerar PDF",
+    "pages": "{count, plural, one {# página} other {# páginas}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Abrir arquivo .md",
+      "preview": "Prévia ao vivo",
+      "placeholder": "Digite ou cole Markdown aqui…",
+      "sample": "# Seu documento\n\nDigite **Markdown** à esquerda e veja a página aqui.\n\n- Listas e tabelas\n- `Código` e citações",
+      "safe": "A prévia e o PDF saem do mesmo HTML, com todo o texto escapado: nada de scripts nem HTML embutido, e imagens só quando embutidas no arquivo.",
+      "empty": "Escreva ou abra um Markdown primeiro.",
+      "edit": "Continuar editando"
+    },
+    "csv": {
+      "drop": "Arraste um arquivo CSV para cá",
+      "hint": "CSV, TSV ou TXT separados por vírgula, ponto e vírgula, tabulação ou barra vertical. Codificação e separador são detectados automaticamente.",
+      "change": "Escolher outro arquivo",
+      "encoding": "Codificação",
+      "separator": "Separador",
+      "size": "Tamanho",
+      "dims": "{rows} linhas × {cols} colunas",
+      "previewNote": "Mostrando as primeiras {count} linhas.",
+      "empty": "Este arquivo não tem linhas.",
+      "sep": {
+        "comma": "vírgula",
+        "semicolon": "ponto e vírgula",
+        "tab": "tabulação",
+        "pipe": "barra vertical"
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUB do PDF",
+      "desc": "Převeďte e-knihu EPUB do PDF, volitelně s obsahem a čísly stránek."
+    },
+    "pdf-to-epub": {
+      "name": "PDF do EPUB",
+      "desc": "Udělejte z PDF e-knihu EPUB, která se přizpůsobí telefonu, tabletu i čtečce."
+    },
+    "pdf-to-html": {
+      "name": "PDF do HTML",
+      "desc": "Převeďte PDF na webovou stránku (HTML) s vloženými obrázky."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown do PDF",
+      "desc": "Vložte nebo nahrajte Markdown, sledujte živý náhled a stáhněte čisté PDF."
+    },
+    "eml-to-pdf": {
+      "name": "E-mail do PDF",
+      "desc": "Převeďte e-mail .eml do PDF s odesílatelem, příjemci, datem, předmětem, textem a seznamem příloh."
+    },
+    "csv-to-pdf": {
+      "name": "CSV do PDF",
+      "desc": "Udělejte ze souboru CSV stránkovanou tabulku PDF se záhlavím na každé stránce."
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "Obsah",
+      "true": "Zahrnout",
+      "false": "Nezahrnovat"
+    },
+    "includePageNumbers": {
+      "label": "Čísla stránek",
+      "true": "Přidat",
+      "false": "Nepřidávat"
+    },
+    "targetDevice": {
+      "label": "Optimalizovat pro",
+      "TABLET_PHONE_IMAGES": "Telefony a tablety (s obrázky)",
+      "KINDLE_EINK_TEXT": "Čtečky e-ink (jen text)"
+    },
+    "font": {
+      "label": "Písmo",
+      "sans": "Bezpatkové",
+      "serif": "Patkové",
+      "mono": "Neproporcionální"
+    },
+    "pageSize": {
+      "label": "Velikost stránky",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Obrázky ve zprávě",
+      "true": "Zahrnout vložené obrázky",
+      "false": "Vynechat",
+      "hint": "Přílohy jsou vždy uvedeny na konci PDF."
+    },
+    "orientation": {
+      "label": "Orientace",
+      "auto": "Automatická (na šířku při mnoha sloupcích)",
+      "portrait": "Na výšku",
+      "landscape": "Na šířku"
+    },
+    "monospace": {
+      "label": "Písmo",
+      "false": "Proporcionální",
+      "true": "Neproporcionální"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Pouze soubory .eml. Zprávy .msg z Outlooku nejsou podporovány: v Outlooku nejdříve uložte e-mail jako .eml (nebo jej přetáhněte na plochu).",
+    "pdf-to-html": "Dostanete jeden soubor HTML s vloženými obrázky; ZIP jen tehdy, když stránka potřebuje samostatné soubory."
+  },
+  "errors": {
+    "invalid_output": "Vytvořený soubor neprošel kontrolou. Zkuste to znovu."
+  },
+  "convert": {
+    "generate": "Vytvořit PDF",
+    "pages": "{count, plural, one {# stránka} few {# stránky} other {# stránek}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Otevřít soubor .md",
+      "preview": "Živý náhled",
+      "placeholder": "Sem napište nebo vložte Markdown…",
+      "sample": "# Váš dokument\n\nVlevo pište **Markdown** a tady uvidíte stránku.\n\n- Seznamy a tabulky\n- `Kód` a citace",
+      "safe": "Náhled i PDF vznikají ze stejného HTML, v němž je veškerý text ošetřen: žádné skripty ani vložené HTML a obrázky jen vložené v souboru.",
+      "empty": "Nejdříve napište nebo otevřete Markdown.",
+      "edit": "Pokračovat v úpravách"
+    },
+    "csv": {
+      "drop": "Přetáhněte sem soubor CSV",
+      "hint": "CSV, TSV nebo TXT oddělené čárkami, středníky, tabulátory nebo svislítky. Kódování a oddělovač se rozpoznají automaticky.",
+      "change": "Vybrat jiný soubor",
+      "encoding": "Kódování",
+      "separator": "Oddělovač",
+      "size": "Velikost",
+      "dims": "{rows} řádků × {cols} sloupců",
+      "previewNote": "Zobrazeno prvních {count} řádků.",
+      "empty": "Tento soubor nemá žádné řádky.",
+      "sep": {
+        "comma": "čárka",
+        "semicolon": "středník",
+        "tab": "tabulátor",
+        "pipe": "svislítko"
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "tools": {
+    "epub-to-pdf": {
+      "name": "EPUB naar PDF",
+      "desc": "Zet een EPUB-e-book om naar PDF, met optionele inhoudsopgave en paginanummers."
+    },
+    "pdf-to-epub": {
+      "name": "PDF naar EPUB",
+      "desc": "Maak van een PDF een EPUB-e-book dat zich aanpast aan telefoon, tablet en e-reader."
+    },
+    "pdf-to-html": {
+      "name": "PDF naar HTML",
+      "desc": "Zet een PDF om naar een webpagina (HTML) met ingesloten afbeeldingen."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown naar PDF",
+      "desc": "Plak of upload Markdown, bekijk het live voorbeeld en download een nette PDF."
+    },
+    "eml-to-pdf": {
+      "name": "E-mail naar PDF",
+      "desc": "Zet een .eml-e-mail om naar PDF met afzender, ontvangers, datum, onderwerp, tekst en de lijst met bijlagen."
+    },
+    "csv-to-pdf": {
+      "name": "CSV naar PDF",
+      "desc": "Maak van een CSV-bestand een PDF-tabel met paginering en de koprij op elke pagina."
+    }
+  },
+  "fields": {
+    "includeTableOfContents": {
+      "label": "Inhoudsopgave",
+      "true": "Toevoegen",
+      "false": "Niet toevoegen"
+    },
+    "includePageNumbers": {
+      "label": "Paginanummers",
+      "true": "Toevoegen",
+      "false": "Niet toevoegen"
+    },
+    "targetDevice": {
+      "label": "Optimaliseren voor",
+      "TABLET_PHONE_IMAGES": "Telefoons en tablets (met afbeeldingen)",
+      "KINDLE_EINK_TEXT": "E-ink-readers (alleen tekst)"
+    },
+    "font": {
+      "label": "Lettertype",
+      "sans": "Schreefloos",
+      "serif": "Met schreef",
+      "mono": "Vaste breedte"
+    },
+    "pageSize": {
+      "label": "Paginaformaat",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Afbeeldingen in het bericht",
+      "true": "Ingesloten afbeeldingen toevoegen",
+      "false": "Weglaten",
+      "hint": "Bijlagen worden altijd aan het eind van de PDF vermeld."
+    },
+    "orientation": {
+      "label": "Oriëntatie",
+      "auto": "Automatisch (liggend bij veel kolommen)",
+      "portrait": "Staand",
+      "landscape": "Liggend"
+    },
+    "monospace": {
+      "label": "Lettertype",
+      "false": "Proportioneel",
+      "true": "Vaste breedte"
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Alleen .eml-bestanden. Outlook-.msg-berichten worden niet ondersteund: sla de e-mail in Outlook eerst op als .eml (of sleep hem naar het bureaublad).",
+    "pdf-to-html": "Je krijgt één HTML-bestand met ingesloten afbeeldingen; alleen een ZIP als de pagina losse bestanden nodig heeft."
+  },
+  "errors": {
+    "invalid_output": "Het gemaakte bestand kwam niet door de controle. Probeer het opnieuw."
+  },
+  "convert": {
+    "generate": "PDF maken",
+    "pages": "{count, plural, one {# pagina} other {# pagina's}}",
+    "md": {
+      "source": "Markdown",
+      "open": ".md-bestand openen",
+      "preview": "Live voorbeeld",
+      "placeholder": "Typ of plak hier Markdown…",
+      "sample": "# Je document\n\nTyp links **Markdown** en zie hier de pagina.\n\n- Lijsten en tabellen\n- `Code` en citaten",
+      "safe": "Het voorbeeld en de PDF komen uit dezelfde HTML, waarin alle tekst veilig is gemaakt: geen scripts of ingesloten HTML, en afbeeldingen alleen als ze in het bestand zitten.",
+      "empty": "Schrijf of open eerst Markdown.",
+      "edit": "Verder bewerken"
+    },
+    "csv": {
+      "drop": "Sleep een CSV-bestand hierheen",
+      "hint": "CSV, TSV of TXT gescheiden door komma's, puntkomma's, tabs of verticale strepen. Codering en scheidingsteken worden automatisch herkend.",
+      "change": "Ander bestand kiezen",
+      "encoding": "Codering",
+      "separator": "Scheidingsteken",
+      "size": "Grootte",
+      "dims": "{rows} rijen × {cols} kolommen",
+      "previewNote": "De eerste {count} rijen worden getoond.",
+      "empty": "Dit bestand heeft geen rijen.",
+      "sep": {
+        "comma": "komma",
+        "semicolon": "puntkomma",
+        "tab": "tab",
+        "pipe": "verticale streep"
+      }
+    }
+  }
+}
