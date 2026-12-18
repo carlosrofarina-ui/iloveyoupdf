@@ -15,7 +15,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 import { toolTitle } from "@/lib/seo";
 import { toolGraph } from "@/lib/structured";
-import { CleanLoader, CompareLoader, EditLoader, FlowLoader, DanfeLoader, FormsLoader, ConvertLoader, InvoiceLoader, SanitizeLoader, MarkdownLoader, PageToolLoader, MdPdfLoader, CsvLoader } from "@/components/ToolLoaders";
+import { CleanLoader, CompareLoader, EditLoader, FlowLoader, DanfeLoader, FormsLoader, CadLoader, ConvertLoader, InvoiceLoader, SanitizeLoader, MarkdownLoader, PageToolLoader, MdPdfLoader, CsvLoader } from "@/components/ToolLoaders";
 
 // Rendered per request so MAX_UPLOAD_MB can change at runtime
 export const dynamic = "force-dynamic";
@@ -61,7 +61,7 @@ export default async function ToolPage({ params }: { params: Promise<{ locale: s
       </div>
       {tool.runner === "scan" ? <ScanLoader /> : tool.runner === "sign" ? <SignLoader />
         : tool.runner === "pages" ? <PageToolLoader toolId={tool.id as "remove-pages" | "extract-pages"} />
-        : tool.runner === "markdown" ? <MarkdownLoader /> : tool.runner === "edit" ? <EditLoader /> : tool.runner === "flow" ? <FlowLoader /> : tool.runner === "compare" ? <CompareLoader /> : tool.runner === "forms" ? <FormsLoader /> : tool.runner === "invoice" ? <InvoiceLoader /> : tool.runner === "clean" ? <CleanLoader toolId={tool.id as CleanId} /> : tool.runner === "danfe" ? <DanfeLoader /> : tool.runner === "sanitize" ? <SanitizeLoader maxMb={maxMb()} /> : tool.runner === "mdpdf" ? <MdPdfLoader /> : tool.runner === "csv" ? <CsvLoader maxMb={maxMb()} /> : tool.runner === "convert" ? <ConvertLoader toolId={tool.id} /> : <ToolRunner toolId={tool.id} maxMb={maxMb()} />}
+        : tool.runner === "markdown" ? <MarkdownLoader /> : tool.runner === "edit" ? <EditLoader /> : tool.runner === "flow" ? <FlowLoader /> : tool.runner === "compare" ? <CompareLoader /> : tool.runner === "forms" ? <FormsLoader /> : tool.runner === "invoice" ? <InvoiceLoader /> : tool.runner === "clean" ? <CleanLoader toolId={tool.id as CleanId} /> : tool.runner === "danfe" ? <DanfeLoader /> : tool.runner === "sanitize" ? <SanitizeLoader maxMb={maxMb()} /> : tool.runner === "mdpdf" ? <MdPdfLoader /> : tool.runner === "csv" ? <CsvLoader maxMb={maxMb()} /> : tool.runner === "cad" ? <CadLoader toolId={tool.id} /> : tool.runner === "convert" ? <ConvertLoader toolId={tool.id} /> : <ToolRunner toolId={tool.id} maxMb={maxMb()} />}
       <ToolSeo tool={tool} maxMb={maxMb()} />
       {ld.map((d, i) => <JsonLd key={i} data={d} />)}
     </div>

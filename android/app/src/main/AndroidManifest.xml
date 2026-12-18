@@ -126,6 +126,8 @@
                 <data android:pathPattern="/.*/webp-to-png" />
                 <data android:pathPattern="/.*/tiff-to-pdf" />
                 <data android:pathPattern="/.*/pdf-to-png" />
+                <data android:pathPattern="/.*/dxf-to-pdf" />
+                <data android:pathPattern="/.*/pdf-to-dxf" />
                 <data android:pathPattern="/.*/pdf-to-svg" />
                 <data android:pathPattern="/.*/remove-blank-pages" />
                 <data android:pathPattern="/.*/remove-duplicate-pages" />

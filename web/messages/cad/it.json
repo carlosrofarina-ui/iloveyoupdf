@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF in PDF",
+      "desc": "Converti DXF ASCII in PDF vettoriale."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF in DXF",
+      "desc": "Esporta tracciati e testo in mm. Le scansioni di sole immagini non hanno vettori."
+    }
+  },
+  "cad": {
+    "layers": "Livelli",
+    "paper": "Carta",
+    "fit": "Adatta",
+    "landscape": "Orizzontale",
+    "scale": "Scala",
+    "width": "Spessore",
+    "page": "Pagina",
+    "ignored": "Ignorati",
+    "binary": "DXF binario non supportato",
+    "version": "Versione non supportata",
+    "invalid": "File o pagina non validi",
+    "limit": "Riduci il disegno o cambia scala",
+    "scan": "Esporta tracciati e testo in mm. Le scansioni di sole immagini non hanno vettori."
+  }
+}

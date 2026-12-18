@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF 轉 PDF",
+      "desc": "將 ASCII DXF 轉為向量 PDF。"
+    },
+    "pdf-to-dxf": {
+      "name": "PDF 轉 DXF",
+      "desc": "以毫米匯出路徑和文字。純掃描影像沒有可匯出的向量。"
+    }
+  },
+  "cad": {
+    "layers": "圖層",
+    "paper": "紙張",
+    "fit": "符合",
+    "landscape": "橫向",
+    "scale": "比例",
+    "width": "線寬",
+    "page": "頁碼",
+    "ignored": "已忽略",
+    "binary": "不支援二進位 DXF",
+    "version": "不支援此版本",
+    "invalid": "檔案或頁碼無效",
+    "limit": "請縮小圖面或調整比例",
+    "scan": "以毫米匯出路徑和文字。純掃描影像沒有可匯出的向量。"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF → PDF",
+      "desc": "ASCII DXF átalakítása vektoros PDF-fé."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF → DXF",
+      "desc": "Görbék és szöveg exportálása mm-ben. A csak képet tartalmazó fájlokban nincs vektor."
+    }
+  },
+  "cad": {
+    "layers": "Rétegek",
+    "paper": "Papír",
+    "fit": "Igazítás",
+    "landscape": "Fekvő",
+    "scale": "Méretarány",
+    "width": "Vonalvastagság",
+    "page": "Oldal",
+    "ignored": "Kihagyva",
+    "binary": "A bináris DXF nem támogatott",
+    "version": "Nem támogatott verzió",
+    "invalid": "Érvénytelen fájl vagy oldal",
+    "limit": "Csökkentse a rajzot vagy módosítsa a méretarányt",
+    "scan": "Görbék és szöveg exportálása mm-ben. A csak képet tartalmazó fájlokban nincs vektor."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF 转 PDF",
+      "desc": "将 ASCII DXF 转为矢量 PDF。"
+    },
+    "pdf-to-dxf": {
+      "name": "PDF 转 DXF",
+      "desc": "以毫米导出路径和文本。纯扫描图像没有可导出的矢量。"
+    }
+  },
+  "cad": {
+    "layers": "图层",
+    "paper": "纸张",
+    "fit": "适应",
+    "landscape": "横向",
+    "scale": "比例",
+    "width": "线宽",
+    "page": "页码",
+    "ignored": "已忽略",
+    "binary": "不支持二进制 DXF",
+    "version": "不支持此版本",
+    "invalid": "文件或页码无效",
+    "limit": "请缩小图纸或调整比例",
+    "scan": "以毫米导出路径和文本。纯扫描图像没有可导出的矢量。"
+  }
+}

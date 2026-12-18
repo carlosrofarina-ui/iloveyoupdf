@@ -12,5 +12,6 @@ export const TOOL_ICONS: Record<string, LucideIcon> = {
   "edit-pdf": FilePen, "pdf-forms": ClipboardList, "page-numbers": Hash, watermark: Stamp, "crop-pdf": Crop, "sign-pdf": PenLine, "resize-image": Scaling, "convert-to-jpg": FileImage,
   "scan-to-pdf": ScanLine, "protect-pdf": Lock, "unlock-pdf": LockOpen, "redact-pdf": EyeOff, "translate-pdf": Languages,
   "epub-to-pdf": BookOpen, "pdf-to-epub": BookText, "pdf-to-html": FileCode, "markdown-to-pdf": Heading1, "eml-to-pdf": Mail, "csv-to-pdf": Table2,
+  "dxf-to-pdf": Scaling, "pdf-to-dxf": PenTool,
   "heic-to-pdf": Aperture, "heic-to-jpg": Camera, "webp-to-pdf": Globe, "webp-to-png": Image, "tiff-to-pdf": Layers, "pdf-to-png": Image, "pdf-to-svg": PenTool,
 };

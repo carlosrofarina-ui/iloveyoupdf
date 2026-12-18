@@ -15,7 +15,7 @@ type Tree = { [k: string]: string | Tree };
 const read = (f: string) => JSON.parse(readFileSync(f, "utf8")) as Tree;
 // tool names live in the base file and in the v2/forms overlays
 const toolsOf = (f: string) => (existsSync(f) ? (read(f).tools as Tree | undefined) ?? {} : {});
-const msg = (l: string) => ({ ...read(`messages/${l}.json`), ...read(`messages/v2/${l}.json`), tools: { ...toolsOf(`messages/${l}.json`), ...toolsOf(`messages/v2/${l}.json`), ...toolsOf(`messages/forms/${l}.json`), ...toolsOf(`messages/invoice/${l}.json`), ...toolsOf(`messages/danfe/${l}.json`), ...toolsOf(`messages/sanitize/${l}.json`), ...toolsOf(`messages/clean/${l}.json`), ...toolsOf(`messages/convert/${l}.json`) } }) as Tree;
+const msg = (l: string) => ({ ...read(`messages/${l}.json`), ...read(`messages/v2/${l}.json`), tools: { ...toolsOf(`messages/${l}.json`), ...toolsOf(`messages/v2/${l}.json`), ...toolsOf(`messages/forms/${l}.json`), ...toolsOf(`messages/invoice/${l}.json`), ...toolsOf(`messages/danfe/${l}.json`), ...toolsOf(`messages/sanitize/${l}.json`), ...toolsOf(`messages/cad/${l}.json`), ...toolsOf(`messages/clean/${l}.json`), ...toolsOf(`messages/convert/${l}.json`) } }) as Tree;
 const seo = (l: string) => read(`messages/seo/${l}.json`).seo as Record<string, string>;
 const fmt = (l: string, s: string, v: Record<string, unknown>) => String(new IntlMessageFormat(s, l).format(v));
 const toolName = (l: string, id: string) => ((msg(l).tools as Tree)[id] as Tree).name as string;

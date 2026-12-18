@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF ke PDF",
+      "desc": "Tukar DXF ASCII kepada PDF vektor."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF ke DXF",
+      "desc": "Eksport laluan dan teks dalam mm. Imbasan imej sahaja tiada vektor."
+    }
+  },
+  "cad": {
+    "layers": "Lapisan",
+    "paper": "Kertas",
+    "fit": "Muatkan",
+    "landscape": "Landskap",
+    "scale": "Skala",
+    "width": "Ketebalan",
+    "page": "Halaman",
+    "ignored": "Diabaikan",
+    "binary": "DXF binari tidak disokong",
+    "version": "Versi tidak disokong",
+    "invalid": "Fail atau halaman tidak sah",
+    "limit": "Kecilkan lukisan atau ubah skala",
+    "scan": "Eksport laluan dan teks dalam mm. Imbasan imej sahaja tiada vektor."
+  }
+}

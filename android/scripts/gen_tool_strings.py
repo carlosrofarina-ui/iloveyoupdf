@@ -47,6 +47,8 @@ def entries(msgs):
             out.append((key("field", f, k), text))
     for e, text in msgs["errors"].items():
         out.append((key("error", e), text))
+    for k, text in msgs["cad"].items():
+        out.append((key("cad", k), text))
     return out
 
 
@@ -55,7 +57,7 @@ def main():
     for loc, folder in LOCALES.items():
         msgs = json.load(open(os.path.join(ROOT, "web", "messages", loc + ".json"), encoding="utf-8"))
         # newer tools' messages live in overlay folders (merged over the base file)
-        for overlay in ("v2", "forms", "invoice", "danfe", "sanitize", "convert", "clean"):
+        for overlay in ("v2", "forms", "invoice", "danfe", "sanitize", "convert", "clean", "cad"):
           v2 = os.path.join(ROOT, "web", "messages", overlay, loc + ".json")
           if os.path.exists(v2):
             def merge(a, b):
@@ -65,7 +67,7 @@ def main():
                     else:
                         a[k] = v
             extra = json.load(open(v2, encoding="utf-8"))
-            for section in ("groups", "tools", "fields", "errors"):
+            for section in ("groups", "tools", "fields", "errors", "cad"):
                 if isinstance(extra.get(section), dict):
                     merge(msgs.setdefault(section, {}), extra[section])
         es = entries(msgs)

@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF na PDF",
+      "desc": "Zamień DXF ASCII na wektorowy PDF."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF na DXF",
+      "desc": "Eksportuj ścieżki i tekst w mm. Skany samych obrazów nie mają wektorów."
+    }
+  },
+  "cad": {
+    "layers": "Warstwy",
+    "paper": "Papier",
+    "fit": "Dopasuj",
+    "landscape": "Poziomo",
+    "scale": "Skala",
+    "width": "Grubość",
+    "page": "Strona",
+    "ignored": "Pominięto",
+    "binary": "Binarny DXF nie jest obsługiwany",
+    "version": "Nieobsługiwana wersja",
+    "invalid": "Nieprawidłowy plik lub strona",
+    "limit": "Zmniejsz rysunek lub zmień skalę",
+    "scan": "Eksportuj ścieżki i tekst w mm. Skany samych obrazów nie mają wektorów."
+  }
+}

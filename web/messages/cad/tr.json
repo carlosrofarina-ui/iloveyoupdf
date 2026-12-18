@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF → PDF",
+      "desc": "ASCII DXF dosyasını vektör PDF’ye dönüştürün."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF → DXF",
+      "desc": "Yolları ve metni mm olarak aktarın. Yalnızca görüntü içeren taramalarda vektör yoktur."
+    }
+  },
+  "cad": {
+    "layers": "Katmanlar",
+    "paper": "Kâğıt",
+    "fit": "Sığdır",
+    "landscape": "Yatay",
+    "scale": "Ölçek",
+    "width": "Çizgi kalınlığı",
+    "page": "Sayfa",
+    "ignored": "Atlanan",
+    "binary": "İkili DXF desteklenmiyor",
+    "version": "Desteklenmeyen sürüm",
+    "invalid": "Geçersiz dosya veya sayfa",
+    "limit": "Çizimi küçültün veya ölçeği değiştirin",
+    "scan": "Yolları ve metni mm olarak aktarın. Yalnızca görüntü içeren taramalarda vektör yoktur."
+  }
+}
