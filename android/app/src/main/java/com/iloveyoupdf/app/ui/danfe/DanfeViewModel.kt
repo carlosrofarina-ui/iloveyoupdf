@@ -101,7 +101,7 @@ class DanfeViewModel(app: Application) : AndroidViewModel(app) {
         val seen = mutableMapOf<String, Int>()
         ZipOutputStream(file.outputStream()).use { z ->
             for (e in ok) {
-                val n = seen.merge(e.pdf.name, 1, Int::plus)!!
+                val n = (seen[e.pdf.name] ?: 0) + 1; seen[e.pdf.name] = n
                 z.putNextEntry(ZipEntry(if (n > 1) e.pdf.name.removeSuffix(".pdf") + "-$n.pdf" else e.pdf.name))
                 e.pdf.inputStream().use { it.copyTo(z) }
                 z.closeEntry()
