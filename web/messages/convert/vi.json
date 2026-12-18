@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "Email sang PDF",
-      "desc": "Chuyển email .eml sang PDF với người gửi, người nhận, ngày, tiêu đề, nội dung và danh sách tệp đính kèm."
+      "desc": "Chuyển email .eml/.msg sang PDF với người gửi, người nhận, ngày, tiêu đề, nội dung và danh sách tệp đính kèm."
     },
     "csv-to-pdf": {
       "name": "CSV sang PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Hình ảnh trong thư",
+      "label": "Hình ảnh trong thư (EML)",
       "true": "Bao gồm ảnh nhúng",
       "false": "Bỏ qua",
       "hint": "Tệp đính kèm luôn được liệt kê ở cuối PDF."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Chỉ nhận tệp .eml. Không hỗ trợ thư .msg của Outlook: trong Outlook, hãy lưu email thành .eml (hoặc kéo ra màn hình nền) trước.",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Bạn nhận một tệp HTML có nhúng hình ảnh; chỉ nhận ZIP khi trang cần các tệp riêng."
   },
   "errors": {
-    "invalid_output": "Tệp tạo ra không vượt qua kiểm tra. Vui lòng thử lại."
+    "invalid_output": "Tệp tạo ra không vượt qua kiểm tra. Vui lòng thử lại.",
+    "msg_missing_date": "Tệp MSG thiếu thông tin ngày tháng. Hãy xuất thư dưới dạng EML trong Outlook và thử lại."
   }
 }

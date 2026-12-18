@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "Sähköposti PDF:ksi",
-      "desc": "Muunna .eml-sähköposti PDF:ksi, jossa on lähettäjä, vastaanottajat, päivämäärä, aihe, teksti ja liitteiden luettelo."
+      "desc": "Muunna .eml/.msg-sähköposti PDF:ksi, jossa on lähettäjä, vastaanottajat, päivämäärä, aihe, teksti ja liitteiden luettelo."
     },
     "csv-to-pdf": {
       "name": "CSV PDF:ksi",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Viestin kuvat",
+      "label": "Viestin kuvat (EML)",
       "true": "Ota upotetut kuvat mukaan",
       "false": "Jätä pois",
       "hint": "Liitteet luetellaan aina PDF:n lopussa."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Vain .eml-tiedostot. Outlookin .msg-viestejä ei tueta: tallenna sähköposti ensin Outlookissa .eml-muotoon (tai vedä se työpöydälle).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Saat yhden HTML-tiedoston upotettuine kuvineen; ZIPin vain, jos sivu tarvitsee erillisiä tiedostoja."
   },
   "errors": {
-    "invalid_output": "Luotu tiedosto ei läpäissyt tarkistusta. Yritä uudelleen."
+    "invalid_output": "Luotu tiedosto ei läpäissyt tarkistusta. Yritä uudelleen.",
+    "msg_missing_date": "MSG-tiedostosta puuttuu päivämäärätietoja. Vie viesti Outlookista EML-muodossa ja yritä uudelleen."
   }
 }

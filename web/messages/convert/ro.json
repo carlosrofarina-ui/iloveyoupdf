@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-mail în PDF",
-      "desc": "Convertește un e-mail .eml în PDF cu expeditor, destinatari, dată, subiect, conținut și lista atașamentelor."
+      "desc": "Convertește un e-mail .eml/.msg în PDF cu expeditor, destinatari, dată, subiect, conținut și lista atașamentelor."
     },
     "csv-to-pdf": {
       "name": "CSV în PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Imaginile din mesaj",
+      "label": "Imaginile din mesaj (EML)",
       "true": "Include imaginile din corp",
       "false": "Lasă-le deoparte",
       "hint": "Atașamentele sunt mereu listate la finalul PDF-ului."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Doar fișiere .eml. Mesajele .msg din Outlook nu sunt acceptate: în Outlook, salvează mai întâi e-mailul ca .eml (sau trage-l pe desktop).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Primești un singur fișier HTML cu imaginile încorporate; un ZIP doar când pagina are nevoie de fișiere separate."
   },
   "errors": {
-    "invalid_output": "Fișierul generat nu a trecut validarea. Încearcă din nou."
+    "invalid_output": "Fișierul generat nu a trecut validarea. Încearcă din nou.",
+    "msg_missing_date": "Lipsesc informații despre dată în fișierul MSG. Exportă mesajul ca EML din Outlook și încearcă din nou."
   }
 }

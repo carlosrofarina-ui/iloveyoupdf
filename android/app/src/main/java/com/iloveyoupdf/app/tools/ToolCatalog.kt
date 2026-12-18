@@ -153,7 +153,7 @@ object ToolCatalog {
             Field.Select("font", listOf("sans", "serif", "mono"), "sans"),
             Field.Select("pageSize", listOf("A4", "Letter"), "A4"),
         )),
-        Tool("eml-to-pdf", ToolGroup.TO_PDF, listOf("message/rfc822"), listOf("eml"), 1, 1, Runner.Server,
+        Tool("eml-to-pdf", ToolGroup.TO_PDF, listOf("message/rfc822", "application/vnd.ms-outlook"), listOf("eml", "msg"), 1, 1, Runner.Server,
             listOf(Field.Select("inlineImages", listOf("true", "false"), "true"))),
         Tool("csv-to-pdf", ToolGroup.TO_PDF, listOf("text/csv", "text/tab-separated-values", "text/plain", "application/vnd.ms-excel"), listOf("csv", "tsv", "txt"), 1, 1, Runner.Server, listOf(
             Field.Select("orientation", listOf("auto", "portrait", "landscape"), "auto"),

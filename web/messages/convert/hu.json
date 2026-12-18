@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-mailből PDF",
-      "desc": "Alakíts .eml e-mailt PDF-fé feladóval, címzettekkel, dátummal, tárggyal, szöveggel és a mellékletek listájával."
+      "desc": "Alakíts .eml/.msg e-mailt PDF-fé feladóval, címzettekkel, dátummal, tárggyal, szöveggel és a mellékletek listájával."
     },
     "csv-to-pdf": {
       "name": "CSV-ből PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Képek az üzenetben",
+      "label": "Képek az üzenetben (EML)",
       "true": "Beágyazott képek megtartása",
       "false": "Kihagyás",
       "hint": "A mellékletek mindig a PDF végén szerepelnek."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Csak .eml fájlok. Az Outlook .msg üzenetei nem támogatottak: Outlookban előbb mentsd az e-mailt .eml formátumba (vagy húzd az asztalra).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Egyetlen HTML-fájlt kapsz beágyazott képekkel; ZIP-et csak akkor, ha az oldalnak külön fájlok kellenek."
   },
   "errors": {
-    "invalid_output": "A létrehozott fájl nem ment át az ellenőrzésen. Próbáld újra."
+    "invalid_output": "A létrehozott fájl nem ment át az ellenőrzésen. Próbáld újra.",
+    "msg_missing_date": "Az MSG-fájlból hiányoznak dátumadatok. Exportáld az üzenetet az Outlookból EML formátumban, majd próbáld újra."
   }
 }

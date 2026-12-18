@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-mail in PDF",
-      "desc": "Converti un'e-mail .eml in PDF con mittente, destinatari, data, oggetto, corpo ed elenco degli allegati."
+      "desc": "Converti un'e-mail .eml/.msg in PDF con mittente, destinatari, data, oggetto, corpo ed elenco degli allegati."
     },
     "csv-to-pdf": {
       "name": "CSV in PDF",
@@ -88,7 +88,7 @@
       "Letter": "Lettera US"
     },
     "inlineImages": {
-      "label": "Immagini del messaggio",
+      "label": "Immagini del messaggio (EML)",
       "true": "Includi immagini incorporate",
       "false": "Lasciale fuori",
       "hint": "Gli allegati sono sempre elencati alla fine del PDF."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Solo file .eml. I messaggi .msg di Outlook non sono supportati: in Outlook salva prima l'e-mail come .eml (o trascinala sul desktop).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Ricevi un unico file HTML con le immagini incorporate; uno ZIP solo quando la pagina richiede file separati."
   },
   "errors": {
-    "invalid_output": "Il file generato non ha superato la convalida. Riprova."
+    "invalid_output": "Il file generato non ha superato la convalida. Riprova.",
+    "msg_missing_date": "Nel file MSG mancano informazioni sulla data. Esporta il messaggio come EML in Outlook e riprova."
   }
 }

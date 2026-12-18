@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "郵件轉 PDF",
-      "desc": "將 .eml 郵件轉換為 PDF，包含寄件者、收件者、日期、主旨、內文和附件清單。"
+      "desc": "將 .eml/.msg 郵件轉換為 PDF，包含寄件者、收件者、日期、主旨、內文和附件清單。"
     },
     "csv-to-pdf": {
       "name": "CSV 轉 PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "郵件中的圖片",
+      "label": "郵件中的圖片 (EML)",
       "true": "包含內嵌圖片",
       "false": "不包含",
       "hint": "附件一律列在 PDF 結尾。"
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "僅支援 .eml 檔案。不支援 Outlook 的 .msg 郵件：請先在 Outlook 中將郵件另存為 .eml（或拖曳到桌面）。",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "您會得到一個內嵌圖片的 HTML 檔案；只有在頁面需要個別檔案時才會提供 ZIP。"
   },
   "errors": {
-    "invalid_output": "產生的檔案未通過驗證，請再試一次。"
+    "invalid_output": "產生的檔案未通過驗證，請再試一次。",
+    "msg_missing_date": "MSG 檔案缺少日期資訊。請在 Outlook 中將郵件匯出為 EML 後再試一次。"
   }
 }

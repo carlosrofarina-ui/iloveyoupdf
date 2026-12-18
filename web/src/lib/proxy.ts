@@ -2,7 +2,7 @@ import { getTool } from "./tools";
 import { bodyTooLarge } from "./account/security";
 import { CONVERT_TOOLS, convertTool } from "./convert/server";
 
-export type ErrorCode = "unknown_tool" | "no_file" | "too_many_files" | "too_large" | "bad_type" | "missing_field" | "upstream" | "unavailable" | "bad_request" | "no_tables";
+export type ErrorCode = "unknown_tool" | "no_file" | "too_many_files" | "too_large" | "bad_type" | "missing_field" | "upstream" | "unavailable" | "bad_request" | "no_tables" | "msg_missing_date";
 
 export const maxUploadBytes = () => Number(process.env.MAX_UPLOAD_MB ?? 100) * 1024 * 1024;
 

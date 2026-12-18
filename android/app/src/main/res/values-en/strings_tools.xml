@@ -87,18 +87,6 @@
     <string name="ilyp_tool_xml_to_danfe_desc">Turn an NF-e or NFC-e XML into a PDF in the DANFE layout to check, print or archive it. Several XMLs at once become a ZIP. All on your device, without uploading the XML.</string>
     <string name="ilyp_tool_sanitize_pdf_name">Sanitize PDF</string>
     <string name="ilyp_tool_sanitize_pdf_desc">Remove JavaScript, attached files, external links, metadata and hidden content from a PDF, with a report of what was found and removed.</string>
-    <string name="ilyp_tool_epub_to_pdf_name">EPUB to PDF</string>
-    <string name="ilyp_tool_epub_to_pdf_desc">Convert an EPUB e-book into a PDF, with an optional table of contents and page numbers.</string>
-    <string name="ilyp_tool_pdf_to_epub_name">PDF to EPUB</string>
-    <string name="ilyp_tool_pdf_to_epub_desc">Turn a PDF into an EPUB e-book that reflows on phones, tablets and e-readers.</string>
-    <string name="ilyp_tool_pdf_to_html_name">PDF to HTML</string>
-    <string name="ilyp_tool_pdf_to_html_desc">Convert a PDF into a web page (HTML) with its images embedded.</string>
-    <string name="ilyp_tool_markdown_to_pdf_name">Markdown to PDF</string>
-    <string name="ilyp_tool_markdown_to_pdf_desc">Paste or upload Markdown, see a live preview and download a clean PDF.</string>
-    <string name="ilyp_tool_eml_to_pdf_name">Email to PDF</string>
-    <string name="ilyp_tool_eml_to_pdf_desc">Convert an .eml email into a PDF with sender, recipients, date, subject, body and the list of attachments.</string>
-    <string name="ilyp_tool_csv_to_pdf_name">CSV to PDF</string>
-    <string name="ilyp_tool_csv_to_pdf_desc">Turn a CSV file into a paginated PDF table, with the header repeated on every page.</string>
     <string name="ilyp_tool_heic_to_pdf_name">HEIC to PDF</string>
     <string name="ilyp_tool_heic_to_pdf_desc">Turn iPhone HEIC photos into one PDF, many at once, right in your browser: your photos never leave your device.</string>
     <string name="ilyp_tool_heic_to_jpg_name">HEIC to JPG</string>
@@ -113,6 +101,18 @@
     <string name="ilyp_tool_pdf_to_png_desc">Save the PDF pages you choose as PNG images at the resolution you pick, in a ZIP.</string>
     <string name="ilyp_tool_pdf_to_svg_name">PDF to SVG</string>
     <string name="ilyp_tool_pdf_to_svg_desc">Convert each page of a PDF into an SVG file with selectable text, in your browser.</string>
+    <string name="ilyp_tool_epub_to_pdf_name">EPUB to PDF</string>
+    <string name="ilyp_tool_epub_to_pdf_desc">Convert an EPUB e-book into a PDF, with an optional table of contents and page numbers.</string>
+    <string name="ilyp_tool_pdf_to_epub_name">PDF to EPUB</string>
+    <string name="ilyp_tool_pdf_to_epub_desc">Turn a PDF into an EPUB e-book that reflows on phones, tablets and e-readers.</string>
+    <string name="ilyp_tool_pdf_to_html_name">PDF to HTML</string>
+    <string name="ilyp_tool_pdf_to_html_desc">Convert a PDF into a web page (HTML) with its images embedded.</string>
+    <string name="ilyp_tool_markdown_to_pdf_name">Markdown to PDF</string>
+    <string name="ilyp_tool_markdown_to_pdf_desc">Paste or upload Markdown, see a live preview and download a clean PDF.</string>
+    <string name="ilyp_tool_eml_to_pdf_name">Email to PDF</string>
+    <string name="ilyp_tool_eml_to_pdf_desc">Convert an .eml/.msg email into a PDF with sender, recipients, date, subject, body and the list of attachments.</string>
+    <string name="ilyp_tool_csv_to_pdf_name">CSV to PDF</string>
+    <string name="ilyp_tool_csv_to_pdf_desc">Turn a CSV file into a paginated PDF table, with the header repeated on every page.</string>
     <string name="ilyp_field_pageNumbers_label">Split after pages</string>
     <string name="ilyp_field_pageNumbers_hint">E.g. 2,5 makes parts 1–2, 3–5 and the rest</string>
     <string name="ilyp_field_customMode_label">Mode</string>
@@ -205,6 +205,8 @@
     <string name="ilyp_field_removeXMPMetadata_label">Remove XMP metadata</string>
     <string name="ilyp_field_removeXMPMetadata_true">Yes</string>
     <string name="ilyp_field_removeXMPMetadata_false">No</string>
+    <string name="ilyp_field_pageRange_label">Pages</string>
+    <string name="ilyp_field_pageRange_hint">Leave empty for all. Example: 1-3,5</string>
     <string name="ilyp_field_includeTableOfContents_label">Table of contents</string>
     <string name="ilyp_field_includeTableOfContents_true">Include</string>
     <string name="ilyp_field_includeTableOfContents_false">Don\'t include</string>
@@ -221,7 +223,7 @@
     <string name="ilyp_field_pageSize_label">Page size</string>
     <string name="ilyp_field_pageSize_A4">A4</string>
     <string name="ilyp_field_pageSize_Letter">US Letter</string>
-    <string name="ilyp_field_inlineImages_label">Images in the message</string>
+    <string name="ilyp_field_inlineImages_label">Images in the message (EML)</string>
     <string name="ilyp_field_inlineImages_true">Include inline images</string>
     <string name="ilyp_field_inlineImages_false">Leave them out</string>
     <string name="ilyp_field_inlineImages_hint">Attachments are always listed at the end of the PDF.</string>
@@ -232,8 +234,6 @@
     <string name="ilyp_field_monospace_label">Font</string>
     <string name="ilyp_field_monospace_false">Proportional</string>
     <string name="ilyp_field_monospace_true">Monospace</string>
-    <string name="ilyp_field_pageRange_label">Pages</string>
-    <string name="ilyp_field_pageRange_hint">Leave empty for all. Example: 1-3,5</string>
     <string name="ilyp_error_unknown_tool">This tool doesn’t exist.</string>
     <string name="ilyp_error_no_file">Choose a file to continue.</string>
     <string name="ilyp_error_too_many_files">Too many files for this tool. Remove some and try again.</string>
@@ -247,4 +247,5 @@
     <string name="ilyp_error_wrong_type">%1$s isn’t supported by this tool.</string>
     <string name="ilyp_error_no_tables">We found no tables in this PDF. Try “Extract text”.</string>
     <string name="ilyp_error_invalid_output">The generated file did not pass validation. Please try again.</string>
+    <string name="ilyp_error_msg_missing_date">The MSG file is missing date information. Export the message as EML in Outlook and try again.</string>
 </resources>

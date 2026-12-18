@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-mel ke PDF",
-      "desc": "Tukar e-mel .eml kepada PDF dengan pengirim, penerima, tarikh, subjek, kandungan dan senarai lampiran."
+      "desc": "Tukar e-mel .eml/.msg kepada PDF dengan pengirim, penerima, tarikh, subjek, kandungan dan senarai lampiran."
     },
     "csv-to-pdf": {
       "name": "CSV ke PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Imej dalam mesej",
+      "label": "Imej dalam mesej (EML)",
       "true": "Sertakan imej sebaris",
       "false": "Tinggalkan",
       "hint": "Lampiran sentiasa disenaraikan di hujung PDF."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Fail .eml sahaja. Mesej .msg Outlook tidak disokong: dalam Outlook, simpan dahulu e-mel sebagai .eml (atau seret ke desktop).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Anda menerima satu fail HTML dengan imej terbenam; ZIP hanya apabila halaman memerlukan fail berasingan."
   },
   "errors": {
-    "invalid_output": "Fail yang dijana tidak lulus pengesahan. Sila cuba lagi."
+    "invalid_output": "Fail yang dijana tidak lulus pengesahan. Sila cuba lagi.",
+    "msg_missing_date": "Maklumat tarikh dalam fail MSG tidak lengkap. Eksport mesej sebagai EML dalam Outlook dan cuba lagi."
   }
 }

@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-postadan PDF'e",
-      "desc": ".eml e-postayı gönderen, alıcılar, tarih, konu, gövde ve ek listesiyle PDF'e dönüştürün."
+      "desc": ".eml/.msg e-postayı gönderen, alıcılar, tarih, konu, gövde ve ek listesiyle PDF'e dönüştürün."
     },
     "csv-to-pdf": {
       "name": "CSV'den PDF'e",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Mesajdaki görseller",
+      "label": "Mesajdaki görseller (EML)",
       "true": "Gövdedeki görselleri ekle",
       "false": "Dışarıda bırak",
       "hint": "Ekler her zaman PDF'in sonunda listelenir."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Yalnızca .eml dosyaları. Outlook .msg iletileri desteklenmez: Outlook'ta e-postayı önce .eml olarak kaydedin (veya masaüstüne sürükleyin).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Görselleri gömülü tek bir HTML dosyası alırsınız; ZIP yalnızca sayfa ayrı dosyalara ihtiyaç duyduğunda."
   },
   "errors": {
-    "invalid_output": "Oluşturulan dosya doğrulamadan geçemedi. Lütfen tekrar deneyin."
+    "invalid_output": "Oluşturulan dosya doğrulamadan geçemedi. Lütfen tekrar deneyin.",
+    "msg_missing_date": "MSG dosyasında tarih bilgileri eksik. İletiyi Outlook üzerinden EML olarak dışa aktarın ve yeniden deneyin."
   }
 }

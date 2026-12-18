@@ -48,7 +48,7 @@ describe("i18n", () => {
         if (f.kind === "select") for (const c of f.choices) expect(get(m, `fields.${f.name}.${choiceKey(c)}`), `${f.name}.${c}`).toBeTypeOf("string");
       }
     }
-    for (const c of ["unknown_tool", "no_file", "too_many_files", "too_large", "bad_type", "missing_field", "bad_request", "upstream", "unavailable", "network", "no_tables"])
+    for (const c of ["unknown_tool", "no_file", "too_many_files", "too_large", "bad_type", "missing_field", "bad_request", "upstream", "unavailable", "network", "no_tables", "msg_missing_date"])
       expect(get(m, `errors.${c}`), c).toBeTypeOf("string");
   });
 

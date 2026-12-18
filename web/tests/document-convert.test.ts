@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { zip } from "@/lib/scan/zip";
 import { describe, expect, it } from "vitest";
 import { PDFDocument } from "pdf-lib";
@@ -134,7 +135,51 @@ describe("convert route", () => {
     const archive = await convert([page, { name: "img.png", data: enc("image") }]);
     expect(archive.headers.get("content-type")).toBe("application/zip");
   });
-  it("rejects Outlook MSG even if the content resembles EML", async () => {
+  // Synthetic OLE2 message with an IPM.Note class, Unicode body and four MAPI timestamps.
+  const msg = () => readFileSync("tests/fixtures/mail.msg");
+  it("sends MSG unchanged with its own MIME type even when inline images are enabled", async () => {
+    const data = msg();
+    const response = await convertTool("eml-to-pdf", form("mail.MSG", data, { inlineImages: "true" }), async (path, fd) => {
+      expect(path).toBe("/api/v1/convert/eml/pdf");
+      const file = fd.get("fileInput") as File;
+      expect(file.name).toBe("mail.msg");
+      expect(file.type).toBe("application/vnd.ms-outlook");
+      expect(Buffer.from(await file.arrayBuffer())).toEqual(data);
+      return new Response("%PDF-1.7\n%%EOF");
+    });
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-disposition")).toContain("mail.pdf");
+  });
+  it("rejects truncated, non-mail and cyclic compound documents", async () => {
+    const other = msg();
+    other.write("IPM.Task", other.indexOf(Buffer.from("IPM.Note", "utf16le")), "utf16le");
+    const cyclic = msg();
+    const root = (cyclic.readUInt32LE(48) + 1) * 512;
+    const child = cyclic.readUInt32LE(root + 76);
+    cyclic.writeUInt32LE(child, root + child * 128 + 68);
+    for (const data of [msg().subarray(0, 512), other, cyclic]) {
+      expect((await convertTool("eml-to-pdf", form("bad.msg", data), never)).status).toBe(400);
+    }
+    expect((await convertTool("eml-to-pdf", form("bad.eml", msg()), never)).status).toBe(400);
+  });
+  it("returns a useful error for undated mail and suppresses Stirling date exceptions without retry", async () => {
+    const undated = msg();
+    const date = Buffer.alloc(8);
+    date.writeBigUInt64LE(134105256000000000n);
+    for (let i = undated.indexOf(date); i >= 0; i = undated.indexOf(date)) undated.fill(0, i, i + 8);
+    const local = await convertTool("eml-to-pdf", form("undated.msg", undated), never);
+    expect(local.status).toBe(422);
+    expect(await local.json()).toEqual({ error: "msg_missing_date" });
+    let calls = 0;
+    const upstream = await convertTool("eml-to-pdf", form("partial.msg", msg()), async () => {
+      calls++;
+      return new Response("Cannot invoke &quot;java.util.Date.clone()&quot; because &quot;this.creationDate&quot; is null", { status: 500 });
+    });
+    expect(calls).toBe(1);
+    expect(upstream.status).toBe(422);
+    expect(await upstream.json()).toEqual({ error: "msg_missing_date" });
+  });
+  it("rejects EML renamed to MSG", async () => {
     expect((await convertTool("eml-to-pdf", form("mail.msg", eml("Subject: test")), never)).status).toBe(400);
   });
   it("CSV → PDF runs locally and answers a valid PDF", async () => {

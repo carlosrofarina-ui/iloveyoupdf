@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-mail do PDF",
-      "desc": "Převeďte e-mail .eml do PDF s odesílatelem, příjemci, datem, předmětem, textem a seznamem příloh."
+      "desc": "Převeďte e-mail .eml/.msg do PDF s odesílatelem, příjemci, datem, předmětem, textem a seznamem příloh."
     },
     "csv-to-pdf": {
       "name": "CSV do PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Obrázky ve zprávě",
+      "label": "Obrázky ve zprávě (EML)",
       "true": "Zahrnout vložené obrázky",
       "false": "Vynechat",
       "hint": "Přílohy jsou vždy uvedeny na konci PDF."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Pouze soubory .eml. Zprávy .msg z Outlooku nejsou podporovány: v Outlooku nejdříve uložte e-mail jako .eml (nebo jej přetáhněte na plochu).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Dostanete jeden soubor HTML s vloženými obrázky; ZIP jen tehdy, když stránka potřebuje samostatné soubory."
   },
   "errors": {
-    "invalid_output": "Vytvořený soubor neprošel kontrolou. Zkuste to znovu."
+    "invalid_output": "Vytvořený soubor neprošel kontrolou. Zkuste to znovu.",
+    "msg_missing_date": "V souboru MSG chybí údaje o datu. Exportujte zprávu z Outlooku jako EML a zkuste to znovu."
   }
 }
