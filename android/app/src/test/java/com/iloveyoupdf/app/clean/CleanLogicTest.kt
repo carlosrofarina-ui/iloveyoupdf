@@ -49,8 +49,8 @@ class CleanLogicTest {
     }
 
     @Test fun `split by size`() {
-        assertEquals(CleanLogic.SizePlan(listOf(listOf(0, 1), listOf(2, 3), listOf(4)), emptyList()), CleanLogic.planBySize(listOf(4, 4, 4, 4, 4), 10))
-        assertEquals(CleanLogic.SizePlan(listOf(listOf(0), listOf(1), listOf(2, 3)), listOf(1)), CleanLogic.planBySize(listOf(3, 15, 3, 3), 10))
+        assertEquals(CleanLogic.SizePlan(listOf(listOf(0, 1), listOf(2, 3), listOf(4)), emptyList()), CleanLogic.planBySize(listOf<Int>(4, 4, 4, 4, 4), 10))
+        assertEquals(CleanLogic.SizePlan(listOf(listOf(0), listOf(1), listOf(2, 3)), listOf(1)), CleanLogic.planBySize(listOf<Long>(3, 15, 3, 3), 10L))
     }
 
     @Test fun `bookmark ranges and names`() {
