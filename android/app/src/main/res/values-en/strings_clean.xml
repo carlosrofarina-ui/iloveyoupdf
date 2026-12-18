@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Remover páginas em branco/duplicadas e dividir por tamanho/marcadores (ui/clean); same texts as web/messages/clean. -->
+<resources>
+    <string name="ilyp_clean_bad_pdf">This PDF could not be read. It may be damaged or password-protected.</string>
+    <string name="ilyp_clean_nothing">No pages are marked for removal.</string>
+    <string name="ilyp_clean_keep_one">Every page is marked. Keep at least one.</string>
+    <string name="ilyp_clean_size_bad">Enter a number greater than zero.</string>
+    <string name="ilyp_clean_choose">Choose PDF</string>
+    <string name="ilyp_clean_other">Another PDF</string>
+    <string name="ilyp_clean_analyzing">Analyzing page %1$d of %2$d…</string>
+    <string name="ilyp_clean_sensitivity">Sensitivity</string>
+    <string name="ilyp_clean_sens_low">Low: only completely white pages</string>
+    <string name="ilyp_clean_sens_medium">Medium: ignores dust and scan edges</string>
+    <string name="ilyp_clean_sens_high">High: also nearly empty pages</string>
+    <string name="ilyp_clean_sens_hint">Pages with any selectable text are never treated as blank.</string>
+    <string name="ilyp_clean_blank_hint">Tap a page to change the choice before removing.</string>
+    <string name="ilyp_clean_dup_hint">The first page of each group is kept. Tap pages to choose others.</string>
+    <string name="ilyp_clean_by_text">Same text</string>
+    <string name="ilyp_clean_by_image">Same image</string>
+    <string name="ilyp_clean_group">Group %1$d: pages %2$s</string>
+    <string name="ilyp_clean_size_label">Maximum size of each part</string>
+    <string name="ilyp_clean_size_hint">Use 10 MB for email or your portal’s limit.</string>
+    <string name="ilyp_clean_part_row">Part %1$d: %2$s, %3$s</string>
+    <string name="ilyp_clean_no_bookmarks">This PDF has no bookmarks (the side outline), so there is nowhere to split. Use Split PDF by page numbers, or export the PDF with bookmarks from the original program.</string>
+    <string name="ilyp_clean_level">Bookmark level</string>
+    <string name="ilyp_clean_level_n">Level %1$d</string>
+    <string name="ilyp_clean_level_hint">Level 1 splits at chapters; deeper levels also split at sections.</string>
+    <string name="ilyp_clean_range">pages %1$d–%2$d</string>
+    <string name="ilyp_clean_local">Everything happens on the device: the file is not uploaded.</string>
+    <string name="ilyp_clean_will_remove">Removed</string>
+    <string name="ilyp_clean_keeps">Kept</string>
+    <string name="ilyp_clean_page">Page %1$d</string>
+    <string name="ilyp_clean_save">Save</string>
+    <string name="ilyp_clean_run_size">Split into parts of up to %1$s MB</string>
+    <plurals name="ilyp_clean_pages">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+    <plurals name="ilyp_clean_blank_found">
+        <item quantity="one">%d blank page will be removed.</item>
+        <item quantity="other">%d blank pages will be removed.</item>
+    </plurals>
+    <plurals name="ilyp_clean_dup_found">
+        <item quantity="one">%d group of duplicate pages.</item>
+        <item quantity="other">%d groups of duplicate pages.</item>
+    </plurals>
+    <plurals name="ilyp_clean_parts_done">
+        <item quantity="one">%d part created.</item>
+        <item quantity="other">%d parts created.</item>
+    </plurals>
+    <plurals name="ilyp_clean_oversized">
+        <item quantity="one">Page %1$s alone is over %2$s MB, so it is in a part of its own. Compress the PDF first if the limit is strict.</item>
+        <item quantity="other">Pages %1$s are each over %2$s MB alone, so each is in a part of its own. Compress the PDF first if the limit is strict.</item>
+    </plurals>
+    <plurals name="ilyp_clean_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="ilyp_clean_run_bookmarks">
+        <item quantity="one">Split into %d file</item>
+        <item quantity="other">Split into %d files</item>
+    </plurals>
+    <plurals name="ilyp_clean_run_remove">
+        <item quantity="one">Remove %d page</item>
+        <item quantity="other">Remove %d pages</item>
+    </plurals>
+</resources>

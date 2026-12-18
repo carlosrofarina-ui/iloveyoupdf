@@ -113,6 +113,14 @@
     <string name="ilyp_tool_eml_to_pdf_desc">Converta um e-mail .eml/.msg em PDF com remetente, destinatários, data, assunto, corpo e a lista de anexos.</string>
     <string name="ilyp_tool_csv_to_pdf_name">CSV para PDF</string>
     <string name="ilyp_tool_csv_to_pdf_desc">Transforme um arquivo CSV em tabela PDF paginada, com o cabeçalho repetido em todas as páginas.</string>
+    <string name="ilyp_tool_remove_blank_pages_name">Remover páginas em branco</string>
+    <string name="ilyp_tool_remove_blank_pages_desc">Encontre e remova páginas em branco, mesmo de documentos escaneados com poeira ou bordas, vendo antes o que vai sair.</string>
+    <string name="ilyp_tool_remove_duplicate_pages_name">Remover páginas duplicadas</string>
+    <string name="ilyp_tool_remove_duplicate_pages_desc">Ache páginas repetidas pelo texto ou pela imagem e escolha quais ficam em cada grupo.</string>
+    <string name="ilyp_tool_split_pdf_by_size_name">Dividir PDF por tamanho</string>
+    <string name="ilyp_tool_split_pdf_by_size_desc">Divida um PDF em partes de até X MB para enviar por e-mail ou portais, e baixe tudo num ZIP.</string>
+    <string name="ilyp_tool_split_pdf_by_bookmarks_name">Dividir PDF por marcadores</string>
+    <string name="ilyp_tool_split_pdf_by_bookmarks_desc">Separe um PDF em um arquivo por capítulo usando os marcadores do sumário, com o título no nome de cada arquivo.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir depois das páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ex.: 2,5 cria partes 1–2, 3–5 e o resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>

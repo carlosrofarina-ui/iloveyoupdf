@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "빈 페이지 삭제",
+      "desc": "먼지나 어두운 가장자리가 있는 스캔에서도 빈 페이지를 찾아 삭제하고, 삭제 전에 미리 확인하세요."
+    },
+    "remove-duplicate-pages": {
+      "name": "중복 페이지 삭제",
+      "desc": "텍스트나 이미지로 반복된 페이지를 찾고 그룹마다 남길 페이지를 고르세요."
+    },
+    "split-pdf-by-size": {
+      "name": "크기로 PDF 분할",
+      "desc": "이메일이나 포털용으로 PDF를 최대 X MB씩 나누고 ZIP으로 한 번에 받으세요."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "책갈피로 PDF 분할",
+      "desc": "책갈피를 이용해 PDF를 장마다 파일로 나누고 각 파일 이름을 제목으로 지정합니다."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {#페이지} other {#페이지}}",
+    "other": "다른 PDF",
+    "badPdf": "이 PDF를 읽을 수 없습니다. 손상되었거나 암호로 보호되어 있을 수 있습니다.",
+    "analyzing": "{total}페이지 중 {n}페이지 분석 중…",
+    "sensitivity": "민감도",
+    "sens_low": "낮음: 완전히 흰 페이지만",
+    "sens_medium": "보통: 먼지와 스캔 가장자리 무시",
+    "sens_high": "높음: 거의 빈 페이지도 포함",
+    "sensHint": "선택 가능한 텍스트가 있는 페이지는 빈 페이지로 보지 않습니다.",
+    "blankFound": "{count, plural, =0 {빈 페이지를 찾지 못했습니다.} one {빈 페이지 #개가 삭제됩니다.} other {빈 페이지 #개가 삭제됩니다.}}",
+    "blankHint": "삭제하기 전에 페이지를 눌러 선택을 바꿀 수 있습니다.",
+    "dupFound": "{count, plural, =0 {중복 페이지를 찾지 못했습니다.} one {중복 페이지 그룹 #개.} other {중복 페이지 그룹 #개.}}",
+    "dupHint": "각 그룹에서 첫 페이지가 남습니다. 다른 페이지를 고르려면 눌러 주세요.",
+    "group": "그룹 {n}: {pages}페이지",
+    "byText": "같은 텍스트",
+    "byImage": "같은 이미지",
+    "page": "{n}페이지",
+    "willRemove": "삭제",
+    "keeps": "유지",
+    "runRemove": "{count, plural, =0 {삭제할 페이지 없음} one {#페이지 삭제} other {#페이지 삭제}}",
+    "nothing": "삭제하도록 표시된 페이지가 없습니다.",
+    "keepOne": "모든 페이지가 표시되었습니다. 최소 한 페이지는 남겨 주세요.",
+    "sizeLabel": "각 부분의 최대 크기",
+    "sizeHint": "파일 크기는 {size}입니다. 이메일은 10 MB 또는 포털 한도를 입력하세요.",
+    "sizeBad": "0보다 큰 숫자를 입력하세요.",
+    "splitting": "분할 중… {pct}%",
+    "runSize": "최대 {mb} MB씩 분할",
+    "partsDone": "{count, plural, one {#개 부분을 만들었습니다.} other {#개 부분을 만들었습니다.}}",
+    "partRow": "부분 {n}: {pages, plural, one {#페이지} other {#페이지}}, {size}",
+    "oversized": "{count, plural, one {{pages}페이지는 혼자서 {mb} MB를 넘어 별도 부분이 되었습니다.} other {{pages}페이지는 각각 혼자서 {mb} MB를 넘어 각각 별도 부분이 되었습니다.}} 한도가 엄격하면 먼저 PDF를 압축하세요.",
+    "noBookmarks": "이 PDF에는 책갈피(옆 목차)가 없어 나눌 위치가 없습니다. 페이지로 PDF 분할을 사용하거나 원본 프로그램에서 책갈피를 포함해 PDF로 내보내세요.",
+    "level": "책갈피 수준",
+    "levelN": "수준 {n}",
+    "levelHint": "수준 1은 장별로, 더 깊은 수준은 절별로도 나눕니다.",
+    "files": "{count, plural, one {파일 #개} other {파일 #개}}",
+    "front": "첫 책갈피 이전",
+    "range": "{from}–{to}페이지",
+    "runBookmarks": "{count, plural, one {파일 #개로 분할} other {파일 #개로 분할}}"
+  }
+}

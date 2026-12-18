@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Usuń puste strony",
+      "desc": "Znajdź i usuń puste strony, także w skanach z kurzem lub ciemnymi krawędziami, widząc najpierw, co zniknie."
+    },
+    "remove-duplicate-pages": {
+      "name": "Usuń zduplikowane strony",
+      "desc": "Znajdź powtórzone strony po tekście lub obrazie i wybierz, które zostają w każdej grupie."
+    },
+    "split-pdf-by-size": {
+      "name": "Podziel PDF według rozmiaru",
+      "desc": "Podziel PDF na części do X MB do e-maila lub portali i pobierz wszystko w ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Podziel PDF według zakładek",
+      "desc": "Podziel PDF na osobny plik dla każdego rozdziału według zakładek, z tytułem w nazwie pliku."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# strona} other {# stron}}",
+    "other": "Inny PDF",
+    "badPdf": "Nie udało się odczytać tego PDF. Może być uszkodzony lub chroniony hasłem.",
+    "analyzing": "Analiza strony {n} z {total}…",
+    "sensitivity": "Czułość",
+    "sens_low": "Niska: tylko całkowicie białe strony",
+    "sens_medium": "Średnia: ignoruje kurz i krawędzie skanu",
+    "sens_high": "Wysoka: także prawie puste strony",
+    "sensHint": "Strony z zaznaczalnym tekstem nigdy nie są uznawane za puste.",
+    "blankFound": "{count, plural, =0 {Nie znaleziono pustych stron.} one {Zostanie usunięta # pusta strona.} other {Liczba pustych stron do usunięcia: #.}}",
+    "blankHint": "Dotknij strony, aby zmienić wybór przed usunięciem.",
+    "dupFound": "{count, plural, =0 {Nie znaleziono zduplikowanych stron.} one {# grupa zduplikowanych stron.} other {Grupy zduplikowanych stron: #.}}",
+    "dupHint": "W każdej grupie zostaje pierwsza strona. Dotknij stron, aby wybrać inne.",
+    "group": "Grupa {n}: strony {pages}",
+    "byText": "Ten sam tekst",
+    "byImage": "Ten sam obraz",
+    "page": "Strona {n}",
+    "willRemove": "Usunięta",
+    "keeps": "Zostaje",
+    "runRemove": "{count, plural, =0 {Nic do usunięcia} one {Usuń # stronę} other {Usuń strony: #}}",
+    "nothing": "Żadna strona nie jest zaznaczona do usunięcia.",
+    "keepOne": "Wszystkie strony są zaznaczone. Zostaw co najmniej jedną.",
+    "sizeLabel": "Maksymalny rozmiar części",
+    "sizeHint": "Plik ma {size}. Użyj 10 MB dla e-maila lub limitu portalu.",
+    "sizeBad": "Wpisz liczbę większą od zera.",
+    "splitting": "Dzielenie… {pct}%",
+    "runSize": "Podziel na części do {mb} MB",
+    "partsDone": "{count, plural, one {Utworzono # część.} other {Utworzono części: #.}}",
+    "partRow": "Część {n}: {pages, plural, one {# strona} other {stron: #}}, {size}",
+    "oversized": "{count, plural, one {Strona {pages} sama przekracza {mb} MB i trafiła do osobnej części.} other {Strony {pages} same przekraczają {mb} MB i trafiły do osobnych części.}} Najpierw skompresuj PDF, jeśli limit jest sztywny.",
+    "noBookmarks": "Ten PDF nie ma zakładek (bocznego spisu treści), więc nie ma gdzie dzielić. Użyj Podziel PDF według stron albo wyeksportuj PDF z zakładkami z programu źródłowego.",
+    "level": "Poziom zakładek",
+    "levelN": "Poziom {n}",
+    "levelHint": "Poziom 1 dzieli na rozdziały; głębsze poziomy dzielą też na sekcje.",
+    "files": "{count, plural, one {# plik} other {plików: #}}",
+    "front": "Przed pierwszą zakładką",
+    "range": "strony {from}–{to}",
+    "runBookmarks": "{count, plural, one {Podziel na # plik} other {Podziel na pliki: #}}"
+  }
+}

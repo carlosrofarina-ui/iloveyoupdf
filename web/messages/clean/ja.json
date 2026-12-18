@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "白紙ページを削除",
+      "desc": "ほこりや黒い縁のあるスキャンでも白紙ページを見つけて削除。削除前に確認できます。"
+    },
+    "remove-duplicate-pages": {
+      "name": "重複ページを削除",
+      "desc": "テキストや画像で重複ページを見つけ、各グループで残すページを選べます。"
+    },
+    "split-pdf-by-size": {
+      "name": "サイズでPDFを分割",
+      "desc": "メールやポータル用にPDFを最大X MBずつに分割し、ZIPでまとめてダウンロード。"
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "しおりでPDFを分割",
+      "desc": "しおりを使ってPDFを章ごとのファイルに分割し、各ファイルに見出しの名前を付けます。"
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# ページ} other {# ページ}}",
+    "other": "別のPDF",
+    "badPdf": "このPDFを読み込めませんでした。破損しているか、パスワードで保護されている可能性があります。",
+    "analyzing": "{total} ページ中 {n} ページ目を解析中…",
+    "sensitivity": "感度",
+    "sens_low": "低: 完全に白いページのみ",
+    "sens_medium": "中: ほこりやスキャンの縁は無視",
+    "sens_high": "高: ほぼ空のページも対象",
+    "sensHint": "選択できるテキストがあるページは白紙と見なしません。",
+    "blankFound": "{count, plural, =0 {白紙ページは見つかりませんでした。} one {# ページの白紙ページを削除します。} other {# ページの白紙ページを削除します。}}",
+    "blankHint": "削除前に、ページをタップして選択を変更できます。",
+    "dupFound": "{count, plural, =0 {重複ページは見つかりませんでした。} one {重複ページのグループが # 件あります。} other {重複ページのグループが # 件あります。}}",
+    "dupHint": "各グループでは最初のページが残ります。ページをタップして別のページを選べます。",
+    "group": "グループ {n}: ページ {pages}",
+    "byText": "同じテキスト",
+    "byImage": "同じ画像",
+    "page": "ページ {n}",
+    "willRemove": "削除",
+    "keeps": "残す",
+    "runRemove": "{count, plural, =0 {削除するページなし} one {# ページを削除} other {# ページを削除}}",
+    "nothing": "削除するページが選ばれていません。",
+    "keepOne": "すべてのページが選ばれています。少なくとも 1 ページは残してください。",
+    "sizeLabel": "各パートの最大サイズ",
+    "sizeHint": "ファイルは {size} です。メールなら 10 MB、またはポータルの上限を指定してください。",
+    "sizeBad": "0 より大きい数値を入力してください。",
+    "splitting": "分割中… {pct}%",
+    "runSize": "最大 {mb} MB ずつに分割",
+    "partsDone": "{count, plural, one {# 個のパートを作成しました。} other {# 個のパートを作成しました。}}",
+    "partRow": "パート {n}: {pages, plural, one {# ページ} other {# ページ}}、{size}",
+    "oversized": "{count, plural, one {ページ {pages} は単独で {mb} MB を超えるため、個別のパートにしました。} other {ページ {pages} はそれぞれ単独で {mb} MB を超えるため、個別のパートにしました。}}上限が厳しい場合は、先にPDFを圧縮してください。",
+    "noBookmarks": "このPDFにはしおり(サイドの目次)がないため、分割位置がありません。ページ指定のPDF分割を使うか、元のアプリからしおり付きでPDFを書き出してください。",
+    "level": "しおりのレベル",
+    "levelN": "レベル {n}",
+    "levelHint": "レベル 1 は章ごと、深いレベルは節ごとにも分割します。",
+    "files": "{count, plural, one {# ファイル} other {# ファイル}}",
+    "front": "最初のしおりより前",
+    "range": "ページ {from}–{to}",
+    "runBookmarks": "{count, plural, one {# ファイルに分割} other {# ファイルに分割}}"
+  }
+}

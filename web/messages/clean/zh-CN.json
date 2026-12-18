@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "删除空白页",
+      "desc": "查找并删除空白页，即使是有灰尘或黑边的扫描件也可以，删除前先预览。"
+    },
+    "remove-duplicate-pages": {
+      "name": "删除重复页",
+      "desc": "按文字或图像找出重复页面，并在每组中选择要保留的页面。"
+    },
+    "split-pdf-by-size": {
+      "name": "按大小拆分 PDF",
+      "desc": "将 PDF 拆分为每份不超过 X MB，便于邮件或门户上传，并打包为 ZIP 下载。"
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "按书签拆分 PDF",
+      "desc": "按书签把 PDF 拆成每章一个文件，文件名使用标题。"
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# 页} other {# 页}}",
+    "other": "其他 PDF",
+    "badPdf": "无法读取此 PDF。它可能已损坏或受密码保护。",
+    "analyzing": "正在分析第 {n} 页，共 {total} 页…",
+    "sensitivity": "灵敏度",
+    "sens_low": "低：仅完全空白的页面",
+    "sens_medium": "中：忽略灰尘和扫描边缘",
+    "sens_high": "高：几乎空白的页面也算",
+    "sensHint": "含有可选择文字的页面永远不会被视为空白页。",
+    "blankFound": "{count, plural, =0 {未发现空白页。} one {将删除 # 个空白页。} other {将删除 # 个空白页。}}",
+    "blankHint": "删除前可点按页面更改选择。",
+    "dupFound": "{count, plural, =0 {未发现重复页。} one {# 组重复页。} other {# 组重复页。}}",
+    "dupHint": "每组默认保留第一页。点按页面可选择其他页面。",
+    "group": "第 {n} 组：第 {pages} 页",
+    "byText": "文字相同",
+    "byImage": "图像相同",
+    "page": "第 {n} 页",
+    "willRemove": "删除",
+    "keeps": "保留",
+    "runRemove": "{count, plural, =0 {没有要删除的页面} one {删除 # 页} other {删除 # 页}}",
+    "nothing": "没有标记要删除的页面。",
+    "keepOne": "所有页面都被标记了。请至少保留一页。",
+    "sizeLabel": "每份的最大大小",
+    "sizeHint": "文件大小为 {size}。邮件可用 10 MB，或填写门户的限制。",
+    "sizeBad": "请输入大于零的数字。",
+    "splitting": "正在拆分… {pct}%",
+    "runSize": "拆分为每份不超过 {mb} MB",
+    "partsDone": "{count, plural, one {已生成 # 份。} other {已生成 # 份。}}",
+    "partRow": "第 {n} 份：{pages, plural, one {# 页} other {# 页}}，{size}",
+    "oversized": "{count, plural, one {第 {pages} 页单独就超过 {mb} MB，已单独成一份。} other {第 {pages} 页各自单独就超过 {mb} MB，已各自单独成份。}}如果限制严格，请先压缩 PDF。",
+    "noBookmarks": "此 PDF 没有书签（侧边目录），因此无处拆分。请使用按页码拆分 PDF，或从原程序导出带书签的 PDF。",
+    "level": "书签级别",
+    "levelN": "第 {n} 级",
+    "levelHint": "第 1 级按章拆分；更深的级别还会按节拆分。",
+    "files": "{count, plural, one {# 个文件} other {# 个文件}}",
+    "front": "第一个书签之前",
+    "range": "第 {from}–{to} 页",
+    "runBookmarks": "{count, plural, one {拆分为 # 个文件} other {拆分为 # 个文件}}"
+  }
+}

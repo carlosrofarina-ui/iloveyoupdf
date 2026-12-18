@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Supprimer les pages blanches",
+      "desc": "Trouvez et supprimez les pages blanches, même dans des scans avec poussière ou bords sombres, en voyant d'abord ce qui sera retiré."
+    },
+    "remove-duplicate-pages": {
+      "name": "Supprimer les pages en double",
+      "desc": "Repérez les pages répétées par leur texte ou leur image et choisissez celles à garder dans chaque groupe."
+    },
+    "split-pdf-by-size": {
+      "name": "Diviser un PDF par taille",
+      "desc": "Divisez un PDF en parties de X Mo maximum pour l'e-mail ou les portails, et téléchargez le tout en ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Diviser un PDF par signets",
+      "desc": "Séparez un PDF en un fichier par chapitre grâce à ses signets, chaque fichier portant son titre."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "other": "Autre PDF",
+    "badPdf": "Impossible de lire ce PDF. Il est peut-être endommagé ou protégé par mot de passe.",
+    "analyzing": "Analyse de la page {n} sur {total}…",
+    "sensitivity": "Sensibilité",
+    "sens_low": "Faible : pages entièrement blanches",
+    "sens_medium": "Moyenne : ignore poussière et bords de scan",
+    "sens_high": "Élevée : aussi les pages presque vides",
+    "sensHint": "Une page avec du texte sélectionnable n'est jamais considérée comme blanche.",
+    "blankFound": "{count, plural, =0 {Aucune page blanche trouvée.} one {# page blanche sera supprimée.} other {# pages blanches seront supprimées.}}",
+    "blankHint": "Touchez une page pour changer le choix avant de supprimer.",
+    "dupFound": "{count, plural, =0 {Aucune page en double trouvée.} one {# groupe de pages en double.} other {# groupes de pages en double.}}",
+    "dupHint": "Dans chaque groupe, la première page est gardée. Touchez des pages pour en choisir d'autres.",
+    "group": "Groupe {n} : pages {pages}",
+    "byText": "Même texte",
+    "byImage": "Même image",
+    "page": "Page {n}",
+    "willRemove": "Retirée",
+    "keeps": "Gardée",
+    "runRemove": "{count, plural, =0 {Rien à supprimer} one {Supprimer # page} other {Supprimer # pages}}",
+    "nothing": "Aucune page n'est marquée pour suppression.",
+    "keepOne": "Toutes les pages sont marquées. Gardez-en au moins une.",
+    "sizeLabel": "Taille maximale de chaque partie",
+    "sizeHint": "Le fichier fait {size}. Utilisez 10 Mo pour l'e-mail ou la limite du portail.",
+    "sizeBad": "Saisissez un nombre supérieur à zéro.",
+    "splitting": "Division… {pct} %",
+    "runSize": "Diviser en parties de {mb} Mo maximum",
+    "partsDone": "{count, plural, one {# partie créée.} other {# parties créées.}}",
+    "partRow": "Partie {n} : {pages, plural, one {# page} other {# pages}}, {size}",
+    "oversized": "{count, plural, one {La page {pages} dépasse seule {mb} Mo et forme sa propre partie.} other {Les pages {pages} dépassent seules {mb} Mo et forment chacune leur propre partie.}} Compressez d'abord le PDF si la limite est stricte.",
+    "noBookmarks": "Ce PDF n'a pas de signets (le sommaire latéral) : il n'y a donc pas où diviser. Utilisez Diviser un PDF par pages, ou exportez le PDF avec signets depuis le logiciel d'origine.",
+    "level": "Niveau de signet",
+    "levelN": "Niveau {n}",
+    "levelHint": "Le niveau 1 divise par chapitres ; les niveaux plus profonds divisent aussi par sections.",
+    "files": "{count, plural, one {# fichier} other {# fichiers}}",
+    "front": "Avant le premier signet",
+    "range": "pages {from}–{to}",
+    "runBookmarks": "{count, plural, one {Diviser en # fichier} other {Diviser en # fichiers}}"
+  }
+}

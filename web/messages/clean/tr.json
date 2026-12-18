@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Boş sayfaları kaldır",
+      "desc": "Toz veya koyu kenarlı taramalarda bile boş sayfaları bulup kaldırın, önce neyin çıkacağını görün."
+    },
+    "remove-duplicate-pages": {
+      "name": "Yinelenen sayfaları kaldır",
+      "desc": "Tekrarlanan sayfaları metin veya görüntüyle bulun ve her grupta hangilerinin kalacağını seçin."
+    },
+    "split-pdf-by-size": {
+      "name": "PDF'yi boyuta göre böl",
+      "desc": "PDF'yi e-posta veya portallar için en fazla X MB'lık parçalara bölün ve hepsini ZIP olarak indirin."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "PDF'yi yer imlerine göre böl",
+      "desc": "PDF'yi yer imlerini kullanarak her bölüm için bir dosyaya ayırın; her dosya başlığıyla adlandırılır."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# sayfa} other {# sayfa}}",
+    "other": "Başka PDF",
+    "badPdf": "Bu PDF okunamadı. Bozuk veya parola korumalı olabilir.",
+    "analyzing": "{total} sayfadan {n}. sayfa inceleniyor…",
+    "sensitivity": "Hassasiyet",
+    "sens_low": "Düşük: yalnızca tamamen beyaz sayfalar",
+    "sens_medium": "Orta: toz ve tarama kenarlarını yok sayar",
+    "sens_high": "Yüksek: neredeyse boş sayfalar da",
+    "sensHint": "Seçilebilir metin içeren sayfalar asla boş sayılmaz.",
+    "blankFound": "{count, plural, =0 {Boş sayfa bulunamadı.} one {# boş sayfa kaldırılacak.} other {# boş sayfa kaldırılacak.}}",
+    "blankHint": "Kaldırmadan önce seçimi değiştirmek için bir sayfaya dokunun.",
+    "dupFound": "{count, plural, =0 {Yinelenen sayfa bulunamadı.} one {# yinelenen sayfa grubu.} other {# yinelenen sayfa grubu.}}",
+    "dupHint": "Her grupta ilk sayfa kalır. Başkalarını seçmek için sayfalara dokunun.",
+    "group": "Grup {n}: sayfalar {pages}",
+    "byText": "Aynı metin",
+    "byImage": "Aynı görüntü",
+    "page": "Sayfa {n}",
+    "willRemove": "Çıkar",
+    "keeps": "Kalır",
+    "runRemove": "{count, plural, =0 {Kaldırılacak bir şey yok} one {# sayfayı kaldır} other {# sayfayı kaldır}}",
+    "nothing": "Kaldırılmak üzere işaretli sayfa yok.",
+    "keepOne": "Tüm sayfalar işaretli. En az birini bırakın.",
+    "sizeLabel": "Her parçanın en büyük boyutu",
+    "sizeHint": "Dosya {size}. E-posta için 10 MB veya portalın sınırını kullanın.",
+    "sizeBad": "Sıfırdan büyük bir sayı girin.",
+    "splitting": "Bölünüyor… %{pct}",
+    "runSize": "En fazla {mb} MB'lık parçalara böl",
+    "partsDone": "{count, plural, one {# parça oluşturuldu.} other {# parça oluşturuldu.}}",
+    "partRow": "Parça {n}: {pages, plural, one {# sayfa} other {# sayfa}}, {size}",
+    "oversized": "{count, plural, one {{pages}. sayfa tek başına {mb} MB'ı aşıyor ve ayrı bir parçada.} other {{pages}. sayfalar tek başına {mb} MB'ı aşıyor ve her biri ayrı parçada.}} Sınır kesinse önce PDF'yi sıkıştırın.",
+    "noBookmarks": "Bu PDF'de yer imi (yan içindekiler) yok, bu yüzden bölünecek yer yok. Sayfalara göre PDF böl aracını kullanın veya PDF'yi kaynak programdan yer imleriyle dışa aktarın.",
+    "level": "Yer imi düzeyi",
+    "levelN": "Düzey {n}",
+    "levelHint": "Düzey 1 bölümlere göre böler; daha derin düzeyler alt bölümlere göre de böler.",
+    "files": "{count, plural, one {# dosya} other {# dosya}}",
+    "front": "İlk yer iminden önce",
+    "range": "sayfa {from}–{to}",
+    "runBookmarks": "{count, plural, one {# dosyaya böl} other {# dosyaya böl}}"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Elimină paginile goale",
+      "desc": "Găsește și elimină paginile goale, chiar și din scanări cu praf sau margini întunecate, văzând înainte ce se elimină."
+    },
+    "remove-duplicate-pages": {
+      "name": "Elimină paginile duplicate",
+      "desc": "Găsește paginile repetate după text sau imagine și alege care rămân în fiecare grup."
+    },
+    "split-pdf-by-size": {
+      "name": "Împarte PDF după mărime",
+      "desc": "Împarte un PDF în părți de cel mult X MB pentru e-mail sau portaluri și descarcă totul într-un ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Împarte PDF după marcaje",
+      "desc": "Împarte un PDF într-un fișier pe capitol folosind marcajele, fiecare fișier numit după titlu."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# pagină} other {# pagini}}",
+    "other": "Alt PDF",
+    "badPdf": "Acest PDF nu a putut fi citit. Poate fi deteriorat sau protejat cu parolă.",
+    "analyzing": "Se analizează pagina {n} din {total}…",
+    "sensitivity": "Sensibilitate",
+    "sens_low": "Scăzută: doar pagini complet albe",
+    "sens_medium": "Medie: ignoră praful și marginile scanării",
+    "sens_high": "Ridicată: și pagini aproape goale",
+    "sensHint": "Paginile cu text selectabil nu sunt considerate niciodată goale.",
+    "blankFound": "{count, plural, =0 {Nu s-au găsit pagini goale.} one {Va fi eliminată # pagină goală.} other {Vor fi eliminate # pagini goale.}}",
+    "blankHint": "Atinge o pagină pentru a schimba alegerea înainte de eliminare.",
+    "dupFound": "{count, plural, =0 {Nu s-au găsit pagini duplicate.} one {# grup de pagini duplicate.} other {# grupuri de pagini duplicate.}}",
+    "dupHint": "În fiecare grup rămâne prima pagină. Atinge paginile pentru a alege altele.",
+    "group": "Grupul {n}: paginile {pages}",
+    "byText": "Același text",
+    "byImage": "Aceeași imagine",
+    "page": "Pagina {n}",
+    "willRemove": "Se elimină",
+    "keeps": "Rămâne",
+    "runRemove": "{count, plural, =0 {Nimic de eliminat} one {Elimină # pagină} other {Elimină # pagini}}",
+    "nothing": "Nicio pagină nu este marcată pentru eliminare.",
+    "keepOne": "Toate paginile sunt marcate. Păstrează cel puțin una.",
+    "sizeLabel": "Mărimea maximă a fiecărei părți",
+    "sizeHint": "Fișierul are {size}. Folosește 10 MB pentru e-mail sau limita portalului.",
+    "sizeBad": "Introdu un număr mai mare decât zero.",
+    "splitting": "Se împarte… {pct}%",
+    "runSize": "Împarte în părți de până la {mb} MB",
+    "partsDone": "{count, plural, one {A fost creată # parte.} other {Au fost create # părți.}}",
+    "partRow": "Partea {n}: {pages, plural, one {# pagină} other {# pagini}}, {size}",
+    "oversized": "{count, plural, one {Pagina {pages} singură depășește {mb} MB și a fost pusă într-o parte separată.} other {Paginile {pages} depășesc fiecare singure {mb} MB și au fost puse în părți separate.}} Comprimă mai întâi PDF-ul dacă limita este strictă.",
+    "noBookmarks": "Acest PDF nu are marcaje (cuprinsul lateral), deci nu există unde să fie împărțit. Folosește Împarte PDF după pagini sau exportă PDF-ul cu marcaje din programul original.",
+    "level": "Nivelul marcajului",
+    "levelN": "Nivelul {n}",
+    "levelHint": "Nivelul 1 împarte pe capitole; nivelurile mai adânci împart și pe secțiuni.",
+    "files": "{count, plural, one {# fișier} other {# fișiere}}",
+    "front": "Înainte de primul marcaj",
+    "range": "paginile {from}–{to}",
+    "runBookmarks": "{count, plural, one {Împarte în # fișier} other {Împarte în # fișiere}}"
+  }
+}

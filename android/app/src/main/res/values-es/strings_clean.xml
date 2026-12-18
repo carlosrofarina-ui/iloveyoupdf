@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Remover páginas em branco/duplicadas e dividir por tamanho/marcadores (ui/clean); same texts as web/messages/clean. -->
+<resources>
+    <string name="ilyp_clean_bad_pdf">No se pudo leer este PDF. Puede estar dañado o protegido con contraseña.</string>
+    <string name="ilyp_clean_nothing">No hay páginas marcadas para eliminar.</string>
+    <string name="ilyp_clean_keep_one">Todas las páginas están marcadas. Deja al menos una.</string>
+    <string name="ilyp_clean_size_bad">Escribe un número mayor que cero.</string>
+    <string name="ilyp_clean_choose">Elegir PDF</string>
+    <string name="ilyp_clean_other">Otro PDF</string>
+    <string name="ilyp_clean_analyzing">Analizando página %1$d de %2$d…</string>
+    <string name="ilyp_clean_sensitivity">Sensibilidad</string>
+    <string name="ilyp_clean_sens_low">Baja: solo páginas totalmente blancas</string>
+    <string name="ilyp_clean_sens_medium">Media: tolera polvo y bordes de escaneo</string>
+    <string name="ilyp_clean_sens_high">Alta: también páginas casi vacías</string>
+    <string name="ilyp_clean_sens_hint">Las páginas con cualquier texto seleccionable nunca se consideran en blanco.</string>
+    <string name="ilyp_clean_blank_hint">Toca una página para cambiar la elección antes de eliminar.</string>
+    <string name="ilyp_clean_dup_hint">En cada grupo se queda la primera página. Toca las páginas para elegir otras.</string>
+    <string name="ilyp_clean_by_text">Mismo texto</string>
+    <string name="ilyp_clean_by_image">Misma imagen</string>
+    <string name="ilyp_clean_group">Grupo %1$d: páginas %2$s</string>
+    <string name="ilyp_clean_size_label">Tamaño máximo de cada parte</string>
+    <string name="ilyp_clean_size_hint">Usa 10 MB para correo o el límite del portal.</string>
+    <string name="ilyp_clean_part_row">Parte %1$d: %2$s, %3$s</string>
+    <string name="ilyp_clean_no_bookmarks">Este PDF no tiene marcadores (el índice lateral), así que no hay dónde dividir. Usa Dividir PDF por páginas o genera el PDF con marcadores en el programa de origen.</string>
+    <string name="ilyp_clean_level">Nivel del marcador</string>
+    <string name="ilyp_clean_level_n">Nivel %1$d</string>
+    <string name="ilyp_clean_level_hint">El nivel 1 divide por capítulos; los niveles mayores también dividen por secciones.</string>
+    <string name="ilyp_clean_range">páginas %1$d–%2$d</string>
+    <string name="ilyp_clean_local">Todo ocurre en el dispositivo: el archivo no se envía.</string>
+    <string name="ilyp_clean_will_remove">Sale</string>
+    <string name="ilyp_clean_keeps">Se queda</string>
+    <string name="ilyp_clean_page">Página %1$d</string>
+    <string name="ilyp_clean_save">Guardar</string>
+    <string name="ilyp_clean_run_size">Dividir en partes de hasta %1$s MB</string>
+    <plurals name="ilyp_clean_pages">
+        <item quantity="one">%d página</item>
+        <item quantity="other">%d páginas</item>
+    </plurals>
+    <plurals name="ilyp_clean_blank_found">
+        <item quantity="one">Se eliminará %d página en blanco.</item>
+        <item quantity="other">Se eliminarán %d páginas en blanco.</item>
+    </plurals>
+    <plurals name="ilyp_clean_dup_found">
+        <item quantity="one">%d grupo de páginas duplicadas.</item>
+        <item quantity="other">%d grupos de páginas duplicadas.</item>
+    </plurals>
+    <plurals name="ilyp_clean_parts_done">
+        <item quantity="one">%d parte creada.</item>
+        <item quantity="other">%d partes creadas.</item>
+    </plurals>
+    <plurals name="ilyp_clean_oversized">
+        <item quantity="one">La página %1$s sola supera %2$s MB y quedó en una parte propia. Comprime el PDF antes si el límite es estricto.</item>
+        <item quantity="other">Las páginas %1$s solas superan %2$s MB y quedaron en partes propias. Comprime el PDF antes si el límite es estricto.</item>
+    </plurals>
+    <plurals name="ilyp_clean_files">
+        <item quantity="one">%d archivo</item>
+        <item quantity="other">%d archivos</item>
+    </plurals>
+    <plurals name="ilyp_clean_run_bookmarks">
+        <item quantity="one">Dividir en %d archivo</item>
+        <item quantity="other">Dividir en %d archivos</item>
+    </plurals>
+    <plurals name="ilyp_clean_run_remove">
+        <item quantity="one">Eliminar %d página</item>
+        <item quantity="other">Eliminar %d páginas</item>
+    </plurals>
+</resources>
