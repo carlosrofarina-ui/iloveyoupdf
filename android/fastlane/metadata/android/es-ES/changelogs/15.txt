@@ -1,0 +1,3 @@
+• Convierte correos EML y MSG, imágenes y archivos CSV a PDF. Convierte entre PDF y EPUB o DXF ASCII.
+• Elimina páginas en blanco o duplicadas y divide archivos PDF por tamaño o marcadores.
+• Genera DANFE a partir del XML de NF-e o NFC-e y elimina datos ocultos de los PDF.
