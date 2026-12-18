@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "PDF megtisztítása",
+      "desc": "Távolítsa el a PDF-ből a JavaScriptet, a csatolt fájlokat, a külső hivatkozásokat, a metaadatokat és a rejtett tartalmat, jelentéssel a talált és eltávolított elemekről."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "JavaScript eltávolítása",
+      "true": "Igen",
+      "false": "Nem"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Csatolt fájlok eltávolítása",
+      "true": "Igen",
+      "false": "Nem"
+    },
+    "removeLinks": {
+      "label": "Hivatkozások eltávolítása",
+      "true": "Igen",
+      "false": "Nem"
+    },
+    "removeMetadata": {
+      "label": "Dokumentum-metaadatok eltávolítása",
+      "true": "Igen",
+      "false": "Nem"
+    },
+    "removeXMPMetadata": {
+      "label": "XMP-metaadatok eltávolítása",
+      "true": "Igen",
+      "false": "Nem"
+    }
+  },
+  "sanitize": {
+    "drop": "Húzzon ide egy megtisztítandó PDF-et",
+    "accepts": "Egy legfeljebb {mb} MB-os PDF. Először megmutatjuk, mi van benne; Ön választja ki, mit távolítsunk el.",
+    "choose": "PDF kiválasztása",
+    "analyzing": "PDF elemzése…",
+    "unreadable": "Ez a PDF nem olvasható. Ha jelszava van, előbb távolítsa el.",
+    "found": "Talált elemek: {count} · {pages, plural, other {# oldal}}",
+    "nothing": "Nincs kockázatos elem · {pages, plural, other {# oldal}}. A metaadatokat így is törölheti.",
+    "other": "Másik PDF",
+    "col": {
+      "item": "Mit távolítson el",
+      "before": "Előtte",
+      "after": "Utána",
+      "status": "Eredmény"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript és műveletek",
+        "hint": "Megnyitáskor vagy kattintáskor futó szkriptek és műveletek (programindítás is)."
+      },
+      "embeddedFiles": {
+        "name": "Csatolt fájlok",
+        "hint": "A PDF-be ágyazott fájlok, a megjegyzések mellékleteit is beleértve."
+      },
+      "links": {
+        "name": "Külső hivatkozások",
+        "hint": "Webhelyekre, más fájlokra és űrlapküldésre mutató hivatkozások."
+      },
+      "metadata": {
+        "name": "Dokumentum-metaadatok",
+        "hint": "Cím, szerző, tárgy, kulcsszavak, program és dátumok."
+      },
+      "xmp": {
+        "name": "XMP-metaadatok",
+        "hint": "XML-metaadatblokk (szerkesztési előzmények, szerzőség, szoftver)."
+      },
+      "hidden": {
+        "name": "Rejtett tartalom",
+        "hint": "Rejtett megjegyzések és kikapcsolt rétegek."
+      }
+    },
+    "status": {
+      "removed": "Eltávolítva",
+      "left": "Még megvan",
+      "kept": "Megtartva",
+      "none": "Nem volt"
+    },
+    "layers": "{count, plural, other {Talált rejtett rétegek: #}}. A rétegek tartalma nem törlődik; ellenőrizze olyan PDF-olvasóban, amely mutatja a rétegeket.",
+    "run": "PDF megtisztítása",
+    "running": "Tisztítás…",
+    "privacy": "A PDF csak a tisztításhoz kerül a szerverünkre, utána azonnal töröljük. Az elemzés és a rejtett tartalom kezelése a böngészőben történik.",
+    "opens": "A megtisztított PDF ellenőrizve: rendben megnyílik, {pages, plural, other {# oldal}}.",
+    "pagesChanged": "A PDF megnyílik, de megváltozott az oldalszám ({before} → {after}). Használat előtt ellenőrizze.",
+    "download": "Megtisztított PDF letöltése"
+  }
+}

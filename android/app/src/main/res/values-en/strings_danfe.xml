@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_danfe_choose">Choose XML files</string>
+    <string name="ilyp_danfe_local">The XML is read and the PDF is built on the device: nothing is uploaded and SEFAZ is not queried.</string>
+    <string name="ilyp_danfe_disclaimer">Auxiliary view: the PDF is built from the XML and does not replace the official DANFE issued by the taxpayer. The access key is checked by its check digit, but authorization can only be confirmed on the NF-e portal. Made for Brazilian invoices (models 55 and 65).</string>
+    <string name="ilyp_danfe_reading">Reading %1$s…</string>
+    <string name="ilyp_danfe_ready">DANFEs ready: %1$d of %2$d</string>
+    <string name="ilyp_danfe_share_zip">Share ZIP (%1$d)</string>
+    <string name="ilyp_danfe_share">Share PDF</string>
+    <string name="ilyp_danfe_save">Save</string>
+    <string name="ilyp_danfe_saved">Saved to Downloads/iloveyoupdf</string>
+    <string name="ilyp_danfe_clear">Clear list</string>
+    <string name="ilyp_danfe_empty">The DANFEs you create appear here, one per XML.</string>
+    <string name="ilyp_danfe_only_xml">Only .xml files are accepted; the others were skipped.</string>
+    <string name="ilyp_danfe_too_many">At most %1$d XML files at once; the rest were skipped.</string>
+    <string name="ilyp_danfe_warn_no_protocol">No authorization protocol in the XML: the PDF is marked “no protocol”.</string>
+    <string name="ilyp_danfe_warn_homolog">Test (homologation) invoice: the PDF is marked “no fiscal value”.</string>
+    <string name="ilyp_danfe_warn_not_authorized">The XML\'s protocol is not a usage authorization: the PDF is marked.</string>
+    <string name="ilyp_danfe_warn_contingency">Issued in contingency mode.</string>
+    <string name="ilyp_danfe_err_xml">The file is not valid XML.</string>
+    <string name="ilyp_danfe_err_not_nfe">The XML is not an NF-e or NFC-e.</string>
+    <string name="ilyp_danfe_err_version">Only NF-e layout version 4.00 is accepted.</string>
+    <string name="ilyp_danfe_err_model">Unsupported model: only NF-e (55) and NFC-e (65).</string>
+    <string name="ilyp_danfe_err_key">The XML\'s access key is invalid (check digit or format).</string>
+    <string name="ilyp_danfe_err_key_mismatch">The access key does not match the XML\'s data (state, CNPJ, model, series or number).</string>
+    <string name="ilyp_danfe_err_missing">Required data is missing from the XML (issuer, items or totals).</string>
+    <string name="ilyp_danfe_err_read">Could not read the file (empty, too large or unknown encoding).</string>
+    <string name="ilyp_danfe_err_render">Could not build the PDF for this invoice.</string>
+    <plurals name="ilyp_danfe_summary">
+        <item quantity="one">%1$s no. %2$s · series %3$s · R$ %4$s · %5$d page</item>
+        <item quantity="other">%1$s no. %2$s · series %3$s · R$ %4$s · %5$d pages</item>
+    </plurals>
+</resources>

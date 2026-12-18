@@ -94,6 +94,8 @@ object ToolCatalog {
         const val FORMS = "pdf_forms"
         /** Invoices (NF-e/NFC-e) and boletos → spreadsheet (com.iloveyoupdf.app.ui.invoice). */
         const val INVOICE = "invoice_reader"
+        /** NF-e/NFC-e XML → DANFE PDF (com.iloveyoupdf.app.ui.danfe). */
+        const val DANFE = "xml_to_danfe"
         /** Saved tool sequences (DocsNavGraph ROUTE_FLOWS). */
         const val FLOWS = "flows"
     }
@@ -128,6 +130,8 @@ object ToolCatalog {
         Tool("excel-to-pdf", ToolGroup.TO_PDF, XLS_MIME, listOf("xls", "xlsx", "ods", "csv"), 1, 1, Runner.Server),
         Tool("scan-to-pdf", ToolGroup.TO_PDF, IMG_MIME, IMG_EXT, 1, 50, Runner.Local(Routes.SCAN)),
         Tool("jpg-to-pdf", ToolGroup.TO_PDF, IMG_MIME, IMG_EXT, 1, 50, Runner.Local(Routes.IMAGES_TO_PDF)),
+        // NF-e/NFC-e XML → DANFE preview, drawn on the device with PdfBox (the site does it in the browser)
+        Tool("xml-to-danfe", ToolGroup.TO_PDF, listOf("text/xml", "application/xml"), listOf("xml"), 1, 50, Runner.Local(Routes.DANFE)),
         Tool("html-to-pdf", ToolGroup.TO_PDF, listOf("text/html", "application/zip"), listOf("html", "htm", "zip"), 1, 1, Runner.Server),
         // Converter de PDF
         pdf("pdf-to-word", ToolGroup.FROM_PDF, out = "docx"),
@@ -174,6 +178,9 @@ object ToolCatalog {
         pdf("protect-pdf", ToolGroup.SECURITY, Runner.Local(Routes.ENCRYPT)),
         pdf("unlock-pdf", ToolGroup.SECURITY, Runner.Local(Routes.DECRYPT)),
         pdf("redact-pdf", ToolGroup.SECURITY, fields = listOf(Field.Input("listOfText", Field.Kind.TEXT, required = true))),
+        // Stirling sanitize + the site's finishing pass (leftover attachments, orphans), checked to open before it is sent
+        pdf("sanitize-pdf", ToolGroup.SECURITY, fields = listOf("removeJavaScript", "removeEmbeddedFiles", "removeLinks", "removeMetadata", "removeXMPMetadata")
+            .map { Field.Select(it, listOf("true", "false"), "true") }),
     )
 
     fun byId(id: String): Tool? = tools.firstOrNull { it.id == id }

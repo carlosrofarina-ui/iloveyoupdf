@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML-ből DANFE",
+      "desc": "Alakítsa az NF-e vagy NFC-e XML-t DANFE elrendezésű PDF-fé ellenőrzéshez, nyomtatáshoz vagy archiváláshoz. Több XML egyszerre egy ZIP-be kerül. Minden a böngészőben."
+    }
+  },
+  "danfe": {
+    "drop": "Húzza ide az NF-e vagy NFC-e XML-eket",
+    "accepts": "A számla XML-fájljai (nfeProc vagy NFe, 4.00-s verzió), egyszerre legfeljebb {max}.",
+    "choose": "XML kiválasztása",
+    "local": "Az XML beolvasása és a PDF elkészítése a böngészőben történik: semmi sem kerül a szerverünkre, és a SEFAZ-t nem kérdezzük le.",
+    "disclaimer": "Segédnézet: a PDF az XML-ből készül, és nem helyettesíti az adóalany által kiállított hivatalos DANFE-t. A hozzáférési kulcsot az ellenőrző számjegy alapján ellenőrizzük, de az engedélyezés csak az NF-e portálon erősíthető meg. Brazil számlákhoz készült eszköz (55-ös és 65-ös modell).",
+    "reading": "{name} beolvasása…",
+    "onlyXml": "Csak .xml fájlok fogadhatók el; a többit kihagytuk.",
+    "tooMany": "Egyszerre legfeljebb {max} XML; a többit kihagytuk.",
+    "ready": "Kész DANFE: {count} / {total}",
+    "zip": "Összes letöltése ZIP-ben ({count})",
+    "clear": "Lista ürítése",
+    "summary": "{kind} sz. {number} · sorozat {series} · R$ {total} · {pages, plural, other {# oldal}}",
+    "download": "PDF letöltése",
+    "warn": {
+      "noProtocol": "Az XML-ben nincs engedélyezési protokoll: a PDF „protokoll nélkül” jelölést kap.",
+      "homolog": "Tesztszámla (homologáció): a PDF „adóügyi érték nélkül” jelölést kap.",
+      "notAuthorized": "Az XML protokollja nem használati engedély: a PDF jelölést kap.",
+      "contingency": "Vészhelyzeti (contingência) módban kiállítva."
+    },
+    "err": {
+      "xml": "A fájl nem érvényes XML.",
+      "notNfe": "Az XML nem NF-e és nem NFC-e.",
+      "version": "Csak az NF-e elrendezés 4.00-s verziója fogadható el.",
+      "model": "Nem támogatott modell: csak NF-e (55) és NFC-e (65).",
+      "key": "Az XML hozzáférési kulcsa érvénytelen (ellenőrző számjegy vagy formátum).",
+      "keyMismatch": "A hozzáférési kulcs nem egyezik az XML adataival (állam, CNPJ, modell, sorozat vagy szám).",
+      "missing": "Hiányoznak kötelező adatok az XML-ből (kiállító, tételek vagy összesítők).",
+      "read": "A fájl nem olvasható (üres, túl nagy vagy ismeretlen kódolású).",
+      "render": "Ehhez a számlához nem sikerült PDF-et készíteni."
+    }
+  }
+}

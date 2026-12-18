@@ -5,7 +5,7 @@ export type Field =
   | { name: string; kind: "select"; choices: string[]; default: string }
   | { name: string; kind: "text" | "password" | "number"; default?: string; required?: boolean; send?: string };
 
-export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms" | "invoice";
+export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms" | "invoice" | "danfe" | "sanitize";
 
 export interface Tool {
   id: string;
@@ -70,6 +70,8 @@ export const TOOLS: Tool[] = [
   { id: "jpg-to-pdf", group: "toPdf", accept: IMG, min: 1, max: 50, runner: "server", out: "pdf",
     endpoint: "/api/v1/convert/img/pdf", fixed: { colorType: "color", autoRotate: "false" },
     fields: [{ name: "fitOption", kind: "select", choices: ["fillPage", "fitDocumentToImage", "maintainAspectRatio"], default: "maintainAspectRatio" }] },
+  // XML da NF-e/NFC-e → DANFE (visualização auxiliar), gerado no navegador; vários XMLs viram um ZIP
+  { id: "xml-to-danfe", group: "toPdf", accept: "text/xml,application/xml,.xml", min: 1, max: 50, runner: "danfe", out: "pdf", fields: [] },
   { id: "html-to-pdf", group: "toPdf", accept: ".html,.htm,.zip", min: 1, max: 1, runner: "server", out: "pdf",
     endpoint: "/api/v1/convert/html/pdf", fixed: { zoom: "1" }, fields: [] },
   // Converter de PDF
@@ -133,6 +135,16 @@ export const TOOLS: Tool[] = [
   { id: "redact-pdf", group: "security", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
     endpoint: "/api/v1/security/auto-redact", fixed: { useRegex: "false", wholeWordSearch: "false", convertPDFToImage: "true", customPadding: "0", redactColor: "#000000" },
     fields: [{ name: "listOfText", kind: "text", required: true }] },
+  // Sanitizar: inventário antes/depois e conteúdo oculto no navegador; JavaScript, anexos, links e metadados pelo Stirling
+  { id: "sanitize-pdf", group: "security", accept: PDF, min: 1, max: 1, runner: "sanitize", out: "pdf",
+    endpoint: "/api/v1/security/sanitize-pdf", fixed: { removeFonts: "false" },
+    fields: [
+      { name: "removeJavaScript", kind: "select", choices: ["true", "false"], default: "true" },
+      { name: "removeEmbeddedFiles", kind: "select", choices: ["true", "false"], default: "true" },
+      { name: "removeLinks", kind: "select", choices: ["true", "false"], default: "true" },
+      { name: "removeMetadata", kind: "select", choices: ["true", "false"], default: "true" },
+      { name: "removeXMPMetadata", kind: "select", choices: ["true", "false"], default: "true" },
+    ] },
 ];
 
 /** Tools highlighted on the home page. */

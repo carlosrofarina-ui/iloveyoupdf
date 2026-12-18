@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML till DANFE",
+      "desc": "Gör om XML för NF-e eller NFC-e till en PDF i DANFE-layout för att kontrollera, skriva ut eller arkivera. Flera XML på en gång blir en ZIP. Allt i webbläsaren."
+    }
+  },
+  "danfe": {
+    "drop": "Släpp XML för NF-e eller NFC-e",
+    "accepts": "Fakturans XML-filer (nfeProc eller NFe, version 4.00), upp till {max} åt gången.",
+    "choose": "Välj XML",
+    "local": "XML läses och PDF skapas i din webbläsare: inget skickas till vår server och SEFAZ tillfrågas inte.",
+    "disclaimer": "Hjälpvy: PDF:en byggs från XML och ersätter inte den officiella DANFE som den skattskyldige utfärdar. Åtkomstnyckeln kontrolleras med kontrollsiffran, men godkännandet kan bara bekräftas på NF-e-portalen. Verktyget är gjort för brasilianska fakturor (modell 55 och 65).",
+    "reading": "Läser {name}…",
+    "onlyXml": "Endast .xml-filer tas emot; övriga hoppades över.",
+    "tooMany": "Högst {max} XML åt gången; resten hoppades över.",
+    "ready": "Klara DANFE: {count} av {total}",
+    "zip": "Ladda ned alla som ZIP ({count})",
+    "clear": "Töm listan",
+    "summary": "{kind} nr {number} · serie {series} · R$ {total} · {pages, plural, one {# sida} other {# sidor}}",
+    "download": "Ladda ned PDF",
+    "warn": {
+      "noProtocol": "Inget godkännandeprotokoll i XML: PDF:en märks ”utan protokoll”.",
+      "homolog": "Testfaktura (homologering): PDF:en märks ”utan skattemässigt värde”.",
+      "notAuthorized": "Protokollet i XML är inget användningsgodkännande: PDF:en märks.",
+      "contingency": "Utfärdad i reservläge (contingência)."
+    },
+    "err": {
+      "xml": "Filen är inte giltig XML.",
+      "notNfe": "XML:en är varken NF-e eller NFC-e.",
+      "version": "Endast version 4.00 av NF-e-layouten tas emot.",
+      "model": "Modellen stöds inte: endast NF-e (55) och NFC-e (65).",
+      "key": "Åtkomstnyckeln i XML är ogiltig (kontrollsiffra eller format).",
+      "keyMismatch": "Åtkomstnyckeln stämmer inte med XML-uppgifterna (delstat, CNPJ, modell, serie eller nummer).",
+      "missing": "Obligatoriska uppgifter saknas i XML (utfärdare, rader eller summor).",
+      "read": "Filen kunde inte läsas (tom, för stor eller okänd kodning).",
+      "render": "Det gick inte att skapa PDF för fakturan."
+    }
+  }
+}

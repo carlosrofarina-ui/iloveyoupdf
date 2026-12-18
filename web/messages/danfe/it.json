@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "Da XML a DANFE",
+      "desc": "Trasforma l'XML di una NF-e o NFC-e in un PDF con il layout del DANFE per controllarlo, stamparlo o archiviarlo. Più XML insieme diventano uno ZIP. Tutto nel browser."
+    }
+  },
+  "danfe": {
+    "drop": "Trascina gli XML di NF-e o NFC-e",
+    "accepts": "File XML della fattura (nfeProc o NFe, versione 4.00), fino a {max} alla volta.",
+    "choose": "Scegli XML",
+    "local": "L'XML viene letto e il PDF creato nel tuo browser: nulla viene inviato al nostro server e la SEFAZ non viene interrogata.",
+    "disclaimer": "Visualizzazione ausiliaria: il PDF è creato dall'XML e non sostituisce il DANFE ufficiale emesso dal contribuente. La chiave di accesso è verificata tramite la cifra di controllo, ma l'autorizzazione si conferma solo sul portale della NF-e. Strumento pensato per fatture brasiliane (modelli 55 e 65).",
+    "reading": "Lettura di {name}…",
+    "onlyXml": "Sono accettati solo file .xml; gli altri sono stati ignorati.",
+    "tooMany": "Al massimo {max} XML alla volta; il resto è stato ignorato.",
+    "ready": "DANFE pronti: {count} di {total}",
+    "zip": "Scarica tutti in ZIP ({count})",
+    "clear": "Svuota elenco",
+    "summary": "{kind} n. {number} · serie {series} · R$ {total} · {pages, plural, one {# pagina} other {# pagine}}",
+    "download": "Scarica PDF",
+    "warn": {
+      "noProtocol": "Nessun protocollo di autorizzazione nell'XML: il PDF è contrassegnato “senza protocollo”.",
+      "homolog": "Fattura di prova (omologazione): il PDF è contrassegnato “senza valore fiscale”.",
+      "notAuthorized": "Il protocollo dell'XML non è un'autorizzazione d'uso: il PDF è contrassegnato.",
+      "contingency": "Emessa in contingenza."
+    },
+    "err": {
+      "xml": "Il file non è un XML valido.",
+      "notNfe": "L'XML non è una NF-e né una NFC-e.",
+      "version": "È accettata solo la versione 4.00 del layout NF-e.",
+      "model": "Modello non supportato: solo NF-e (55) e NFC-e (65).",
+      "key": "La chiave di accesso dell'XML non è valida (cifra di controllo o formato).",
+      "keyMismatch": "La chiave di accesso non corrisponde ai dati dell'XML (stato, CNPJ, modello, serie o numero).",
+      "missing": "Mancano dati obbligatori nell'XML (emittente, articoli o totali).",
+      "read": "Impossibile leggere il file (vuoto, troppo grande o codifica sconosciuta).",
+      "render": "Impossibile creare il PDF di questa fattura."
+    }
+  }
+}

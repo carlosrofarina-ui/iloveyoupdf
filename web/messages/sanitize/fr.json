@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Nettoyer un PDF",
+      "desc": "Supprimez JavaScript, fichiers joints, liens externes, métadonnées et contenu masqué d'un PDF, avec un rapport de ce qui a été trouvé et supprimé."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Supprimer le JavaScript",
+      "true": "Oui",
+      "false": "Non"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Supprimer les fichiers joints",
+      "true": "Oui",
+      "false": "Non"
+    },
+    "removeLinks": {
+      "label": "Supprimer les liens",
+      "true": "Oui",
+      "false": "Non"
+    },
+    "removeMetadata": {
+      "label": "Supprimer les métadonnées du document",
+      "true": "Oui",
+      "false": "Non"
+    },
+    "removeXMPMetadata": {
+      "label": "Supprimer les métadonnées XMP",
+      "true": "Oui",
+      "false": "Non"
+    }
+  },
+  "sanitize": {
+    "drop": "Déposez un PDF à nettoyer",
+    "accepts": "Un PDF jusqu'à {mb} Mo. Nous montrons d'abord son contenu ; vous choisissez quoi supprimer.",
+    "choose": "Choisir un PDF",
+    "analyzing": "Analyse du PDF…",
+    "unreadable": "Impossible de lire ce PDF. S'il a un mot de passe, retirez-le d'abord.",
+    "found": "Éléments trouvés : {count} · {pages, plural, one {# page} other {# pages}}",
+    "nothing": "Rien de risqué trouvé · {pages, plural, one {# page} other {# pages}}. Vous pouvez encore effacer les métadonnées.",
+    "other": "Autre PDF",
+    "col": {
+      "item": "Quoi supprimer",
+      "before": "Avant",
+      "after": "Après",
+      "status": "Résultat"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript et actions",
+        "hint": "Scripts et actions exécutés à l'ouverture ou au clic (y compris le lancement de programmes)."
+      },
+      "embeddedFiles": {
+        "name": "Fichiers joints",
+        "hint": "Fichiers intégrés au PDF, y compris les pièces jointes d'annotations."
+      },
+      "links": {
+        "name": "Liens externes",
+        "hint": "Liens vers des sites web, d'autres fichiers et des envois de formulaires."
+      },
+      "metadata": {
+        "name": "Métadonnées du document",
+        "hint": "Titre, auteur, sujet, mots-clés, logiciel et dates."
+      },
+      "xmp": {
+        "name": "Métadonnées XMP",
+        "hint": "Bloc XML de métadonnées (historique d'édition, auteur, logiciel)."
+      },
+      "hidden": {
+        "name": "Contenu masqué",
+        "hint": "Annotations masquées et calques désactivés."
+      }
+    },
+    "status": {
+      "removed": "Supprimé",
+      "left": "Toujours présent",
+      "kept": "Conservé",
+      "none": "Aucun"
+    },
+    "layers": "{count, plural, one {# calque masqué trouvé} other {# calques masqués trouvés}} : le contenu des calques n'est pas effacé ; vérifiez-le dans un lecteur PDF qui affiche les calques.",
+    "run": "Nettoyer le PDF",
+    "running": "Nettoyage…",
+    "privacy": "Le PDF est envoyé à notre serveur uniquement pour le nettoyage, puis supprimé. L'analyse et le contenu masqué sont traités dans votre navigateur.",
+    "opens": "PDF nettoyé vérifié : il s'ouvre normalement, avec {pages, plural, one {# page} other {# pages}}.",
+    "pagesChanged": "Le PDF s'ouvre, mais le nombre de pages a changé ({before} → {after}). Vérifiez-le avant usage.",
+    "download": "Télécharger le PDF nettoyé"
+  }
+}

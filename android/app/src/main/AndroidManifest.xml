@@ -113,6 +113,7 @@
                 <data android:pathPattern="/.*/extract-text" />
                 <data android:pathPattern="/.*/pdf-to-markdown" />
                 <data android:pathPattern="/.*/invoice-reader" />
+                <data android:pathPattern="/.*/xml-to-danfe" />
                 <data android:pathPattern="/.*/translate-pdf" />
                 <data android:pathPattern="/.*/edit-pdf" />
                 <data android:pathPattern="/.*/pdf-forms" />
@@ -125,6 +126,7 @@
                 <data android:pathPattern="/.*/protect-pdf" />
                 <data android:pathPattern="/.*/unlock-pdf" />
                 <data android:pathPattern="/.*/redact-pdf" />
+                <data android:pathPattern="/.*/sanitize-pdf" />
             </intent-filter>
 
             <!-- Deep links for app shortcuts -->

@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "PDF 清理",
+      "desc": "移除 PDF 中的 JavaScript、附件、外部連結、中繼資料和隱藏內容，並提供找到與移除項目的報告。"
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "移除 JavaScript",
+      "true": "是",
+      "false": "否"
+    },
+    "removeEmbeddedFiles": {
+      "label": "移除附件",
+      "true": "是",
+      "false": "否"
+    },
+    "removeLinks": {
+      "label": "移除連結",
+      "true": "是",
+      "false": "否"
+    },
+    "removeMetadata": {
+      "label": "移除文件中繼資料",
+      "true": "是",
+      "false": "否"
+    },
+    "removeXMPMetadata": {
+      "label": "移除 XMP 中繼資料",
+      "true": "是",
+      "false": "否"
+    }
+  },
+  "sanitize": {
+    "drop": "拖入要清理的 PDF",
+    "accepts": "一個不超過 {mb} MB 的 PDF。先顯示其中內容，再由你選擇要移除什麼。",
+    "choose": "選擇 PDF",
+    "analyzing": "正在分析 PDF…",
+    "unreadable": "無法讀取此 PDF。如果有密碼，請先移除密碼。",
+    "found": "找到項目：{count} · {pages, plural, other {# 頁}}",
+    "nothing": "未發現風險內容 · {pages, plural, other {# 頁}}。仍可清除中繼資料。",
+    "other": "其他 PDF",
+    "col": {
+      "item": "移除內容",
+      "before": "處理前",
+      "after": "處理後",
+      "status": "結果"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript 與動作",
+        "hint": "開啟或點按時執行的指令碼與動作（包括啟動程式）。"
+      },
+      "embeddedFiles": {
+        "name": "附件",
+        "hint": "內嵌於 PDF 的檔案，包括註解中的附件。"
+      },
+      "links": {
+        "name": "外部連結",
+        "hint": "指向網站、其他檔案與表單提交的連結。"
+      },
+      "metadata": {
+        "name": "文件中繼資料",
+        "hint": "標題、作者、主旨、關鍵字、程式與日期。"
+      },
+      "xmp": {
+        "name": "XMP 中繼資料",
+        "hint": "XML 中繼資料區塊（編輯紀錄、作者、軟體）。"
+      },
+      "hidden": {
+        "name": "隱藏內容",
+        "hint": "隱藏的註解與已關閉的圖層。"
+      }
+    },
+    "status": {
+      "removed": "已移除",
+      "left": "仍然存在",
+      "kept": "已保留",
+      "none": "無"
+    },
+    "layers": "{count, plural, other {找到隱藏圖層: #}}。圖層內容不會被刪除；請在能顯示圖層的 PDF 閱讀器中檢查。",
+    "run": "清理 PDF",
+    "running": "正在清理…",
+    "privacy": "PDF 僅為清理傳送到我們的伺服器，隨後立即刪除。分析與隱藏內容在瀏覽器中處理。",
+    "opens": "已檢查清理後的 PDF：可正常開啟，共 {pages, plural, other {# 頁}}。",
+    "pagesChanged": "PDF 可以開啟，但頁數改變了（{before} → {after}）。使用前請檢查。",
+    "download": "下載清理後的 PDF"
+  }
+}

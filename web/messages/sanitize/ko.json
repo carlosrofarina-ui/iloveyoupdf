@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "PDF 정리(새니타이즈)",
+      "desc": "PDF에서 JavaScript, 첨부 파일, 외부 링크, 메타데이터, 숨겨진 콘텐츠를 제거하고 발견·제거 내역을 보고서로 보여 줍니다."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "JavaScript 제거",
+      "true": "예",
+      "false": "아니요"
+    },
+    "removeEmbeddedFiles": {
+      "label": "첨부 파일 제거",
+      "true": "예",
+      "false": "아니요"
+    },
+    "removeLinks": {
+      "label": "링크 제거",
+      "true": "예",
+      "false": "아니요"
+    },
+    "removeMetadata": {
+      "label": "문서 메타데이터 제거",
+      "true": "예",
+      "false": "아니요"
+    },
+    "removeXMPMetadata": {
+      "label": "XMP 메타데이터 제거",
+      "true": "예",
+      "false": "아니요"
+    }
+  },
+  "sanitize": {
+    "drop": "정리할 PDF를 끌어다 놓으세요",
+    "accepts": "{mb}MB 이하 PDF 1개. 먼저 안에 무엇이 있는지 보여 드리고, 제거할 항목은 직접 고릅니다.",
+    "choose": "PDF 선택",
+    "analyzing": "PDF 분석 중…",
+    "unreadable": "이 PDF를 읽을 수 없습니다. 비밀번호가 있으면 먼저 해제하세요.",
+    "found": "발견 항목: {count} · {pages, plural, other {# 페이지}}",
+    "nothing": "위험한 항목이 없습니다 · {pages, plural, other {# 페이지}}. 메타데이터는 그래도 지울 수 있습니다.",
+    "other": "다른 PDF",
+    "col": {
+      "item": "제거할 항목",
+      "before": "처리 전",
+      "after": "처리 후",
+      "status": "결과"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript 및 동작",
+        "hint": "열거나 클릭할 때 실행되는 스크립트와 동작(프로그램 실행 포함)."
+      },
+      "embeddedFiles": {
+        "name": "첨부 파일",
+        "hint": "PDF에 포함된 파일(주석 첨부 포함)."
+      },
+      "links": {
+        "name": "외부 링크",
+        "hint": "웹사이트, 다른 파일, 양식 제출로 가는 링크."
+      },
+      "metadata": {
+        "name": "문서 메타데이터",
+        "hint": "제목, 작성자, 주제, 키워드, 프로그램, 날짜."
+      },
+      "xmp": {
+        "name": "XMP 메타데이터",
+        "hint": "XML 메타데이터 블록(편집 기록, 작성자, 소프트웨어)."
+      },
+      "hidden": {
+        "name": "숨겨진 콘텐츠",
+        "hint": "숨겨진 주석과 꺼진 레이어."
+      }
+    },
+    "status": {
+      "removed": "제거됨",
+      "left": "아직 남음",
+      "kept": "유지",
+      "none": "없음"
+    },
+    "layers": "{count, plural, other {숨겨진 레이어: #}}. 레이어 내용은 삭제되지 않으니 레이어를 보여 주는 PDF 뷰어에서 확인하세요.",
+    "run": "PDF 정리",
+    "running": "정리 중…",
+    "privacy": "PDF는 정리를 위해서만 서버로 보내지고 바로 삭제됩니다. 분석과 숨겨진 콘텐츠 처리는 브라우저에서 합니다.",
+    "opens": "정리된 PDF 확인 완료: 정상적으로 열립니다({pages, plural, other {# 페이지}}).",
+    "pagesChanged": "PDF는 열리지만 페이지 수가 바뀌었습니다({before} → {after}). 사용 전에 확인하세요.",
+    "download": "정리된 PDF 다운로드"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Pdf opschonen",
+      "desc": "Verwijder JavaScript, bijlagen, externe links, metadata en verborgen inhoud uit een pdf, met een rapport van wat er gevonden en verwijderd is."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "JavaScript verwijderen",
+      "true": "Ja",
+      "false": "Nee"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Bijlagen verwijderen",
+      "true": "Ja",
+      "false": "Nee"
+    },
+    "removeLinks": {
+      "label": "Links verwijderen",
+      "true": "Ja",
+      "false": "Nee"
+    },
+    "removeMetadata": {
+      "label": "Documentmetadata verwijderen",
+      "true": "Ja",
+      "false": "Nee"
+    },
+    "removeXMPMetadata": {
+      "label": "XMP-metadata verwijderen",
+      "true": "Ja",
+      "false": "Nee"
+    }
+  },
+  "sanitize": {
+    "drop": "Sleep een pdf hierheen om op te schonen",
+    "accepts": "Eén pdf tot {mb} MB. Eerst tonen we wat erin zit; jij kiest wat er weg moet.",
+    "choose": "Pdf kiezen",
+    "analyzing": "Pdf analyseren…",
+    "unreadable": "Kon deze pdf niet lezen. Heeft hij een wachtwoord, verwijder dat dan eerst.",
+    "found": "Gevonden items: {count} · {pages, plural, one {# pagina} other {# pagina's}}",
+    "nothing": "Niets riskants gevonden · {pages, plural, one {# pagina} other {# pagina's}}. Je kunt de metadata nog wel wissen.",
+    "other": "Andere pdf",
+    "col": {
+      "item": "Wat verwijderen",
+      "before": "Voor",
+      "after": "Na",
+      "status": "Resultaat"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript en acties",
+        "hint": "Scripts en acties die draaien bij openen of klikken (ook programma's starten)."
+      },
+      "embeddedFiles": {
+        "name": "Bijlagen",
+        "hint": "In de pdf ingesloten bestanden, ook bijlagen in annotaties."
+      },
+      "links": {
+        "name": "Externe links",
+        "hint": "Links naar websites, andere bestanden en formulierverzending."
+      },
+      "metadata": {
+        "name": "Documentmetadata",
+        "hint": "Titel, auteur, onderwerp, trefwoorden, programma en datums."
+      },
+      "xmp": {
+        "name": "XMP-metadata",
+        "hint": "XML-blok met metadata (bewerkingsgeschiedenis, auteur, software)."
+      },
+      "hidden": {
+        "name": "Verborgen inhoud",
+        "hint": "Verborgen annotaties en uitgeschakelde lagen."
+      }
+    },
+    "status": {
+      "removed": "Verwijderd",
+      "left": "Nog aanwezig",
+      "kept": "Behouden",
+      "none": "Geen"
+    },
+    "layers": "{count, plural, one {# verborgen laag gevonden} other {# verborgen lagen gevonden}}: laaginhoud wordt niet gewist; controleer die in een pdf-lezer die lagen toont.",
+    "run": "Pdf opschonen",
+    "running": "Opschonen…",
+    "privacy": "De pdf gaat alleen voor het opschonen naar onze server en wordt daarna verwijderd. De analyse en verborgen inhoud worden in je browser afgehandeld.",
+    "opens": "Opgeschoonde pdf gecontroleerd: opent normaal, met {pages, plural, one {# pagina} other {# pagina's}}.",
+    "pagesChanged": "De pdf opent, maar het aantal pagina's is veranderd ({before} → {after}). Controleer hem voor gebruik.",
+    "download": "Opgeschoonde pdf downloaden"
+  }
+}

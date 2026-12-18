@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Bersihkan PDF",
+      "desc": "Buang JavaScript, fail lampiran, pautan luar, metadata dan kandungan tersembunyi daripada PDF, dengan laporan apa yang ditemui dan dibuang."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Buang JavaScript",
+      "true": "Ya",
+      "false": "Tidak"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Buang fail lampiran",
+      "true": "Ya",
+      "false": "Tidak"
+    },
+    "removeLinks": {
+      "label": "Buang pautan",
+      "true": "Ya",
+      "false": "Tidak"
+    },
+    "removeMetadata": {
+      "label": "Buang metadata dokumen",
+      "true": "Ya",
+      "false": "Tidak"
+    },
+    "removeXMPMetadata": {
+      "label": "Buang metadata XMP",
+      "true": "Ya",
+      "false": "Tidak"
+    }
+  },
+  "sanitize": {
+    "drop": "Seret PDF untuk dibersihkan",
+    "accepts": "Satu PDF sehingga {mb} MB. Kami tunjukkan isinya dahulu; anda pilih apa yang dibuang.",
+    "choose": "Pilih PDF",
+    "analyzing": "Menganalisis PDF…",
+    "unreadable": "PDF ini tidak dapat dibaca. Jika ada kata laluan, buang dahulu.",
+    "found": "Item ditemui: {count} · {pages, plural, other {# halaman}}",
+    "nothing": "Tiada yang berisiko · {pages, plural, other {# halaman}}. Anda masih boleh membersihkan metadata.",
+    "other": "PDF lain",
+    "col": {
+      "item": "Apa yang dibuang",
+      "before": "Sebelum",
+      "after": "Selepas",
+      "status": "Hasil"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript dan tindakan",
+        "hint": "Skrip dan tindakan yang berjalan semasa dibuka atau diklik (termasuk melancarkan program)."
+      },
+      "embeddedFiles": {
+        "name": "Fail lampiran",
+        "hint": "Fail yang dibenamkan dalam PDF, termasuk lampiran dalam anotasi."
+      },
+      "links": {
+        "name": "Pautan luar",
+        "hint": "Pautan ke laman web, fail lain dan penghantaran borang."
+      },
+      "metadata": {
+        "name": "Metadata dokumen",
+        "hint": "Tajuk, pengarang, subjek, kata kunci, program dan tarikh."
+      },
+      "xmp": {
+        "name": "Metadata XMP",
+        "hint": "Blok metadata XML (sejarah suntingan, kepengarangan, perisian)."
+      },
+      "hidden": {
+        "name": "Kandungan tersembunyi",
+        "hint": "Anotasi tersembunyi dan lapisan yang dimatikan."
+      }
+    },
+    "status": {
+      "removed": "Dibuang",
+      "left": "Masih ada",
+      "kept": "Dikekalkan",
+      "none": "Tiada"
+    },
+    "layers": "{count, plural, other {Lapisan tersembunyi ditemui: #}}. Kandungan lapisan tidak dipadam; semak dalam pemapar PDF yang menunjukkan lapisan.",
+    "run": "Bersihkan PDF",
+    "running": "Membersihkan…",
+    "privacy": "PDF dihantar ke pelayan kami hanya untuk pembersihan dan terus dipadam. Analisis dan kandungan tersembunyi dikendalikan dalam pelayar anda.",
+    "opens": "PDF bersih disemak: dibuka seperti biasa, {pages, plural, other {# halaman}}.",
+    "pagesChanged": "PDF dibuka, tetapi bilangan halaman berubah ({before} → {after}). Semak sebelum digunakan.",
+    "download": "Muat turun PDF bersih"
+  }
+}

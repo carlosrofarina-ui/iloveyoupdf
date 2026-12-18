@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Igienizare PDF",
+      "desc": "Elimină din PDF JavaScript, fișiere atașate, linkuri externe, metadate și conținut ascuns, cu un raport despre ce s-a găsit și eliminat."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Elimină JavaScript",
+      "true": "Da",
+      "false": "Nu"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Elimină fișierele atașate",
+      "true": "Da",
+      "false": "Nu"
+    },
+    "removeLinks": {
+      "label": "Elimină linkurile",
+      "true": "Da",
+      "false": "Nu"
+    },
+    "removeMetadata": {
+      "label": "Elimină metadatele documentului",
+      "true": "Da",
+      "false": "Nu"
+    },
+    "removeXMPMetadata": {
+      "label": "Elimină metadatele XMP",
+      "true": "Da",
+      "false": "Nu"
+    }
+  },
+  "sanitize": {
+    "drop": "Trage aici un PDF de igienizat",
+    "accepts": "Un PDF de până la {mb} MB. Mai întâi arătăm ce conține; tu alegi ce elimini.",
+    "choose": "Alege PDF",
+    "analyzing": "Se analizează PDF-ul…",
+    "unreadable": "Acest PDF nu a putut fi citit. Dacă are parolă, elimin-o mai întâi.",
+    "found": "Elemente găsite: {count} · {pages, plural, one {# pagină} other {# pagini}}",
+    "nothing": "Nimic riscant găsit · {pages, plural, one {# pagină} other {# pagini}}. Poți totuși curăța metadatele.",
+    "other": "Alt PDF",
+    "col": {
+      "item": "Ce elimini",
+      "before": "Înainte",
+      "after": "După",
+      "status": "Rezultat"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript și acțiuni",
+        "hint": "Scripturi și acțiuni care rulează la deschidere sau clic (inclusiv pornirea de programe)."
+      },
+      "embeddedFiles": {
+        "name": "Fișiere atașate",
+        "hint": "Fișiere încorporate în PDF, inclusiv atașamente din adnotări."
+      },
+      "links": {
+        "name": "Linkuri externe",
+        "hint": "Linkuri către site-uri, alte fișiere și trimiteri de formulare."
+      },
+      "metadata": {
+        "name": "Metadatele documentului",
+        "hint": "Titlu, autor, subiect, cuvinte cheie, program și date."
+      },
+      "xmp": {
+        "name": "Metadate XMP",
+        "hint": "Bloc XML de metadate (istoric de editare, autor, software)."
+      },
+      "hidden": {
+        "name": "Conținut ascuns",
+        "hint": "Adnotări ascunse și straturi dezactivate."
+      }
+    },
+    "status": {
+      "removed": "Eliminat",
+      "left": "Încă prezent",
+      "kept": "Păstrat",
+      "none": "Nu exista"
+    },
+    "layers": "{count, plural, other {Straturi ascunse găsite: #}}. Conținutul straturilor nu este șters; verifică-l într-un cititor PDF care afișează straturile.",
+    "run": "Igienizează PDF",
+    "running": "Se igienizează…",
+    "privacy": "PDF-ul este trimis pe serverul nostru doar pentru curățare și apoi șters imediat. Analiza și conținutul ascuns sunt procesate în browser.",
+    "opens": "PDF curățat verificat: se deschide normal, {pages, plural, one {# pagină} other {# pagini}}.",
+    "pagesChanged": "PDF-ul se deschide, dar numărul de pagini s-a schimbat ({before} → {after}). Verifică-l înainte de folosire.",
+    "download": "Descarcă PDF-ul curățat"
+  }
+}

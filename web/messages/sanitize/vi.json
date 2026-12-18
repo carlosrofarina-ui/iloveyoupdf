@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Làm sạch PDF",
+      "desc": "Xóa JavaScript, tệp đính kèm, liên kết ngoài, siêu dữ liệu và nội dung ẩn khỏi PDF, kèm báo cáo những gì đã tìm thấy và đã xóa."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Xóa JavaScript",
+      "true": "Có",
+      "false": "Không"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Xóa tệp đính kèm",
+      "true": "Có",
+      "false": "Không"
+    },
+    "removeLinks": {
+      "label": "Xóa liên kết",
+      "true": "Có",
+      "false": "Không"
+    },
+    "removeMetadata": {
+      "label": "Xóa siêu dữ liệu tài liệu",
+      "true": "Có",
+      "false": "Không"
+    },
+    "removeXMPMetadata": {
+      "label": "Xóa siêu dữ liệu XMP",
+      "true": "Có",
+      "false": "Không"
+    }
+  },
+  "sanitize": {
+    "drop": "Thả PDF cần làm sạch vào đây",
+    "accepts": "Một PDF tối đa {mb} MB. Trước tiên chúng tôi cho xem bên trong có gì; bạn chọn mục cần xóa.",
+    "choose": "Chọn PDF",
+    "analyzing": "Đang phân tích PDF…",
+    "unreadable": "Không đọc được PDF này. Nếu có mật khẩu, hãy gỡ trước.",
+    "found": "Mục tìm thấy: {count} · {pages, plural, other {# trang}}",
+    "nothing": "Không tìm thấy gì rủi ro · {pages, plural, other {# trang}}. Bạn vẫn có thể xóa siêu dữ liệu.",
+    "other": "PDF khác",
+    "col": {
+      "item": "Mục cần xóa",
+      "before": "Trước",
+      "after": "Sau",
+      "status": "Kết quả"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript và hành động",
+        "hint": "Tập lệnh và hành động chạy khi mở hoặc nhấp (kể cả khởi chạy chương trình)."
+      },
+      "embeddedFiles": {
+        "name": "Tệp đính kèm",
+        "hint": "Tệp nhúng trong PDF, kể cả tệp đính kèm trong chú thích."
+      },
+      "links": {
+        "name": "Liên kết ngoài",
+        "hint": "Liên kết tới trang web, tệp khác và gửi biểu mẫu."
+      },
+      "metadata": {
+        "name": "Siêu dữ liệu tài liệu",
+        "hint": "Tiêu đề, tác giả, chủ đề, từ khóa, phần mềm và ngày tháng."
+      },
+      "xmp": {
+        "name": "Siêu dữ liệu XMP",
+        "hint": "Khối siêu dữ liệu XML (lịch sử chỉnh sửa, tác giả, phần mềm)."
+      },
+      "hidden": {
+        "name": "Nội dung ẩn",
+        "hint": "Chú thích ẩn và lớp đang tắt."
+      }
+    },
+    "status": {
+      "removed": "Đã xóa",
+      "left": "Vẫn còn",
+      "kept": "Giữ lại",
+      "none": "Không có"
+    },
+    "layers": "{count, plural, other {Lớp ẩn tìm thấy: #}}. Nội dung lớp không bị xóa; hãy kiểm tra bằng trình xem PDF có hiển thị lớp.",
+    "run": "Làm sạch PDF",
+    "running": "Đang làm sạch…",
+    "privacy": "PDF chỉ được gửi lên máy chủ của chúng tôi để làm sạch và bị xóa ngay sau đó. Việc phân tích và nội dung ẩn được xử lý trong trình duyệt.",
+    "opens": "Đã kiểm tra PDF sạch: mở bình thường, {pages, plural, other {# trang}}.",
+    "pagesChanged": "PDF mở được nhưng số trang đã thay đổi ({before} → {after}). Hãy kiểm tra trước khi dùng.",
+    "download": "Tải PDF sạch"
+  }
+}

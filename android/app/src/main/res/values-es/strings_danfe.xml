@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_danfe_choose">Elegir XML</string>
+    <string name="ilyp_danfe_local">El XML se lee y el PDF se genera en el dispositivo: no se envía nada ni se consulta la SEFAZ.</string>
+    <string name="ilyp_danfe_disclaimer">Visualización auxiliar: el PDF se arma a partir del XML y no sustituye el DANFE oficial emitido por el contribuyente. La clave de acceso se verifica por su dígito verificador, pero la autorización solo se confirma en el portal de la NF-e. Pensado para facturas brasileñas (modelos 55 y 65).</string>
+    <string name="ilyp_danfe_reading">Leyendo %1$s…</string>
+    <string name="ilyp_danfe_ready">DANFE listos: %1$d de %2$d</string>
+    <string name="ilyp_danfe_share_zip">Compartir ZIP (%1$d)</string>
+    <string name="ilyp_danfe_share">Compartir PDF</string>
+    <string name="ilyp_danfe_save">Guardar</string>
+    <string name="ilyp_danfe_saved">Guardado en Descargas/iloveyoupdf</string>
+    <string name="ilyp_danfe_clear">Vaciar lista</string>
+    <string name="ilyp_danfe_empty">Los DANFE generados aparecen aquí, uno por XML.</string>
+    <string name="ilyp_danfe_only_xml">Solo se aceptan archivos .xml; los demás se ignoraron.</string>
+    <string name="ilyp_danfe_too_many">Como máximo %1$d XML a la vez; el resto se ignoró.</string>
+    <string name="ilyp_danfe_warn_no_protocol">El XML no trae protocolo de autorización: el PDF sale marcado “sin protocolo”.</string>
+    <string name="ilyp_danfe_warn_homolog">Factura de homologación (prueba): el PDF sale marcado “sin valor fiscal”.</string>
+    <string name="ilyp_danfe_warn_not_authorized">El protocolo del XML no es de autorización de uso: el PDF sale marcado.</string>
+    <string name="ilyp_danfe_warn_contingency">Emitida en contingencia.</string>
+    <string name="ilyp_danfe_err_xml">El archivo no es un XML válido.</string>
+    <string name="ilyp_danfe_err_not_nfe">El XML no es de NF-e ni de NFC-e.</string>
+    <string name="ilyp_danfe_err_version">Solo se acepta la versión 4.00 del diseño de la NF-e.</string>
+    <string name="ilyp_danfe_err_model">Modelo no compatible: solo NF-e (55) y NFC-e (65).</string>
+    <string name="ilyp_danfe_err_key">La clave de acceso del XML no es válida (dígito verificador o formato).</string>
+    <string name="ilyp_danfe_err_key_mismatch">La clave de acceso no coincide con los datos del XML (estado, CNPJ, modelo, serie o número).</string>
+    <string name="ilyp_danfe_err_missing">Faltan datos obligatorios en el XML (emisor, ítems o totales).</string>
+    <string name="ilyp_danfe_err_read">No se pudo leer el archivo (vacío, demasiado grande o con codificación desconocida).</string>
+    <string name="ilyp_danfe_err_render">No se pudo generar el PDF de esta factura.</string>
+    <plurals name="ilyp_danfe_summary">
+        <item quantity="one">%1$s n.º %2$s · serie %3$s · R$ %4$s · %5$d página</item>
+        <item quantity="other">%1$s n.º %2$s · serie %3$s · R$ %4$s · %5$d páginas</item>
+    </plurals>
+</resources>

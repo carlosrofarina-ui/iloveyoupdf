@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_danfe_choose">Escolher XMLs</string>
+    <string name="ilyp_danfe_local">O XML é lido e o PDF é gerado no aparelho: nada é enviado e a SEFAZ não é consultada.</string>
+    <string name="ilyp_danfe_disclaimer">Visualização auxiliar: o PDF é montado a partir do XML e não substitui o DANFE oficial emitido pelo contribuinte. A chave de acesso é conferida pelo dígito verificador, mas a autorização só pode ser confirmada no portal da NF-e. Feito para notas brasileiras (modelos 55 e 65).</string>
+    <string name="ilyp_danfe_reading">Lendo %1$s…</string>
+    <string name="ilyp_danfe_ready">DANFEs prontos: %1$d de %2$d</string>
+    <string name="ilyp_danfe_share_zip">Compartilhar ZIP (%1$d)</string>
+    <string name="ilyp_danfe_share">Compartilhar PDF</string>
+    <string name="ilyp_danfe_save">Salvar</string>
+    <string name="ilyp_danfe_saved">Salvo em Downloads/iloveyoupdf</string>
+    <string name="ilyp_danfe_clear">Limpar lista</string>
+    <string name="ilyp_danfe_empty">Os DANFEs gerados aparecem aqui, um por XML.</string>
+    <string name="ilyp_danfe_only_xml">Só arquivos .xml são aceitos; os outros foram ignorados.</string>
+    <string name="ilyp_danfe_too_many">No máximo %1$d XMLs de uma vez; os demais foram ignorados.</string>
+    <string name="ilyp_danfe_warn_no_protocol">Sem protocolo de autorização no XML: o PDF sai marcado “sem protocolo”.</string>
+    <string name="ilyp_danfe_warn_homolog">Nota de homologação (teste): o PDF sai marcado “sem valor fiscal”.</string>
+    <string name="ilyp_danfe_warn_not_authorized">O protocolo do XML não é de autorização de uso: o PDF sai marcado.</string>
+    <string name="ilyp_danfe_warn_contingency">Emitida em contingência.</string>
+    <string name="ilyp_danfe_err_xml">O arquivo não é um XML válido.</string>
+    <string name="ilyp_danfe_err_not_nfe">O XML não é de NF-e nem de NFC-e.</string>
+    <string name="ilyp_danfe_err_version">Só a versão 4.00 do leiaute da NF-e é aceita.</string>
+    <string name="ilyp_danfe_err_model">Modelo não suportado: só NF-e (55) e NFC-e (65).</string>
+    <string name="ilyp_danfe_err_key">A chave de acesso do XML é inválida (dígito verificador ou formato).</string>
+    <string name="ilyp_danfe_err_key_mismatch">A chave de acesso não confere com os dados do XML (UF, CNPJ, modelo, série ou número).</string>
+    <string name="ilyp_danfe_err_missing">Faltam dados obrigatórios no XML (emitente, itens ou totais).</string>
+    <string name="ilyp_danfe_err_read">Não foi possível ler o arquivo (vazio, grande demais ou com codificação desconhecida).</string>
+    <string name="ilyp_danfe_err_render">Não foi possível gerar o PDF desta nota.</string>
+    <plurals name="ilyp_danfe_summary">
+        <item quantity="one">%1$s nº %2$s · série %3$s · R$ %4$s · %5$d página</item>
+        <item quantity="other">%1$s nº %2$s · série %3$s · R$ %4$s · %5$d páginas</item>
+    </plurals>
+</resources>

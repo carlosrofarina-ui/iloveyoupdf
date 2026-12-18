@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML to DANFE",
+      "desc": "Turn an NF-e or NFC-e XML into a PDF in the DANFE layout to check, print or archive it. Several XMLs at once become a ZIP. All on your device, without uploading the XML."
+    }
+  },
+  "danfe": {
+    "drop": "Drop NF-e or NFC-e XML files",
+    "accepts": "Invoice XML files (nfeProc or NFe, version 4.00), up to {max} at once.",
+    "choose": "Choose XML files",
+    "local": "The XML is read and the PDF is built in your browser: nothing is sent to our server and SEFAZ is not queried.",
+    "disclaimer": "Auxiliary view: the PDF is built from the XML and does not replace the official DANFE issued by the taxpayer. The access key is checked by its check digit, but authorization can only be confirmed on the NF-e portal. This tool is made for Brazilian invoices (models 55 and 65).",
+    "reading": "Reading {name}…",
+    "onlyXml": "Only .xml files are accepted; the others were skipped.",
+    "tooMany": "At most {max} XML files at once; the rest were skipped.",
+    "ready": "DANFEs ready: {count} of {total}",
+    "zip": "Download all as ZIP ({count})",
+    "clear": "Clear list",
+    "summary": "{kind} no. {number} · series {series} · R$ {total} · {pages, plural, one {# page} other {# pages}}",
+    "download": "Download PDF",
+    "warn": {
+      "noProtocol": "No authorization protocol in the XML: the PDF is marked “no protocol”.",
+      "homolog": "Test (homologation) invoice: the PDF is marked “no fiscal value”.",
+      "notAuthorized": "The XML's protocol is not a usage authorization: the PDF is marked.",
+      "contingency": "Issued in contingency mode."
+    },
+    "err": {
+      "xml": "The file is not valid XML.",
+      "notNfe": "The XML is not an NF-e or NFC-e.",
+      "version": "Only NF-e layout version 4.00 is accepted.",
+      "model": "Unsupported model: only NF-e (55) and NFC-e (65).",
+      "key": "The XML's access key is invalid (check digit or format).",
+      "keyMismatch": "The access key does not match the XML's data (state, CNPJ, model, series or number).",
+      "missing": "Required data is missing from the XML (issuer, items or totals).",
+      "read": "Could not read the file (empty, too large or unknown encoding).",
+      "render": "Could not build the PDF for this invoice."
+    }
+  }
+}

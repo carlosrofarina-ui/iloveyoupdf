@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML ke DANFE",
+      "desc": "Tukar XML NF-e atau NFC-e kepada PDF dalam susun atur DANFE untuk disemak, dicetak atau diarkibkan. Banyak XML sekali gus menjadi satu ZIP. Semuanya dalam pelayar anda."
+    }
+  },
+  "danfe": {
+    "drop": "Seret XML NF-e atau NFC-e",
+    "accepts": "Fail XML invois (nfeProc atau NFe, versi 4.00), sehingga {max} sekali gus.",
+    "choose": "Pilih XML",
+    "local": "XML dibaca dan PDF dijana dalam pelayar anda: tiada apa-apa dihantar ke pelayan kami dan SEFAZ tidak dirujuk.",
+    "disclaimer": "Paparan bantuan: PDF dibina daripada XML dan tidak menggantikan DANFE rasmi yang dikeluarkan pembayar cukai. Kunci akses disemak dengan digit semak, tetapi kebenaran hanya boleh disahkan di portal NF-e. Alat ini untuk invois Brazil (model 55 dan 65).",
+    "reading": "Membaca {name}…",
+    "onlyXml": "Hanya fail .xml diterima; yang lain dilangkau.",
+    "tooMany": "Maksimum {max} XML sekali gus; selebihnya dilangkau.",
+    "ready": "DANFE sedia: {count} daripada {total}",
+    "zip": "Muat turun semua sebagai ZIP ({count})",
+    "clear": "Kosongkan senarai",
+    "summary": "{kind} no. {number} · siri {series} · R$ {total} · {pages, plural, other {# halaman}}",
+    "download": "Muat turun PDF",
+    "warn": {
+      "noProtocol": "Tiada protokol kebenaran dalam XML: PDF ditanda “tanpa protokol”.",
+      "homolog": "Invois ujian (homologasi): PDF ditanda “tanpa nilai fiskal”.",
+      "notAuthorized": "Protokol dalam XML bukan kebenaran penggunaan: PDF ditanda.",
+      "contingency": "Dikeluarkan dalam mod kontingensi."
+    },
+    "err": {
+      "xml": "Fail bukan XML yang sah.",
+      "notNfe": "XML bukan NF-e atau NFC-e.",
+      "version": "Hanya versi 4.00 susun atur NF-e diterima.",
+      "model": "Model tidak disokong: hanya NF-e (55) dan NFC-e (65).",
+      "key": "Kunci akses dalam XML tidak sah (digit semak atau format).",
+      "keyMismatch": "Kunci akses tidak sepadan dengan data XML (negeri, CNPJ, model, siri atau nombor).",
+      "missing": "Data wajib tiada dalam XML (pengeluar, item atau jumlah).",
+      "read": "Fail tidak dapat dibaca (kosong, terlalu besar atau pengekodan tidak diketahui).",
+      "render": "PDF untuk invois ini tidak dapat dibina."
+    }
+  }
+}

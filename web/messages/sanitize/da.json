@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Rens PDF",
+      "desc": "Fjern JavaScript, vedhæftede filer, eksterne links, metadata og skjult indhold fra en PDF, med en rapport over, hvad der blev fundet og fjernet."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Fjern JavaScript",
+      "true": "Ja",
+      "false": "Nej"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Fjern vedhæftede filer",
+      "true": "Ja",
+      "false": "Nej"
+    },
+    "removeLinks": {
+      "label": "Fjern links",
+      "true": "Ja",
+      "false": "Nej"
+    },
+    "removeMetadata": {
+      "label": "Fjern dokumentets metadata",
+      "true": "Ja",
+      "false": "Nej"
+    },
+    "removeXMPMetadata": {
+      "label": "Fjern XMP-metadata",
+      "true": "Ja",
+      "false": "Nej"
+    }
+  },
+  "sanitize": {
+    "drop": "Slip en PDF, der skal renses",
+    "accepts": "Én PDF på op til {mb} MB. Først viser vi, hvad den indeholder; du vælger, hvad der fjernes.",
+    "choose": "Vælg PDF",
+    "analyzing": "Analyserer PDF…",
+    "unreadable": "PDF'en kunne ikke læses. Har den en adgangskode, så fjern den først.",
+    "found": "Fundne elementer: {count} · {pages, plural, one {# side} other {# sider}}",
+    "nothing": "Intet risikabelt fundet · {pages, plural, one {# side} other {# sider}}. Du kan stadig rydde metadata.",
+    "other": "Anden PDF",
+    "col": {
+      "item": "Hvad skal fjernes",
+      "before": "Før",
+      "after": "Efter",
+      "status": "Resultat"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript og handlinger",
+        "hint": "Scripts og handlinger, der kører ved åbning eller klik (også start af programmer)."
+      },
+      "embeddedFiles": {
+        "name": "Vedhæftede filer",
+        "hint": "Filer indlejret i PDF'en, også vedhæftninger i kommentarer."
+      },
+      "links": {
+        "name": "Eksterne links",
+        "hint": "Links til websteder, andre filer og formularafsendelse."
+      },
+      "metadata": {
+        "name": "Dokumentets metadata",
+        "hint": "Titel, forfatter, emne, nøgleord, program og datoer."
+      },
+      "xmp": {
+        "name": "XMP-metadata",
+        "hint": "XML-blok med metadata (redigeringshistorik, ophav, software)."
+      },
+      "hidden": {
+        "name": "Skjult indhold",
+        "hint": "Skjulte kommentarer og slukkede lag."
+      }
+    },
+    "status": {
+      "removed": "Fjernet",
+      "left": "Stadig til stede",
+      "kept": "Beholdt",
+      "none": "Fandtes ikke"
+    },
+    "layers": "{count, plural, other {Skjulte lag fundet: #}}. Lagenes indhold slettes ikke; tjek det i en PDF-læser, der viser lag.",
+    "run": "Rens PDF",
+    "running": "Renser…",
+    "privacy": "PDF'en sendes kun til vores server for at blive renset og slettes straks efter. Analysen og det skjulte indhold håndteres i browseren.",
+    "opens": "Renset PDF kontrolleret: åbner normalt, {pages, plural, one {# side} other {# sider}}.",
+    "pagesChanged": "PDF'en åbner, men sideantallet er ændret ({before} → {after}). Tjek den før brug.",
+    "download": "Hent renset PDF"
+  }
+}
