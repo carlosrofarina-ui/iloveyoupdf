@@ -1,3 +1,4 @@
+import { zip } from "@/lib/scan/zip";
 import { describe, expect, it } from "vitest";
 import { PDFDocument } from "pdf-lib";
 import { decodeCsv, detectSeparator, parseCsv, readCsv } from "@/lib/convert/csv";
@@ -113,6 +114,29 @@ describe("convert route", () => {
   };
   const never = async () => { throw new Error("Stirling must not be called"); };
 
+  it("accepts EPUB packages in both directions", async () => {
+    const epub = zip([
+      { name: "mimetype", data: enc("application/epub+zip") },
+      { name: "content.opf", data: enc("<package/>") },
+    ]);
+    const pdf = await (await PDFDocument.create()).save();
+    const forward = await convertTool("epub-to-pdf", form("book.epub", epub), async () => new Response(Buffer.from(pdf)));
+    expect(new Uint8Array(await forward.arrayBuffer())).toEqual(pdf);
+    const reverse = await convertTool("pdf-to-epub", form("book.pdf", pdf), async () => new Response(Buffer.from(epub)));
+    expect(reverse.headers.get("content-type")).toBe("application/epub+zip");
+    expect(new Uint8Array(await reverse.arrayBuffer())).toEqual(epub);
+  });
+  it("extracts standalone HTML but preserves the archive when images accompany it", async () => {
+    const page = { name: "index.html", data: enc("<html>hello</html>") };
+    const input = form("a.pdf", await (await PDFDocument.create()).save());
+    const convert = (files: typeof page[]) => convertTool("pdf-to-html", input, async () => new Response(Buffer.from(zip(files))));
+    expect(await (await convert([page])).text()).toBe("<html>hello</html>");
+    const archive = await convert([page, { name: "img.png", data: enc("image") }]);
+    expect(archive.headers.get("content-type")).toBe("application/zip");
+  });
+  it("rejects Outlook MSG even if the content resembles EML", async () => {
+    expect((await convertTool("eml-to-pdf", form("mail.msg", eml("Subject: test")), never)).status).toBe(400);
+  });
   it("CSV → PDF runs locally and answers a valid PDF", async () => {
     const res = await convertTool("csv-to-pdf", form("t.csv", "a,b\n1,2"), never);
     expect(res.status).toBe(200);
