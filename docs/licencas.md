@@ -22,3 +22,17 @@ Regra do projeto: nada GPL/AGPL no site nem no app; LGPL só como biblioteca sep
 ## Outras limitações
 
 - HEIC no app exige Android 9 (API 28); abaixo disso a tela orienta usar o site. Em HEIC com várias imagens (rajadas), o app converte a imagem principal (`ImageDecoder`); o site converte todas.
+
+## CAD local — DXF ASCII e PDF vetorial
+
+A leitura e a escrita DXF são implementações próprias em TypeScript e Kotlin. Não foi adicionada nenhuma biblioteca de CAD. O arquivo é processado localmente.
+
+| Dependência existente | Versão conferida | Licença e origem | Uso |
+|---|---|---|---|
+| pdf-lib | 1.17.1 | [MIT](https://github.com/Hopding/pdf-lib/blob/master/LICENSE.md), conferida no LICENSE.md instalado | Desenho de páginas vetoriais e reabertura do resultado no navegador |
+| pdfjs-dist | 6.5.438 | [Apache-2.0](https://github.com/mozilla/pdf.js/blob/master/LICENSE), conferida no LICENSE instalado | Operadores gráficos e texto da página escolhida |
+| PdfBox-Android | 2.0.27.0 | [Apache-2.0](https://repo.maven.apache.org/maven2/com/tom-roush/pdfbox-android/2.0.27.0/pdfbox-android-2.0.27.0.pom), conferida no POM | Leitura e escrita PDF no aparelho, com PDFGraphicsStreamEngine e PDPageContentStream |
+
+### Escopo do desenho
+
+Leitura 2D de DXF ASCII R12 a 2018. Na ausência de unidade, uma unidade equivale a um milímetro. Curvas são aproximadas por segmentos vetoriais. Hachuras simples usam preenchimento sólido e o texto usa uma fonte padrão, sem reproduzir estilos CAD. A escala automática centraliza com margem de 5 mm. Para preservar medidas, selecione papel ajustado e 1:1. Na volta, o DXF 2000 usa camadas C_RRGGBB por cor. Imagens, recortes complexos e preenchimentos do PDF não são reconstruídos como objetos CAD. Um PDF que só contém imagem não fornece geometria.

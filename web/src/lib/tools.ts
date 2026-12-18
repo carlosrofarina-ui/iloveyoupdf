@@ -5,7 +5,7 @@ export type Field =
   | { name: string; kind: "select"; choices: string[]; default: string }
   | { name: string; kind: "text" | "password" | "number"; default?: string; required?: boolean; send?: string };
 
-export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms" | "invoice" | "danfe" | "sanitize" | "mdpdf" | "csv" | "convert" | "clean";
+export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms" | "invoice" | "danfe" | "sanitize" | "mdpdf" | "csv" | "convert" | "clean" | "cad";
 
 export interface Tool {
   id: string;
@@ -81,6 +81,7 @@ export const TOOLS: Tool[] = [
   // XML da NF-e/NFC-e → DANFE (visualização auxiliar), gerado no navegador; vários XMLs viram um ZIP
   { id: "xml-to-danfe", group: "toPdf", accept: "text/xml,application/xml,.xml", min: 1, max: 50, runner: "danfe", out: "pdf", fields: [] },
   // Conversões de imagem no navegador (src/lib/convert): HEIC com libheif WASM (LGPL), TIFF com UTIF.js (MIT)
+  { id: "dxf-to-pdf", group: "toPdf", accept: ".dxf,image/vnd.dxf,application/dxf", min: 1, max: 1, runner: "cad", out: "pdf", fields: [] },
   { id: "heic-to-pdf", group: "toPdf", accept: HEIC, min: 1, max: 50, runner: "convert", out: "pdf", fields: [] },
   { id: "webp-to-pdf", group: "toPdf", accept: WEBP, min: 1, max: 50, runner: "convert", out: "pdf", fields: [] },
   // endpoint: the app sends TIFFs to Stirling (Android can't decode TIFF); the site decodes them in the browser
@@ -119,6 +120,7 @@ export const TOOLS: Tool[] = [
   { id: "pdf-to-jpg", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "zip",
     endpoint: "/api/v1/convert/pdf/img", fixed: { imageFormat: "jpg", singleOrMultiple: "multiple", colorType: "color" },
     fields: [{ name: "dpi", kind: "select", choices: ["72", "150", "300"], default: "150" }] },
+  { id: "pdf-to-dxf", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "cad", out: "dxf", fields: [] },
   { id: "pdf-to-png", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "convert", out: "zip",
     fields: [{ name: "pageRange", kind: "text", default: "" }, { name: "dpi", kind: "select", choices: ["72", "150", "300", "600"], default: "150" }] },
   { id: "pdf-to-svg", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "convert", out: "zip",

@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF na PDF",
+      "desc": "Převeďte ASCII DXF na vektorové PDF."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF na DXF",
+      "desc": "Exportujte cesty a text v mm. Skeny samotných obrázků nemají vektory."
+    }
+  },
+  "cad": {
+    "layers": "Vrstvy",
+    "paper": "Papír",
+    "fit": "Přizpůsobit",
+    "landscape": "Na šířku",
+    "scale": "Měřítko",
+    "width": "Tloušťka",
+    "page": "Strana",
+    "ignored": "Vynecháno",
+    "binary": "Binární DXF není podporován",
+    "version": "Nepodporovaná verze",
+    "invalid": "Neplatný soubor nebo strana",
+    "limit": "Zmenšete výkres nebo změňte měřítko",
+    "scan": "Exportujte cesty a text v mm. Skeny samotných obrázků nemají vektory."
+  }
+}

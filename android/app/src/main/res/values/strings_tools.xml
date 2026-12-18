@@ -121,6 +121,10 @@
     <string name="ilyp_tool_split_pdf_by_size_desc">Divida um PDF em partes de até X MB para enviar por e-mail ou portais, e baixe tudo num ZIP.</string>
     <string name="ilyp_tool_split_pdf_by_bookmarks_name">Dividir PDF por marcadores</string>
     <string name="ilyp_tool_split_pdf_by_bookmarks_desc">Separe um PDF em um arquivo por capítulo usando os marcadores do sumário, com o título no nome de cada arquivo.</string>
+    <string name="ilyp_tool_dxf_to_pdf_name">DXF para PDF</string>
+    <string name="ilyp_tool_dxf_to_pdf_desc">Converta DXF ASCII em PDF vetorial com camadas, papel e escala à sua escolha.</string>
+    <string name="ilyp_tool_pdf_to_dxf_name">PDF para DXF</string>
+    <string name="ilyp_tool_pdf_to_dxf_desc">Exporte linhas, curvas e texto de uma página em milímetros. PDFs escaneados sem vetores não geram desenho.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir depois das páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ex.: 2,5 cria partes 1–2, 3–5 e o resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>
@@ -256,4 +260,17 @@
     <string name="ilyp_error_no_tables">Não encontramos tabelas neste PDF. Experimente “Extrair texto”.</string>
     <string name="ilyp_error_invalid_output">O arquivo gerado não passou na validação. Tente de novo.</string>
     <string name="ilyp_error_msg_missing_date">Faltam dados de data no arquivo MSG. Exporte a mensagem como EML no Outlook e tente novamente.</string>
+    <string name="ilyp_cad_layers">Camadas</string>
+    <string name="ilyp_cad_paper">Papel</string>
+    <string name="ilyp_cad_fit">Ajustar</string>
+    <string name="ilyp_cad_landscape">Paisagem</string>
+    <string name="ilyp_cad_scale">Escala</string>
+    <string name="ilyp_cad_width">Espessura</string>
+    <string name="ilyp_cad_page">Página</string>
+    <string name="ilyp_cad_ignored">Ignorados</string>
+    <string name="ilyp_cad_binary">DXF binário não aceito. Salve como DXF ASCII.</string>
+    <string name="ilyp_cad_version">Versão incompatível. Use DXF ASCII R12 a 2018.</string>
+    <string name="ilyp_cad_invalid">Arquivo inválido ou página inexistente.</string>
+    <string name="ilyp_cad_limit">Limite excedido. Reduza o desenho ou ajuste a escala.</string>
+    <string name="ilyp_cad_scan">Exporte linhas, curvas e texto de uma página em milímetros. PDFs escaneados sem vetores não geram desenho.</string>
 </resources>

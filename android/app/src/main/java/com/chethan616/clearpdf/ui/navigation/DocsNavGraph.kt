@@ -528,6 +528,14 @@ fun DocsNavGraph(
             }
         }
 
+        for (id in listOf("dxf-to-pdf", "pdf-to-dxf")) {
+            composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.convert(id)) {
+                com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                    com.iloveyoupdf.app.cad.CadScreen(id) { navController.popBackStack() }
+                }
+            }
+        }
+
         // HEIC/WebP → PDF/JPG/PNG and PDF → PNG/SVG on the device, one route per tool
         for (convertId in com.iloveyoupdf.app.convert.Convert.SPECS.keys) {
             composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.convert(convertId)) {

@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF în PDF",
+      "desc": "Convertește DXF ASCII în PDF vectorial."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF în DXF",
+      "desc": "Exportă trasee și text în mm. Scanările doar cu imagini nu au vectori."
+    }
+  },
+  "cad": {
+    "layers": "Straturi",
+    "paper": "Hârtie",
+    "fit": "Potrivire",
+    "landscape": "Peisaj",
+    "scale": "Scară",
+    "width": "Grosime",
+    "page": "Pagină",
+    "ignored": "Ignorate",
+    "binary": "DXF binar nu este acceptat",
+    "version": "Versiune neacceptată",
+    "invalid": "Fișier sau pagină nevalidă",
+    "limit": "Micșorează desenul sau ajustează scara",
+    "scan": "Exportă trasee și text în mm. Scanările doar cu imagini nu au vectori."
+  }
+}

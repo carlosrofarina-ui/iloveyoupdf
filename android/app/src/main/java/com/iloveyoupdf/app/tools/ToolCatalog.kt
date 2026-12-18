@@ -153,6 +153,7 @@ object ToolCatalog {
         Tool("xml-to-danfe", ToolGroup.TO_PDF, listOf("text/xml", "application/xml"), listOf("xml"), 1, 50, Runner.Local(Routes.DANFE)),
         // HEIC with ImageDecoder (Android 9+), WebP with BitmapFactory, both on the device; TIFF goes to the
         // server (Stirling img→pdf), since Android has no TIFF decoder. The site does all three in the browser.
+        Tool("dxf-to-pdf", ToolGroup.TO_PDF, listOf("*/*"), listOf("dxf"), 1, 1, Runner.Local(Routes.convert("dxf-to-pdf"))),
         Tool("heic-to-pdf", ToolGroup.TO_PDF, HEIC_MIME, HEIC_EXT, 1, 50, Runner.Local(Routes.convert("heic-to-pdf"))),
         Tool("webp-to-pdf", ToolGroup.TO_PDF, WEBP_MIME, listOf("webp"), 1, 50, Runner.Local(Routes.convert("webp-to-pdf"))),
         Tool("tiff-to-pdf", ToolGroup.TO_PDF, TIFF_MIME, listOf("tif", "tiff"), 1, 50, Runner.Server),
@@ -181,6 +182,7 @@ object ToolCatalog {
         pdf("pdf-to-excel", ToolGroup.FROM_PDF, out = "xlsx"),
         pdf("pdf-to-jpg", ToolGroup.FROM_PDF, out = "zip", fields = listOf(Field.Select("dpi", listOf("72", "150", "300"), "150"))),
         // rendered with PdfRenderer on the device; SVG text from PdfBox
+        pdf("pdf-to-dxf", ToolGroup.FROM_PDF, Runner.Local(Routes.convert("pdf-to-dxf")), out = "dxf"),
         pdf("pdf-to-png", ToolGroup.FROM_PDF, Runner.Local(Routes.convert("pdf-to-png")), out = "zip", fields = listOf(
             Field.Input("pageRange", Field.Kind.TEXT),
             Field.Select("dpi", listOf("72", "150", "300", "600"), "150"),

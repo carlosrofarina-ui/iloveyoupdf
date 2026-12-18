@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF → PDF",
+      "desc": "ASCII DXF를 벡터 PDF로 변환합니다."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF → DXF",
+      "desc": "경로와 텍스트를 mm 단위로 내보냅니다. 이미지로만 된 스캔에는 벡터가 없습니다."
+    }
+  },
+  "cad": {
+    "layers": "레이어",
+    "paper": "용지",
+    "fit": "맞춤",
+    "landscape": "가로",
+    "scale": "축척",
+    "width": "선 두께",
+    "page": "페이지",
+    "ignored": "건너뜀",
+    "binary": "바이너리 DXF는 지원되지 않습니다",
+    "version": "지원되지 않는 버전",
+    "invalid": "잘못된 파일 또는 페이지",
+    "limit": "도면 크기나 축척을 줄이세요",
+    "scan": "경로와 텍스트를 mm 단위로 내보냅니다. 이미지로만 된 스캔에는 벡터가 없습니다."
+  }
+}

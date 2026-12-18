@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF til PDF",
+      "desc": "Konverter ASCII DXF til vektor-PDF."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF til DXF",
+      "desc": "Eksporter baner og tekst i mm. Rene bildeskanninger har ingen vektorer."
+    }
+  },
+  "cad": {
+    "layers": "Lag",
+    "paper": "Papir",
+    "fit": "Tilpass",
+    "landscape": "Liggende",
+    "scale": "Målestokk",
+    "width": "Linjetykkelse",
+    "page": "Side",
+    "ignored": "Ignorert",
+    "binary": "Binær DXF støttes ikke",
+    "version": "Versjonen støttes ikke",
+    "invalid": "Ugyldig fil eller side",
+    "limit": "Reduser tegningen eller juster målestokken",
+    "scan": "Eksporter baner og tekst i mm. Rene bildeskanninger har ingen vektorer."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF naar PDF",
+      "desc": "Zet ASCII-DXF om in een vector-pdf."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF naar DXF",
+      "desc": "Exporteer paden en tekst in mm. Scans met alleen afbeeldingen hebben geen vectoren."
+    }
+  },
+  "cad": {
+    "layers": "Lagen",
+    "paper": "Papier",
+    "fit": "Passend",
+    "landscape": "Liggend",
+    "scale": "Schaal",
+    "width": "Lijndikte",
+    "page": "Pagina",
+    "ignored": "Overgeslagen",
+    "binary": "Binaire DXF niet ondersteund",
+    "version": "Versie niet ondersteund",
+    "invalid": "Ongeldig bestand of pagina",
+    "limit": "Verklein de tekening of pas de schaal aan",
+    "scan": "Exporteer paden en tekst in mm. Scans met alleen afbeeldingen hebben geen vectoren."
+  }
+}

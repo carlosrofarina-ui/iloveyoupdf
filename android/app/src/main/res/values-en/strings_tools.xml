@@ -121,6 +121,10 @@
     <string name="ilyp_tool_split_pdf_by_size_desc">Split a PDF into parts of up to X MB for email or upload portals, and download them all in a ZIP.</string>
     <string name="ilyp_tool_split_pdf_by_bookmarks_name">Split PDF by bookmarks</string>
     <string name="ilyp_tool_split_pdf_by_bookmarks_desc">Split a PDF into one file per chapter using its bookmarks, with each file named after its title.</string>
+    <string name="ilyp_tool_dxf_to_pdf_name">DXF to PDF</string>
+    <string name="ilyp_tool_dxf_to_pdf_desc">Plot an ASCII DXF as a vector PDF with your choice of layers, paper and scale.</string>
+    <string name="ilyp_tool_pdf_to_dxf_name">PDF to DXF</string>
+    <string name="ilyp_tool_pdf_to_dxf_desc">Export lines, curves and text from one page in millimetres. Image-only scans have no vectors to export.</string>
     <string name="ilyp_field_pageNumbers_label">Split after pages</string>
     <string name="ilyp_field_pageNumbers_hint">E.g. 2,5 makes parts 1–2, 3–5 and the rest</string>
     <string name="ilyp_field_customMode_label">Mode</string>
@@ -256,4 +260,17 @@
     <string name="ilyp_error_no_tables">We found no tables in this PDF. Try “Extract text”.</string>
     <string name="ilyp_error_invalid_output">The generated file did not pass validation. Please try again.</string>
     <string name="ilyp_error_msg_missing_date">The MSG file is missing date information. Export the message as EML in Outlook and try again.</string>
+    <string name="ilyp_cad_layers">Layers</string>
+    <string name="ilyp_cad_paper">Paper</string>
+    <string name="ilyp_cad_fit">Fit</string>
+    <string name="ilyp_cad_landscape">Landscape</string>
+    <string name="ilyp_cad_scale">Scale</string>
+    <string name="ilyp_cad_width">Line width</string>
+    <string name="ilyp_cad_page">Page</string>
+    <string name="ilyp_cad_ignored">Ignored</string>
+    <string name="ilyp_cad_binary">Binary DXF is unsupported. Save as ASCII DXF.</string>
+    <string name="ilyp_cad_version">Unsupported version. Use ASCII DXF R12 to 2018.</string>
+    <string name="ilyp_cad_invalid">Invalid file or page.</string>
+    <string name="ilyp_cad_limit">Limit exceeded. Reduce the drawing or adjust the scale.</string>
+    <string name="ilyp_cad_scan">Export lines, curves and text from one page in millimetres. Image-only scans have no vectors to export.</string>
 </resources>

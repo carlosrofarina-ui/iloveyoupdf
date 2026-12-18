@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF en PDF",
+      "desc": "Convertissez un DXF ASCII en PDF vectoriel."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF en DXF",
+      "desc": "Exportez les tracés et le texte en mm. Un scan sans vecteurs ne produit aucun dessin."
+    }
+  },
+  "cad": {
+    "layers": "Calques",
+    "paper": "Papier",
+    "fit": "Ajuster",
+    "landscape": "Paysage",
+    "scale": "Échelle",
+    "width": "Épaisseur",
+    "page": "Page",
+    "ignored": "Ignorés",
+    "binary": "DXF binaire non pris en charge",
+    "version": "Version incompatible",
+    "invalid": "Fichier ou page invalide",
+    "limit": "Réduisez le dessin ou ajustez l’échelle",
+    "scan": "Exportez les tracés et le texte en mm. Un scan sans vecteurs ne produit aucun dessin."
+  }
+}

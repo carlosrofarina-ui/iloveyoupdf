@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF sang PDF",
+      "desc": "Chuyển DXF ASCII thành PDF vectơ."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF sang DXF",
+      "desc": "Xuất đường và văn bản theo mm. Bản quét chỉ có ảnh không có vectơ."
+    }
+  },
+  "cad": {
+    "layers": "Lớp",
+    "paper": "Giấy",
+    "fit": "Vừa khít",
+    "landscape": "Ngang",
+    "scale": "Tỷ lệ",
+    "width": "Độ dày",
+    "page": "Trang",
+    "ignored": "Đã bỏ qua",
+    "binary": "Không hỗ trợ DXF nhị phân",
+    "version": "Phiên bản không hỗ trợ",
+    "invalid": "Tệp hoặc trang không hợp lệ",
+    "limit": "Thu nhỏ bản vẽ hoặc đổi tỷ lệ",
+    "scan": "Xuất đường và văn bản theo mm. Bản quét chỉ có ảnh không có vectơ."
+  }
+}

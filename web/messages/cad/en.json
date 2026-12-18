@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF to PDF",
+      "desc": "Plot an ASCII DXF as a vector PDF with your choice of layers, paper and scale."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF to DXF",
+      "desc": "Export lines, curves and text from one page in millimetres. Image-only scans have no vectors to export."
+    }
+  },
+  "cad": {
+    "layers": "Layers",
+    "paper": "Paper",
+    "fit": "Fit",
+    "landscape": "Landscape",
+    "scale": "Scale",
+    "width": "Line width",
+    "page": "Page",
+    "ignored": "Ignored",
+    "binary": "Binary DXF is unsupported. Save as ASCII DXF.",
+    "version": "Unsupported version. Use ASCII DXF R12 to 2018.",
+    "invalid": "Invalid file or page.",
+    "limit": "Limit exceeded. Reduce the drawing or adjust the scale.",
+    "scan": "Export lines, curves and text from one page in millimetres. Image-only scans have no vectors to export."
+  }
+}

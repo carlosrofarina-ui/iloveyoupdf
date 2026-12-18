@@ -24,7 +24,7 @@ class ToolCatalogTest {
 
     @Test fun `every tool of the site is in the app, in the same group, with the same limits`() {
         assertNotNull("web/src/lib/tools.ts not found", webTools)
-        assertEquals(57, webEntries.size)
+        assertEquals(59, webEntries.size)
         for (w in webEntries) {
             val t = ToolCatalog.byId(w["id"]!!)
             assertNotNull("missing ${w["id"]}", t)
@@ -59,7 +59,7 @@ class ToolCatalogTest {
         val local = ToolCatalog.tools.filter { it.isLocal }.map { it.id }.toSet()
         assertEquals(setOf("scan-to-pdf", "sign-pdf", "merge-pdf", "split-pdf", "compress-pdf", "protect-pdf", "unlock-pdf", "jpg-to-pdf",
             "compress-image", "resize-image", "convert-to-jpg", "remove-pages", "extract-pages", "pdf-to-markdown", "edit-pdf", "workflows", "pdf-forms", "invoice-reader", "xml-to-danfe",
-            "heic-to-pdf", "heic-to-jpg", "webp-to-pdf", "webp-to-png", "pdf-to-png", "pdf-to-svg",
+            "dxf-to-pdf", "pdf-to-dxf", "heic-to-pdf", "heic-to-jpg", "webp-to-pdf", "webp-to-png", "pdf-to-png", "pdf-to-svg",
             "remove-blank-pages", "remove-duplicate-pages", "split-pdf-by-size", "split-pdf-by-bookmarks"), local)
         for (id in listOf("word-to-pdf", "ocr-pdf", "pdf-to-pdfa", "watermark", "page-numbers", "redact-pdf",
             "crop-pdf", "repair-pdf", "extract-text", "compare-pdf", "html-to-pdf", "pdf-to-jpg", "organize-pdf", "rotate-pdf", "translate-pdf", "sanitize-pdf", "tiff-to-pdf")) {

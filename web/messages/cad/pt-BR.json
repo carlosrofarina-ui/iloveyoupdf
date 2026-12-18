@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF para PDF",
+      "desc": "Converta DXF ASCII em PDF vetorial com camadas, papel e escala à sua escolha."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF para DXF",
+      "desc": "Exporte linhas, curvas e texto de uma página em milímetros. PDFs escaneados sem vetores não geram desenho."
+    }
+  },
+  "cad": {
+    "layers": "Camadas",
+    "paper": "Papel",
+    "fit": "Ajustar",
+    "landscape": "Paisagem",
+    "scale": "Escala",
+    "width": "Espessura",
+    "page": "Página",
+    "ignored": "Ignorados",
+    "binary": "DXF binário não aceito. Salve como DXF ASCII.",
+    "version": "Versão incompatível. Use DXF ASCII R12 a 2018.",
+    "invalid": "Arquivo inválido ou página inexistente.",
+    "limit": "Limite excedido. Reduza o desenho ou ajuste a escala.",
+    "scan": "Exporte linhas, curvas e texto de uma página em milímetros. PDFs escaneados sem vetores não geram desenho."
+  }
+}

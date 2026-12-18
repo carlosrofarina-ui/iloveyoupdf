@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF → PDF",
+      "desc": "Muunna ASCII DXF vektori-PDF:ksi."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF → DXF",
+      "desc": "Vie polut ja teksti millimetreinä. Pelkissä skannatuissa kuvissa ei ole vektoreita."
+    }
+  },
+  "cad": {
+    "layers": "Tasot",
+    "paper": "Paperi",
+    "fit": "Sovita",
+    "landscape": "Vaaka",
+    "scale": "Mittakaava",
+    "width": "Viivan leveys",
+    "page": "Sivu",
+    "ignored": "Ohitettu",
+    "binary": "Binaarista DXF:ää ei tueta",
+    "version": "Versiota ei tueta",
+    "invalid": "Virheellinen tiedosto tai sivu",
+    "limit": "Pienennä piirrosta tai muuta mittakaavaa",
+    "scan": "Vie polut ja teksti millimetreinä. Pelkissä skannatuissa kuvissa ei ole vektoreita."
+  }
+}

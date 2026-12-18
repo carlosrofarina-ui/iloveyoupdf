@@ -1,0 +1,27 @@
+{
+  "tools": {
+    "dxf-to-pdf": {
+      "name": "DXF in PDF",
+      "desc": "ASCII-DXF als Vektor-PDF ausgeben."
+    },
+    "pdf-to-dxf": {
+      "name": "PDF in DXF",
+      "desc": "Pfade und Text in mm exportieren. Reine Bildscans enthalten keine Vektoren."
+    }
+  },
+  "cad": {
+    "layers": "Ebenen",
+    "paper": "Papier",
+    "fit": "Anpassen",
+    "landscape": "Querformat",
+    "scale": "Maßstab",
+    "width": "Linienstärke",
+    "page": "Seite",
+    "ignored": "Übersprungen",
+    "binary": "Binäres DXF nicht unterstützt",
+    "version": "Nicht unterstützte Version",
+    "invalid": "Ungültige Datei oder Seite",
+    "limit": "Zeichnung verkleinern oder Maßstab ändern",
+    "scan": "Pfade und Text in mm exportieren. Reine Bildscans enthalten keine Vektoren."
+  }
+}

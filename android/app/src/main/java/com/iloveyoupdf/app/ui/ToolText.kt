@@ -76,7 +76,7 @@ fun toolIcon(id: String): ImageVector = when (id) {
     "heic-to-pdf", "heic-to-jpg" -> Icons.Rounded.PhotoCamera
     "webp-to-pdf", "webp-to-png", "pdf-to-png" -> Icons.Rounded.Image
     "tiff-to-pdf" -> Icons.Rounded.Layers
-    "pdf-to-svg" -> Icons.Rounded.Gesture
+    "dxf-to-pdf", "pdf-to-dxf", "pdf-to-svg" -> Icons.Rounded.Gesture
     "remove-blank-pages" -> Icons.Rounded.LayersClear
     "remove-duplicate-pages" -> Icons.Rounded.FilterNone
     "split-pdf-by-size" -> Icons.Rounded.Scale
