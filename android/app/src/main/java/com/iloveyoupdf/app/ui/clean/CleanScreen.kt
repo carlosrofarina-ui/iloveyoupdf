@@ -139,14 +139,16 @@ fun CleanScreen(toolId: String, onBack: () -> Unit, vm: CleanViewModel = viewMod
                         else pluralStringResource(R.plurals.ilyp_clean_dup_found, s.groups.size, s.groups.size), fontWeight = FontWeight.Bold, fontSize = 18.sp)
                     Text(stringResource(if (toolId == "remove-blank-pages") R.string.ilyp_clean_blank_hint else R.string.ilyp_clean_dup_hint), fontSize = 13.sp, color = scheme.onSurfaceVariant)
                 }
-                val rows: List<Pair<String?, List<Int>>> = if (toolId == "remove-blank-pages") listOf(null to pages.indices.toList())
-                    else s.groups.mapIndexed { gi, g ->
-                        val kind = context.getString(if (CleanLogic.normText(pages[g[0]].text).length >= CleanLogic.MIN_TEXT) R.string.ilyp_clean_by_text else R.string.ilyp_clean_by_image)
-                        context.getString(R.string.ilyp_clean_group, gi + 1, g.joinToString(", ") { (it + 1).toString() }) + " · " + kind to g
-                    }
-                items(rows) { (title, idx) ->
+                // null = the single "all pages" grid of the blank tool; else the group's number
+                val rows: List<Pair<Int?, List<Int>>> = if (toolId == "remove-blank-pages") listOf(null to pages.indices.toList())
+                    else s.groups.mapIndexed { gi, g -> gi to g }
+                items(rows) { (gi, idx) ->
                     Column {
-                        title?.let { Text(it, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp)) }
+                        if (gi != null) {
+                            val kind = stringResource(if (CleanLogic.normText(pages[idx[0]].text).length >= CleanLogic.MIN_TEXT) R.string.ilyp_clean_by_text else R.string.ilyp_clean_by_image)
+                            Text(stringResource(R.string.ilyp_clean_group, gi + 1, idx.joinToString(", ") { (it + 1).toString() }) + " · " + kind,
+                                fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 6.dp))
+                        }
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             for (i in idx) PageCell(i, pages[i], i in s.removed) { vm.toggle(i) }
                         }
