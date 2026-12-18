@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC till PDF",
+      "desc": "Gör om iPhone-bilder i HEIC till en PDF, många på en gång, direkt i webbläsaren: bilderna lämnar aldrig din enhet."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC till JPG",
+      "desc": "Konvertera iPhone-bilder i HEIC/HEIF till JPG som fungerar överallt, i bulk och i webbläsaren."
+    },
+    "webp-to-pdf": {
+      "name": "WebP till PDF",
+      "desc": "Slå ihop WebP-bilder till en PDF, en sida per bild, utan uppladdning."
+    },
+    "webp-to-png": {
+      "name": "WebP till PNG",
+      "desc": "Konvertera WebP-bilder till PNG utan kvalitetsförlust och med bevarad transparens, i webbläsaren."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF till PDF",
+      "desc": "Konvertera TIFF med en eller flera sidor (även fax och skanner) till PDF i webbläsaren."
+    },
+    "pdf-to-png": {
+      "name": "PDF till PNG",
+      "desc": "Spara valda PDF-sidor som PNG-bilder med valfri upplösning, i en ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF till SVG",
+      "desc": "Konvertera varje sida i en PDF till en SVG-fil med markerbar text, i webbläsaren."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Sidor",
+      "hint": "Lämna tomt för alla. Exempel: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (högsta)"
+    }
+  },
+  "convert": {
+    "accepted": "Godkänns: {types}. Allt konverteras i din webbläsare.",
+    "converting": "Konverterar {done} av {total}…",
+    "loadingDecoder": "Läser in HEIC-läsaren (bara första gången)…",
+    "pageCount": "{count, plural, one {# sida} other {# sidor}}",
+    "selected": "{count, plural, one {# sida vald} other {# sidor valda}}",
+    "badPages": "Ogiltiga sidor. Använd till exempel 1-3,5 (filen har {count} sidor).",
+    "failed": "Kunde inte konvertera: {name}.",
+    "partial": "Vissa filer kunde inte konverteras: {name}.",
+    "ready": "{count, plural, one {Klart: # fil} other {Klart: # filer}}",
+    "downloadZip": "Ladda ned alla (ZIP)",
+    "files": "Skapade filer",
+    "svgNote": "Varje SVG innehåller sidan som bild med den riktiga texten ovanpå (markerbar och sökbar). Teckningar och former blir inte redigerbara vektorer."
+  }
+}

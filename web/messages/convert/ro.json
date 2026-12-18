@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC în PDF",
+      "desc": "Fotografii HEIC de pe iPhone într-un singur PDF, mai multe deodată, în browser: nu părăsesc dispozitivul."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC în JPG",
+      "desc": "Convertește fotografiile HEIC/HEIF de pe iPhone în JPG compatibil cu orice dispozitiv, în lot și în browser."
+    },
+    "webp-to-pdf": {
+      "name": "WebP în PDF",
+      "desc": "Combină imagini WebP într-un PDF, o pagină pe imagine, fără încărcare."
+    },
+    "webp-to-png": {
+      "name": "WebP în PNG",
+      "desc": "Convertește imagini WebP în PNG fără pierderi de calitate și cu transparența păstrată, în browser."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF în PDF",
+      "desc": "Convertește fișiere TIFF cu una sau mai multe pagini (inclusiv fax și scaner) în PDF, în browser."
+    },
+    "pdf-to-png": {
+      "name": "PDF în PNG",
+      "desc": "Salvează paginile alese dintr-un PDF ca imagini PNG la rezoluția dorită, într-un ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF în SVG",
+      "desc": "Convertește fiecare pagină a unui PDF într-un fișier SVG cu text selectabil, în browser."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Pagini",
+      "hint": "Lasă gol pentru toate. Exemplu: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (maxim)"
+    }
+  },
+  "convert": {
+    "accepted": "Acceptă: {types}. Totul este convertit în browserul tău.",
+    "converting": "Se convertește {done} din {total}…",
+    "loadingDecoder": "Se încarcă cititorul HEIC (doar prima dată)…",
+    "pageCount": "{count, plural, one {# pagină} few {# pagini} other {# de pagini}}",
+    "selected": "{count, plural, one {# pagină aleasă} few {# pagini alese} other {# de pagini alese}}",
+    "badPages": "Pagini nevalide. Folosește de exemplu 1-3,5 (fișierul are {count} pagini).",
+    "failed": "Nu s-a putut converti: {name}.",
+    "partial": "Unele fișiere nu au putut fi convertite: {name}.",
+    "ready": "{count, plural, one {Gata: # fișier} few {Gata: # fișiere} other {Gata: # de fișiere}}",
+    "downloadZip": "Descarcă tot (ZIP)",
+    "files": "Fișiere generate",
+    "svgNote": "Fiecare SVG conține pagina ca imagine, cu textul real deasupra (selectabil și căutabil). Desenele și formele nu devin vectori editabili."
+  }
+}

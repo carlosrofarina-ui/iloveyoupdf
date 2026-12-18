@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC en PDF",
+      "desc": "Photos HEIC d'iPhone en un seul PDF, en lot, dans le navigateur : elles ne quittent pas votre appareil."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC en JPG",
+      "desc": "Transformez des photos HEIC/HEIF d'iPhone en JPG lisible partout, par lot et dans le navigateur."
+    },
+    "webp-to-pdf": {
+      "name": "WebP en PDF",
+      "desc": "Assemblez des images WebP en un PDF, une page par image, sans rien envoyer au serveur."
+    },
+    "webp-to-png": {
+      "name": "WebP en PNG",
+      "desc": "Convertissez des images WebP en PNG sans perte de qualité, en gardant la transparence, dans le navigateur."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF en PDF",
+      "desc": "Convertissez des TIFF d'une ou plusieurs pages (fax et scanner compris) en PDF, dans le navigateur."
+    },
+    "pdf-to-png": {
+      "name": "PDF en PNG",
+      "desc": "Enregistrez les pages choisies d'un PDF en images PNG, à la résolution voulue, dans un ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF en SVG",
+      "desc": "Convertissez chaque page d'un PDF en fichier SVG avec un texte sélectionnable, dans le navigateur."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Pages",
+      "hint": "Laissez vide pour toutes. Exemple : 1-3,5"
+    },
+    "dpi": {
+      "600": "600 ppp (maximum)"
+    }
+  },
+  "convert": {
+    "accepted": "Formats acceptés : {types}. Tout est converti dans votre navigateur.",
+    "converting": "Conversion {done} sur {total}…",
+    "loadingDecoder": "Chargement du lecteur HEIC (la première fois seulement)…",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "selected": "{count, plural, one {# page choisie} other {# pages choisies}}",
+    "badPages": "Pages non valides. Utilisez par exemple 1-3,5 (le fichier compte {count} pages).",
+    "failed": "Conversion impossible : {name}.",
+    "partial": "Certains fichiers n'ont pas pu être convertis : {name}.",
+    "ready": "{count, plural, one {Terminé : # fichier} other {Terminé : # fichiers}}",
+    "downloadZip": "Tout télécharger (ZIP)",
+    "files": "Fichiers générés",
+    "svgNote": "Chaque SVG contient la page sous forme d'image avec le vrai texte par-dessus (sélectionnable et consultable). Les dessins et formes ne deviennent pas des vecteurs modifiables."
+  }
+}

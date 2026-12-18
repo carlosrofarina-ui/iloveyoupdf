@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC ke PDF",
+      "desc": "Tukar foto HEIC iPhone kepada satu PDF, banyak sekali gus, terus dalam pelayar: foto anda tidak keluar dari peranti."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC ke JPG",
+      "desc": "Tukar foto HEIC/HEIF iPhone kepada JPG yang boleh dibuka di mana-mana peranti, secara pukal dalam pelayar."
+    },
+    "webp-to-pdf": {
+      "name": "WebP ke PDF",
+      "desc": "Gabungkan imej WebP menjadi PDF, satu halaman bagi setiap imej, tanpa memuat naik apa-apa."
+    },
+    "webp-to-png": {
+      "name": "WebP ke PNG",
+      "desc": "Tukar imej WebP kepada PNG tanpa kehilangan kualiti dan kekal lutsinar, dalam pelayar."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF ke PDF",
+      "desc": "Tukar TIFF satu atau berbilang halaman (termasuk faks dan pengimbas) kepada PDF dalam pelayar."
+    },
+    "pdf-to-png": {
+      "name": "PDF ke PNG",
+      "desc": "Simpan halaman PDF yang dipilih sebagai imej PNG pada resolusi pilihan, dalam ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF ke SVG",
+      "desc": "Tukar setiap halaman PDF kepada fail SVG dengan teks yang boleh dipilih, dalam pelayar."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Halaman",
+      "hint": "Biarkan kosong untuk semua. Contoh: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (maksimum)"
+    }
+  },
+  "convert": {
+    "accepted": "Diterima: {types}. Semuanya ditukar dalam pelayar anda.",
+    "converting": "Menukar {done} daripada {total}…",
+    "loadingDecoder": "Memuatkan pembaca HEIC (kali pertama sahaja)…",
+    "pageCount": "{count, plural, one {# halaman} other {# halaman}}",
+    "selected": "{count, plural, one {# halaman dipilih} other {# halaman dipilih}}",
+    "badPages": "Halaman tidak sah. Gunakan contohnya 1-3,5 (fail mempunyai {count} halaman).",
+    "failed": "Tidak dapat menukar: {name}.",
+    "partial": "Sesetengah fail tidak dapat ditukar: {name}.",
+    "ready": "{count, plural, one {Siap: # fail} other {Siap: # fail}}",
+    "downloadZip": "Muat turun semua (ZIP)",
+    "files": "Fail yang dihasilkan",
+    "svgNote": "Setiap SVG mengandungi halaman sebagai imej dengan teks sebenar di atasnya (boleh dipilih dan dicari). Lukisan dan bentuk tidak menjadi vektor yang boleh diedit."
+  }
+}

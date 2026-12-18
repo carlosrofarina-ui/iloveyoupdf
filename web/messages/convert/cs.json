@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC do PDF",
+      "desc": "Převeďte fotky HEIC z iPhonu do jednoho PDF, více najednou, přímo v prohlížeči: fotky neopustí vaše zařízení."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC do JPG",
+      "desc": "Převeďte fotky HEIC/HEIF z iPhonu do JPG, který otevře každé zařízení, hromadně a v prohlížeči."
+    },
+    "webp-to-pdf": {
+      "name": "WebP do PDF",
+      "desc": "Spojte obrázky WebP do PDF, jedna stránka na obrázek, bez nahrávání."
+    },
+    "webp-to-png": {
+      "name": "WebP do PNG",
+      "desc": "Převeďte obrázky WebP do PNG bez ztráty kvality a se zachováním průhlednosti, v prohlížeči."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF do PDF",
+      "desc": "Převeďte jedno- i vícestránkové TIFF (i z faxu a skeneru) do PDF v prohlížeči."
+    },
+    "pdf-to-png": {
+      "name": "PDF do PNG",
+      "desc": "Uložte vybrané stránky PDF jako obrázky PNG ve zvoleném rozlišení, v ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF do SVG",
+      "desc": "Převeďte každou stránku PDF na soubor SVG s označitelným textem, v prohlížeči."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Stránky",
+      "hint": "Nechte prázdné pro všechny. Příklad: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (maximum)"
+    }
+  },
+  "convert": {
+    "accepted": "Podporováno: {types}. Vše se převádí ve vašem prohlížeči.",
+    "converting": "Převádím {done} z {total}…",
+    "loadingDecoder": "Načítání čtečky HEIC (jen poprvé)…",
+    "pageCount": "{count, plural, one {# stránka} few {# stránky} many {# stránky} other {# stránek}}",
+    "selected": "{count, plural, one {Vybrána # stránka} few {Vybrány # stránky} many {Vybráno # stránky} other {Vybráno # stránek}}",
+    "badPages": "Neplatné stránky. Použijte například 1-3,5 (soubor má stránek: {count}).",
+    "failed": "Nelze převést: {name}.",
+    "partial": "Některé soubory nebylo možné převést: {name}.",
+    "ready": "{count, plural, one {Hotovo: # soubor} few {Hotovo: # soubory} many {Hotovo: # souboru} other {Hotovo: # souborů}}",
+    "downloadZip": "Stáhnout vše (ZIP)",
+    "files": "Vytvořené soubory",
+    "svgNote": "Každé SVG obsahuje stránku jako obrázek se skutečným textem navrchu (lze jej označit a vyhledávat). Kresby a tvary se nestanou upravitelnými vektory."
+  }
+}

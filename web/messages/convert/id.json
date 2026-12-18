@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC ke PDF",
+      "desc": "Ubah foto HEIC iPhone menjadi satu PDF, banyak sekaligus, langsung di browser: foto tidak keluar dari perangkat Anda."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC ke JPG",
+      "desc": "Ubah foto HEIC/HEIF iPhone menjadi JPG yang bisa dibuka di perangkat apa pun, sekaligus dan di browser."
+    },
+    "webp-to-pdf": {
+      "name": "WebP ke PDF",
+      "desc": "Gabungkan gambar WebP menjadi PDF, satu halaman per gambar, tanpa mengunggah apa pun."
+    },
+    "webp-to-png": {
+      "name": "WebP ke PNG",
+      "desc": "Ubah gambar WebP menjadi PNG tanpa kehilangan kualitas dan tetap transparan, di browser."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF ke PDF",
+      "desc": "Ubah TIFF satu atau banyak halaman (termasuk faks dan pemindai) menjadi PDF di browser."
+    },
+    "pdf-to-png": {
+      "name": "PDF ke PNG",
+      "desc": "Simpan halaman PDF yang dipilih sebagai gambar PNG dengan resolusi pilihan, dalam ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF ke SVG",
+      "desc": "Ubah setiap halaman PDF menjadi file SVG dengan teks yang bisa dipilih, di browser."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Halaman",
+      "hint": "Kosongkan untuk semua. Contoh: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (maksimum)"
+    }
+  },
+  "convert": {
+    "accepted": "Diterima: {types}. Semua dikonversi di browser Anda.",
+    "converting": "Mengonversi {done} dari {total}…",
+    "loadingDecoder": "Memuat pembaca HEIC (hanya pertama kali)…",
+    "pageCount": "{count, plural, one {# halaman} other {# halaman}}",
+    "selected": "{count, plural, one {# halaman dipilih} other {# halaman dipilih}}",
+    "badPages": "Halaman tidak valid. Gunakan misalnya 1-3,5 (file memiliki {count} halaman).",
+    "failed": "Tidak dapat mengonversi: {name}.",
+    "partial": "Beberapa file tidak dapat dikonversi: {name}.",
+    "ready": "{count, plural, one {Selesai: # file} other {Selesai: # file}}",
+    "downloadZip": "Unduh semua (ZIP)",
+    "files": "File yang dibuat",
+    "svgNote": "Setiap SVG berisi halaman sebagai gambar dengan teks asli di atasnya (bisa dipilih dan dicari). Gambar dan bentuk tidak menjadi vektor yang bisa diedit."
+  }
+}

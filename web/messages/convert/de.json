@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC in PDF",
+      "desc": "iPhone-HEIC-Fotos in ein PDF umwandeln, viele auf einmal, direkt im Browser: Ihre Fotos verlassen Ihr Gerät nicht."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC in JPG",
+      "desc": "iPhone-HEIC/HEIF-Fotos in JPG umwandeln, das überall funktioniert – stapelweise und im Browser."
+    },
+    "webp-to-pdf": {
+      "name": "WebP in PDF",
+      "desc": "WebP-Bilder zu einem PDF zusammenfügen, eine Seite pro Bild, ohne Upload."
+    },
+    "webp-to-png": {
+      "name": "WebP in PNG",
+      "desc": "WebP-Bilder verlustfrei in PNG umwandeln, mit Transparenz, im Browser."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF in PDF",
+      "desc": "Ein- und mehrseitige TIFF-Dateien (auch Fax und Scanner) im Browser in PDF umwandeln."
+    },
+    "pdf-to-png": {
+      "name": "PDF in PNG",
+      "desc": "Ausgewählte PDF-Seiten als PNG-Bilder in wählbarer Auflösung speichern, als ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF in SVG",
+      "desc": "Jede Seite eines PDFs im Browser in eine SVG-Datei mit markierbarem Text umwandeln."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Seiten",
+      "hint": "Leer lassen für alle. Beispiel: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (maximal)"
+    }
+  },
+  "convert": {
+    "accepted": "Akzeptiert: {types}. Alles wird in Ihrem Browser umgewandelt.",
+    "converting": "Umwandlung {done} von {total}…",
+    "loadingDecoder": "HEIC-Leser wird geladen (nur beim ersten Mal)…",
+    "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
+    "selected": "{count, plural, one {# Seite ausgewählt} other {# Seiten ausgewählt}}",
+    "badPages": "Ungültige Seiten. Verwenden Sie z. B. 1-3,5 (die Datei hat {count} Seiten).",
+    "failed": "Umwandlung nicht möglich: {name}.",
+    "partial": "Einige Dateien konnten nicht umgewandelt werden: {name}.",
+    "ready": "{count, plural, one {Fertig: # Datei} other {Fertig: # Dateien}}",
+    "downloadZip": "Alle herunterladen (ZIP)",
+    "files": "Erstellte Dateien",
+    "svgNote": "Jedes SVG enthält die Seite als Bild mit dem echten Text darüber (markierbar und durchsuchbar). Zeichnungen und Formen werden nicht zu bearbeitbaren Vektoren."
+  }
+}

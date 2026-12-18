@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC til PDF",
+      "desc": "Gjør iPhone-bilder i HEIC om til én PDF, mange om gangen, rett i nettleseren: bildene forlater ikke enheten din."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC til JPG",
+      "desc": "Konverter iPhone-bilder i HEIC/HEIF til JPG som fungerer overalt, i bunker og i nettleseren."
+    },
+    "webp-to-pdf": {
+      "name": "WebP til PDF",
+      "desc": "Slå sammen WebP-bilder til en PDF, én side per bilde, uten opplasting."
+    },
+    "webp-to-png": {
+      "name": "WebP til PNG",
+      "desc": "Konverter WebP-bilder til PNG uten kvalitetstap og med bevart gjennomsiktighet, i nettleseren."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF til PDF",
+      "desc": "Konverter TIFF med én eller flere sider (også faks og skanner) til PDF i nettleseren."
+    },
+    "pdf-to-png": {
+      "name": "PDF til PNG",
+      "desc": "Lagre valgte PDF-sider som PNG-bilder i ønsket oppløsning, i en ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF til SVG",
+      "desc": "Konverter hver side i en PDF til en SVG-fil med merkbar tekst, i nettleseren."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Sider",
+      "hint": "La stå tomt for alle. Eksempel: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (maksimum)"
+    }
+  },
+  "convert": {
+    "accepted": "Godtar: {types}. Alt konverteres i nettleseren din.",
+    "converting": "Konverterer {done} av {total}…",
+    "loadingDecoder": "Laster inn HEIC-leseren (bare første gang)…",
+    "pageCount": "{count, plural, one {# side} other {# sider}}",
+    "selected": "{count, plural, one {# side valgt} other {# sider valgt}}",
+    "badPages": "Ugyldige sider. Bruk for eksempel 1-3,5 (filen har {count} sider).",
+    "failed": "Kunne ikke konvertere: {name}.",
+    "partial": "Noen filer kunne ikke konverteres: {name}.",
+    "ready": "{count, plural, one {Ferdig: # fil} other {Ferdig: # filer}}",
+    "downloadZip": "Last ned alle (ZIP)",
+    "files": "Opprettede filer",
+    "svgNote": "Hver SVG inneholder siden som bilde med den ekte teksten oppå (kan merkes og søkes i). Tegninger og figurer blir ikke redigerbare vektorer."
+  }
+}

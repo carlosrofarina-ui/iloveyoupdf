@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC naar PDF",
+      "desc": "Zet iPhone-HEIC-foto's om in één PDF, meerdere tegelijk, in je browser: je foto's verlaten je apparaat niet."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC naar JPG",
+      "desc": "Zet iPhone-HEIC/HEIF-foto's om naar JPG dat overal werkt, in bulk en in je browser."
+    },
+    "webp-to-pdf": {
+      "name": "WebP naar PDF",
+      "desc": "Voeg WebP-afbeeldingen samen tot een PDF, één pagina per afbeelding, zonder iets te uploaden."
+    },
+    "webp-to-png": {
+      "name": "WebP naar PNG",
+      "desc": "Zet WebP-afbeeldingen zonder kwaliteitsverlies om naar PNG, met behoud van transparantie, in je browser."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF naar PDF",
+      "desc": "Zet TIFF-bestanden met één of meer pagina's (ook fax en scanner) om naar PDF in je browser."
+    },
+    "pdf-to-png": {
+      "name": "PDF naar PNG",
+      "desc": "Sla gekozen PDF-pagina's op als PNG-afbeeldingen met instelbare resolutie, in een ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF naar SVG",
+      "desc": "Zet elke pagina van een PDF om in een SVG-bestand met selecteerbare tekst, in je browser."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Pagina's",
+      "hint": "Laat leeg voor alle. Voorbeeld: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (maximaal)"
+    }
+  },
+  "convert": {
+    "accepted": "Accepteert: {types}. Alles wordt in je browser omgezet.",
+    "converting": "Omzetten {done} van {total}…",
+    "loadingDecoder": "HEIC-lezer laden (alleen de eerste keer)…",
+    "pageCount": "{count, plural, one {# pagina} other {# pagina's}}",
+    "selected": "{count, plural, one {# pagina gekozen} other {# pagina's gekozen}}",
+    "badPages": "Ongeldige pagina's. Gebruik bijvoorbeeld 1-3,5 (het bestand heeft {count} pagina's).",
+    "failed": "Omzetten mislukt: {name}.",
+    "partial": "Sommige bestanden konden niet worden omgezet: {name}.",
+    "ready": "{count, plural, one {Klaar: # bestand} other {Klaar: # bestanden}}",
+    "downloadZip": "Alles downloaden (ZIP)",
+    "files": "Gemaakte bestanden",
+    "svgNote": "Elke SVG bevat de pagina als afbeelding met de echte tekst erboven (selecteerbaar en doorzoekbaar). Tekeningen en vormen worden geen bewerkbare vectoren."
+  }
+}
