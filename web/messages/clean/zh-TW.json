@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "刪除空白頁",
+      "desc": "找出並刪除空白頁，即使是有灰塵或黑邊的掃描檔也可以，刪除前先預覽。"
+    },
+    "remove-duplicate-pages": {
+      "name": "刪除重複頁",
+      "desc": "依文字或影像找出重複頁面，並在每組中選擇要保留的頁面。"
+    },
+    "split-pdf-by-size": {
+      "name": "依大小分割 PDF",
+      "desc": "將 PDF 分割為每份不超過 X MB，方便郵件或入口網站上傳，並打包為 ZIP 下載。"
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "依書籤分割 PDF",
+      "desc": "依書籤把 PDF 分成每章一個檔案，檔名使用標題。"
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# 頁} other {# 頁}}",
+    "other": "其他 PDF",
+    "badPdf": "無法讀取此 PDF。它可能已損毀或受密碼保護。",
+    "analyzing": "正在分析第 {n} 頁，共 {total} 頁…",
+    "sensitivity": "靈敏度",
+    "sens_low": "低：僅完全空白的頁面",
+    "sens_medium": "中：忽略灰塵和掃描邊緣",
+    "sens_high": "高：幾乎空白的頁面也算",
+    "sensHint": "含有可選取文字的頁面永遠不會被視為空白頁。",
+    "blankFound": "{count, plural, =0 {未發現空白頁。} one {將刪除 # 個空白頁。} other {將刪除 # 個空白頁。}}",
+    "blankHint": "刪除前可點按頁面變更選擇。",
+    "dupFound": "{count, plural, =0 {未發現重複頁。} one {# 組重複頁。} other {# 組重複頁。}}",
+    "dupHint": "每組預設保留第一頁。點按頁面可選擇其他頁面。",
+    "group": "第 {n} 組：第 {pages} 頁",
+    "byText": "文字相同",
+    "byImage": "影像相同",
+    "page": "第 {n} 頁",
+    "willRemove": "刪除",
+    "keeps": "保留",
+    "runRemove": "{count, plural, =0 {沒有要刪除的頁面} one {刪除 # 頁} other {刪除 # 頁}}",
+    "nothing": "沒有標記要刪除的頁面。",
+    "keepOne": "所有頁面都被標記了。請至少保留一頁。",
+    "sizeLabel": "每份的大小上限",
+    "sizeHint": "檔案大小為 {size}。郵件可用 10 MB，或填寫入口網站的限制。",
+    "sizeBad": "請輸入大於零的數字。",
+    "splitting": "正在分割… {pct}%",
+    "runSize": "分割為每份不超過 {mb} MB",
+    "partsDone": "{count, plural, one {已產生 # 份。} other {已產生 # 份。}}",
+    "partRow": "第 {n} 份：{pages, plural, one {# 頁} other {# 頁}}，{size}",
+    "oversized": "{count, plural, one {第 {pages} 頁單獨就超過 {mb} MB，已單獨成一份。} other {第 {pages} 頁各自單獨就超過 {mb} MB，已各自單獨成份。}}若限制嚴格，請先壓縮 PDF。",
+    "noBookmarks": "此 PDF 沒有書籤（側邊目錄），因此無處分割。請使用依頁碼分割 PDF，或從原程式匯出含書籤的 PDF。",
+    "level": "書籤層級",
+    "levelN": "第 {n} 層",
+    "levelHint": "第 1 層依章分割；更深的層級也會依節分割。",
+    "files": "{count, plural, one {# 個檔案} other {# 個檔案}}",
+    "front": "第一個書籤之前",
+    "range": "第 {from}–{to} 頁",
+    "runBookmarks": "{count, plural, one {分割為 # 個檔案} other {分割為 # 個檔案}}"
+  }
+}

@@ -537,6 +537,12 @@ fun DocsNavGraph(
             }
         }
 
+        for ((route, toolId) in com.iloveyoupdf.app.tools.ToolCatalog.Routes.CLEAN) composable(route) {
+            com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                com.iloveyoupdf.app.ui.clean.CleanScreen(toolId = toolId, onBack = { navController.popBackStack() })
+            }
+        }
+
         composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.FORMS) {
             com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
                 com.iloveyoupdf.app.ui.forms.FormsScreen(onBack = { navController.popBackStack() })

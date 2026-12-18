@@ -55,7 +55,7 @@ def main():
     for loc, folder in LOCALES.items():
         msgs = json.load(open(os.path.join(ROOT, "web", "messages", loc + ".json"), encoding="utf-8"))
         # newer tools' messages live in overlay folders (merged over the base file)
-        for overlay in ("v2", "forms", "invoice", "danfe", "sanitize", "convert"):
+        for overlay in ("v2", "forms", "invoice", "danfe", "sanitize", "convert", "clean"):
           v2 = os.path.join(ROOT, "web", "messages", overlay, loc + ".json")
           if os.path.exists(v2):
             def merge(a, b):

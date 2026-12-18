@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Hapus halaman kosong",
+      "desc": "Temukan dan hapus halaman kosong, bahkan di hasil pindaian berdebu atau bertepi gelap, dan lihat dulu apa yang akan dihapus."
+    },
+    "remove-duplicate-pages": {
+      "name": "Hapus halaman duplikat",
+      "desc": "Temukan halaman berulang dari teks atau gambarnya dan pilih mana yang disimpan di tiap grup."
+    },
+    "split-pdf-by-size": {
+      "name": "Pisahkan PDF menurut ukuran",
+      "desc": "Pisahkan PDF menjadi bagian maksimal X MB untuk email atau portal, lalu unduh semuanya dalam ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Pisahkan PDF menurut bookmark",
+      "desc": "Pisahkan PDF menjadi satu file per bab memakai bookmark, dengan judul sebagai nama file."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# halaman} other {# halaman}}",
+    "other": "PDF lain",
+    "badPdf": "PDF ini tidak bisa dibaca. Mungkin rusak atau dilindungi kata sandi.",
+    "analyzing": "Menganalisis halaman {n} dari {total}…",
+    "sensitivity": "Sensitivitas",
+    "sens_low": "Rendah: hanya halaman putih bersih",
+    "sens_medium": "Sedang: mengabaikan debu dan tepi pindaian",
+    "sens_high": "Tinggi: juga halaman yang hampir kosong",
+    "sensHint": "Halaman dengan teks yang bisa dipilih tidak pernah dianggap kosong.",
+    "blankFound": "{count, plural, =0 {Tidak ada halaman kosong.} one {# halaman kosong akan dihapus.} other {# halaman kosong akan dihapus.}}",
+    "blankHint": "Ketuk halaman untuk mengubah pilihan sebelum menghapus.",
+    "dupFound": "{count, plural, =0 {Tidak ada halaman duplikat.} one {# grup halaman duplikat.} other {# grup halaman duplikat.}}",
+    "dupHint": "Di setiap grup, halaman pertama disimpan. Ketuk halaman untuk memilih yang lain.",
+    "group": "Grup {n}: halaman {pages}",
+    "byText": "Teks sama",
+    "byImage": "Gambar sama",
+    "page": "Halaman {n}",
+    "willRemove": "Dihapus",
+    "keeps": "Disimpan",
+    "runRemove": "{count, plural, =0 {Tidak ada yang dihapus} one {Hapus # halaman} other {Hapus # halaman}}",
+    "nothing": "Tidak ada halaman yang ditandai untuk dihapus.",
+    "keepOne": "Semua halaman ditandai. Sisakan setidaknya satu.",
+    "sizeLabel": "Ukuran maksimal tiap bagian",
+    "sizeHint": "Ukuran file {size}. Gunakan 10 MB untuk email atau batas portal.",
+    "sizeBad": "Masukkan angka lebih dari nol.",
+    "splitting": "Memisahkan… {pct}%",
+    "runSize": "Pisahkan menjadi bagian hingga {mb} MB",
+    "partsDone": "{count, plural, one {# bagian dibuat.} other {# bagian dibuat.}}",
+    "partRow": "Bagian {n}: {pages, plural, one {# halaman} other {# halaman}}, {size}",
+    "oversized": "{count, plural, one {Halaman {pages} sendiri lebih dari {mb} MB sehingga menjadi bagian tersendiri.} other {Halaman {pages} masing-masing lebih dari {mb} MB sehingga menjadi bagian tersendiri.}} Kompres PDF dulu jika batasnya ketat.",
+    "noBookmarks": "PDF ini tidak punya bookmark (daftar isi samping), jadi tidak ada titik pemisah. Gunakan Pisahkan PDF menurut halaman, atau ekspor PDF dengan bookmark dari program aslinya.",
+    "level": "Tingkat bookmark",
+    "levelN": "Tingkat {n}",
+    "levelHint": "Tingkat 1 memisahkan per bab; tingkat lebih dalam juga per subbab.",
+    "files": "{count, plural, one {# file} other {# file}}",
+    "front": "Sebelum bookmark pertama",
+    "range": "halaman {from}–{to}",
+    "runBookmarks": "{count, plural, one {Pisahkan menjadi # file} other {Pisahkan menjadi # file}}"
+  }
+}

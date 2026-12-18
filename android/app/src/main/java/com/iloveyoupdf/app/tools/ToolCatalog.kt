@@ -105,6 +105,13 @@ object ToolCatalog {
         /** Image conversions on the device (com.iloveyoupdf.app.ui.convert), one route per tool. */
         const val CONVERT_PREFIX = "convert/"
         fun convert(id: String) = CONVERT_PREFIX + id
+        /** Blank/duplicate removal and split by size/bookmarks (com.iloveyoupdf.app.ui.clean), one route per tool. */
+        const val CLEAN_BLANK = "clean_blank"
+        const val CLEAN_DUPLICATES = "clean_duplicates"
+        const val CLEAN_SIZE = "clean_size"
+        const val CLEAN_BOOKMARKS = "clean_bookmarks"
+        /** Route → tool id, for the shared CleanScreen. */
+        val CLEAN = mapOf(CLEAN_BLANK to "remove-blank-pages", CLEAN_DUPLICATES to "remove-duplicate-pages", CLEAN_SIZE to "split-pdf-by-size", CLEAN_BOOKMARKS to "split-pdf-by-bookmarks")
     }
 
     private fun pdf(id: String, group: ToolGroup, runner: Runner = Runner.Server, out: String = "pdf", min: Int = 1, max: Int = 1, fields: List<Field> = emptyList()) =
@@ -123,6 +130,11 @@ object ToolCatalog {
         pdf("remove-pages", ToolGroup.ORGANIZE, Runner.Local(Routes.ORGANIZE)),
         pdf("extract-pages", ToolGroup.ORGANIZE, Runner.Local(Routes.EXTRACT_PAGES), fields = listOf(Field.Select("extractMode", listOf("single", "each"), "single"))),
         pdf("workflows", ToolGroup.ORGANIZE, Runner.Local(Routes.FLOWS), max = 50),
+        // on the device like the site does in the browser: preview, oversized-page warning, exact bookmarks
+        pdf("remove-blank-pages", ToolGroup.ORGANIZE, Runner.Local(Routes.CLEAN_BLANK)),
+        pdf("remove-duplicate-pages", ToolGroup.ORGANIZE, Runner.Local(Routes.CLEAN_DUPLICATES)),
+        pdf("split-pdf-by-size", ToolGroup.ORGANIZE, Runner.Local(Routes.CLEAN_SIZE), out = "zip"),
+        pdf("split-pdf-by-bookmarks", ToolGroup.ORGANIZE, Runner.Local(Routes.CLEAN_BOOKMARKS), out = "zip"),
         pdf("compare-pdf", ToolGroup.ORGANIZE, Runner.Compare, out = "txt", min = 2, max = 2),
         // Otimizar
         pdf("compress-pdf", ToolGroup.OPTIMIZE, Runner.Local(Routes.COMPRESS)),

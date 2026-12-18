@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Poista tyhjät sivut",
+      "desc": "Etsi ja poista tyhjät sivut, myös pölyisistä tai tummareunaisista skannauksista, ja näe ensin, mitä poistetaan."
+    },
+    "remove-duplicate-pages": {
+      "name": "Poista päällekkäiset sivut",
+      "desc": "Etsi toistuvat sivut tekstin tai kuvan perusteella ja valitse, mitkä jäävät kuhunkin ryhmään."
+    },
+    "split-pdf-by-size": {
+      "name": "Jaa PDF koon mukaan",
+      "desc": "Jaa PDF enintään X Mt:n osiin sähköpostia tai portaaleja varten ja lataa kaikki ZIP-tiedostona."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Jaa PDF kirjanmerkkien mukaan",
+      "desc": "Jaa PDF kirjanmerkkien avulla yhdeksi tiedostoksi lukua kohden, ja nimeä tiedostot otsikon mukaan."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# sivu} other {# sivua}}",
+    "other": "Toinen PDF",
+    "badPdf": "Tätä PDF-tiedostoa ei voitu lukea. Se voi olla vioittunut tai salasanasuojattu.",
+    "analyzing": "Analysoidaan sivua {n}/{total}…",
+    "sensitivity": "Herkkyys",
+    "sens_low": "Matala: vain täysin valkoiset sivut",
+    "sens_medium": "Keskitaso: ohittaa pölyn ja skannausreunat",
+    "sens_high": "Korkea: myös lähes tyhjät sivut",
+    "sensHint": "Sivua, jossa on valittavaa tekstiä, ei koskaan pidetä tyhjänä.",
+    "blankFound": "{count, plural, =0 {Tyhjiä sivuja ei löytynyt.} one {# tyhjä sivu poistetaan.} other {# tyhjää sivua poistetaan.}}",
+    "blankHint": "Napauta sivua muuttaaksesi valintaa ennen poistoa.",
+    "dupFound": "{count, plural, =0 {Päällekkäisiä sivuja ei löytynyt.} one {# ryhmä päällekkäisiä sivuja.} other {# ryhmää päällekkäisiä sivuja.}}",
+    "dupHint": "Jokaisessa ryhmässä säilyy ensimmäinen sivu. Napauta sivuja valitaksesi muita.",
+    "group": "Ryhmä {n}: sivut {pages}",
+    "byText": "Sama teksti",
+    "byImage": "Sama kuva",
+    "page": "Sivu {n}",
+    "willRemove": "Poistetaan",
+    "keeps": "Säilyy",
+    "runRemove": "{count, plural, =0 {Ei poistettavaa} one {Poista # sivu} other {Poista # sivua}}",
+    "nothing": "Yhtään sivua ei ole merkitty poistettavaksi.",
+    "keepOne": "Kaikki sivut on merkitty. Jätä vähintään yksi.",
+    "sizeLabel": "Kunkin osan enimmäiskoko",
+    "sizeHint": "Tiedoston koko on {size}. Käytä sähköpostiin 10 Mt tai portaalin rajaa.",
+    "sizeBad": "Anna nollaa suurempi luku.",
+    "splitting": "Jaetaan… {pct} %",
+    "runSize": "Jaa enintään {mb} Mt:n osiin",
+    "partsDone": "{count, plural, one {Luotiin # osa.} other {Luotiin # osaa.}}",
+    "partRow": "Osa {n}: {pages, plural, one {# sivu} other {# sivua}}, {size}",
+    "oversized": "{count, plural, one {Sivu {pages} yksinään ylittää {mb} Mt, joten se on omassa osassaan.} other {Sivut {pages} ylittävät kukin yksinään {mb} Mt, joten kukin on omassa osassaan.}} Pakkaa PDF ensin, jos raja on tiukka.",
+    "noBookmarks": "Tässä PDF:ssä ei ole kirjanmerkkejä (sivun sisällysluetteloa), joten jakokohtia ei ole. Käytä Jaa PDF sivujen mukaan -työkalua tai vie PDF kirjanmerkkien kanssa alkuperäisestä ohjelmasta.",
+    "level": "Kirjanmerkkitaso",
+    "levelN": "Taso {n}",
+    "levelHint": "Taso 1 jakaa lukujen kohdalta; syvemmät tasot jakavat myös alalukujen kohdalta.",
+    "files": "{count, plural, one {# tiedosto} other {# tiedostoa}}",
+    "front": "Ennen ensimmäistä kirjanmerkkiä",
+    "range": "sivut {from}–{to}",
+    "runBookmarks": "{count, plural, one {Jaa # tiedostoon} other {Jaa # tiedostoon}}"
+  }
+}

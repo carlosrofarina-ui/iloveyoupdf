@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Üres oldalak törlése",
+      "desc": "Üres oldalak keresése és törlése poros vagy sötét szélű szkennelésekben is, előnézettel arról, mi kerül törlésre."
+    },
+    "remove-duplicate-pages": {
+      "name": "Ismétlődő oldalak törlése",
+      "desc": "Ismétlődő oldalak keresése szöveg vagy kép alapján, és csoportonként kiválaszthatja, melyek maradnak."
+    },
+    "split-pdf-by-size": {
+      "name": "PDF felosztása méret szerint",
+      "desc": "Ossza fel a PDF-et legfeljebb X MB-os részekre e-mailhez vagy portálokhoz, és töltse le egy ZIP-ben."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "PDF felosztása könyvjelzők szerint",
+      "desc": "Ossza fel a PDF-et könyvjelzők alapján fejezetenként egy fájlra, a címmel elnevezve."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# oldal} other {# oldal}}",
+    "other": "Másik PDF",
+    "badPdf": "Ez a PDF nem olvasható. Lehet, hogy sérült vagy jelszóval védett.",
+    "analyzing": "{n}. oldal elemzése ({total} közül)…",
+    "sensitivity": "Érzékenység",
+    "sens_low": "Alacsony: csak teljesen fehér oldalak",
+    "sens_medium": "Közepes: figyelmen kívül hagyja a port és a szkennelési széleket",
+    "sens_high": "Magas: a majdnem üres oldalak is",
+    "sensHint": "A kijelölhető szöveget tartalmazó oldal soha nem számít üresnek.",
+    "blankFound": "{count, plural, =0 {Nincs üres oldal.} one {# üres oldal törlődik.} other {# üres oldal törlődik.}}",
+    "blankHint": "Koppintson egy oldalra, hogy törlés előtt módosítsa a választást.",
+    "dupFound": "{count, plural, =0 {Nincs ismétlődő oldal.} one {# csoport ismétlődő oldal.} other {# csoport ismétlődő oldal.}}",
+    "dupHint": "Minden csoportban az első oldal marad. Koppintson oldalakra, ha mást választana.",
+    "group": "{n}. csoport: {pages}. oldal",
+    "byText": "Azonos szöveg",
+    "byImage": "Azonos kép",
+    "page": "{n}. oldal",
+    "willRemove": "Törlődik",
+    "keeps": "Marad",
+    "runRemove": "{count, plural, =0 {Nincs mit törölni} one {# oldal törlése} other {# oldal törlése}}",
+    "nothing": "Nincs törlésre jelölt oldal.",
+    "keepOne": "Minden oldal meg van jelölve. Legalább egyet hagyjon meg.",
+    "sizeLabel": "Részek legnagyobb mérete",
+    "sizeHint": "A fájl mérete {size}. E-mailhez 10 MB, vagy a portál korlátja.",
+    "sizeBad": "Adjon meg nullánál nagyobb számot.",
+    "splitting": "Felosztás… {pct}%",
+    "runSize": "Felosztás legfeljebb {mb} MB-os részekre",
+    "partsDone": "{count, plural, one {# rész elkészült.} other {# rész elkészült.}}",
+    "partRow": "{n}. rész: {pages, plural, one {# oldal} other {# oldal}}, {size}",
+    "oversized": "{count, plural, one {A(z) {pages}. oldal önmagában nagyobb {mb} MB-nál, ezért külön részbe került.} other {A(z) {pages}. oldalak önmagukban nagyobbak {mb} MB-nál, ezért mind külön részbe kerültek.}} Ha a korlát szigorú, előbb tömörítse a PDF-et.",
+    "noBookmarks": "Ebben a PDF-ben nincsenek könyvjelzők (oldalsó tartalomjegyzék), így nincs hol felosztani. Használja a PDF felosztása oldalak szerint eszközt, vagy exportálja a PDF-et könyvjelzőkkel az eredeti programból.",
+    "level": "Könyvjelzőszint",
+    "levelN": "{n}. szint",
+    "levelHint": "Az 1. szint fejezetenként oszt; a mélyebb szintek alfejezetenként is.",
+    "files": "{count, plural, one {# fájl} other {# fájl}}",
+    "front": "Az első könyvjelző előtt",
+    "range": "{from}–{to}. oldal",
+    "runBookmarks": "{count, plural, one {Felosztás # fájlra} other {Felosztás # fájlra}}"
+  }
+}

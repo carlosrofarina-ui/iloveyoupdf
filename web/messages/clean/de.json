@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Leere Seiten entfernen",
+      "desc": "Leere Seiten finden und entfernen, auch in Scans mit Staub oder dunklen Rändern – mit Vorschau, was entfernt wird."
+    },
+    "remove-duplicate-pages": {
+      "name": "Doppelte Seiten entfernen",
+      "desc": "Wiederholte Seiten per Text oder Bild finden und in jeder Gruppe wählen, welche bleiben."
+    },
+    "split-pdf-by-size": {
+      "name": "PDF nach Größe teilen",
+      "desc": "Ein PDF in Teile von höchstens X MB für E-Mail oder Portale teilen und alles als ZIP laden."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "PDF nach Lesezeichen teilen",
+      "desc": "Ein PDF anhand der Lesezeichen in eine Datei pro Kapitel teilen, benannt nach dem Titel."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+    "other": "Anderes PDF",
+    "badPdf": "Dieses PDF konnte nicht gelesen werden. Es ist eventuell beschädigt oder passwortgeschützt.",
+    "analyzing": "Seite {n} von {total} wird analysiert…",
+    "sensitivity": "Empfindlichkeit",
+    "sens_low": "Niedrig: nur völlig weiße Seiten",
+    "sens_medium": "Mittel: ignoriert Staub und Scanränder",
+    "sens_high": "Hoch: auch fast leere Seiten",
+    "sensHint": "Seiten mit auswählbarem Text gelten nie als leer.",
+    "blankFound": "{count, plural, =0 {Keine leeren Seiten gefunden.} one {# leere Seite wird entfernt.} other {# leere Seiten werden entfernt.}}",
+    "blankHint": "Tippen Sie auf eine Seite, um die Auswahl vor dem Entfernen zu ändern.",
+    "dupFound": "{count, plural, =0 {Keine doppelten Seiten gefunden.} one {# Gruppe doppelter Seiten.} other {# Gruppen doppelter Seiten.}}",
+    "dupHint": "In jeder Gruppe bleibt die erste Seite. Tippen Sie auf Seiten, um andere zu wählen.",
+    "group": "Gruppe {n}: Seiten {pages}",
+    "byText": "Gleicher Text",
+    "byImage": "Gleiches Bild",
+    "page": "Seite {n}",
+    "willRemove": "Entfällt",
+    "keeps": "Bleibt",
+    "runRemove": "{count, plural, =0 {Nichts zu entfernen} one {# Seite entfernen} other {# Seiten entfernen}}",
+    "nothing": "Keine Seite zum Entfernen markiert.",
+    "keepOne": "Alle Seiten sind markiert. Behalten Sie mindestens eine.",
+    "sizeLabel": "Maximale Größe pro Teil",
+    "sizeHint": "Die Datei hat {size}. 10 MB für E-Mail oder das Limit des Portals.",
+    "sizeBad": "Geben Sie eine Zahl größer als null ein.",
+    "splitting": "Wird geteilt… {pct} %",
+    "runSize": "In Teile bis {mb} MB teilen",
+    "partsDone": "{count, plural, one {# Teil erstellt.} other {# Teile erstellt.}}",
+    "partRow": "Teil {n}: {pages, plural, one {# Seite} other {# Seiten}}, {size}",
+    "oversized": "{count, plural, one {Seite {pages} allein ist größer als {mb} MB und bildet einen eigenen Teil.} other {Die Seiten {pages} sind allein jeweils größer als {mb} MB und bilden eigene Teile.}} Komprimieren Sie das PDF vorher, wenn das Limit streng ist.",
+    "noBookmarks": "Dieses PDF hat keine Lesezeichen (die seitliche Gliederung), daher gibt es keine Trennstellen. Nutzen Sie PDF teilen nach Seiten oder exportieren Sie das PDF mit Lesezeichen aus dem Ursprungsprogramm.",
+    "level": "Lesezeichen-Ebene",
+    "levelN": "Ebene {n}",
+    "levelHint": "Ebene 1 teilt nach Kapiteln; tiefere Ebenen teilen auch nach Abschnitten.",
+    "files": "{count, plural, one {# Datei} other {# Dateien}}",
+    "front": "Vor dem ersten Lesezeichen",
+    "range": "Seiten {from}–{to}",
+    "runBookmarks": "{count, plural, one {In # Datei teilen} other {In # Dateien teilen}}"
+  }
+}

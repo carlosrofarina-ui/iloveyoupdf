@@ -1,0 +1,60 @@
+{
+  "tools": {
+    "remove-blank-pages": {
+      "name": "Xóa trang trắng",
+      "desc": "Tìm và xóa trang trắng, kể cả bản quét có bụi hoặc viền tối, và xem trước những gì sẽ bị xóa."
+    },
+    "remove-duplicate-pages": {
+      "name": "Xóa trang trùng lặp",
+      "desc": "Tìm trang lặp lại theo văn bản hoặc hình ảnh và chọn trang giữ lại trong mỗi nhóm."
+    },
+    "split-pdf-by-size": {
+      "name": "Chia PDF theo dung lượng",
+      "desc": "Chia PDF thành các phần tối đa X MB để gửi email hoặc tải lên cổng, rồi tải tất cả trong một tệp ZIP."
+    },
+    "split-pdf-by-bookmarks": {
+      "name": "Chia PDF theo dấu trang",
+      "desc": "Chia PDF thành mỗi chương một tệp dựa vào dấu trang, đặt tên tệp theo tiêu đề."
+    }
+  },
+  "clean": {
+    "pages": "{count, plural, one {# trang} other {# trang}}",
+    "other": "PDF khác",
+    "badPdf": "Không đọc được PDF này. Tệp có thể bị hỏng hoặc được bảo vệ bằng mật khẩu.",
+    "analyzing": "Đang phân tích trang {n}/{total}…",
+    "sensitivity": "Độ nhạy",
+    "sens_low": "Thấp: chỉ trang trắng hoàn toàn",
+    "sens_medium": "Trung bình: bỏ qua bụi và viền bản quét",
+    "sens_high": "Cao: cả trang gần như trống",
+    "sensHint": "Trang có văn bản chọn được không bao giờ bị coi là trang trắng.",
+    "blankFound": "{count, plural, =0 {Không tìm thấy trang trắng.} one {# trang trắng sẽ bị xóa.} other {# trang trắng sẽ bị xóa.}}",
+    "blankHint": "Chạm vào trang để đổi lựa chọn trước khi xóa.",
+    "dupFound": "{count, plural, =0 {Không tìm thấy trang trùng lặp.} one {# nhóm trang trùng lặp.} other {# nhóm trang trùng lặp.}}",
+    "dupHint": "Mỗi nhóm giữ trang đầu tiên. Chạm vào trang để chọn trang khác.",
+    "group": "Nhóm {n}: trang {pages}",
+    "byText": "Cùng văn bản",
+    "byImage": "Cùng hình ảnh",
+    "page": "Trang {n}",
+    "willRemove": "Xóa",
+    "keeps": "Giữ",
+    "runRemove": "{count, plural, =0 {Không có gì để xóa} one {Xóa # trang} other {Xóa # trang}}",
+    "nothing": "Không có trang nào được đánh dấu để xóa.",
+    "keepOne": "Tất cả trang đều được đánh dấu. Hãy giữ ít nhất một trang.",
+    "sizeLabel": "Dung lượng tối đa mỗi phần",
+    "sizeHint": "Tệp có dung lượng {size}. Dùng 10 MB cho email hoặc giới hạn của cổng.",
+    "sizeBad": "Nhập một số lớn hơn 0.",
+    "splitting": "Đang chia… {pct}%",
+    "runSize": "Chia thành các phần tối đa {mb} MB",
+    "partsDone": "{count, plural, one {Đã tạo # phần.} other {Đã tạo # phần.}}",
+    "partRow": "Phần {n}: {pages, plural, one {# trang} other {# trang}}, {size}",
+    "oversized": "{count, plural, one {Riêng trang {pages} đã vượt {mb} MB nên được tách thành phần riêng.} other {Riêng mỗi trang {pages} đã vượt {mb} MB nên mỗi trang là một phần riêng.}} Hãy nén PDF trước nếu giới hạn nghiêm ngặt.",
+    "noBookmarks": "PDF này không có dấu trang (mục lục bên cạnh) nên không có chỗ để chia. Hãy dùng Chia PDF theo trang hoặc xuất PDF có dấu trang từ chương trình gốc.",
+    "level": "Cấp dấu trang",
+    "levelN": "Cấp {n}",
+    "levelHint": "Cấp 1 chia theo chương; cấp sâu hơn chia cả theo mục.",
+    "files": "{count, plural, one {# tệp} other {# tệp}}",
+    "front": "Trước dấu trang đầu tiên",
+    "range": "trang {from}–{to}",
+    "runBookmarks": "{count, plural, one {Chia thành # tệp} other {Chia thành # tệp}}"
+  }
+}
