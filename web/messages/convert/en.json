@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "Email to PDF",
-      "desc": "Convert an .eml email into a PDF with sender, recipients, date, subject, body and the list of attachments."
+      "desc": "Convert an .eml/.msg email into a PDF with sender, recipients, date, subject, body and the list of attachments."
     },
     "csv-to-pdf": {
       "name": "CSV to PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Images in the message",
+      "label": "Images in the message (EML)",
       "true": "Include inline images",
       "false": "Leave them out",
       "hint": "Attachments are always listed at the end of the PDF."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Only .eml files. Outlook .msg messages are not supported: in Outlook, save the email as .eml (or drag it to your desktop) first.",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "You get one HTML file with the images embedded; a ZIP only when the page needs separate files."
   },
   "errors": {
-    "invalid_output": "The generated file did not pass validation. Please try again."
+    "invalid_output": "The generated file did not pass validation. Please try again.",
+    "msg_missing_date": "The MSG file is missing date information. Export the message as EML in Outlook and try again."
   }
 }

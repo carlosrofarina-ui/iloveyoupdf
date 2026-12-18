@@ -42,7 +42,7 @@ class ToolCatalogTest {
             val tool = ToolCatalog.byId(id)!!
             assertTrue(tool.usesServer)
             assertTrue(tool.accepts("example.$ext"))
-            assertFalse(tool.accepts("example.msg"))
+            assertEquals(id == "eml-to-pdf", tool.accepts("example.MSG"))
         }
     }
 

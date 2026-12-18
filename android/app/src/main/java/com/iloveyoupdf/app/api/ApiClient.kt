@@ -30,7 +30,7 @@ enum class ApiError(val code: String) {
     UNKNOWN_TOOL("unknown_tool"), NO_FILE("no_file"), TOO_MANY_FILES("too_many_files"),
     TOO_LARGE("too_large"), BAD_TYPE("bad_type"), MISSING_FIELD("missing_field"),
     BAD_REQUEST("bad_request"), UPSTREAM("upstream"), UNAVAILABLE("unavailable"),
-    NO_TABLES("no_tables"), NETWORK("network"), CANCELLED("cancelled");
+    MSG_MISSING_DATE("msg_missing_date"), NO_TABLES("no_tables"), NETWORK("network"), CANCELLED("cancelled");
 
     companion object {
         fun fromCode(code: String?): ApiError? = entries.firstOrNull { it.code == code }

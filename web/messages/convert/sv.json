@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-post till PDF",
-      "desc": "Konvertera ett .eml-mejl till PDF med avsändare, mottagare, datum, ämne, text och listan över bilagor."
+      "desc": "Konvertera ett .eml/.msg-mejl till PDF med avsändare, mottagare, datum, ämne, text och listan över bilagor."
     },
     "csv-to-pdf": {
       "name": "CSV till PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Bilder i meddelandet",
+      "label": "Bilder i meddelandet (EML)",
       "true": "Ta med inbäddade bilder",
       "false": "Utelämna dem",
       "hint": "Bilagor listas alltid i slutet av PDF:en."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Endast .eml-filer. Outlook-meddelanden i .msg stöds inte: spara först mejlet som .eml i Outlook (eller dra det till skrivbordet).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Du får en HTML-fil med inbäddade bilder; en ZIP bara när sidan behöver separata filer."
   },
   "errors": {
-    "invalid_output": "Den skapade filen klarade inte kontrollen. Försök igen."
+    "invalid_output": "Den skapade filen klarade inte kontrollen. Försök igen.",
+    "msg_missing_date": "Datumuppgifter saknas i MSG-filen. Exportera meddelandet som EML i Outlook och försök igen."
   }
 }

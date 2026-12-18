@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-mail do PDF",
-      "desc": "Zamień wiadomość .eml na PDF z nadawcą, odbiorcami, datą, tematem, treścią i listą załączników."
+      "desc": "Zamień wiadomość .eml/.msg na PDF z nadawcą, odbiorcami, datą, tematem, treścią i listą załączników."
     },
     "csv-to-pdf": {
       "name": "CSV do PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Obrazy w wiadomości",
+      "label": "Obrazy w wiadomości (EML)",
       "true": "Dołącz obrazy z treści",
       "false": "Pomiń je",
       "hint": "Załączniki są zawsze wymienione na końcu PDF."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Tylko pliki .eml. Wiadomości .msg z Outlooka nie są obsługiwane: w Outlooku najpierw zapisz e-mail jako .eml (lub przeciągnij go na pulpit).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Dostajesz jeden plik HTML z osadzonymi obrazami; ZIP tylko wtedy, gdy strona potrzebuje osobnych plików."
   },
   "errors": {
-    "invalid_output": "Wygenerowany plik nie przeszedł weryfikacji. Spróbuj ponownie."
+    "invalid_output": "Wygenerowany plik nie przeszedł weryfikacji. Spróbuj ponownie.",
+    "msg_missing_date": "W pliku MSG brakuje danych o dacie. Wyeksportuj wiadomość z programu Outlook jako EML i spróbuj ponownie."
   }
 }

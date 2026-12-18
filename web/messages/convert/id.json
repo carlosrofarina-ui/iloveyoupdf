@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "Email ke PDF",
-      "desc": "Ubah email .eml menjadi PDF berisi pengirim, penerima, tanggal, subjek, isi, dan daftar lampiran."
+      "desc": "Ubah email .eml/.msg menjadi PDF berisi pengirim, penerima, tanggal, subjek, isi, dan daftar lampiran."
     },
     "csv-to-pdf": {
       "name": "CSV ke PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Gambar dalam pesan",
+      "label": "Gambar dalam pesan (EML)",
       "true": "Sertakan gambar sisipan",
       "false": "Abaikan",
       "hint": "Lampiran selalu dicantumkan di akhir PDF."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Hanya file .eml. Pesan .msg dari Outlook tidak didukung: di Outlook, simpan dulu email sebagai .eml (atau seret ke desktop).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Anda mendapat satu file HTML dengan gambar tersemat; ZIP hanya jika halaman membutuhkan file terpisah."
   },
   "errors": {
-    "invalid_output": "File yang dibuat tidak lolos validasi. Silakan coba lagi."
+    "invalid_output": "File yang dibuat tidak lolos validasi. Silakan coba lagi.",
+    "msg_missing_date": "Informasi tanggal pada berkas MSG tidak lengkap. Ekspor pesan sebagai EML di Outlook dan coba lagi."
   }
 }

@@ -101,7 +101,7 @@ export const TOOLS: Tool[] = [
       { name: "pageSize", kind: "select", choices: ["A4", "Letter"], default: "A4" },
     ] },
   // Só EML: não há leitor de MSG (Outlook) leve e de licença permissiva
-  { id: "eml-to-pdf", group: "toPdf", accept: ".eml,message/rfc822", min: 1, max: 1, runner: "server", out: "pdf",
+  { id: "eml-to-pdf", group: "toPdf", accept: ".eml,.msg,message/rfc822,application/vnd.ms-outlook", min: 1, max: 1, runner: "server", out: "pdf",
     fields: [{ name: "inlineImages", kind: "select", choices: ["true", "false"], default: "true" }] },
   // No navegador (pdf-lib); a mesma rotina roda no servidor para o app
   { id: "csv-to-pdf", group: "toPdf", accept: ".csv,.tsv,.txt,text/csv,text/tab-separated-values", min: 1, max: 1, runner: "csv", out: "pdf",

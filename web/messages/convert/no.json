@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-post til PDF",
-      "desc": "Konverter en .eml-e-post til PDF med avsender, mottakere, dato, emne, tekst og listen over vedlegg."
+      "desc": "Konverter en .eml/.msg-e-post til PDF med avsender, mottakere, dato, emne, tekst og listen over vedlegg."
     },
     "csv-to-pdf": {
       "name": "CSV til PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Bilder i meldingen",
+      "label": "Bilder i meldingen (EML)",
       "true": "Ta med innebygde bilder",
       "false": "Utelat dem",
       "hint": "Vedlegg listes alltid nederst i PDF-en."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Bare .eml-filer. Outlook-meldinger i .msg støttes ikke: lagre først e-posten som .eml i Outlook (eller dra den til skrivebordet).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Du får én HTML-fil med innebygde bilder; en ZIP bare når siden trenger separate filer."
   },
   "errors": {
-    "invalid_output": "Den lagde filen besto ikke kontrollen. Prøv igjen."
+    "invalid_output": "Den lagde filen besto ikke kontrollen. Prøv igjen.",
+    "msg_missing_date": "MSG-filen mangler datoinformasjon. Eksporter meldingen som EML i Outlook og prøv på nytt."
   }
 }

@@ -270,7 +270,7 @@ fun RemoteToolContent(
                             }
                         }
                     }
-                    if (tool.fields.isNotEmpty()) {
+                    if (tool.fields.isNotEmpty() && !(tool.id == "eml-to-pdf" && files.singleOrNull()?.name?.endsWith(".msg", ignoreCase = true) == true)) {
                         Text(stringResource(R.string.ilyp_ui_options).uppercase(), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
                         tool.fields.forEach { FieldInput(it, values, enabled = !busy) }
                     }

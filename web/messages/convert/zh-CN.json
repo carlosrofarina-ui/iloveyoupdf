@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "邮件转 PDF",
-      "desc": "将 .eml 邮件转换为 PDF，包含发件人、收件人、日期、主题、正文和附件列表。"
+      "desc": "将 .eml/.msg 邮件转换为 PDF，包含发件人、收件人、日期、主题、正文和附件列表。"
     },
     "csv-to-pdf": {
       "name": "CSV 转 PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "邮件中的图片",
+      "label": "邮件中的图片 (EML)",
       "true": "包含内嵌图片",
       "false": "不包含",
       "hint": "附件始终列在 PDF 末尾。"
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "仅支持 .eml 文件。不支持 Outlook 的 .msg 邮件：请先在 Outlook 中将邮件另存为 .eml（或拖到桌面）。",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "您会得到一个内嵌图片的 HTML 文件；仅当页面需要单独的文件时才提供 ZIP。"
   },
   "errors": {
-    "invalid_output": "生成的文件未通过校验，请重试。"
+    "invalid_output": "生成的文件未通过校验，请重试。",
+    "msg_missing_date": "MSG 文件缺少日期信息。请在 Outlook 中将邮件导出为 EML 后重试。"
   }
 }

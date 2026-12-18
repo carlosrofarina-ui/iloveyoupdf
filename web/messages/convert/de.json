@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-Mail in PDF",
-      "desc": "Wandeln Sie eine .eml-E-Mail in ein PDF mit Absender, Empfängern, Datum, Betreff, Text und Anhangsliste um."
+      "desc": "Wandeln Sie eine .eml/.msg-E-Mail in ein PDF mit Absender, Empfängern, Datum, Betreff, Text und Anhangsliste um."
     },
     "csv-to-pdf": {
       "name": "CSV in PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Bilder der Nachricht",
+      "label": "Bilder der Nachricht (EML)",
       "true": "Eingebettete Bilder einfügen",
       "false": "Weglassen",
       "hint": "Anhänge werden immer am Ende des PDFs aufgelistet."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Nur .eml-Dateien. Outlook-.msg-Nachrichten werden nicht unterstützt: Speichern Sie die E-Mail in Outlook zuerst als .eml (oder ziehen Sie sie auf den Desktop).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Sie erhalten eine HTML-Datei mit eingebetteten Bildern; ein ZIP nur, wenn die Seite separate Dateien braucht."
   },
   "errors": {
-    "invalid_output": "Die erzeugte Datei hat die Prüfung nicht bestanden. Bitte erneut versuchen."
+    "invalid_output": "Die erzeugte Datei hat die Prüfung nicht bestanden. Bitte erneut versuchen.",
+    "msg_missing_date": "Im MSG fehlen Datumsangaben. Exportieren Sie die Nachricht in Outlook als EML und versuchen Sie es erneut."
   }
 }

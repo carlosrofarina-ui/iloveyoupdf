@@ -46,7 +46,7 @@
     },
     "eml-to-pdf": {
       "name": "E-mail naar PDF",
-      "desc": "Zet een .eml-e-mail om naar PDF met afzender, ontvangers, datum, onderwerp, tekst en de lijst met bijlagen."
+      "desc": "Zet een .eml/.msg-e-mail om naar PDF met afzender, ontvangers, datum, onderwerp, tekst en de lijst met bijlagen."
     },
     "csv-to-pdf": {
       "name": "CSV naar PDF",
@@ -88,7 +88,7 @@
       "Letter": "US Letter"
     },
     "inlineImages": {
-      "label": "Afbeeldingen in het bericht",
+      "label": "Afbeeldingen in het bericht (EML)",
       "true": "Ingesloten afbeeldingen toevoegen",
       "false": "Weglaten",
       "hint": "Bijlagen worden altijd aan het eind van de PDF vermeld."
@@ -149,10 +149,11 @@
     }
   },
   "toolNotes": {
-    "eml-to-pdf": "Alleen .eml-bestanden. Outlook-.msg-berichten worden niet ondersteund: sla de e-mail in Outlook eerst op als .eml (of sleep hem naar het bureaublad).",
+    "eml-to-pdf": ".eml · .msg (Outlook)",
     "pdf-to-html": "Je krijgt één HTML-bestand met ingesloten afbeeldingen; alleen een ZIP als de pagina losse bestanden nodig heeft."
   },
   "errors": {
-    "invalid_output": "Het gemaakte bestand kwam niet door de controle. Probeer het opnieuw."
+    "invalid_output": "Het gemaakte bestand kwam niet door de controle. Probeer het opnieuw.",
+    "msg_missing_date": "Er ontbreken datumgegevens in het MSG-bestand. Exporteer het bericht in Outlook als EML en probeer het opnieuw."
   }
 }

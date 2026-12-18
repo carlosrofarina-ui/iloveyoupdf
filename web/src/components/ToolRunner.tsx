@@ -281,7 +281,7 @@ export function ToolRunner({ toolId, maxMb }: { toolId: string; maxMb: number })
 
       {tool.runner === "sign" && <SignaturePad register={(fn) => (signature.current = fn)} />}
 
-      {tool.fields.length > 0 && (
+      {tool.fields.length > 0 && !(tool.id === "eml-to-pdf" && files.length && files.every((f) => /\.msg$/i.test(f.name))) && (
         <fieldset className="grid gap-5 sm:grid-cols-2">
           <legend className="font-display text-xl font-semibold mb-3">{t("tool.options")}</legend>
           {notice && (

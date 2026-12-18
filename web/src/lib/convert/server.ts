@@ -9,6 +9,7 @@ import { attachment, fail, maxUploadBytes, type ErrorCode } from "../proxy";
 import { epubOk, isPdf, isText, pdfOk, readZip } from "./check";
 import { decodeCsv, readCsv } from "./csv";
 import { csvToPdf, type Orientation } from "./csvpdf";
+import { inspectMsg } from "./msg";
 import { inlineCidImages, looksLikeEml } from "./eml";
 import { mdDocument, type MdFont, type PageSize } from "./md";
 
@@ -37,6 +38,14 @@ async function call(upstream: Upstream, endpoint: string, form: FormData): Promi
   } catch {
     throw new Fail("unavailable", 503);
   }
+  // Stirling 3.5 may dereference a missing MAPI timestamp even on otherwise dated mail.
+  // Do not retry deterministic parse errors or forward the exception and file name.
+  if (res.status === 500 && endpoint.endsWith("/eml/pdf") && (form.get("fileInput") as File)?.name.endsWith(".msg")) {
+    const detail = await res.text().catch(() => "");
+    if (/this\.(?:date|creationDate|lastModificationDate|submitDate|deliveryDate).*?is null/i.test(detail))
+      throw new Fail("msg_missing_date", 422);
+    if (/could not be parsed as an Outlook email/i.test(detail)) throw new Fail("bad_type", 422);
+  }
   if (!res.ok) throw new Fail(res.status >= 400 && res.status < 500 ? "bad_type" : "upstream", 502);
   try {
     return new Uint8Array(await res.arrayBuffer());
@@ -54,7 +63,7 @@ async function callValid(upstream: Upstream, endpoint: string, build: () => Form
       console.warn(`[convert] ${tool} attempt ${attempt}: invalid output (${out.length} bytes)`);
       if (attempt >= 2) throw new Fail("upstream", 502);
     } catch (e) {
-      if (!(e instanceof Fail) || e.code === "bad_type" || attempt >= 2) throw e;
+      if (!(e instanceof Fail) || e.code === "bad_type" || e.status === 422 || attempt >= 2) throw e;
     }
   }
 }
@@ -109,12 +118,18 @@ async function run(tool: Tool, file: File, input: FormData, upstream: Upstream):
       return { body: pdf, type: "application/pdf", name: `${name}.pdf` };
     }
     case "eml-to-pdf": {
-      if (!looksLikeEml(buf)) throw new Fail("bad_type", 400);
-      const inlined = select(tool, input, "inlineImages") === "true" ? inlineCidImages(buf) : null;
-      const eml = inlined ? blob(inlined, "message/rfc822") : file;
+      const msg = /\.msg$/i.test(file.name);
+      const inline = select(tool, input, "inlineImages") === "true";
+      if (msg) {
+        const kind = inspectMsg(buf);
+        if (kind === "invalid") throw new Fail("bad_type", 400);
+        if (kind === "missing_date") throw new Fail("msg_missing_date", 422);
+      } else if (!looksLikeEml(buf)) throw new Fail("bad_type", 400);
+      const inlined = !msg && inline ? inlineCidImages(buf) : null;
+      const email = msg ? blob(buf, "application/vnd.ms-outlook") : inlined ? blob(inlined, "message/rfc822") : file;
       const pdf = await callValid(upstream, "/api/v1/convert/eml/pdf", form({
         includeAttachments: "false", includeAllRecipients: "true", maxAttachmentSizeMB: "10", downloadHtml: "false",
-      }, eml, `${name}.eml`), pdfOk, tool.id);
+      }, email, msg ? `${name}.msg` : `${name}.eml`), pdfOk, tool.id);
       return { body: pdf, type: "application/pdf", name: `${name}.pdf` };
     }
     case "csv-to-pdf": {

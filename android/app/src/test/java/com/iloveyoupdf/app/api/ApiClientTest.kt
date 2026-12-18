@@ -80,6 +80,10 @@ class ApiClientTest {
         val r2 = client.run(ToolCatalog.byId("pdf-to-excel")!!, listOf(file("a.pdf")), emptyMap(), tmp.root)
         assertEquals(ApiError.NO_TABLES, (r2 as ApiResult.Failure).error)
 
+        server.enqueue(MockResponse().setResponseCode(422).setBody("""{"error":"msg_missing_date"}"""))
+        val msg = client.run(ToolCatalog.byId("eml-to-pdf")!!, listOf(file("mail.MSG")), emptyMap(), tmp.root)
+        assertEquals(ApiResult.Failure(ApiError.MSG_MISSING_DATE, 422), msg)
+
         server.enqueue(MockResponse().setResponseCode(503).setBody("<html>down</html>"))
         val r3 = client.run(ToolCatalog.byId("repair-pdf")!!, listOf(file("a.pdf")), emptyMap(), tmp.root)
         assertEquals(ApiError.UNAVAILABLE, (r3 as ApiResult.Failure).error)
