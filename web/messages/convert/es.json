@@ -27,6 +27,30 @@
     "pdf-to-svg": {
       "name": "PDF a SVG",
       "desc": "Convierte cada página de un PDF en un archivo SVG con el texto seleccionable, en el navegador."
+    },
+    "epub-to-pdf": {
+      "name": "EPUB a PDF",
+      "desc": "Convierte un libro electrónico EPUB en PDF, con índice y números de página opcionales."
+    },
+    "pdf-to-epub": {
+      "name": "PDF a EPUB",
+      "desc": "Convierte un PDF en un libro EPUB que se adapta a la pantalla del móvil, la tableta y el lector electrónico."
+    },
+    "pdf-to-html": {
+      "name": "PDF a HTML",
+      "desc": "Convierte un PDF en una página web (HTML) con las imágenes incrustadas."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown a PDF",
+      "desc": "Pega o sube Markdown, mira la vista previa en directo y descarga un PDF limpio."
+    },
+    "eml-to-pdf": {
+      "name": "Correo a PDF",
+      "desc": "Convierte un correo .eml en PDF con remitente, destinatarios, fecha, asunto, cuerpo y la lista de adjuntos."
+    },
+    "csv-to-pdf": {
+      "name": "CSV a PDF",
+      "desc": "Convierte un archivo CSV en una tabla PDF paginada, con el encabezado repetido en cada página."
     }
   },
   "fields": {
@@ -36,6 +60,49 @@
     },
     "dpi": {
       "600": "600 ppp (máxima)"
+    },
+    "includeTableOfContents": {
+      "label": "Índice",
+      "true": "Incluir",
+      "false": "No incluir"
+    },
+    "includePageNumbers": {
+      "label": "Números de página",
+      "true": "Numerar",
+      "false": "Sin números"
+    },
+    "targetDevice": {
+      "label": "Optimizar para",
+      "TABLET_PHONE_IMAGES": "Móvil y tableta (con imágenes)",
+      "KINDLE_EINK_TEXT": "Lector e-ink (solo texto)"
+    },
+    "font": {
+      "label": "Fuente",
+      "sans": "Sin serifa",
+      "serif": "Con serifa",
+      "mono": "Monoespaciada"
+    },
+    "pageSize": {
+      "label": "Tamaño de página",
+      "A4": "A4",
+      "Letter": "Carta (Letter)"
+    },
+    "inlineImages": {
+      "label": "Imágenes del mensaje",
+      "true": "Incluir imágenes del cuerpo",
+      "false": "Dejarlas fuera",
+      "hint": "Los adjuntos siempre aparecen listados al final del PDF."
+    },
+    "orientation": {
+      "label": "Orientación",
+      "auto": "Automática (horizontal con muchas columnas)",
+      "portrait": "Vertical",
+      "landscape": "Horizontal"
+    },
+    "monospace": {
+      "label": "Fuente",
+      "false": "Proporcional",
+      "true": "Monoespaciada"
     }
   },
   "convert": {
@@ -50,6 +117,42 @@
     "ready": "{count, plural, one {Listo: # archivo} other {Listo: # archivos}}",
     "downloadZip": "Descargar todo (ZIP)",
     "files": "Archivos generados",
-    "svgNote": "Cada SVG contiene la página como imagen con el texto real encima (seleccionable y buscable). Los dibujos y formas no se convierten en vectores editables."
+    "svgNote": "Cada SVG contiene la página como imagen con el texto real encima (seleccionable y buscable). Los dibujos y formas no se convierten en vectores editables.",
+    "generate": "Crear PDF",
+    "pages": "{count, plural, one {# página} other {# páginas}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Abrir archivo .md",
+      "preview": "Vista previa en directo",
+      "placeholder": "Escribe o pega Markdown aquí…",
+      "sample": "# Tu documento\n\nEscribe **Markdown** a la izquierda y mira la página aquí.\n\n- Listas y tablas\n- `Código` y citas",
+      "safe": "La vista previa y el PDF salen del mismo HTML, con todo el texto escapado: sin scripts ni HTML incrustado, e imágenes solo si van incrustadas en el archivo.",
+      "empty": "Escribe o abre un Markdown primero.",
+      "edit": "Seguir editando"
+    },
+    "csv": {
+      "drop": "Arrastra un archivo CSV aquí",
+      "hint": "CSV, TSV o TXT separados por comas, punto y coma, tabulaciones o barras verticales. La codificación y el separador se detectan automáticamente.",
+      "change": "Elegir otro archivo",
+      "encoding": "Codificación",
+      "separator": "Separador",
+      "size": "Tamaño",
+      "dims": "{rows} filas × {cols} columnas",
+      "previewNote": "Se muestran las primeras {count} filas.",
+      "empty": "Este archivo no tiene filas.",
+      "sep": {
+        "comma": "coma",
+        "semicolon": "punto y coma",
+        "tab": "tabulación",
+        "pipe": "barra vertical"
+      }
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Solo archivos .eml. Los mensajes .msg de Outlook no se admiten: en Outlook, guarda el correo como .eml (o arrástralo al escritorio) antes.",
+    "pdf-to-html": "Recibes un único archivo HTML con las imágenes incrustadas; un ZIP solo cuando la página necesita archivos aparte."
+  },
+  "errors": {
+    "invalid_output": "El archivo generado no pasó la validación. Inténtalo de nuevo."
   }
 }

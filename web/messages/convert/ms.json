@@ -27,6 +27,30 @@
     "pdf-to-svg": {
       "name": "PDF ke SVG",
       "desc": "Tukar setiap halaman PDF kepada fail SVG dengan teks yang boleh dipilih, dalam pelayar."
+    },
+    "epub-to-pdf": {
+      "name": "EPUB ke PDF",
+      "desc": "Tukar e-buku EPUB kepada PDF, dengan jadual kandungan dan nombor halaman pilihan."
+    },
+    "pdf-to-epub": {
+      "name": "PDF ke EPUB",
+      "desc": "Tukar PDF kepada e-buku EPUB yang menyesuaikan diri dengan telefon, tablet dan e-pembaca."
+    },
+    "pdf-to-html": {
+      "name": "PDF ke HTML",
+      "desc": "Tukar PDF kepada halaman web (HTML) dengan imej terbenam."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown ke PDF",
+      "desc": "Tampal atau muat naik Markdown, lihat pratonton langsung dan muat turun PDF yang kemas."
+    },
+    "eml-to-pdf": {
+      "name": "E-mel ke PDF",
+      "desc": "Tukar e-mel .eml kepada PDF dengan pengirim, penerima, tarikh, subjek, kandungan dan senarai lampiran."
+    },
+    "csv-to-pdf": {
+      "name": "CSV ke PDF",
+      "desc": "Tukar fail CSV kepada jadual PDF berhalaman dengan baris pengepala pada setiap halaman."
     }
   },
   "fields": {
@@ -36,6 +60,49 @@
     },
     "dpi": {
       "600": "600 dpi (maksimum)"
+    },
+    "includeTableOfContents": {
+      "label": "Jadual kandungan",
+      "true": "Sertakan",
+      "false": "Jangan sertakan"
+    },
+    "includePageNumbers": {
+      "label": "Nombor halaman",
+      "true": "Tambah",
+      "false": "Jangan tambah"
+    },
+    "targetDevice": {
+      "label": "Optimumkan untuk",
+      "TABLET_PHONE_IMAGES": "Telefon dan tablet (dengan imej)",
+      "KINDLE_EINK_TEXT": "Pembaca e-ink (teks sahaja)"
+    },
+    "font": {
+      "label": "Fon",
+      "sans": "Sans-serif",
+      "serif": "Serif",
+      "mono": "Monospace"
+    },
+    "pageSize": {
+      "label": "Saiz halaman",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Imej dalam mesej",
+      "true": "Sertakan imej sebaris",
+      "false": "Tinggalkan",
+      "hint": "Lampiran sentiasa disenaraikan di hujung PDF."
+    },
+    "orientation": {
+      "label": "Orientasi",
+      "auto": "Automatik (landskap jika banyak lajur)",
+      "portrait": "Potret",
+      "landscape": "Landskap"
+    },
+    "monospace": {
+      "label": "Fon",
+      "false": "Berkadar",
+      "true": "Monospace"
     }
   },
   "convert": {
@@ -50,6 +117,42 @@
     "ready": "{count, plural, one {Siap: # fail} other {Siap: # fail}}",
     "downloadZip": "Muat turun semua (ZIP)",
     "files": "Fail yang dihasilkan",
-    "svgNote": "Setiap SVG mengandungi halaman sebagai imej dengan teks sebenar di atasnya (boleh dipilih dan dicari). Lukisan dan bentuk tidak menjadi vektor yang boleh diedit."
+    "svgNote": "Setiap SVG mengandungi halaman sebagai imej dengan teks sebenar di atasnya (boleh dipilih dan dicari). Lukisan dan bentuk tidak menjadi vektor yang boleh diedit.",
+    "generate": "Cipta PDF",
+    "pages": "{count, plural, other {# halaman}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Buka fail .md",
+      "preview": "Pratonton langsung",
+      "placeholder": "Taip atau tampal Markdown di sini…",
+      "sample": "# Dokumen anda\n\nTaip **Markdown** di sebelah kiri dan lihat halaman di sini.\n\n- Senarai dan jadual\n- `Kod` dan petikan",
+      "safe": "Pratonton dan PDF dihasilkan daripada HTML yang sama, dengan semua teks dijadikan selamat: tiada skrip atau HTML terbenam, dan imej hanya jika terbenam dalam fail.",
+      "empty": "Tulis atau buka Markdown dahulu.",
+      "edit": "Terus menyunting"
+    },
+    "csv": {
+      "drop": "Seret fail CSV ke sini",
+      "hint": "CSV, TSV atau TXT yang dipisahkan koma, koma bertitik, tab atau garis tegak. Pengekodan dan pemisah dikesan secara automatik.",
+      "change": "Pilih fail lain",
+      "encoding": "Pengekodan",
+      "separator": "Pemisah",
+      "size": "Saiz",
+      "dims": "{rows} baris × {cols} lajur",
+      "previewNote": "Memaparkan {count} baris pertama.",
+      "empty": "Fail ini tiada baris.",
+      "sep": {
+        "comma": "koma",
+        "semicolon": "koma bertitik",
+        "tab": "tab",
+        "pipe": "garis tegak"
+      }
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Fail .eml sahaja. Mesej .msg Outlook tidak disokong: dalam Outlook, simpan dahulu e-mel sebagai .eml (atau seret ke desktop).",
+    "pdf-to-html": "Anda menerima satu fail HTML dengan imej terbenam; ZIP hanya apabila halaman memerlukan fail berasingan."
+  },
+  "errors": {
+    "invalid_output": "Fail yang dijana tidak lulus pengesahan. Sila cuba lagi."
   }
 }

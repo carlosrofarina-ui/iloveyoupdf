@@ -27,6 +27,30 @@
     "pdf-to-svg": {
       "name": "PDF na SVG",
       "desc": "Zamień każdą stronę PDF na plik SVG z zaznaczalnym tekstem, w przeglądarce."
+    },
+    "epub-to-pdf": {
+      "name": "EPUB do PDF",
+      "desc": "Zamień e-book EPUB na PDF, z opcjonalnym spisem treści i numerami stron."
+    },
+    "pdf-to-epub": {
+      "name": "PDF do EPUB",
+      "desc": "Zamień PDF na e-book EPUB, który dopasowuje się do telefonu, tabletu i czytnika."
+    },
+    "pdf-to-html": {
+      "name": "PDF do HTML",
+      "desc": "Zamień PDF na stronę internetową (HTML) z osadzonymi obrazami."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown do PDF",
+      "desc": "Wklej lub wyślij Markdown, zobacz podgląd na żywo i pobierz czysty PDF."
+    },
+    "eml-to-pdf": {
+      "name": "E-mail do PDF",
+      "desc": "Zamień wiadomość .eml na PDF z nadawcą, odbiorcami, datą, tematem, treścią i listą załączników."
+    },
+    "csv-to-pdf": {
+      "name": "CSV do PDF",
+      "desc": "Zamień plik CSV na stronicowaną tabelę PDF z nagłówkiem powtarzanym na każdej stronie."
     }
   },
   "fields": {
@@ -36,6 +60,49 @@
     },
     "dpi": {
       "600": "600 dpi (maksymalna)"
+    },
+    "includeTableOfContents": {
+      "label": "Spis treści",
+      "true": "Dodaj",
+      "false": "Nie dodawaj"
+    },
+    "includePageNumbers": {
+      "label": "Numery stron",
+      "true": "Dodaj",
+      "false": "Nie dodawaj"
+    },
+    "targetDevice": {
+      "label": "Optymalizuj dla",
+      "TABLET_PHONE_IMAGES": "Telefony i tablety (z obrazami)",
+      "KINDLE_EINK_TEXT": "Czytniki e-ink (tylko tekst)"
+    },
+    "font": {
+      "label": "Czcionka",
+      "sans": "Bezszeryfowa",
+      "serif": "Szeryfowa",
+      "mono": "O stałej szerokości"
+    },
+    "pageSize": {
+      "label": "Rozmiar strony",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Obrazy w wiadomości",
+      "true": "Dołącz obrazy z treści",
+      "false": "Pomiń je",
+      "hint": "Załączniki są zawsze wymienione na końcu PDF."
+    },
+    "orientation": {
+      "label": "Orientacja",
+      "auto": "Automatyczna (pozioma przy wielu kolumnach)",
+      "portrait": "Pionowa",
+      "landscape": "Pozioma"
+    },
+    "monospace": {
+      "label": "Czcionka",
+      "false": "Proporcjonalna",
+      "true": "O stałej szerokości"
     }
   },
   "convert": {
@@ -50,6 +117,42 @@
     "ready": "{count, plural, one {Gotowe: # plik} few {Gotowe: # pliki} many {Gotowe: # plików} other {Gotowe: # pliku}}",
     "downloadZip": "Pobierz wszystko (ZIP)",
     "files": "Utworzone pliki",
-    "svgNote": "Każdy SVG zawiera stronę jako obraz z prawdziwym tekstem na wierzchu (do zaznaczania i wyszukiwania). Rysunki i kształty nie stają się edytowalnymi wektorami."
+    "svgNote": "Każdy SVG zawiera stronę jako obraz z prawdziwym tekstem na wierzchu (do zaznaczania i wyszukiwania). Rysunki i kształty nie stają się edytowalnymi wektorami.",
+    "generate": "Utwórz PDF",
+    "pages": "{count, plural, one {# strona} few {# strony} many {# stron} other {# strony}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Otwórz plik .md",
+      "preview": "Podgląd na żywo",
+      "placeholder": "Wpisz lub wklej tutaj Markdown…",
+      "sample": "# Twój dokument\n\nWpisz **Markdown** po lewej i zobacz stronę tutaj.\n\n- Listy i tabele\n- `Kod` i cytaty",
+      "safe": "Podgląd i PDF powstają z tego samego HTML, w którym cały tekst jest zabezpieczony: bez skryptów i osadzonego HTML, a obrazy tylko osadzone w pliku.",
+      "empty": "Najpierw napisz lub otwórz Markdown.",
+      "edit": "Edytuj dalej"
+    },
+    "csv": {
+      "drop": "Przeciągnij tutaj plik CSV",
+      "hint": "CSV, TSV lub TXT rozdzielane przecinkami, średnikami, tabulatorami lub pionowymi kreskami. Kodowanie i separator są wykrywane automatycznie.",
+      "change": "Wybierz inny plik",
+      "encoding": "Kodowanie",
+      "separator": "Separator",
+      "size": "Rozmiar",
+      "dims": "{rows} wierszy × {cols} kolumn",
+      "previewNote": "Pokazano pierwsze {count} wierszy.",
+      "empty": "Ten plik nie ma wierszy.",
+      "sep": {
+        "comma": "przecinek",
+        "semicolon": "średnik",
+        "tab": "tabulator",
+        "pipe": "pionowa kreska"
+      }
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Tylko pliki .eml. Wiadomości .msg z Outlooka nie są obsługiwane: w Outlooku najpierw zapisz e-mail jako .eml (lub przeciągnij go na pulpit).",
+    "pdf-to-html": "Dostajesz jeden plik HTML z osadzonymi obrazami; ZIP tylko wtedy, gdy strona potrzebuje osobnych plików."
+  },
+  "errors": {
+    "invalid_output": "Wygenerowany plik nie przeszedł weryfikacji. Spróbuj ponownie."
   }
 }

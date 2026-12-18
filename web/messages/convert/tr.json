@@ -27,6 +27,30 @@
     "pdf-to-svg": {
       "name": "PDF'den SVG'ye",
       "desc": "Bir PDF'nin her sayfasını seçilebilir metinli bir SVG dosyasına tarayıcıda dönüştürün."
+    },
+    "epub-to-pdf": {
+      "name": "EPUB'dan PDF'e",
+      "desc": "EPUB e-kitabı isteğe bağlı içindekiler ve sayfa numaralarıyla PDF'e dönüştürün."
+    },
+    "pdf-to-epub": {
+      "name": "PDF'den EPUB'a",
+      "desc": "PDF'i telefona, tablete ve e-okuyucuya uyum sağlayan bir EPUB e-kitaba dönüştürün."
+    },
+    "pdf-to-html": {
+      "name": "PDF'den HTML'e",
+      "desc": "PDF'i görselleri gömülü bir web sayfasına (HTML) dönüştürün."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown'dan PDF'e",
+      "desc": "Markdown yapıştırın veya yükleyin, canlı önizlemeyi görün ve temiz bir PDF indirin."
+    },
+    "eml-to-pdf": {
+      "name": "E-postadan PDF'e",
+      "desc": ".eml e-postayı gönderen, alıcılar, tarih, konu, gövde ve ek listesiyle PDF'e dönüştürün."
+    },
+    "csv-to-pdf": {
+      "name": "CSV'den PDF'e",
+      "desc": "CSV dosyasını, başlık satırı her sayfada tekrarlanan sayfalı bir PDF tablosuna dönüştürün."
     }
   },
   "fields": {
@@ -36,6 +60,49 @@
     },
     "dpi": {
       "600": "600 dpi (en yüksek)"
+    },
+    "includeTableOfContents": {
+      "label": "İçindekiler",
+      "true": "Ekle",
+      "false": "Ekleme"
+    },
+    "includePageNumbers": {
+      "label": "Sayfa numaraları",
+      "true": "Ekle",
+      "false": "Ekleme"
+    },
+    "targetDevice": {
+      "label": "Şunun için optimize et",
+      "TABLET_PHONE_IMAGES": "Telefon ve tablet (görsellerle)",
+      "KINDLE_EINK_TEXT": "E-ink okuyucu (yalnızca metin)"
+    },
+    "font": {
+      "label": "Yazı tipi",
+      "sans": "Tırnaksız",
+      "serif": "Tırnaklı",
+      "mono": "Eş aralıklı"
+    },
+    "pageSize": {
+      "label": "Sayfa boyutu",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Mesajdaki görseller",
+      "true": "Gövdedeki görselleri ekle",
+      "false": "Dışarıda bırak",
+      "hint": "Ekler her zaman PDF'in sonunda listelenir."
+    },
+    "orientation": {
+      "label": "Yönlendirme",
+      "auto": "Otomatik (çok sütunda yatay)",
+      "portrait": "Dikey",
+      "landscape": "Yatay"
+    },
+    "monospace": {
+      "label": "Yazı tipi",
+      "false": "Orantılı",
+      "true": "Eş aralıklı"
     }
   },
   "convert": {
@@ -50,6 +117,42 @@
     "ready": "{count, plural, one {Hazır: # dosya} other {Hazır: # dosya}}",
     "downloadZip": "Tümünü indir (ZIP)",
     "files": "Oluşturulan dosyalar",
-    "svgNote": "Her SVG, sayfayı görsel olarak ve üzerinde gerçek metinle (seçilebilir ve aranabilir) içerir. Çizimler ve şekiller düzenlenebilir vektörlere dönüşmez."
+    "svgNote": "Her SVG, sayfayı görsel olarak ve üzerinde gerçek metinle (seçilebilir ve aranabilir) içerir. Çizimler ve şekiller düzenlenebilir vektörlere dönüşmez.",
+    "generate": "PDF oluştur",
+    "pages": "{count, plural, one {# sayfa} other {# sayfa}}",
+    "md": {
+      "source": "Markdown",
+      "open": ".md dosyası aç",
+      "preview": "Canlı önizleme",
+      "placeholder": "Markdown'ı buraya yazın veya yapıştırın…",
+      "sample": "# Belgeniz\n\nSolda **Markdown** yazın, sayfayı burada görün.\n\n- Listeler ve tablolar\n- `Kod` ve alıntılar",
+      "safe": "Önizleme ve PDF, tüm metnin güvenli hâle getirildiği aynı HTML'den oluşur: betik veya gömülü HTML yok, görseller yalnızca dosyaya gömülüyse.",
+      "empty": "Önce bir Markdown yazın veya açın.",
+      "edit": "Düzenlemeye devam et"
+    },
+    "csv": {
+      "drop": "CSV dosyasını buraya sürükleyin",
+      "hint": "Virgül, noktalı virgül, sekme veya dikey çizgiyle ayrılmış CSV, TSV ya da TXT. Kodlama ve ayırıcı otomatik algılanır.",
+      "change": "Başka dosya seç",
+      "encoding": "Kodlama",
+      "separator": "Ayırıcı",
+      "size": "Boyut",
+      "dims": "{rows} satır × {cols} sütun",
+      "previewNote": "İlk {count} satır gösteriliyor.",
+      "empty": "Bu dosyada satır yok.",
+      "sep": {
+        "comma": "virgül",
+        "semicolon": "noktalı virgül",
+        "tab": "sekme",
+        "pipe": "dikey çizgi"
+      }
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Yalnızca .eml dosyaları. Outlook .msg iletileri desteklenmez: Outlook'ta e-postayı önce .eml olarak kaydedin (veya masaüstüne sürükleyin).",
+    "pdf-to-html": "Görselleri gömülü tek bir HTML dosyası alırsınız; ZIP yalnızca sayfa ayrı dosyalara ihtiyaç duyduğunda."
+  },
+  "errors": {
+    "invalid_output": "Oluşturulan dosya doğrulamadan geçemedi. Lütfen tekrar deneyin."
   }
 }

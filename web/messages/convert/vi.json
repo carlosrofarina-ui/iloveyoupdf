@@ -27,6 +27,30 @@
     "pdf-to-svg": {
       "name": "PDF sang SVG",
       "desc": "Chuyển từng trang PDF thành tệp SVG có văn bản chọn được, trong trình duyệt."
+    },
+    "epub-to-pdf": {
+      "name": "EPUB sang PDF",
+      "desc": "Chuyển sách điện tử EPUB sang PDF, có thể kèm mục lục và số trang."
+    },
+    "pdf-to-epub": {
+      "name": "PDF sang EPUB",
+      "desc": "Biến PDF thành sách EPUB tự co giãn theo điện thoại, máy tính bảng và máy đọc sách."
+    },
+    "pdf-to-html": {
+      "name": "PDF sang HTML",
+      "desc": "Chuyển PDF thành trang web (HTML) có nhúng sẵn hình ảnh."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown sang PDF",
+      "desc": "Dán hoặc tải lên Markdown, xem trước trực tiếp và tải về PDF gọn gàng."
+    },
+    "eml-to-pdf": {
+      "name": "Email sang PDF",
+      "desc": "Chuyển email .eml sang PDF với người gửi, người nhận, ngày, tiêu đề, nội dung và danh sách tệp đính kèm."
+    },
+    "csv-to-pdf": {
+      "name": "CSV sang PDF",
+      "desc": "Biến tệp CSV thành bảng PDF chia trang, lặp lại dòng tiêu đề trên mỗi trang."
     }
   },
   "fields": {
@@ -36,6 +60,49 @@
     },
     "dpi": {
       "600": "600 dpi (tối đa)"
+    },
+    "includeTableOfContents": {
+      "label": "Mục lục",
+      "true": "Bao gồm",
+      "false": "Không bao gồm"
+    },
+    "includePageNumbers": {
+      "label": "Số trang",
+      "true": "Thêm",
+      "false": "Không thêm"
+    },
+    "targetDevice": {
+      "label": "Tối ưu cho",
+      "TABLET_PHONE_IMAGES": "Điện thoại và máy tính bảng (có hình)",
+      "KINDLE_EINK_TEXT": "Máy đọc e-ink (chỉ văn bản)"
+    },
+    "font": {
+      "label": "Phông chữ",
+      "sans": "Không chân",
+      "serif": "Có chân",
+      "mono": "Đơn cách"
+    },
+    "pageSize": {
+      "label": "Khổ giấy",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Hình ảnh trong thư",
+      "true": "Bao gồm ảnh nhúng",
+      "false": "Bỏ qua",
+      "hint": "Tệp đính kèm luôn được liệt kê ở cuối PDF."
+    },
+    "orientation": {
+      "label": "Hướng giấy",
+      "auto": "Tự động (ngang khi có nhiều cột)",
+      "portrait": "Dọc",
+      "landscape": "Ngang"
+    },
+    "monospace": {
+      "label": "Phông chữ",
+      "false": "Tỷ lệ",
+      "true": "Đơn cách"
     }
   },
   "convert": {
@@ -50,6 +117,42 @@
     "ready": "{count, plural, one {Xong: # tệp} other {Xong: # tệp}}",
     "downloadZip": "Tải tất cả (ZIP)",
     "files": "Tệp đã tạo",
-    "svgNote": "Mỗi SVG chứa trang dưới dạng ảnh, có văn bản thật ở trên (chọn và tìm kiếm được). Hình vẽ và hình khối không trở thành vector chỉnh sửa được."
+    "svgNote": "Mỗi SVG chứa trang dưới dạng ảnh, có văn bản thật ở trên (chọn và tìm kiếm được). Hình vẽ và hình khối không trở thành vector chỉnh sửa được.",
+    "generate": "Tạo PDF",
+    "pages": "{count, plural, other {# trang}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Mở tệp .md",
+      "preview": "Xem trước trực tiếp",
+      "placeholder": "Nhập hoặc dán Markdown vào đây…",
+      "sample": "# Tài liệu của bạn\n\nGõ **Markdown** bên trái và xem trang ở đây.\n\n- Danh sách và bảng\n- `Mã` và trích dẫn",
+      "safe": "Bản xem trước và PDF được tạo từ cùng một HTML, toàn bộ văn bản đã được làm an toàn: không script, không HTML nhúng, và chỉ có hình ảnh khi được nhúng trong tệp.",
+      "empty": "Hãy viết hoặc mở Markdown trước.",
+      "edit": "Tiếp tục chỉnh sửa"
+    },
+    "csv": {
+      "drop": "Kéo tệp CSV vào đây",
+      "hint": "CSV, TSV hoặc TXT phân tách bằng dấu phẩy, chấm phẩy, tab hoặc gạch đứng. Bảng mã và dấu phân tách được tự động nhận diện.",
+      "change": "Chọn tệp khác",
+      "encoding": "Bảng mã",
+      "separator": "Dấu phân tách",
+      "size": "Kích thước",
+      "dims": "{rows} dòng × {cols} cột",
+      "previewNote": "Đang hiển thị {count} dòng đầu tiên.",
+      "empty": "Tệp này không có dòng nào.",
+      "sep": {
+        "comma": "dấu phẩy",
+        "semicolon": "dấu chấm phẩy",
+        "tab": "tab",
+        "pipe": "gạch đứng"
+      }
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Chỉ nhận tệp .eml. Không hỗ trợ thư .msg của Outlook: trong Outlook, hãy lưu email thành .eml (hoặc kéo ra màn hình nền) trước.",
+    "pdf-to-html": "Bạn nhận một tệp HTML có nhúng hình ảnh; chỉ nhận ZIP khi trang cần các tệp riêng."
+  },
+  "errors": {
+    "invalid_output": "Tệp tạo ra không vượt qua kiểm tra. Vui lòng thử lại."
   }
 }

@@ -27,6 +27,30 @@
     "pdf-to-svg": {
       "name": "PDF till SVG",
       "desc": "Konvertera varje sida i en PDF till en SVG-fil med markerbar text, i webbläsaren."
+    },
+    "epub-to-pdf": {
+      "name": "EPUB till PDF",
+      "desc": "Konvertera en EPUB-e-bok till PDF, med valfri innehållsförteckning och sidnummer."
+    },
+    "pdf-to-epub": {
+      "name": "PDF till EPUB",
+      "desc": "Gör om en PDF till en EPUB-e-bok som anpassar sig till mobil, surfplatta och läsplatta."
+    },
+    "pdf-to-html": {
+      "name": "PDF till HTML",
+      "desc": "Konvertera en PDF till en webbsida (HTML) med inbäddade bilder."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown till PDF",
+      "desc": "Klistra in eller ladda upp Markdown, se förhandsvisning live och ladda ner en snygg PDF."
+    },
+    "eml-to-pdf": {
+      "name": "E-post till PDF",
+      "desc": "Konvertera ett .eml-mejl till PDF med avsändare, mottagare, datum, ämne, text och listan över bilagor."
+    },
+    "csv-to-pdf": {
+      "name": "CSV till PDF",
+      "desc": "Gör om en CSV-fil till en sidindelad PDF-tabell med rubrikraden upprepad på varje sida."
     }
   },
   "fields": {
@@ -36,6 +60,49 @@
     },
     "dpi": {
       "600": "600 dpi (högsta)"
+    },
+    "includeTableOfContents": {
+      "label": "Innehållsförteckning",
+      "true": "Ta med",
+      "false": "Ta inte med"
+    },
+    "includePageNumbers": {
+      "label": "Sidnummer",
+      "true": "Lägg till",
+      "false": "Lägg inte till"
+    },
+    "targetDevice": {
+      "label": "Optimera för",
+      "TABLET_PHONE_IMAGES": "Mobiler och surfplattor (med bilder)",
+      "KINDLE_EINK_TEXT": "E-ink-läsare (bara text)"
+    },
+    "font": {
+      "label": "Typsnitt",
+      "sans": "Sans serif",
+      "serif": "Serif",
+      "mono": "Fast bredd"
+    },
+    "pageSize": {
+      "label": "Sidstorlek",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Bilder i meddelandet",
+      "true": "Ta med inbäddade bilder",
+      "false": "Utelämna dem",
+      "hint": "Bilagor listas alltid i slutet av PDF:en."
+    },
+    "orientation": {
+      "label": "Orientering",
+      "auto": "Automatisk (liggande vid många kolumner)",
+      "portrait": "Stående",
+      "landscape": "Liggande"
+    },
+    "monospace": {
+      "label": "Typsnitt",
+      "false": "Proportionellt",
+      "true": "Fast bredd"
     }
   },
   "convert": {
@@ -50,6 +117,42 @@
     "ready": "{count, plural, one {Klart: # fil} other {Klart: # filer}}",
     "downloadZip": "Ladda ned alla (ZIP)",
     "files": "Skapade filer",
-    "svgNote": "Varje SVG innehåller sidan som bild med den riktiga texten ovanpå (markerbar och sökbar). Teckningar och former blir inte redigerbara vektorer."
+    "svgNote": "Varje SVG innehåller sidan som bild med den riktiga texten ovanpå (markerbar och sökbar). Teckningar och former blir inte redigerbara vektorer.",
+    "generate": "Skapa PDF",
+    "pages": "{count, plural, one {# sida} other {# sidor}}",
+    "md": {
+      "source": "Markdown",
+      "open": "Öppna .md-fil",
+      "preview": "Förhandsvisning live",
+      "placeholder": "Skriv eller klistra in Markdown här…",
+      "sample": "# Ditt dokument\n\nSkriv **Markdown** till vänster och se sidan här.\n\n- Listor och tabeller\n- `Kod` och citat",
+      "safe": "Förhandsvisningen och PDF:en skapas av samma HTML, där all text är säkrad: inga skript eller inbäddad HTML, och bilder bara om de är inbäddade i filen.",
+      "empty": "Skriv eller öppna lite Markdown först.",
+      "edit": "Fortsätt redigera"
+    },
+    "csv": {
+      "drop": "Dra hit en CSV-fil",
+      "hint": "CSV, TSV eller TXT avgränsade med komma, semikolon, tabb eller lodrätt streck. Teckenkodning och avgränsare upptäcks automatiskt.",
+      "change": "Välj en annan fil",
+      "encoding": "Teckenkodning",
+      "separator": "Avgränsare",
+      "size": "Storlek",
+      "dims": "{rows} rader × {cols} kolumner",
+      "previewNote": "Visar de första {count} raderna.",
+      "empty": "Filen har inga rader.",
+      "sep": {
+        "comma": "komma",
+        "semicolon": "semikolon",
+        "tab": "tabb",
+        "pipe": "lodrätt streck"
+      }
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Endast .eml-filer. Outlook-meddelanden i .msg stöds inte: spara först mejlet som .eml i Outlook (eller dra det till skrivbordet).",
+    "pdf-to-html": "Du får en HTML-fil med inbäddade bilder; en ZIP bara när sidan behöver separata filer."
+  },
+  "errors": {
+    "invalid_output": "Den skapade filen klarade inte kontrollen. Försök igen."
   }
 }

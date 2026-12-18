@@ -319,6 +319,7 @@ export function ToolRunner({ toolId, maxMb }: { toolId: string; maxMb: number })
             </div>
           </div>
         )}
+        {t.has(`toolNotes.${tool.id}`) && <p className="text-sm font-medium text-ink/80 dark:text-white/75" data-testid="tool-note">{t(`toolNotes.${tool.id}`)}</p>}
         <p className="text-sm text-ink/70 dark:text-white/65">{local ? t("tool.local") : t("tool.remote")}</p>
       </div>
     </div>
@@ -334,7 +335,7 @@ function IconBtn({ label, onClick, disabled, children }: { label: string; onClic
   );
 }
 
-function FieldInput({ field, value, onChange }: { field: Field; value: string; onChange: (v: string) => void }) {
+export function FieldInput({ field, value, onChange }: { field: Field; value: string; onChange: (v: string) => void }) {
   const t = useTranslations("fields");
   const id = `f-${field.name}`;
   const hint = t.has(`${field.name}.hint`) ? t(`${field.name}.hint`) : null;

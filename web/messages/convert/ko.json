@@ -27,6 +27,30 @@
     "pdf-to-svg": {
       "name": "PDF를 SVG로",
       "desc": "PDF의 각 페이지를 텍스트 선택이 가능한 SVG 파일로 브라우저에서 변환합니다."
+    },
+    "epub-to-pdf": {
+      "name": "EPUB를 PDF로",
+      "desc": "EPUB 전자책을 PDF로 변환합니다. 목차와 페이지 번호를 넣을 수 있습니다."
+    },
+    "pdf-to-epub": {
+      "name": "PDF를 EPUB로",
+      "desc": "PDF를 휴대폰, 태블릿, 전자책 리더에 맞춰 흐르는 EPUB 전자책으로 만듭니다."
+    },
+    "pdf-to-html": {
+      "name": "PDF를 HTML로",
+      "desc": "PDF를 이미지가 포함된 웹 페이지(HTML)로 변환합니다."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown을 PDF로",
+      "desc": "Markdown을 붙여넣거나 업로드하고 실시간 미리보기를 보며 깔끔한 PDF를 내려받으세요."
+    },
+    "eml-to-pdf": {
+      "name": "이메일을 PDF로",
+      "desc": ".eml 이메일을 보낸 사람, 받는 사람, 날짜, 제목, 본문, 첨부 파일 목록이 담긴 PDF로 변환합니다."
+    },
+    "csv-to-pdf": {
+      "name": "CSV를 PDF로",
+      "desc": "CSV 파일을 모든 페이지에 머리글 행이 반복되는 페이지 나눔 PDF 표로 만듭니다."
     }
   },
   "fields": {
@@ -36,6 +60,49 @@
     },
     "dpi": {
       "600": "600dpi(최고)"
+    },
+    "includeTableOfContents": {
+      "label": "목차",
+      "true": "포함",
+      "false": "포함 안 함"
+    },
+    "includePageNumbers": {
+      "label": "페이지 번호",
+      "true": "추가",
+      "false": "추가 안 함"
+    },
+    "targetDevice": {
+      "label": "최적화 대상",
+      "TABLET_PHONE_IMAGES": "휴대폰·태블릿(이미지 포함)",
+      "KINDLE_EINK_TEXT": "전자잉크 리더(텍스트만)"
+    },
+    "font": {
+      "label": "글꼴",
+      "sans": "고딕",
+      "serif": "명조",
+      "mono": "고정폭"
+    },
+    "pageSize": {
+      "label": "용지 크기",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "메시지의 이미지",
+      "true": "인라인 이미지 포함",
+      "false": "제외",
+      "hint": "첨부 파일은 항상 PDF 끝에 목록으로 표시됩니다."
+    },
+    "orientation": {
+      "label": "방향",
+      "auto": "자동(열이 많으면 가로)",
+      "portrait": "세로",
+      "landscape": "가로"
+    },
+    "monospace": {
+      "label": "글꼴",
+      "false": "비례폭",
+      "true": "고정폭"
     }
   },
   "convert": {
@@ -50,6 +117,42 @@
     "ready": "{count, plural, one {완료: 파일 #개} other {완료: 파일 #개}}",
     "downloadZip": "모두 다운로드(ZIP)",
     "files": "생성된 파일",
-    "svgNote": "각 SVG에는 페이지가 이미지로 들어 있고 그 위에 실제 텍스트(선택·검색 가능)가 있습니다. 그림과 도형은 편집 가능한 벡터가 되지 않습니다."
+    "svgNote": "각 SVG에는 페이지가 이미지로 들어 있고 그 위에 실제 텍스트(선택·검색 가능)가 있습니다. 그림과 도형은 편집 가능한 벡터가 되지 않습니다.",
+    "generate": "PDF 만들기",
+    "pages": "{count, plural, other {#페이지}}",
+    "md": {
+      "source": "Markdown",
+      "open": ".md 파일 열기",
+      "preview": "실시간 미리보기",
+      "placeholder": "여기에 Markdown을 입력하거나 붙여넣으세요…",
+      "sample": "# 내 문서\n\n왼쪽에 **Markdown**을 입력하면 여기에서 페이지를 볼 수 있습니다.\n\n- 목록과 표\n- `코드`와 인용",
+      "safe": "미리보기와 PDF는 모든 텍스트를 안전하게 처리한 같은 HTML에서 만들어집니다. 스크립트나 삽입된 HTML은 없고, 이미지는 파일에 포함된 것만 표시됩니다.",
+      "empty": "먼저 Markdown을 작성하거나 여세요.",
+      "edit": "계속 편집"
+    },
+    "csv": {
+      "drop": "여기에 CSV 파일을 끌어 놓으세요",
+      "hint": "쉼표, 세미콜론, 탭, 세로 막대로 구분된 CSV, TSV, TXT. 인코딩과 구분자는 자동으로 감지됩니다.",
+      "change": "다른 파일 선택",
+      "encoding": "인코딩",
+      "separator": "구분자",
+      "size": "크기",
+      "dims": "{rows}행 × {cols}열",
+      "previewNote": "처음 {count}행을 표시합니다.",
+      "empty": "이 파일에는 행이 없습니다.",
+      "sep": {
+        "comma": "쉼표",
+        "semicolon": "세미콜론",
+        "tab": "탭",
+        "pipe": "세로 막대"
+      }
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": ".eml 파일만 지원합니다. Outlook .msg 메시지는 지원하지 않습니다. 먼저 Outlook에서 메일을 .eml로 저장하거나 바탕 화면으로 끌어 놓으세요.",
+    "pdf-to-html": "이미지가 포함된 HTML 파일 하나를 받습니다. 페이지에 별도 파일이 필요할 때만 ZIP으로 받습니다."
+  },
+  "errors": {
+    "invalid_output": "생성된 파일이 검증을 통과하지 못했습니다. 다시 시도해 주세요."
   }
 }

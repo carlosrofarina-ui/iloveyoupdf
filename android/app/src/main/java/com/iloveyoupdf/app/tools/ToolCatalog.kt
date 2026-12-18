@@ -145,7 +145,25 @@ object ToolCatalog {
         Tool("webp-to-pdf", ToolGroup.TO_PDF, WEBP_MIME, listOf("webp"), 1, 50, Runner.Local(Routes.convert("webp-to-pdf"))),
         Tool("tiff-to-pdf", ToolGroup.TO_PDF, TIFF_MIME, listOf("tif", "tiff"), 1, 50, Runner.Server),
         Tool("html-to-pdf", ToolGroup.TO_PDF, listOf("text/html", "application/zip"), listOf("html", "htm", "zip"), 1, 1, Runner.Server),
+        Tool("epub-to-pdf", ToolGroup.TO_PDF, listOf("application/epub+zip"), listOf("epub"), 1, 1, Runner.Server, listOf(
+            Field.Select("includeTableOfContents", listOf("true", "false"), "true"),
+            Field.Select("includePageNumbers", listOf("true", "false"), "true"),
+        )),
+        Tool("markdown-to-pdf", ToolGroup.TO_PDF, listOf("text/markdown", "text/plain"), listOf("md", "markdown", "txt"), 1, 1, Runner.Server, listOf(
+            Field.Select("font", listOf("sans", "serif", "mono"), "sans"),
+            Field.Select("pageSize", listOf("A4", "Letter"), "A4"),
+        )),
+        Tool("eml-to-pdf", ToolGroup.TO_PDF, listOf("message/rfc822"), listOf("eml"), 1, 1, Runner.Server,
+            listOf(Field.Select("inlineImages", listOf("true", "false"), "true"))),
+        Tool("csv-to-pdf", ToolGroup.TO_PDF, listOf("text/csv", "text/tab-separated-values", "text/plain", "application/vnd.ms-excel"), listOf("csv", "tsv", "txt"), 1, 1, Runner.Server, listOf(
+            Field.Select("orientation", listOf("auto", "portrait", "landscape"), "auto"),
+            Field.Select("monospace", listOf("false", "true"), "false"),
+        )),
         // Converter de PDF
+        pdf("pdf-to-epub", ToolGroup.FROM_PDF, out = "epub", fields = listOf(
+            Field.Select("targetDevice", listOf("TABLET_PHONE_IMAGES", "KINDLE_EINK_TEXT"), "TABLET_PHONE_IMAGES"),
+        )),
+        pdf("pdf-to-html", ToolGroup.FROM_PDF, out = "html"),
         pdf("pdf-to-word", ToolGroup.FROM_PDF, out = "docx"),
         pdf("pdf-to-powerpoint", ToolGroup.FROM_PDF, out = "pptx"),
         pdf("pdf-to-excel", ToolGroup.FROM_PDF, out = "xlsx"),

@@ -27,6 +27,30 @@
     "pdf-to-svg": {
       "name": "PDF-ből SVG",
       "desc": "Alakítsa a PDF minden oldalát kijelölhető szövegű SVG-fájllá, a böngészőben."
+    },
+    "epub-to-pdf": {
+      "name": "EPUB-ből PDF",
+      "desc": "Alakíts EPUB e-könyvet PDF-fé, igény szerint tartalomjegyzékkel és oldalszámokkal."
+    },
+    "pdf-to-epub": {
+      "name": "PDF-ből EPUB",
+      "desc": "Készíts PDF-ből EPUB e-könyvet, amely alkalmazkodik a telefonhoz, a táblagéphez és az e-olvasóhoz."
+    },
+    "pdf-to-html": {
+      "name": "PDF-ből HTML",
+      "desc": "Alakíts PDF-et weboldallá (HTML) beágyazott képekkel."
+    },
+    "markdown-to-pdf": {
+      "name": "Markdownból PDF",
+      "desc": "Illessz be vagy tölts fel Markdownt, nézd az élő előnézetet, és tölts le egy rendezett PDF-et."
+    },
+    "eml-to-pdf": {
+      "name": "E-mailből PDF",
+      "desc": "Alakíts .eml e-mailt PDF-fé feladóval, címzettekkel, dátummal, tárggyal, szöveggel és a mellékletek listájával."
+    },
+    "csv-to-pdf": {
+      "name": "CSV-ből PDF",
+      "desc": "Készíts CSV-fájlból oldalakra tördelt PDF-táblázatot, minden oldalon ismétlődő fejléccel."
     }
   },
   "fields": {
@@ -36,6 +60,49 @@
     },
     "dpi": {
       "600": "600 dpi (maximális)"
+    },
+    "includeTableOfContents": {
+      "label": "Tartalomjegyzék",
+      "true": "Legyen",
+      "false": "Ne legyen"
+    },
+    "includePageNumbers": {
+      "label": "Oldalszámok",
+      "true": "Hozzáadás",
+      "false": "Ne legyen"
+    },
+    "targetDevice": {
+      "label": "Optimalizálás",
+      "TABLET_PHONE_IMAGES": "Telefonok és táblagépek (képekkel)",
+      "KINDLE_EINK_TEXT": "E-ink olvasók (csak szöveg)"
+    },
+    "font": {
+      "label": "Betűtípus",
+      "sans": "Talpatlan",
+      "serif": "Talpas",
+      "mono": "Rögzített szélességű"
+    },
+    "pageSize": {
+      "label": "Oldalméret",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "Képek az üzenetben",
+      "true": "Beágyazott képek megtartása",
+      "false": "Kihagyás",
+      "hint": "A mellékletek mindig a PDF végén szerepelnek."
+    },
+    "orientation": {
+      "label": "Tájolás",
+      "auto": "Automatikus (fekvő sok oszlopnál)",
+      "portrait": "Álló",
+      "landscape": "Fekvő"
+    },
+    "monospace": {
+      "label": "Betűtípus",
+      "false": "Arányos",
+      "true": "Rögzített szélességű"
     }
   },
   "convert": {
@@ -50,6 +117,42 @@
     "ready": "{count, plural, one {Kész: # fájl} other {Kész: # fájl}}",
     "downloadZip": "Összes letöltése (ZIP)",
     "files": "Létrehozott fájlok",
-    "svgNote": "Minden SVG képként tartalmazza az oldalt, rajta a valódi szöveggel (kijelölhető és kereshető). A rajzok és alakzatok nem válnak szerkeszthető vektorokká."
+    "svgNote": "Minden SVG képként tartalmazza az oldalt, rajta a valódi szöveggel (kijelölhető és kereshető). A rajzok és alakzatok nem válnak szerkeszthető vektorokká.",
+    "generate": "PDF készítése",
+    "pages": "{count, plural, one {# oldal} other {# oldal}}",
+    "md": {
+      "source": "Markdown",
+      "open": ".md fájl megnyitása",
+      "preview": "Élő előnézet",
+      "placeholder": "Írj vagy illessz be ide Markdownt…",
+      "sample": "# A dokumentumod\n\nÍrj **Markdownt** balra, és itt látod az oldalt.\n\n- Listák és táblázatok\n- `Kód` és idézetek",
+      "safe": "Az előnézet és a PDF ugyanabból a HTML-ből készül, minden szöveg biztonságosan kódolva: nincs szkript vagy beágyazott HTML, képek csak a fájlba ágyazva.",
+      "empty": "Előbb írj vagy nyiss meg egy Markdownt.",
+      "edit": "Szerkesztés folytatása"
+    },
+    "csv": {
+      "drop": "Húzz ide egy CSV-fájlt",
+      "hint": "Vesszővel, pontosvesszővel, tabulátorral vagy függőleges vonallal tagolt CSV, TSV vagy TXT. A kódolást és az elválasztót automatikusan felismerjük.",
+      "change": "Másik fájl választása",
+      "encoding": "Kódolás",
+      "separator": "Elválasztó",
+      "size": "Méret",
+      "dims": "{rows} sor × {cols} oszlop",
+      "previewNote": "Az első {count} sor látható.",
+      "empty": "A fájlban nincsenek sorok.",
+      "sep": {
+        "comma": "vessző",
+        "semicolon": "pontosvessző",
+        "tab": "tabulátor",
+        "pipe": "függőleges vonal"
+      }
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "Csak .eml fájlok. Az Outlook .msg üzenetei nem támogatottak: Outlookban előbb mentsd az e-mailt .eml formátumba (vagy húzd az asztalra).",
+    "pdf-to-html": "Egyetlen HTML-fájlt kapsz beágyazott képekkel; ZIP-et csak akkor, ha az oldalnak külön fájlok kellenek."
+  },
+  "errors": {
+    "invalid_output": "A létrehozott fájl nem ment át az ellenőrzésen. Próbáld újra."
   }
 }

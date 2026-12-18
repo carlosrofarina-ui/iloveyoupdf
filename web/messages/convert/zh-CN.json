@@ -27,6 +27,30 @@
     "pdf-to-svg": {
       "name": "PDF 转 SVG",
       "desc": "在浏览器中将 PDF 的每一页转换为文字可选的 SVG 文件。"
+    },
+    "epub-to-pdf": {
+      "name": "EPUB 转 PDF",
+      "desc": "将 EPUB 电子书转换为 PDF，可选添加目录和页码。"
+    },
+    "pdf-to-epub": {
+      "name": "PDF 转 EPUB",
+      "desc": "把 PDF 变成可在手机、平板和电子阅读器上自动重排的 EPUB 电子书。"
+    },
+    "pdf-to-html": {
+      "name": "PDF 转 HTML",
+      "desc": "将 PDF 转换为内嵌图片的网页（HTML）。"
+    },
+    "markdown-to-pdf": {
+      "name": "Markdown 转 PDF",
+      "desc": "粘贴或上传 Markdown，实时预览并下载排版整洁的 PDF。"
+    },
+    "eml-to-pdf": {
+      "name": "邮件转 PDF",
+      "desc": "将 .eml 邮件转换为 PDF，包含发件人、收件人、日期、主题、正文和附件列表。"
+    },
+    "csv-to-pdf": {
+      "name": "CSV 转 PDF",
+      "desc": "把 CSV 文件变成分页的 PDF 表格，每页都重复表头。"
     }
   },
   "fields": {
@@ -36,6 +60,49 @@
     },
     "dpi": {
       "600": "600 dpi（最高）"
+    },
+    "includeTableOfContents": {
+      "label": "目录",
+      "true": "添加",
+      "false": "不添加"
+    },
+    "includePageNumbers": {
+      "label": "页码",
+      "true": "添加",
+      "false": "不添加"
+    },
+    "targetDevice": {
+      "label": "优化目标",
+      "TABLET_PHONE_IMAGES": "手机和平板（含图片）",
+      "KINDLE_EINK_TEXT": "墨水屏阅读器（仅文字）"
+    },
+    "font": {
+      "label": "字体",
+      "sans": "无衬线",
+      "serif": "衬线",
+      "mono": "等宽"
+    },
+    "pageSize": {
+      "label": "页面尺寸",
+      "A4": "A4",
+      "Letter": "US Letter"
+    },
+    "inlineImages": {
+      "label": "邮件中的图片",
+      "true": "包含内嵌图片",
+      "false": "不包含",
+      "hint": "附件始终列在 PDF 末尾。"
+    },
+    "orientation": {
+      "label": "方向",
+      "auto": "自动（列多时横向）",
+      "portrait": "纵向",
+      "landscape": "横向"
+    },
+    "monospace": {
+      "label": "字体",
+      "false": "比例字体",
+      "true": "等宽"
     }
   },
   "convert": {
@@ -50,6 +117,42 @@
     "ready": "{count, plural, one {完成：# 个文件} other {完成：# 个文件}}",
     "downloadZip": "全部下载（ZIP）",
     "files": "生成的文件",
-    "svgNote": "每个 SVG 都以图片形式包含页面，并在上方叠加真实文字（可选择、可搜索）。图形和绘图不会变成可编辑的矢量。"
+    "svgNote": "每个 SVG 都以图片形式包含页面，并在上方叠加真实文字（可选择、可搜索）。图形和绘图不会变成可编辑的矢量。",
+    "generate": "生成 PDF",
+    "pages": "{count, plural, other {# 页}}",
+    "md": {
+      "source": "Markdown",
+      "open": "打开 .md 文件",
+      "preview": "实时预览",
+      "placeholder": "在此输入或粘贴 Markdown…",
+      "sample": "# 你的文档\n\n在左侧输入 **Markdown**，在这里查看页面。\n\n- 列表和表格\n- `代码`和引用",
+      "safe": "预览和 PDF 来自同一份 HTML，所有文字都经过安全转义：没有脚本或嵌入的 HTML，图片只显示文件中内嵌的。",
+      "empty": "请先编写或打开 Markdown。",
+      "edit": "继续编辑"
+    },
+    "csv": {
+      "drop": "将 CSV 文件拖到这里",
+      "hint": "以逗号、分号、制表符或竖线分隔的 CSV、TSV 或 TXT。编码和分隔符会自动识别。",
+      "change": "选择其他文件",
+      "encoding": "编码",
+      "separator": "分隔符",
+      "size": "大小",
+      "dims": "{rows} 行 × {cols} 列",
+      "previewNote": "显示前 {count} 行。",
+      "empty": "此文件没有任何行。",
+      "sep": {
+        "comma": "逗号",
+        "semicolon": "分号",
+        "tab": "制表符",
+        "pipe": "竖线"
+      }
+    }
+  },
+  "toolNotes": {
+    "eml-to-pdf": "仅支持 .eml 文件。不支持 Outlook 的 .msg 邮件：请先在 Outlook 中将邮件另存为 .eml（或拖到桌面）。",
+    "pdf-to-html": "您会得到一个内嵌图片的 HTML 文件；仅当页面需要单独的文件时才提供 ZIP。"
+  },
+  "errors": {
+    "invalid_output": "生成的文件未通过校验，请重试。"
   }
 }
