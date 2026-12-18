@@ -47,7 +47,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -92,7 +92,7 @@ private fun human(b: Long) = if (b >= 1024 * 1024) "%.1f MB".format(b / 1048576.
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CleanScreen(toolId: String, onBack: () -> Unit, vm: CleanViewModel = viewModel(key = "clean-$toolId")) {
-    remember(toolId) { vm.toolId = toolId }
+    SideEffect { vm.toolId = toolId }
     val context = LocalContext.current
     val s by vm.state.collectAsState()
     val scheme = MaterialTheme.colorScheme
