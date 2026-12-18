@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML sang DANFE",
+      "desc": "Chuyển XML NF-e hoặc NFC-e thành PDF theo bố cục DANFE để kiểm tra, in hoặc lưu trữ. Nhiều XML một lúc sẽ thành một tệp ZIP. Tất cả trong trình duyệt."
+    }
+  },
+  "danfe": {
+    "drop": "Thả XML NF-e hoặc NFC-e vào đây",
+    "accepts": "Tệp XML hóa đơn (nfeProc hoặc NFe, phiên bản 4.00), tối đa {max} tệp một lần.",
+    "choose": "Chọn XML",
+    "local": "XML được đọc và PDF được tạo trong trình duyệt của bạn: không gửi gì lên máy chủ của chúng tôi và không truy vấn SEFAZ.",
+    "disclaimer": "Bản xem hỗ trợ: PDF được dựng từ XML và không thay thế DANFE chính thức do người nộp thuế phát hành. Khóa truy cập được kiểm tra bằng chữ số kiểm tra, nhưng việc cấp phép chỉ xác nhận được trên cổng NF-e. Công cụ dành cho hóa đơn Brazil (mẫu 55 và 65).",
+    "reading": "Đang đọc {name}…",
+    "onlyXml": "Chỉ nhận tệp .xml; các tệp khác đã bị bỏ qua.",
+    "tooMany": "Tối đa {max} XML một lần; phần còn lại đã bị bỏ qua.",
+    "ready": "DANFE đã sẵn sàng: {count}/{total}",
+    "zip": "Tải tất cả dạng ZIP ({count})",
+    "clear": "Xóa danh sách",
+    "summary": "{kind} số {number} · sê-ri {series} · R$ {total} · {pages, plural, other {# trang}}",
+    "download": "Tải PDF",
+    "warn": {
+      "noProtocol": "XML không có giao thức cấp phép: PDF được đánh dấu “không có giao thức”.",
+      "homolog": "Hóa đơn thử nghiệm (homologation): PDF được đánh dấu “không có giá trị thuế”.",
+      "notAuthorized": "Giao thức trong XML không phải là cấp phép sử dụng: PDF được đánh dấu.",
+      "contingency": "Phát hành ở chế độ dự phòng (contingency)."
+    },
+    "err": {
+      "xml": "Tệp không phải XML hợp lệ.",
+      "notNfe": "XML không phải NF-e hay NFC-e.",
+      "version": "Chỉ chấp nhận bố cục NF-e phiên bản 4.00.",
+      "model": "Mẫu không được hỗ trợ: chỉ NF-e (55) và NFC-e (65).",
+      "key": "Khóa truy cập trong XML không hợp lệ (chữ số kiểm tra hoặc định dạng).",
+      "keyMismatch": "Khóa truy cập không khớp với dữ liệu XML (bang, CNPJ, mẫu, sê-ri hoặc số).",
+      "missing": "XML thiếu dữ liệu bắt buộc (bên phát hành, mặt hàng hoặc tổng).",
+      "read": "Không đọc được tệp (trống, quá lớn hoặc mã hóa không xác định).",
+      "render": "Không tạo được PDF cho hóa đơn này."
+    }
+  }
+}

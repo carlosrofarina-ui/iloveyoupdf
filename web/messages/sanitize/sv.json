@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Rensa PDF",
+      "desc": "Ta bort JavaScript, bifogade filer, externa länkar, metadata och dolt innehåll från en PDF, med en rapport över vad som hittades och togs bort."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Ta bort JavaScript",
+      "true": "Ja",
+      "false": "Nej"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Ta bort bifogade filer",
+      "true": "Ja",
+      "false": "Nej"
+    },
+    "removeLinks": {
+      "label": "Ta bort länkar",
+      "true": "Ja",
+      "false": "Nej"
+    },
+    "removeMetadata": {
+      "label": "Ta bort dokumentets metadata",
+      "true": "Ja",
+      "false": "Nej"
+    },
+    "removeXMPMetadata": {
+      "label": "Ta bort XMP-metadata",
+      "true": "Ja",
+      "false": "Nej"
+    }
+  },
+  "sanitize": {
+    "drop": "Släpp en PDF att rensa",
+    "accepts": "En PDF på högst {mb} MB. Först visar vi vad den innehåller; du väljer vad som tas bort.",
+    "choose": "Välj PDF",
+    "analyzing": "Analyserar PDF…",
+    "unreadable": "Det gick inte att läsa PDF:en. Har den ett lösenord, ta bort det först.",
+    "found": "Hittade objekt: {count} · {pages, plural, one {# sida} other {# sidor}}",
+    "nothing": "Inget riskabelt hittades · {pages, plural, one {# sida} other {# sidor}}. Du kan ändå rensa metadata.",
+    "other": "Annan PDF",
+    "col": {
+      "item": "Vad som tas bort",
+      "before": "Före",
+      "after": "Efter",
+      "status": "Resultat"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript och åtgärder",
+        "hint": "Skript och åtgärder som körs vid öppning eller klick (även start av program)."
+      },
+      "embeddedFiles": {
+        "name": "Bifogade filer",
+        "hint": "Filer inbäddade i PDF:en, även bilagor i anteckningar."
+      },
+      "links": {
+        "name": "Externa länkar",
+        "hint": "Länkar till webbplatser, andra filer och formulärinskick."
+      },
+      "metadata": {
+        "name": "Dokumentets metadata",
+        "hint": "Titel, författare, ämne, nyckelord, program och datum."
+      },
+      "xmp": {
+        "name": "XMP-metadata",
+        "hint": "XML-block med metadata (redigeringshistorik, upphov, programvara)."
+      },
+      "hidden": {
+        "name": "Dolt innehåll",
+        "hint": "Dolda anteckningar och avstängda lager."
+      }
+    },
+    "status": {
+      "removed": "Borttaget",
+      "left": "Finns kvar",
+      "kept": "Behållet",
+      "none": "Fanns inte"
+    },
+    "layers": "{count, plural, other {Dolda lager hittade: #}}. Lagrens innehåll raderas inte; kontrollera det i en PDF-läsare som visar lager.",
+    "run": "Rensa PDF",
+    "running": "Rensar…",
+    "privacy": "PDF:en skickas till vår server bara för rensningen och raderas direkt efteråt. Analysen och det dolda innehållet hanteras i webbläsaren.",
+    "opens": "Rensad PDF kontrollerad: öppnas normalt, {pages, plural, one {# sida} other {# sidor}}.",
+    "pagesChanged": "PDF:en öppnas men sidantalet ändrades ({before} → {after}). Kontrollera innan du använder den.",
+    "download": "Ladda ned rensad PDF"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML'den DANFE'ye",
+      "desc": "NF-e veya NFC-e XML'ini kontrol etmek, yazdırmak ya da arşivlemek için DANFE düzeninde PDF'e çevirin. Birden çok XML tek ZIP olur. Hepsi tarayıcınızda."
+    }
+  },
+  "danfe": {
+    "drop": "NF-e veya NFC-e XML'lerini bırakın",
+    "accepts": "Fatura XML dosyaları (nfeProc veya NFe, sürüm 4.00), tek seferde en fazla {max}.",
+    "choose": "XML seç",
+    "local": "XML tarayıcınızda okunur ve PDF orada oluşturulur: sunucumuza hiçbir şey gönderilmez, SEFAZ sorgulanmaz.",
+    "disclaimer": "Yardımcı görünüm: PDF, XML'den oluşturulur ve mükellefin düzenlediği resmi DANFE'nin yerini tutmaz. Erişim anahtarı kontrol basamağıyla denetlenir, ancak yetkilendirme yalnızca NF-e portalında doğrulanabilir. Brezilya faturaları için (model 55 ve 65).",
+    "reading": "{name} okunuyor…",
+    "onlyXml": "Yalnızca .xml dosyaları kabul edilir; diğerleri atlandı.",
+    "tooMany": "Tek seferde en fazla {max} XML; geri kalanı atlandı.",
+    "ready": "Hazır DANFE: {count} / {total}",
+    "zip": "Tümünü ZIP olarak indir ({count})",
+    "clear": "Listeyi temizle",
+    "summary": "{kind} no {number} · seri {series} · R$ {total} · {pages, plural, other {# sayfa}}",
+    "download": "PDF'i indir",
+    "warn": {
+      "noProtocol": "XML'de yetkilendirme protokolü yok: PDF “protokolsüz” olarak işaretlenir.",
+      "homolog": "Test (homologasyon) faturası: PDF “mali değeri yok” olarak işaretlenir.",
+      "notAuthorized": "XML'deki protokol bir kullanım yetkisi değil: PDF işaretlenir.",
+      "contingency": "Acil durum (kontenjans) modunda düzenlendi."
+    },
+    "err": {
+      "xml": "Dosya geçerli bir XML değil.",
+      "notNfe": "XML bir NF-e veya NFC-e değil.",
+      "version": "Yalnızca NF-e düzeni 4.00 sürümü kabul edilir.",
+      "model": "Desteklenmeyen model: yalnızca NF-e (55) ve NFC-e (65).",
+      "key": "XML'deki erişim anahtarı geçersiz (kontrol basamağı veya biçim).",
+      "keyMismatch": "Erişim anahtarı XML verileriyle eşleşmiyor (eyalet, CNPJ, model, seri veya numara).",
+      "missing": "XML'de zorunlu veriler eksik (düzenleyen, kalemler veya toplamlar).",
+      "read": "Dosya okunamadı (boş, çok büyük veya bilinmeyen kodlama).",
+      "render": "Bu faturanın PDF'i oluşturulamadı."
+    }
+  }
+}

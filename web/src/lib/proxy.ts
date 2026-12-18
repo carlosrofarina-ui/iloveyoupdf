@@ -56,6 +56,7 @@ export async function proxyTool(toolId: string, req: Request, fetchImpl: typeof 
     signal: AbortSignal.timeout(Number(process.env.STIRLING_TIMEOUT_MS ?? 300_000)),
   });
   if (built.out in OFFICE) return proxyOffice(toolId, built.out as OfficeKind, call);
+  if (toolId === "sanitize-pdf") return proxySanitize(call, built.form.get("removeEmbeddedFiles") === "true");
   let res: Response;
   try {
     res = await call();
@@ -157,4 +158,34 @@ async function proxyOffice(toolId: string, kind: OfficeKind, call: () => Promise
     last = fail("upstream", 502);
   }
   return last;
+}
+
+/**
+ * Sanitize: Stirling 3.5.0 drops the attachments name tree but keeps catalog/page /AF entries and leaves unlinked
+ * objects (with the attached file's bytes) in the file. The result is finished here (same pass for the site and
+ * the app), checked to open, and only then sent.
+ */
+async function proxySanitize(call: () => Promise<Response>, embeddedFiles: boolean): Promise<Response> {
+  let res: Response;
+  try { res = await call(); } catch { return fail("unavailable", 503); }
+  if (!res.ok) return fail(res.status >= 400 && res.status < 500 ? "bad_type" : "upstream", 502);
+  const { finishSanitize, opensOk } = await import("./sanitize");
+  let out: Uint8Array;
+  try {
+    out = (await finishSanitize(new Uint8Array(await res.arrayBuffer()), { embeddedFiles })).bytes;
+  } catch (e) {
+    console.warn(`[proxy] sanitize-pdf: finishing failed: ${(e as Error).message}`);
+    return fail("upstream", 502);
+  }
+  if (!(await opensOk(out))) return fail("upstream", 502);
+  return new Response(out as BodyInit, {
+    status: 200,
+    headers: {
+      "content-type": "application/pdf",
+      "content-length": String(out.length),
+      "cache-control": "no-store",
+      "content-disposition": attachment(res.headers.get("content-disposition"), "iloveyoupdf-sanitize-pdf.pdf"),
+      "x-content-type-options": "nosniff",
+    },
+  });
 }

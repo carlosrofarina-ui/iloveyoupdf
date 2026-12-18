@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML naar DANFE",
+      "desc": "Zet de XML van een NF-e of NFC-e om in een pdf in DANFE-opmaak om te controleren, af te drukken of te archiveren. Meerdere XML's tegelijk worden een ZIP. Alles in je browser."
+    }
+  },
+  "danfe": {
+    "drop": "Sleep NF-e- of NFC-e-XML's hierheen",
+    "accepts": "XML-bestanden van de factuur (nfeProc of NFe, versie 4.00), tot {max} tegelijk.",
+    "choose": "XML's kiezen",
+    "local": "De XML wordt gelezen en de pdf gemaakt in je browser: er gaat niets naar onze server en de SEFAZ wordt niet geraadpleegd.",
+    "disclaimer": "Hulpweergave: de pdf wordt opgebouwd uit de XML en vervangt niet de officiële DANFE van de belastingplichtige. De toegangssleutel wordt gecontroleerd via het controlecijfer, maar de autorisatie kan alleen op het NF-e-portaal worden bevestigd. Bedoeld voor Braziliaanse facturen (modellen 55 en 65).",
+    "reading": "{name} lezen…",
+    "onlyXml": "Alleen .xml-bestanden worden geaccepteerd; de rest is overgeslagen.",
+    "tooMany": "Maximaal {max} XML's tegelijk; de rest is overgeslagen.",
+    "ready": "DANFE's klaar: {count} van {total}",
+    "zip": "Alles downloaden als ZIP ({count})",
+    "clear": "Lijst wissen",
+    "summary": "{kind} nr. {number} · serie {series} · R$ {total} · {pages, plural, one {# pagina} other {# pagina's}}",
+    "download": "Pdf downloaden",
+    "warn": {
+      "noProtocol": "Geen autorisatieprotocol in de XML: de pdf wordt gemarkeerd als “zonder protocol”.",
+      "homolog": "Testfactuur (homologatie): de pdf wordt gemarkeerd als “zonder fiscale waarde”.",
+      "notAuthorized": "Het protocol in de XML is geen gebruiksautorisatie: de pdf wordt gemarkeerd.",
+      "contingency": "Uitgegeven in noodmodus (contingentie)."
+    },
+    "err": {
+      "xml": "Het bestand is geen geldige XML.",
+      "notNfe": "De XML is geen NF-e of NFC-e.",
+      "version": "Alleen versie 4.00 van de NF-e-opmaak wordt geaccepteerd.",
+      "model": "Model niet ondersteund: alleen NF-e (55) en NFC-e (65).",
+      "key": "De toegangssleutel in de XML is ongeldig (controlecijfer of formaat).",
+      "keyMismatch": "De toegangssleutel komt niet overeen met de gegevens in de XML (staat, CNPJ, model, serie of nummer).",
+      "missing": "Verplichte gegevens ontbreken in de XML (uitgever, regels of totalen).",
+      "read": "Kon het bestand niet lezen (leeg, te groot of onbekende codering).",
+      "render": "Kon de pdf voor deze factuur niet maken."
+    }
+  }
+}

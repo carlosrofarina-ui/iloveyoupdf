@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML na DANFE",
+      "desc": "Převeďte XML faktury NF-e nebo NFC-e na PDF v rozvržení DANFE pro kontrolu, tisk či archivaci. Více XML najednou se stáhne jako ZIP. Vše v prohlížeči."
+    }
+  },
+  "danfe": {
+    "drop": "Přetáhněte XML NF-e nebo NFC-e",
+    "accepts": "XML soubory faktury (nfeProc nebo NFe, verze 4.00), až {max} najednou.",
+    "choose": "Vybrat XML",
+    "local": "XML se čte a PDF vzniká ve vašem prohlížeči: nic se neodesílá na náš server a SEFAZ se nedotazuje.",
+    "disclaimer": "Pomocné zobrazení: PDF vzniká z XML a nenahrazuje oficiální DANFE vystavené poplatníkem. Přístupový klíč se ověřuje kontrolní číslicí, autorizaci lze ale potvrdit jen na portálu NF-e. Nástroj pro brazilské faktury (modely 55 a 65).",
+    "reading": "Čtení {name}…",
+    "onlyXml": "Přijímají se jen soubory .xml; ostatní byly přeskočeny.",
+    "tooMany": "Nejvýše {max} XML najednou; zbytek byl přeskočen.",
+    "ready": "Hotová DANFE: {count} z {total}",
+    "zip": "Stáhnout vše jako ZIP ({count})",
+    "clear": "Vyprázdnit seznam",
+    "summary": "{kind} č. {number} · řada {series} · R$ {total} · {pages, plural, other {# str.}}",
+    "download": "Stáhnout PDF",
+    "warn": {
+      "noProtocol": "V XML chybí autorizační protokol: PDF je označeno „bez protokolu“.",
+      "homolog": "Testovací faktura (homologace): PDF je označeno „bez daňové hodnoty“.",
+      "notAuthorized": "Protokol v XML není autorizací použití: PDF je označeno.",
+      "contingency": "Vystaveno v nouzovém režimu (kontingence)."
+    },
+    "err": {
+      "xml": "Soubor není platné XML.",
+      "notNfe": "XML není NF-e ani NFC-e.",
+      "version": "Přijímá se jen verze 4.00 rozvržení NF-e.",
+      "model": "Nepodporovaný model: jen NF-e (55) a NFC-e (65).",
+      "key": "Přístupový klíč v XML je neplatný (kontrolní číslice nebo formát).",
+      "keyMismatch": "Přístupový klíč neodpovídá údajům v XML (stát, CNPJ, model, řada nebo číslo).",
+      "missing": "V XML chybí povinné údaje (vystavitel, položky nebo součty).",
+      "read": "Soubor nelze přečíst (prázdný, příliš velký nebo neznámé kódování).",
+      "render": "PDF pro tuto fakturu nelze vytvořit."
+    }
+  }
+}

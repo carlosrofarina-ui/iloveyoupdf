@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML vers DANFE",
+      "desc": "Transformez le XML d'une NF-e ou NFC-e en PDF au format DANFE pour le vérifier, l'imprimer ou l'archiver. Plusieurs XML à la fois donnent un ZIP. Tout dans votre navigateur."
+    }
+  },
+  "danfe": {
+    "drop": "Déposez les XML de NF-e ou NFC-e",
+    "accepts": "Fichiers XML de la facture (nfeProc ou NFe, version 4.00), jusqu'à {max} à la fois.",
+    "choose": "Choisir des XML",
+    "local": "Le XML est lu et le PDF est créé dans votre navigateur : rien n'est envoyé à notre serveur et la SEFAZ n'est pas consultée.",
+    "disclaimer": "Visualisation auxiliaire : le PDF est construit à partir du XML et ne remplace pas le DANFE officiel émis par le contribuable. La clé d'accès est vérifiée par son chiffre de contrôle, mais l'autorisation ne peut être confirmée que sur le portail de la NF-e. Outil conçu pour les factures brésiliennes (modèles 55 et 65).",
+    "reading": "Lecture de {name}…",
+    "onlyXml": "Seuls les fichiers .xml sont acceptés ; les autres ont été ignorés.",
+    "tooMany": "Au maximum {max} XML à la fois ; le reste a été ignoré.",
+    "ready": "DANFE prêts : {count} sur {total}",
+    "zip": "Tout télécharger en ZIP ({count})",
+    "clear": "Vider la liste",
+    "summary": "{kind} n° {number} · série {series} · R$ {total} · {pages, plural, one {# page} other {# pages}}",
+    "download": "Télécharger le PDF",
+    "warn": {
+      "noProtocol": "Pas de protocole d'autorisation dans le XML : le PDF est marqué « sans protocole ».",
+      "homolog": "Facture de test (homologation) : le PDF est marqué « sans valeur fiscale ».",
+      "notAuthorized": "Le protocole du XML n'est pas une autorisation d'usage : le PDF est marqué.",
+      "contingency": "Émise en mode contingence."
+    },
+    "err": {
+      "xml": "Le fichier n'est pas un XML valide.",
+      "notNfe": "Le XML n'est ni une NF-e ni une NFC-e.",
+      "version": "Seule la version 4.00 du format NF-e est acceptée.",
+      "model": "Modèle non pris en charge : uniquement NF-e (55) et NFC-e (65).",
+      "key": "La clé d'accès du XML est invalide (chiffre de contrôle ou format).",
+      "keyMismatch": "La clé d'accès ne correspond pas aux données du XML (État, CNPJ, modèle, série ou numéro).",
+      "missing": "Des données obligatoires manquent dans le XML (émetteur, articles ou totaux).",
+      "read": "Impossible de lire le fichier (vide, trop volumineux ou encodage inconnu).",
+      "render": "Impossible de créer le PDF de cette facture."
+    }
+  }
+}

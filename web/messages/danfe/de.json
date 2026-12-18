@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML zu DANFE",
+      "desc": "Wandeln Sie das XML einer NF-e oder NFC-e in ein PDF im DANFE-Layout um – zum Prüfen, Drucken oder Archivieren. Mehrere XML-Dateien werden zu einem ZIP. Alles im Browser."
+    }
+  },
+  "danfe": {
+    "drop": "NF-e- oder NFC-e-XML hier ablegen",
+    "accepts": "XML-Dateien der Rechnung (nfeProc oder NFe, Version 4.00), bis zu {max} auf einmal.",
+    "choose": "XML-Dateien wählen",
+    "local": "Das XML wird in Ihrem Browser gelesen und das PDF dort erzeugt: Nichts wird an unseren Server gesendet, die SEFAZ wird nicht abgefragt.",
+    "disclaimer": "Hilfsansicht: Das PDF wird aus dem XML erstellt und ersetzt nicht das offizielle DANFE des Steuerpflichtigen. Der Zugangsschlüssel wird über seine Prüfziffer geprüft, die Autorisierung lässt sich aber nur im NF-e-Portal bestätigen. Für brasilianische Rechnungen (Modelle 55 und 65).",
+    "reading": "{name} wird gelesen…",
+    "onlyXml": "Nur .xml-Dateien werden akzeptiert; die anderen wurden übersprungen.",
+    "tooMany": "Höchstens {max} XML-Dateien auf einmal; der Rest wurde übersprungen.",
+    "ready": "Fertige DANFEs: {count} von {total}",
+    "zip": "Alle als ZIP herunterladen ({count})",
+    "clear": "Liste leeren",
+    "summary": "{kind} Nr. {number} · Serie {series} · R$ {total} · {pages, plural, one {# Seite} other {# Seiten}}",
+    "download": "PDF herunterladen",
+    "warn": {
+      "noProtocol": "Kein Autorisierungsprotokoll im XML: Das PDF wird als „ohne Protokoll“ markiert.",
+      "homolog": "Testrechnung (Homologation): Das PDF wird als „ohne steuerlichen Wert“ markiert.",
+      "notAuthorized": "Das Protokoll im XML ist keine Nutzungsautorisierung: Das PDF wird markiert.",
+      "contingency": "Im Notfallmodus (Kontingenz) ausgestellt."
+    },
+    "err": {
+      "xml": "Die Datei ist kein gültiges XML.",
+      "notNfe": "Das XML ist weder NF-e noch NFC-e.",
+      "version": "Nur Version 4.00 des NF-e-Layouts wird akzeptiert.",
+      "model": "Modell nicht unterstützt: nur NF-e (55) und NFC-e (65).",
+      "key": "Der Zugangsschlüssel im XML ist ungültig (Prüfziffer oder Format).",
+      "keyMismatch": "Der Zugangsschlüssel passt nicht zu den Daten im XML (Bundesstaat, CNPJ, Modell, Serie oder Nummer).",
+      "missing": "Im XML fehlen Pflichtangaben (Aussteller, Positionen oder Summen).",
+      "read": "Die Datei konnte nicht gelesen werden (leer, zu groß oder unbekannte Kodierung).",
+      "render": "Das PDF für diese Rechnung konnte nicht erstellt werden."
+    }
+  }
+}

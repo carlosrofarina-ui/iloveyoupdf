@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "PDF のサニタイズ",
+      "desc": "PDF から JavaScript、添付ファイル、外部リンク、メタデータ、非表示コンテンツを削除し、検出・削除した内容をレポートします。"
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "JavaScript を削除",
+      "true": "はい",
+      "false": "いいえ"
+    },
+    "removeEmbeddedFiles": {
+      "label": "添付ファイルを削除",
+      "true": "はい",
+      "false": "いいえ"
+    },
+    "removeLinks": {
+      "label": "リンクを削除",
+      "true": "はい",
+      "false": "いいえ"
+    },
+    "removeMetadata": {
+      "label": "文書のメタデータを削除",
+      "true": "はい",
+      "false": "いいえ"
+    },
+    "removeXMPMetadata": {
+      "label": "XMP メタデータを削除",
+      "true": "はい",
+      "false": "いいえ"
+    }
+  },
+  "sanitize": {
+    "drop": "サニタイズする PDF をドロップ",
+    "accepts": "{mb} MB までの PDF 1 件。まず中身を表示し、削除する項目を選べます。",
+    "choose": "PDF を選択",
+    "analyzing": "PDF を分析中…",
+    "unreadable": "この PDF を読み取れません。パスワードがある場合は先に解除してください。",
+    "found": "検出項目:{count} · {pages, plural, other {# ページ}}",
+    "nothing": "危険な項目は見つかりませんでした · {pages, plural, other {# ページ}}。メタデータの消去は可能です。",
+    "other": "別の PDF",
+    "col": {
+      "item": "削除する項目",
+      "before": "処理前",
+      "after": "処理後",
+      "status": "結果"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript とアクション",
+        "hint": "開いたときやクリック時に実行されるスクリプトとアクション(プログラムの起動を含む)。"
+      },
+      "embeddedFiles": {
+        "name": "添付ファイル",
+        "hint": "PDF に埋め込まれたファイル(注釈の添付を含む)。"
+      },
+      "links": {
+        "name": "外部リンク",
+        "hint": "Web サイト、他のファイル、フォーム送信へのリンク。"
+      },
+      "metadata": {
+        "name": "文書のメタデータ",
+        "hint": "タイトル、作成者、サブジェクト、キーワード、作成ソフト、日付。"
+      },
+      "xmp": {
+        "name": "XMP メタデータ",
+        "hint": "XML 形式のメタデータ(編集履歴、作成者、ソフトウェア)。"
+      },
+      "hidden": {
+        "name": "非表示コンテンツ",
+        "hint": "非表示の注釈とオフになっているレイヤー。"
+      }
+    },
+    "status": {
+      "removed": "削除済み",
+      "left": "残っています",
+      "kept": "保持",
+      "none": "なし"
+    },
+    "layers": "{count, plural, other {非表示レイヤー: #}}。レイヤーの内容は削除されません。レイヤーを表示できる PDF ビューアーで確認してください。",
+    "run": "PDF をサニタイズ",
+    "running": "サニタイズ中…",
+    "privacy": "PDF はクリーンアップのためだけにサーバーへ送信され、直後に削除されます。分析と非表示コンテンツの処理はブラウザー内で行います。",
+    "opens": "クリーンな PDF を確認済み:正常に開けます({pages, plural, other {# ページ}})。",
+    "pagesChanged": "PDF は開けますが、ページ数が変わりました({before} → {after})。使用前に確認してください。",
+    "download": "クリーンな PDF をダウンロード"
+  }
+}

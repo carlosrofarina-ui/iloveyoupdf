@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML ke DANFE",
+      "desc": "Ubah XML NF-e atau NFC-e menjadi PDF dengan tata letak DANFE untuk diperiksa, dicetak, atau diarsipkan. Banyak XML sekaligus menjadi satu ZIP. Semua di browser Anda."
+    }
+  },
+  "danfe": {
+    "drop": "Seret XML NF-e atau NFC-e",
+    "accepts": "File XML faktur (nfeProc atau NFe, versi 4.00), hingga {max} sekaligus.",
+    "choose": "Pilih XML",
+    "local": "XML dibaca dan PDF dibuat di browser Anda: tidak ada yang dikirim ke server kami dan SEFAZ tidak dihubungi.",
+    "disclaimer": "Tampilan bantu: PDF dibuat dari XML dan tidak menggantikan DANFE resmi yang diterbitkan wajib pajak. Kunci akses diperiksa dengan digit pemeriksa, tetapi otorisasi hanya bisa dipastikan di portal NF-e. Alat ini untuk faktur Brasil (model 55 dan 65).",
+    "reading": "Membaca {name}…",
+    "onlyXml": "Hanya file .xml yang diterima; lainnya dilewati.",
+    "tooMany": "Maksimal {max} XML sekaligus; sisanya dilewati.",
+    "ready": "DANFE siap: {count} dari {total}",
+    "zip": "Unduh semua sebagai ZIP ({count})",
+    "clear": "Kosongkan daftar",
+    "summary": "{kind} no. {number} · seri {series} · R$ {total} · {pages, plural, other {# halaman}}",
+    "download": "Unduh PDF",
+    "warn": {
+      "noProtocol": "Tidak ada protokol otorisasi di XML: PDF ditandai “tanpa protokol”.",
+      "homolog": "Faktur uji (homologasi): PDF ditandai “tanpa nilai fiskal”.",
+      "notAuthorized": "Protokol di XML bukan otorisasi penggunaan: PDF ditandai.",
+      "contingency": "Diterbitkan dalam mode kontingensi."
+    },
+    "err": {
+      "xml": "File bukan XML yang valid.",
+      "notNfe": "XML bukan NF-e atau NFC-e.",
+      "version": "Hanya tata letak NF-e versi 4.00 yang diterima.",
+      "model": "Model tidak didukung: hanya NF-e (55) dan NFC-e (65).",
+      "key": "Kunci akses di XML tidak valid (digit pemeriksa atau format).",
+      "keyMismatch": "Kunci akses tidak cocok dengan data XML (negara bagian, CNPJ, model, seri, atau nomor).",
+      "missing": "Data wajib tidak ada di XML (penerbit, item, atau total).",
+      "read": "File tidak dapat dibaca (kosong, terlalu besar, atau encoding tidak dikenal).",
+      "render": "PDF untuk faktur ini tidak dapat dibuat."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML 轉 DANFE",
+      "desc": "將 NF-e 或 NFC-e 的 XML 轉成 DANFE 版面的 PDF，方便核對、列印或歸檔。多個 XML 一次打包成 ZIP。全部在瀏覽器中完成。"
+    }
+  },
+  "danfe": {
+    "drop": "拖入 NF-e 或 NFC-e 的 XML",
+    "accepts": "發票 XML 檔（nfeProc 或 NFe，4.00 版），一次最多 {max} 個。",
+    "choose": "選擇 XML",
+    "local": "XML 在瀏覽器中讀取，PDF 也在瀏覽器中產生：不會傳送到我們的伺服器，也不查詢 SEFAZ。",
+    "disclaimer": "輔助檢視：PDF 由 XML 產生，不能取代納稅人開立的正式 DANFE。存取金鑰會以檢查碼核對，但授權狀態只能在 NF-e 入口網站確認。本工具適用於巴西發票（模型 55 與 65）。",
+    "reading": "正在讀取 {name}…",
+    "onlyXml": "只接受 .xml 檔，其他檔案已略過。",
+    "tooMany": "一次最多 {max} 個 XML，其餘已略過。",
+    "ready": "已產生 DANFE：{count} / {total}",
+    "zip": "全部下載為 ZIP（{count}）",
+    "clear": "清空清單",
+    "summary": "{kind} 編號 {number} · 系列 {series} · R$ {total} · {pages, plural, other {# 頁}}",
+    "download": "下載 PDF",
+    "warn": {
+      "noProtocol": "XML 中沒有授權協定：PDF 會標示「無協定」。",
+      "homolog": "測試（認證環境）發票：PDF 會標示「無稅務效力」。",
+      "notAuthorized": "XML 中的協定不是使用授權：PDF 會加以標示。",
+      "contingency": "以應急（contingência）模式開立。"
+    },
+    "err": {
+      "xml": "此檔案不是有效的 XML。",
+      "notNfe": "此 XML 不是 NF-e 或 NFC-e。",
+      "version": "只支援 NF-e 版面 4.00 版。",
+      "model": "不支援的模型：僅支援 NF-e（55）與 NFC-e（65）。",
+      "key": "XML 中的存取金鑰無效（檢查碼或格式）。",
+      "keyMismatch": "存取金鑰與 XML 資料不符（州、CNPJ、模型、系列或編號）。",
+      "missing": "XML 缺少必要資料（開立人、項目或合計）。",
+      "read": "無法讀取檔案（空白、過大或編碼不明）。",
+      "render": "無法為此發票產生 PDF。"
+    }
+  }
+}

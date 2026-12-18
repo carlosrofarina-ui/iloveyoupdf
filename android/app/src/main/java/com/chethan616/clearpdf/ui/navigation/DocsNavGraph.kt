@@ -522,6 +522,12 @@ fun DocsNavGraph(
             }
         }
 
+        composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.DANFE) {
+            com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
+                com.iloveyoupdf.app.ui.danfe.DanfeScreen(onBack = { navController.popBackStack() })
+            }
+        }
+
         composable(com.iloveyoupdf.app.tools.ToolCatalog.Routes.FORMS) {
             com.iloveyoupdf.app.ui.IlypTheme(isDarkMode) {
                 com.iloveyoupdf.app.ui.forms.FormsScreen(onBack = { navController.popBackStack() })

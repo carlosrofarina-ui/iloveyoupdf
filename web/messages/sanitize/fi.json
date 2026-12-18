@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Puhdista PDF",
+      "desc": "Poista PDF:stä JavaScript, liitetiedostot, ulkoiset linkit, metatiedot ja piilotettu sisältö, ja saat raportin löydetyistä ja poistetuista kohteista."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Poista JavaScript",
+      "true": "Kyllä",
+      "false": "Ei"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Poista liitetiedostot",
+      "true": "Kyllä",
+      "false": "Ei"
+    },
+    "removeLinks": {
+      "label": "Poista linkit",
+      "true": "Kyllä",
+      "false": "Ei"
+    },
+    "removeMetadata": {
+      "label": "Poista asiakirjan metatiedot",
+      "true": "Kyllä",
+      "false": "Ei"
+    },
+    "removeXMPMetadata": {
+      "label": "Poista XMP-metatiedot",
+      "true": "Kyllä",
+      "false": "Ei"
+    }
+  },
+  "sanitize": {
+    "drop": "Pudota puhdistettava PDF tähän",
+    "accepts": "Yksi enintään {mb} Mt:n PDF. Näytämme ensin sen sisällön; sinä valitset, mitä poistetaan.",
+    "choose": "Valitse PDF",
+    "analyzing": "Analysoidaan PDF:ää…",
+    "unreadable": "Tätä PDF:ää ei voitu lukea. Jos siinä on salasana, poista se ensin.",
+    "found": "Löydetyt kohteet: {count} · {pages, plural, one {# sivu} other {# sivua}}",
+    "nothing": "Mitään riskialtista ei löytynyt · {pages, plural, one {# sivu} other {# sivua}}. Voit silti tyhjentää metatiedot.",
+    "other": "Toinen PDF",
+    "col": {
+      "item": "Mitä poistetaan",
+      "before": "Ennen",
+      "after": "Jälkeen",
+      "status": "Tulos"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript ja toiminnot",
+        "hint": "Skriptit ja toiminnot, jotka suoritetaan avattaessa tai napsautettaessa (myös ohjelmien käynnistys)."
+      },
+      "embeddedFiles": {
+        "name": "Liitetiedostot",
+        "hint": "PDF:ään upotetut tiedostot, myös merkintöjen liitteet."
+      },
+      "links": {
+        "name": "Ulkoiset linkit",
+        "hint": "Linkit verkkosivuille, muihin tiedostoihin ja lomakkeiden lähetykseen."
+      },
+      "metadata": {
+        "name": "Asiakirjan metatiedot",
+        "hint": "Otsikko, tekijä, aihe, avainsanat, ohjelma ja päivämäärät."
+      },
+      "xmp": {
+        "name": "XMP-metatiedot",
+        "hint": "XML-metatietolohko (muokkaushistoria, tekijyys, ohjelmisto)."
+      },
+      "hidden": {
+        "name": "Piilotettu sisältö",
+        "hint": "Piilotetut merkinnät ja pois kytketyt tasot."
+      }
+    },
+    "status": {
+      "removed": "Poistettu",
+      "left": "Yhä mukana",
+      "kept": "Säilytetty",
+      "none": "Ei ollut"
+    },
+    "layers": "{count, plural, other {Piilotettuja tasoja löytyi: #}}. Tasojen sisältöä ei poisteta; tarkista se PDF-katselimessa, joka näyttää tasot.",
+    "run": "Puhdista PDF",
+    "running": "Puhdistetaan…",
+    "privacy": "PDF lähetetään palvelimellemme vain puhdistusta varten ja poistetaan heti sen jälkeen. Analyysi ja piilotettu sisältö käsitellään selaimessasi.",
+    "opens": "Puhdistettu PDF tarkistettu: aukeaa normaalisti, {pages, plural, one {# sivu} other {# sivua}}.",
+    "pagesChanged": "PDF aukeaa, mutta sivumäärä muuttui ({before} → {after}). Tarkista ennen käyttöä.",
+    "download": "Lataa puhdistettu PDF"
+  }
+}

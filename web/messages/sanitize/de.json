@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "PDF bereinigen",
+      "desc": "Entfernen Sie JavaScript, angehängte Dateien, externe Links, Metadaten und versteckte Inhalte aus einem PDF – mit Bericht, was gefunden und entfernt wurde."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "JavaScript entfernen",
+      "true": "Ja",
+      "false": "Nein"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Angehängte Dateien entfernen",
+      "true": "Ja",
+      "false": "Nein"
+    },
+    "removeLinks": {
+      "label": "Links entfernen",
+      "true": "Ja",
+      "false": "Nein"
+    },
+    "removeMetadata": {
+      "label": "Dokument-Metadaten entfernen",
+      "true": "Ja",
+      "false": "Nein"
+    },
+    "removeXMPMetadata": {
+      "label": "XMP-Metadaten entfernen",
+      "true": "Ja",
+      "false": "Nein"
+    }
+  },
+  "sanitize": {
+    "drop": "PDF zum Bereinigen ablegen",
+    "accepts": "Ein PDF bis {mb} MB. Zuerst zeigen wir, was darin steckt; Sie wählen, was entfernt wird.",
+    "choose": "PDF wählen",
+    "analyzing": "PDF wird analysiert…",
+    "unreadable": "Dieses PDF konnte nicht gelesen werden. Falls es ein Passwort hat, entfernen Sie es zuerst.",
+    "found": "Gefundene Elemente: {count} · {pages, plural, one {# Seite} other {# Seiten}}",
+    "nothing": "Nichts Riskantes gefunden · {pages, plural, one {# Seite} other {# Seiten}}. Die Metadaten können Sie trotzdem löschen.",
+    "other": "Anderes PDF",
+    "col": {
+      "item": "Was entfernen",
+      "before": "Vorher",
+      "after": "Nachher",
+      "status": "Ergebnis"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript und Aktionen",
+        "hint": "Skripte und Aktionen, die beim Öffnen oder Klicken laufen (auch Programmstarts)."
+      },
+      "embeddedFiles": {
+        "name": "Angehängte Dateien",
+        "hint": "Im PDF eingebettete Dateien, auch Anhänge in Anmerkungen."
+      },
+      "links": {
+        "name": "Externe Links",
+        "hint": "Links zu Websites, anderen Dateien und Formularübermittlungen."
+      },
+      "metadata": {
+        "name": "Dokument-Metadaten",
+        "hint": "Titel, Autor, Betreff, Stichwörter, Programm und Datumsangaben."
+      },
+      "xmp": {
+        "name": "XMP-Metadaten",
+        "hint": "XML-Metadatenblock (Bearbeitungsverlauf, Urheber, Software)."
+      },
+      "hidden": {
+        "name": "Versteckte Inhalte",
+        "hint": "Versteckte Anmerkungen und ausgeschaltete Ebenen."
+      }
+    },
+    "status": {
+      "removed": "Entfernt",
+      "left": "Noch vorhanden",
+      "kept": "Behalten",
+      "none": "Keine"
+    },
+    "layers": "{count, plural, one {# versteckte Ebene gefunden} other {# versteckte Ebenen gefunden}}: Ebeneninhalte werden nicht gelöscht; prüfen Sie sie in einem PDF-Viewer, der Ebenen anzeigt.",
+    "run": "PDF bereinigen",
+    "running": "Wird bereinigt…",
+    "privacy": "Das PDF wird nur für die Bereinigung an unseren Server gesendet und danach gelöscht. Analyse und versteckte Inhalte werden in Ihrem Browser verarbeitet.",
+    "opens": "Bereinigtes PDF geprüft: Es öffnet sich normal, mit {pages, plural, one {# Seite} other {# Seiten}}.",
+    "pagesChanged": "Das PDF öffnet sich, aber die Seitenzahl hat sich geändert ({before} → {after}). Bitte vor der Nutzung prüfen.",
+    "download": "Bereinigtes PDF herunterladen"
+  }
+}

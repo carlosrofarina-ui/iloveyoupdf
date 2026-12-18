@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML para DANFE",
+      "desc": "Transforme o XML da NF-e ou NFC-e em um PDF no layout do DANFE para conferir, imprimir ou arquivar. Vários XMLs de uma vez viram um ZIP. Tudo no seu dispositivo, sem enviar o XML."
+    }
+  },
+  "danfe": {
+    "drop": "Arraste os XMLs de NF-e ou NFC-e",
+    "accepts": "Arquivos XML da nota (nfeProc ou NFe, versão 4.00), até {max} de uma vez.",
+    "choose": "Escolher XMLs",
+    "local": "O XML é lido e o PDF é gerado no seu navegador: nada é enviado ao nosso servidor e a SEFAZ não é consultada.",
+    "disclaimer": "Visualização auxiliar: o PDF é montado a partir do XML e não substitui o DANFE oficial emitido pelo contribuinte. A chave de acesso é conferida pelo dígito verificador, mas a autorização só pode ser confirmada no portal da NF-e. Ferramenta feita para notas brasileiras (modelo 55 e 65).",
+    "reading": "Lendo {name}…",
+    "onlyXml": "Só arquivos .xml são aceitos; os outros foram ignorados.",
+    "tooMany": "No máximo {max} XMLs de uma vez; os demais foram ignorados.",
+    "ready": "DANFEs prontos: {count} de {total}",
+    "zip": "Baixar todos em ZIP ({count})",
+    "clear": "Limpar lista",
+    "summary": "{kind} nº {number} · série {series} · R$ {total} · {pages, plural, one {# página} other {# páginas}}",
+    "download": "Baixar PDF",
+    "warn": {
+      "noProtocol": "Sem protocolo de autorização no XML: o PDF sai marcado “sem protocolo”.",
+      "homolog": "Nota de homologação (teste): o PDF sai marcado “sem valor fiscal”.",
+      "notAuthorized": "O protocolo do XML não é de autorização de uso: o PDF sai marcado.",
+      "contingency": "Emitida em contingência."
+    },
+    "err": {
+      "xml": "O arquivo não é um XML válido.",
+      "notNfe": "O XML não é de NF-e nem de NFC-e.",
+      "version": "Só a versão 4.00 do leiaute da NF-e é aceita.",
+      "model": "Modelo não suportado: só NF-e (55) e NFC-e (65).",
+      "key": "A chave de acesso do XML é inválida (dígito verificador ou formato).",
+      "keyMismatch": "A chave de acesso não confere com os dados do XML (UF, CNPJ, modelo, série ou número).",
+      "missing": "Faltam dados obrigatórios no XML (emitente, itens ou totais).",
+      "read": "Não foi possível ler o arquivo (vazio, grande demais ou com codificação desconhecida).",
+      "render": "Não foi possível gerar o PDF desta nota."
+    }
+  }
+}

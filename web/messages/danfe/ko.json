@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML을 DANFE로",
+      "desc": "NF-e 또는 NFC-e XML을 DANFE 레이아웃 PDF로 바꿔 확인·인쇄·보관하세요. 여러 XML은 ZIP 하나로 받습니다. 모두 브라우저에서 처리합니다."
+    }
+  },
+  "danfe": {
+    "drop": "NF-e 또는 NFC-e XML을 끌어다 놓으세요",
+    "accepts": "송장 XML 파일(nfeProc 또는 NFe, 버전 4.00), 한 번에 최대 {max}개.",
+    "choose": "XML 선택",
+    "local": "XML 읽기와 PDF 생성은 브라우저에서 이루어집니다. 서버로 아무것도 보내지 않으며 SEFAZ에도 조회하지 않습니다.",
+    "disclaimer": "보조 보기: PDF는 XML로 만든 것이며 납세자가 발행한 공식 DANFE를 대신하지 않습니다. 액세스 키는 검증 숫자로 확인하지만, 승인 여부는 NF-e 포털에서만 확인할 수 있습니다. 브라질 송장(모델 55, 65)용 도구입니다.",
+    "reading": "{name} 읽는 중…",
+    "onlyXml": ".xml 파일만 받습니다. 나머지는 건너뛰었습니다.",
+    "tooMany": "한 번에 최대 {max}개 XML까지 가능합니다. 나머지는 건너뛰었습니다.",
+    "ready": "준비된 DANFE: {count}/{total}",
+    "zip": "모두 ZIP으로 다운로드({count})",
+    "clear": "목록 비우기",
+    "summary": "{kind} 번호 {number} · 시리즈 {series} · R$ {total} · {pages, plural, other {# 페이지}}",
+    "download": "PDF 다운로드",
+    "warn": {
+      "noProtocol": "XML에 승인 프로토콜이 없습니다. PDF에 '프로토콜 없음'이 표시됩니다.",
+      "homolog": "테스트(검증 환경) 송장입니다. PDF에 '세무상 효력 없음'이 표시됩니다.",
+      "notAuthorized": "XML의 프로토콜이 사용 승인이 아닙니다. PDF에 표시됩니다.",
+      "contingency": "비상(컨틴전시) 모드로 발행되었습니다."
+    },
+    "err": {
+      "xml": "올바른 XML 파일이 아닙니다.",
+      "notNfe": "NF-e 또는 NFC-e XML이 아닙니다.",
+      "version": "NF-e 레이아웃 버전 4.00만 지원합니다.",
+      "model": "지원하지 않는 모델입니다. NF-e(55)와 NFC-e(65)만 지원합니다.",
+      "key": "XML의 액세스 키가 올바르지 않습니다(검증 숫자 또는 형식).",
+      "keyMismatch": "액세스 키가 XML 데이터(주, CNPJ, 모델, 시리즈, 번호)와 일치하지 않습니다.",
+      "missing": "XML에 필수 데이터(발행자, 품목, 합계)가 없습니다.",
+      "read": "파일을 읽을 수 없습니다(비어 있음, 너무 큼, 알 수 없는 인코딩).",
+      "render": "이 송장의 PDF를 만들 수 없습니다."
+    }
+  }
+}

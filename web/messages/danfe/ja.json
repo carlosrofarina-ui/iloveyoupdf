@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML から DANFE",
+      "desc": "NF-e / NFC-e の XML を DANFE レイアウトの PDF に変換し、確認・印刷・保管できます。複数の XML はまとめて ZIP に。すべてブラウザー内で処理します。"
+    }
+  },
+  "danfe": {
+    "drop": "NF-e / NFC-e の XML をドロップ",
+    "accepts": "請求書の XML ファイル(nfeProc または NFe、バージョン 4.00)、一度に {max} 件まで。",
+    "choose": "XML を選択",
+    "local": "XML の読み取りと PDF の作成はブラウザー内で行われます。サーバーには何も送信せず、SEFAZ にも問い合わせません。",
+    "disclaimer": "補助的な表示です:PDF は XML から作成したもので、納税者が発行する正式な DANFE の代わりにはなりません。アクセスキーはチェックディジットで検証しますが、認可の確認は NF-e ポータルでのみ可能です。ブラジルの請求書(モデル 55・65)向けのツールです。",
+    "reading": "{name} を読み込み中…",
+    "onlyXml": ".xml ファイルのみ対応しています。その他はスキップしました。",
+    "tooMany": "一度に処理できる XML は {max} 件までです。残りはスキップしました。",
+    "ready": "作成済み DANFE:{count} / {total}",
+    "zip": "すべて ZIP でダウンロード({count})",
+    "clear": "リストをクリア",
+    "summary": "{kind} 番号 {number} · シリーズ {series} · R$ {total} · {pages, plural, other {# ページ}}",
+    "download": "PDF をダウンロード",
+    "warn": {
+      "noProtocol": "XML に認可プロトコルがありません。PDF に「プロトコルなし」と表示します。",
+      "homolog": "テスト(ホモロゲーション)用の請求書です。PDF に「税務上の効力なし」と表示します。",
+      "notAuthorized": "XML のプロトコルは使用認可ではありません。PDF にその旨を表示します。",
+      "contingency": "コンティンジェンシーモードで発行されています。"
+    },
+    "err": {
+      "xml": "有効な XML ファイルではありません。",
+      "notNfe": "NF-e / NFC-e の XML ではありません。",
+      "version": "NF-e レイアウトのバージョン 4.00 のみ対応しています。",
+      "model": "未対応のモデルです。NF-e(55)と NFC-e(65)のみ対応しています。",
+      "key": "XML のアクセスキーが無効です(チェックディジットまたは形式)。",
+      "keyMismatch": "アクセスキーが XML のデータ(州、CNPJ、モデル、シリーズ、番号)と一致しません。",
+      "missing": "XML に必須データ(発行者、明細、合計)がありません。",
+      "read": "ファイルを読み取れません(空、大きすぎる、または不明な文字コード)。",
+      "render": "この請求書の PDF を作成できませんでした。"
+    }
+  }
+}

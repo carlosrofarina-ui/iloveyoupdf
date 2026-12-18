@@ -69,6 +69,9 @@ t protect-pdf pdf 200 "${P[@]}" -F password=1234 && { cp "$LAST" "$OUT/locked.pd
 t unlock-pdf pdf 200 -F "fileInput=@$OUT/locked.pdf" -F password=1234 && check unlock-pdf has "$LAST" iloveyoupdf
 t unlock-pdf json 502 -F "fileInput=@$OUT/locked.pdf" -F password=errada && check unlock-pdf grep -q bad_type "$LAST"
 t redact-pdf pdf 200 "${P[@]}" -F listOfText=teste@example.com && check redact-pdf bash -c "! pdftotext '$LAST' - | grep -q 'teste@example.com'"
+# synthetic PDF with JavaScript, an attachment (also in /AF), an external link, Info and XMP metadata
+t sanitize-pdf pdf 200 -F "fileInput=@$FX/sanitize-dirty.pdf" -F removeJavaScript=true -F removeEmbeddedFiles=true -F removeLinks=true -F removeMetadata=true -F removeXMPMetadata=true \
+  && check sanitize-pdf bash -c "test \"\$(pdfinfo '$LAST' | awk '/^Pages:/{print \$2}')\" = 1 && ! grep -aqE '/JavaScript|/EmbeddedFile|anexo\\.txt|example\\.com|Fulano' '$LAST'"
 # Errors from the proxy itself
 t compress-pdf json 400 -F optimizeLevel=5 && check compress-pdf grep -q no_file "$LAST"
 t not-a-tool json 404 "${P[@]}"

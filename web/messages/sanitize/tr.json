@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "PDF'i temizle",
+      "desc": "PDF'ten JavaScript'i, ekli dosyaları, dış bağlantıları, meta verileri ve gizli içeriği kaldırın; bulunan ve kaldırılanların raporuyla."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "JavaScript'i kaldır",
+      "true": "Evet",
+      "false": "Hayır"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Ekli dosyaları kaldır",
+      "true": "Evet",
+      "false": "Hayır"
+    },
+    "removeLinks": {
+      "label": "Bağlantıları kaldır",
+      "true": "Evet",
+      "false": "Hayır"
+    },
+    "removeMetadata": {
+      "label": "Belge meta verilerini kaldır",
+      "true": "Evet",
+      "false": "Hayır"
+    },
+    "removeXMPMetadata": {
+      "label": "XMP meta verilerini kaldır",
+      "true": "Evet",
+      "false": "Hayır"
+    }
+  },
+  "sanitize": {
+    "drop": "Temizlenecek PDF'i bırakın",
+    "accepts": "En fazla {mb} MB'lık bir PDF. Önce içinde ne olduğunu gösteririz; neyin kaldırılacağını siz seçersiniz.",
+    "choose": "PDF seç",
+    "analyzing": "PDF analiz ediliyor…",
+    "unreadable": "Bu PDF okunamadı. Parolası varsa önce kaldırın.",
+    "found": "Bulunan öğe: {count} · {pages, plural, other {# sayfa}}",
+    "nothing": "Riskli bir şey bulunmadı · {pages, plural, other {# sayfa}}. Meta verileri yine de temizleyebilirsiniz.",
+    "other": "Başka PDF",
+    "col": {
+      "item": "Ne kaldırılsın",
+      "before": "Önce",
+      "after": "Sonra",
+      "status": "Sonuç"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript ve eylemler",
+        "hint": "Açarken veya tıklarken çalışan betikler ve eylemler (program başlatma dahil)."
+      },
+      "embeddedFiles": {
+        "name": "Ekli dosyalar",
+        "hint": "PDF'e gömülü dosyalar, açıklamalardaki ekler dahil."
+      },
+      "links": {
+        "name": "Dış bağlantılar",
+        "hint": "Web sitelerine, diğer dosyalara ve form gönderimine bağlantılar."
+      },
+      "metadata": {
+        "name": "Belge meta verileri",
+        "hint": "Başlık, yazar, konu, anahtar kelimeler, program ve tarihler."
+      },
+      "xmp": {
+        "name": "XMP meta verileri",
+        "hint": "XML meta veri bloğu (düzenleme geçmişi, yazar, yazılım)."
+      },
+      "hidden": {
+        "name": "Gizli içerik",
+        "hint": "Gizli açıklamalar ve kapalı katmanlar."
+      }
+    },
+    "status": {
+      "removed": "Kaldırıldı",
+      "left": "Hâlâ var",
+      "kept": "Korundu",
+      "none": "Yok"
+    },
+    "layers": "{count, plural, other {Bulunan gizli katman: #}}. Katman içeriği silinmez; katmanları gösteren bir PDF görüntüleyicide kontrol edin.",
+    "run": "PDF'i temizle",
+    "running": "Temizleniyor…",
+    "privacy": "PDF yalnızca temizlik için sunucumuza gönderilir ve hemen silinir. Analiz ve gizli içerik tarayıcınızda işlenir.",
+    "opens": "Temiz PDF kontrol edildi: normal açılıyor, {pages, plural, other {# sayfa}}.",
+    "pagesChanged": "PDF açılıyor ama sayfa sayısı değişti ({before} → {after}). Kullanmadan önce kontrol edin.",
+    "download": "Temiz PDF'i indir"
+  }
+}

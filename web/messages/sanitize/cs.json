@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Vyčistit PDF",
+      "desc": "Odstraňte z PDF JavaScript, přiložené soubory, externí odkazy, metadata a skrytý obsah, s přehledem toho, co bylo nalezeno a odstraněno."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Odstranit JavaScript",
+      "true": "Ano",
+      "false": "Ne"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Odstranit přiložené soubory",
+      "true": "Ano",
+      "false": "Ne"
+    },
+    "removeLinks": {
+      "label": "Odstranit odkazy",
+      "true": "Ano",
+      "false": "Ne"
+    },
+    "removeMetadata": {
+      "label": "Odstranit metadata dokumentu",
+      "true": "Ano",
+      "false": "Ne"
+    },
+    "removeXMPMetadata": {
+      "label": "Odstranit metadata XMP",
+      "true": "Ano",
+      "false": "Ne"
+    }
+  },
+  "sanitize": {
+    "drop": "Přetáhněte PDF k vyčištění",
+    "accepts": "Jedno PDF do {mb} MB. Nejprve ukážeme, co obsahuje; vy vyberete, co odstranit.",
+    "choose": "Vybrat PDF",
+    "analyzing": "Analýza PDF…",
+    "unreadable": "Toto PDF nelze přečíst. Pokud má heslo, nejprve ho odstraňte.",
+    "found": "Nalezené položky: {count} · {pages, plural, other {# str.}}",
+    "nothing": "Nic rizikového nenalezeno · {pages, plural, other {# str.}}. Metadata můžete přesto vymazat.",
+    "other": "Jiné PDF",
+    "col": {
+      "item": "Co odstranit",
+      "before": "Před",
+      "after": "Po",
+      "status": "Výsledek"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript a akce",
+        "hint": "Skripty a akce spouštěné při otevření nebo kliknutí (i spouštění programů)."
+      },
+      "embeddedFiles": {
+        "name": "Přiložené soubory",
+        "hint": "Soubory vložené do PDF, včetně příloh v anotacích."
+      },
+      "links": {
+        "name": "Externí odkazy",
+        "hint": "Odkazy na weby, jiné soubory a odesílání formulářů."
+      },
+      "metadata": {
+        "name": "Metadata dokumentu",
+        "hint": "Název, autor, předmět, klíčová slova, program a data."
+      },
+      "xmp": {
+        "name": "Metadata XMP",
+        "hint": "XML blok metadat (historie úprav, autorství, software)."
+      },
+      "hidden": {
+        "name": "Skrytý obsah",
+        "hint": "Skryté anotace a vypnuté vrstvy."
+      }
+    },
+    "status": {
+      "removed": "Odstraněno",
+      "left": "Stále přítomno",
+      "kept": "Ponecháno",
+      "none": "Nebylo"
+    },
+    "layers": "{count, plural, other {Nalezené skryté vrstvy: #}}. Obsah vrstev se nemaže; zkontrolujte ho v prohlížeči PDF, který vrstvy zobrazuje.",
+    "run": "Vyčistit PDF",
+    "running": "Čištění…",
+    "privacy": "PDF se na náš server posílá jen kvůli čištění a hned se maže. Analýza a skrytý obsah se zpracují ve vašem prohlížeči.",
+    "opens": "Vyčištěné PDF ověřeno: otevírá se normálně, {pages, plural, other {# str.}}.",
+    "pagesChanged": "PDF se otevírá, ale změnil se počet stran ({before} → {after}). Před použitím ho zkontrolujte.",
+    "download": "Stáhnout vyčištěné PDF"
+  }
+}

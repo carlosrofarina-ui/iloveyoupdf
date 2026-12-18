@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Sanitize PDF",
+      "desc": "Remove JavaScript, attached files, external links, metadata and hidden content from a PDF, with a report of what was found and removed."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Remove JavaScript",
+      "true": "Yes",
+      "false": "No"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Remove attached files",
+      "true": "Yes",
+      "false": "No"
+    },
+    "removeLinks": {
+      "label": "Remove links",
+      "true": "Yes",
+      "false": "No"
+    },
+    "removeMetadata": {
+      "label": "Remove document metadata",
+      "true": "Yes",
+      "false": "No"
+    },
+    "removeXMPMetadata": {
+      "label": "Remove XMP metadata",
+      "true": "Yes",
+      "false": "No"
+    }
+  },
+  "sanitize": {
+    "drop": "Drop a PDF to sanitize",
+    "accepts": "One PDF up to {mb} MB. First we show what is inside; you choose what to remove.",
+    "choose": "Choose PDF",
+    "analyzing": "Analyzing the PDF…",
+    "unreadable": "Could not read this PDF. If it has a password, remove it first.",
+    "found": "Items found: {count} · {pages, plural, one {# page} other {# pages}}",
+    "nothing": "Nothing risky found · {pages, plural, one {# page} other {# pages}}. You can still clear the metadata.",
+    "other": "Another PDF",
+    "col": {
+      "item": "What to remove",
+      "before": "Before",
+      "after": "After",
+      "status": "Result"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript and actions",
+        "hint": "Scripts and actions that run when opening or clicking (including launching programs)."
+      },
+      "embeddedFiles": {
+        "name": "Attached files",
+        "hint": "Files embedded in the PDF, including attachments in annotations."
+      },
+      "links": {
+        "name": "External links",
+        "hint": "Links to websites, other files and form submissions."
+      },
+      "metadata": {
+        "name": "Document metadata",
+        "hint": "Title, author, subject, keywords, producer and dates."
+      },
+      "xmp": {
+        "name": "XMP metadata",
+        "hint": "XML metadata block (edit history, authorship, software)."
+      },
+      "hidden": {
+        "name": "Hidden content",
+        "hint": "Hidden annotations and layers that are turned off."
+      }
+    },
+    "status": {
+      "removed": "Removed",
+      "left": "Still there",
+      "kept": "Kept",
+      "none": "None found"
+    },
+    "layers": "{count, plural, one {# hidden layer found} other {# hidden layers found}}: layer content is not deleted; check it in a PDF viewer that shows layers.",
+    "run": "Sanitize PDF",
+    "running": "Sanitizing…",
+    "privacy": "The PDF is sent to our server only for the cleanup and deleted right after. The analysis and the hidden content are handled in your browser.",
+    "opens": "Clean PDF checked: it opens normally, with {pages, plural, one {# page} other {# pages}}.",
+    "pagesChanged": "The PDF opens, but the page count changed ({before} → {after}). Check it before use.",
+    "download": "Download clean PDF"
+  }
+}

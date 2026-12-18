@@ -211,6 +211,8 @@ dependencies {
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
     // "Notas e boletos": reads boleto (ITF), DANFE (Code 128) and NFC-e (QR) codes in picked photos/PDF pages, on the device
     implementation("com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1")
+    // "XML para DANFE": QR Code of the NFC-e drawn on the device (encoder only, Apache-2.0)
+    implementation("com.google.zxing:core:3.5.3")
     // Vault: files encrypted at rest with Tink (streaming AEAD), keyset wrapped by an Android
     // Keystore master key. Apache-2.0, fully offline.
     implementation("com.google.crypto.tink:tink-android:1.15.0")

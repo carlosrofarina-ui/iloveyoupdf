@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Sanificare PDF",
+      "desc": "Rimuovi JavaScript, file allegati, link esterni, metadati e contenuti nascosti da un PDF, con un rapporto di ciò che è stato trovato e rimosso."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Rimuovi JavaScript",
+      "true": "Sì",
+      "false": "No"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Rimuovi file allegati",
+      "true": "Sì",
+      "false": "No"
+    },
+    "removeLinks": {
+      "label": "Rimuovi link",
+      "true": "Sì",
+      "false": "No"
+    },
+    "removeMetadata": {
+      "label": "Rimuovi metadati del documento",
+      "true": "Sì",
+      "false": "No"
+    },
+    "removeXMPMetadata": {
+      "label": "Rimuovi metadati XMP",
+      "true": "Sì",
+      "false": "No"
+    }
+  },
+  "sanitize": {
+    "drop": "Trascina un PDF da sanificare",
+    "accepts": "Un PDF fino a {mb} MB. Prima mostriamo cosa contiene; poi scegli cosa rimuovere.",
+    "choose": "Scegli PDF",
+    "analyzing": "Analisi del PDF…",
+    "unreadable": "Impossibile leggere questo PDF. Se ha una password, rimuovila prima.",
+    "found": "Elementi trovati: {count} · {pages, plural, one {# pagina} other {# pagine}}",
+    "nothing": "Nulla di rischioso trovato · {pages, plural, one {# pagina} other {# pagine}}. Puoi comunque cancellare i metadati.",
+    "other": "Altro PDF",
+    "col": {
+      "item": "Cosa rimuovere",
+      "before": "Prima",
+      "after": "Dopo",
+      "status": "Esito"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript e azioni",
+        "hint": "Script e azioni eseguiti all'apertura o al clic (anche l'avvio di programmi)."
+      },
+      "embeddedFiles": {
+        "name": "File allegati",
+        "hint": "File incorporati nel PDF, compresi gli allegati nelle annotazioni."
+      },
+      "links": {
+        "name": "Link esterni",
+        "hint": "Link a siti web, altri file e invii di moduli."
+      },
+      "metadata": {
+        "name": "Metadati del documento",
+        "hint": "Titolo, autore, oggetto, parole chiave, programma e date."
+      },
+      "xmp": {
+        "name": "Metadati XMP",
+        "hint": "Blocco XML di metadati (cronologia di modifica, autore, software)."
+      },
+      "hidden": {
+        "name": "Contenuto nascosto",
+        "hint": "Annotazioni nascoste e livelli disattivati."
+      }
+    },
+    "status": {
+      "removed": "Rimosso",
+      "left": "Ancora presente",
+      "kept": "Mantenuto",
+      "none": "Nessuno"
+    },
+    "layers": "{count, plural, one {# livello nascosto trovato} other {# livelli nascosti trovati}}: il contenuto dei livelli non viene cancellato; controllalo in un lettore PDF che mostra i livelli.",
+    "run": "Sanifica PDF",
+    "running": "Sanificazione…",
+    "privacy": "Il PDF viene inviato al nostro server solo per la pulizia e poi eliminato. L'analisi e il contenuto nascosto sono gestiti nel tuo browser.",
+    "opens": "PDF pulito verificato: si apre normalmente, con {pages, plural, one {# pagina} other {# pagine}}.",
+    "pagesChanged": "Il PDF si apre, ma il numero di pagine è cambiato ({before} → {after}). Controllalo prima dell'uso.",
+    "download": "Scarica PDF pulito"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML a DANFE",
+      "desc": "Convierte el XML de la NF-e o NFC-e en un PDF con el diseño del DANFE para revisarlo, imprimirlo o archivarlo. Varios XML a la vez se descargan en un ZIP. Todo en tu dispositivo, sin enviar el XML."
+    }
+  },
+  "danfe": {
+    "drop": "Arrastra los XML de NF-e o NFC-e",
+    "accepts": "Archivos XML de la factura (nfeProc o NFe, versión 4.00), hasta {max} a la vez.",
+    "choose": "Elegir XML",
+    "local": "El XML se lee y el PDF se genera en tu navegador: no se envía nada a nuestro servidor ni se consulta la SEFAZ.",
+    "disclaimer": "Visualización auxiliar: el PDF se arma a partir del XML y no sustituye el DANFE oficial emitido por el contribuyente. La clave de acceso se verifica por su dígito verificador, pero la autorización solo se confirma en el portal de la NF-e. Herramienta pensada para facturas brasileñas (modelos 55 y 65).",
+    "reading": "Leyendo {name}…",
+    "onlyXml": "Solo se aceptan archivos .xml; los demás se ignoraron.",
+    "tooMany": "Como máximo {max} XML a la vez; el resto se ignoró.",
+    "ready": "DANFE listos: {count} de {total}",
+    "zip": "Descargar todos en ZIP ({count})",
+    "clear": "Vaciar lista",
+    "summary": "{kind} n.º {number} · serie {series} · R$ {total} · {pages, plural, one {# página} other {# páginas}}",
+    "download": "Descargar PDF",
+    "warn": {
+      "noProtocol": "El XML no trae protocolo de autorización: el PDF sale marcado “sin protocolo”.",
+      "homolog": "Factura de homologación (prueba): el PDF sale marcado “sin valor fiscal”.",
+      "notAuthorized": "El protocolo del XML no es de autorización de uso: el PDF sale marcado.",
+      "contingency": "Emitida en contingencia."
+    },
+    "err": {
+      "xml": "El archivo no es un XML válido.",
+      "notNfe": "El XML no es de NF-e ni de NFC-e.",
+      "version": "Solo se acepta la versión 4.00 del diseño de la NF-e.",
+      "model": "Modelo no compatible: solo NF-e (55) y NFC-e (65).",
+      "key": "La clave de acceso del XML no es válida (dígito verificador o formato).",
+      "keyMismatch": "La clave de acceso no coincide con los datos del XML (estado, CNPJ, modelo, serie o número).",
+      "missing": "Faltan datos obligatorios en el XML (emisor, ítems o totales).",
+      "read": "No se pudo leer el archivo (vacío, demasiado grande o con codificación desconocida).",
+      "render": "No se pudo generar el PDF de esta factura."
+    }
+  }
+}

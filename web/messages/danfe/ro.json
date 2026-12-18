@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML în DANFE",
+      "desc": "Transformă XML-ul unei NF-e sau NFC-e într-un PDF cu aspect DANFE, ca să-l verifici, tipărești sau arhivezi. Mai multe XML-uri deodată devin un ZIP. Totul în browser."
+    }
+  },
+  "danfe": {
+    "drop": "Trage aici XML-uri NF-e sau NFC-e",
+    "accepts": "Fișiere XML ale facturii (nfeProc sau NFe, versiunea 4.00), până la {max} deodată.",
+    "choose": "Alege XML",
+    "local": "XML-ul este citit și PDF-ul creat în browserul tău: nimic nu ajunge pe serverul nostru, iar SEFAZ nu este interogat.",
+    "disclaimer": "Vizualizare auxiliară: PDF-ul este construit din XML și nu înlocuiește DANFE-ul oficial emis de contribuabil. Cheia de acces este verificată prin cifra de control, dar autorizarea se poate confirma doar pe portalul NF-e. Instrument pentru facturi braziliene (modelele 55 și 65).",
+    "reading": "Se citește {name}…",
+    "onlyXml": "Sunt acceptate doar fișiere .xml; celelalte au fost omise.",
+    "tooMany": "Cel mult {max} XML-uri deodată; restul au fost omise.",
+    "ready": "DANFE gata: {count} din {total}",
+    "zip": "Descarcă tot ca ZIP ({count})",
+    "clear": "Golește lista",
+    "summary": "{kind} nr. {number} · seria {series} · R$ {total} · {pages, plural, one {# pagină} other {# pagini}}",
+    "download": "Descarcă PDF",
+    "warn": {
+      "noProtocol": "XML-ul nu are protocol de autorizare: PDF-ul este marcat „fără protocol”.",
+      "homolog": "Factură de test (omologare): PDF-ul este marcat „fără valoare fiscală”.",
+      "notAuthorized": "Protocolul din XML nu este o autorizare de utilizare: PDF-ul este marcat.",
+      "contingency": "Emisă în regim de contingență."
+    },
+    "err": {
+      "xml": "Fișierul nu este un XML valid.",
+      "notNfe": "XML-ul nu este NF-e sau NFC-e.",
+      "version": "Se acceptă doar versiunea 4.00 a formatului NF-e.",
+      "model": "Model neacceptat: doar NF-e (55) și NFC-e (65).",
+      "key": "Cheia de acces din XML nu este validă (cifră de control sau format).",
+      "keyMismatch": "Cheia de acces nu se potrivește cu datele din XML (stat, CNPJ, model, serie sau număr).",
+      "missing": "Lipsesc date obligatorii din XML (emitent, articole sau totaluri).",
+      "read": "Fișierul nu a putut fi citit (gol, prea mare sau codificare necunoscută).",
+      "render": "Nu s-a putut crea PDF-ul acestei facturi."
+    }
+  }
+}

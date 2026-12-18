@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML do DANFE",
+      "desc": "Zamień XML faktury NF-e lub NFC-e na PDF w układzie DANFE, aby go sprawdzić, wydrukować lub zarchiwizować. Kilka plików XML naraz trafia do ZIP. Wszystko w przeglądarce."
+    }
+  },
+  "danfe": {
+    "drop": "Upuść pliki XML NF-e lub NFC-e",
+    "accepts": "Pliki XML faktury (nfeProc lub NFe, wersja 4.00), do {max} naraz.",
+    "choose": "Wybierz pliki XML",
+    "local": "XML jest czytany, a PDF tworzony w Twojej przeglądarce: nic nie trafia na nasz serwer, a SEFAZ nie jest odpytywany.",
+    "disclaimer": "Podgląd pomocniczy: PDF powstaje z XML i nie zastępuje oficjalnego DANFE wystawionego przez podatnika. Klucz dostępu jest sprawdzany cyfrą kontrolną, ale autoryzację można potwierdzić tylko w portalu NF-e. Narzędzie dla faktur brazylijskich (modele 55 i 65).",
+    "reading": "Czytanie {name}…",
+    "onlyXml": "Akceptowane są tylko pliki .xml; pozostałe pominięto.",
+    "tooMany": "Najwyżej {max} plików XML naraz; resztę pominięto.",
+    "ready": "Gotowe DANFE: {count} z {total}",
+    "zip": "Pobierz wszystkie jako ZIP ({count})",
+    "clear": "Wyczyść listę",
+    "summary": "{kind} nr {number} · seria {series} · R$ {total} · {pages, plural, other {# str.}}",
+    "download": "Pobierz PDF",
+    "warn": {
+      "noProtocol": "Brak protokołu autoryzacji w XML: PDF jest oznaczony „bez protokołu”.",
+      "homolog": "Faktura testowa (homologacja): PDF jest oznaczony „bez wartości fiskalnej”.",
+      "notAuthorized": "Protokół w XML nie jest autoryzacją użycia: PDF jest oznaczony.",
+      "contingency": "Wystawiona w trybie awaryjnym (kontyngencja)."
+    },
+    "err": {
+      "xml": "Plik nie jest poprawnym XML.",
+      "notNfe": "XML nie jest NF-e ani NFC-e.",
+      "version": "Akceptowana jest tylko wersja 4.00 układu NF-e.",
+      "model": "Nieobsługiwany model: tylko NF-e (55) i NFC-e (65).",
+      "key": "Klucz dostępu w XML jest nieprawidłowy (cyfra kontrolna lub format).",
+      "keyMismatch": "Klucz dostępu nie zgadza się z danymi XML (stan, CNPJ, model, seria lub numer).",
+      "missing": "W XML brakuje wymaganych danych (wystawca, pozycje lub sumy).",
+      "read": "Nie można odczytać pliku (pusty, za duży lub nieznane kodowanie).",
+      "render": "Nie można utworzyć PDF dla tej faktury."
+    }
+  }
+}

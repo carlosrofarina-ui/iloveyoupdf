@@ -1,0 +1,90 @@
+{
+  "tools": {
+    "sanitize-pdf": {
+      "name": "Oczyść PDF",
+      "desc": "Usuń z PDF JavaScript, załączone pliki, linki zewnętrzne, metadane i ukrytą treść, z raportem tego, co znaleziono i usunięto."
+    }
+  },
+  "fields": {
+    "removeJavaScript": {
+      "label": "Usuń JavaScript",
+      "true": "Tak",
+      "false": "Nie"
+    },
+    "removeEmbeddedFiles": {
+      "label": "Usuń załączone pliki",
+      "true": "Tak",
+      "false": "Nie"
+    },
+    "removeLinks": {
+      "label": "Usuń linki",
+      "true": "Tak",
+      "false": "Nie"
+    },
+    "removeMetadata": {
+      "label": "Usuń metadane dokumentu",
+      "true": "Tak",
+      "false": "Nie"
+    },
+    "removeXMPMetadata": {
+      "label": "Usuń metadane XMP",
+      "true": "Tak",
+      "false": "Nie"
+    }
+  },
+  "sanitize": {
+    "drop": "Upuść PDF do oczyszczenia",
+    "accepts": "Jeden PDF do {mb} MB. Najpierw pokażemy, co zawiera; Ty wybierasz, co usunąć.",
+    "choose": "Wybierz PDF",
+    "analyzing": "Analiza PDF…",
+    "unreadable": "Nie można odczytać tego PDF. Jeśli ma hasło, najpierw je usuń.",
+    "found": "Znalezione elementy: {count} · {pages, plural, other {# str.}}",
+    "nothing": "Nie znaleziono nic ryzykownego · {pages, plural, other {# str.}}. Nadal możesz wyczyścić metadane.",
+    "other": "Inny PDF",
+    "col": {
+      "item": "Co usunąć",
+      "before": "Przed",
+      "after": "Po",
+      "status": "Wynik"
+    },
+    "cat": {
+      "javascript": {
+        "name": "JavaScript i akcje",
+        "hint": "Skrypty i akcje uruchamiane przy otwarciu lub kliknięciu (także uruchamianie programów)."
+      },
+      "embeddedFiles": {
+        "name": "Załączone pliki",
+        "hint": "Pliki osadzone w PDF, także załączniki w adnotacjach."
+      },
+      "links": {
+        "name": "Linki zewnętrzne",
+        "hint": "Linki do stron, innych plików i wysyłki formularzy."
+      },
+      "metadata": {
+        "name": "Metadane dokumentu",
+        "hint": "Tytuł, autor, temat, słowa kluczowe, program i daty."
+      },
+      "xmp": {
+        "name": "Metadane XMP",
+        "hint": "Blok XML z metadanymi (historia edycji, autorstwo, oprogramowanie)."
+      },
+      "hidden": {
+        "name": "Ukryta treść",
+        "hint": "Ukryte adnotacje i wyłączone warstwy."
+      }
+    },
+    "status": {
+      "removed": "Usunięto",
+      "left": "Nadal obecne",
+      "kept": "Zachowano",
+      "none": "Brak"
+    },
+    "layers": "{count, plural, other {Znalezione ukryte warstwy: #}}. Treść warstw nie jest usuwana; sprawdź ją w czytniku PDF, który pokazuje warstwy.",
+    "run": "Oczyść PDF",
+    "running": "Czyszczenie…",
+    "privacy": "PDF trafia na nasz serwer tylko na czas czyszczenia i jest zaraz usuwany. Analiza i ukryta treść są obsługiwane w przeglądarce.",
+    "opens": "Oczyszczony PDF sprawdzony: otwiera się normalnie, {pages, plural, other {# str.}}.",
+    "pagesChanged": "PDF się otwiera, ale zmieniła się liczba stron ({before} → {after}). Sprawdź przed użyciem.",
+    "download": "Pobierz oczyszczony PDF"
+  }
+}

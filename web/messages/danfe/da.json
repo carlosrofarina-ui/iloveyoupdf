@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML til DANFE",
+      "desc": "Lav XML fra NF-e eller NFC-e om til en PDF i DANFE-layout, så du kan tjekke, udskrive eller arkivere den. Flere XML på én gang bliver til én ZIP. Alt sker i browseren."
+    }
+  },
+  "danfe": {
+    "drop": "Slip XML fra NF-e eller NFC-e her",
+    "accepts": "Fakturaens XML-filer (nfeProc eller NFe, version 4.00), op til {max} ad gangen.",
+    "choose": "Vælg XML",
+    "local": "XML læses, og PDF'en laves i din browser: intet sendes til vores server, og SEFAZ forespørges ikke.",
+    "disclaimer": "Hjælpevisning: PDF'en bygges ud fra XML og erstatter ikke den officielle DANFE, som den afgiftspligtige udsteder. Adgangsnøglen kontrolleres med kontrolcifferet, men godkendelsen kan kun bekræftes på NF-e-portalen. Værktøjet er lavet til brasilianske fakturaer (model 55 og 65).",
+    "reading": "Læser {name}…",
+    "onlyXml": "Kun .xml-filer accepteres; de øvrige blev sprunget over.",
+    "tooMany": "Højst {max} XML ad gangen; resten blev sprunget over.",
+    "ready": "Klar DANFE: {count} af {total}",
+    "zip": "Hent alle som ZIP ({count})",
+    "clear": "Ryd listen",
+    "summary": "{kind} nr. {number} · serie {series} · R$ {total} · {pages, plural, one {# side} other {# sider}}",
+    "download": "Hent PDF",
+    "warn": {
+      "noProtocol": "Ingen godkendelsesprotokol i XML: PDF'en markeres “uden protokol”.",
+      "homolog": "Testfaktura (homologering): PDF'en markeres “uden skattemæssig værdi”.",
+      "notAuthorized": "Protokollen i XML er ikke en brugsgodkendelse: PDF'en markeres.",
+      "contingency": "Udstedt i nødtilstand (contingência)."
+    },
+    "err": {
+      "xml": "Filen er ikke gyldig XML.",
+      "notNfe": "XML'en er hverken NF-e eller NFC-e.",
+      "version": "Kun version 4.00 af NF-e-layoutet accepteres.",
+      "model": "Modellen understøttes ikke: kun NF-e (55) og NFC-e (65).",
+      "key": "Adgangsnøglen i XML er ugyldig (kontrolciffer eller format).",
+      "keyMismatch": "Adgangsnøglen passer ikke til XML-oplysningerne (delstat, CNPJ, model, serie eller nummer).",
+      "missing": "Der mangler obligatoriske oplysninger i XML (udsteder, linjer eller totaler).",
+      "read": "Filen kunne ikke læses (tom, for stor eller ukendt kodning).",
+      "render": "PDF'en til denne faktura kunne ikke laves."
+    }
+  }
+}

@@ -12,6 +12,8 @@ const loading = box("h-48");
 export const PageToolLoader = dynamic(() => import("./PageTool"), { ssr: false, loading: box("h-[22rem] mb-16") });
 export const MarkdownLoader = dynamic(() => import("./MarkdownTool"), { ssr: false, loading });
 export const EditLoader = dynamic(() => import("./PdfEditor"), { ssr: false, loading: box("h-72") });
+export const DanfeLoader = dynamic(() => import("./DanfeTool"), { ssr: false, loading });
+export const SanitizeLoader = dynamic(() => import("./SanitizeTool"), { ssr: false, loading: box("h-72") });
 export const InvoiceLoader = dynamic(() => import("./InvoiceTool"), { ssr: false, loading });
 export const FormsLoader = dynamic(() => import("./PdfForms"), { ssr: false, loading: box("h-72") });
 export const FlowLoader = dynamic(() => import("./FlowRunner"), { ssr: false, loading });

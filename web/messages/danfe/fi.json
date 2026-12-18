@@ -1,0 +1,40 @@
+{
+  "tools": {
+    "xml-to-danfe": {
+      "name": "XML DANFE:ksi",
+      "desc": "Muunna NF-e- tai NFC-e-laskun XML DANFE-asettelun PDF:ksi tarkistusta, tulostusta tai arkistointia varten. Useat XML:t kerralla tulevat yhtenä ZIP-tiedostona. Kaikki selaimessa."
+    }
+  },
+  "danfe": {
+    "drop": "Pudota NF-e- tai NFC-e-XML:t tähän",
+    "accepts": "Laskun XML-tiedostot (nfeProc tai NFe, versio 4.00), enintään {max} kerralla.",
+    "choose": "Valitse XML",
+    "local": "XML luetaan ja PDF luodaan selaimessasi: palvelimellemme ei lähetetä mitään eikä SEFAZilta kysytä.",
+    "disclaimer": "Apunäkymä: PDF muodostetaan XML:stä eikä se korvaa verovelvollisen antamaa virallista DANFE:a. Käyttöavain tarkistetaan tarkistusnumerolla, mutta hyväksynnän voi varmistaa vain NF-e-portaalista. Työkalu on tehty brasilialaisille laskuille (mallit 55 ja 65).",
+    "reading": "Luetaan {name}…",
+    "onlyXml": "Vain .xml-tiedostot hyväksytään; muut ohitettiin.",
+    "tooMany": "Enintään {max} XML:ää kerralla; loput ohitettiin.",
+    "ready": "Valmiit DANFE:t: {count}/{total}",
+    "zip": "Lataa kaikki ZIP-tiedostona ({count})",
+    "clear": "Tyhjennä luettelo",
+    "summary": "{kind} nro {number} · sarja {series} · R$ {total} · {pages, plural, one {# sivu} other {# sivua}}",
+    "download": "Lataa PDF",
+    "warn": {
+      "noProtocol": "XML:ssä ei ole hyväksyntäpöytäkirjaa: PDF merkitään ”ilman pöytäkirjaa”.",
+      "homolog": "Testilasku (homologointi): PDF merkitään ”ei verotuksellista arvoa”.",
+      "notAuthorized": "XML:n pöytäkirja ei ole käyttöhyväksyntä: PDF merkitään.",
+      "contingency": "Annettu varatilassa (contingência)."
+    },
+    "err": {
+      "xml": "Tiedosto ei ole kelvollista XML:ää.",
+      "notNfe": "XML ei ole NF-e tai NFC-e.",
+      "version": "Vain NF-e-asettelun versio 4.00 hyväksytään.",
+      "model": "Mallia ei tueta: vain NF-e (55) ja NFC-e (65).",
+      "key": "XML:n käyttöavain on virheellinen (tarkistusnumero tai muoto).",
+      "keyMismatch": "Käyttöavain ei vastaa XML:n tietoja (osavaltio, CNPJ, malli, sarja tai numero).",
+      "missing": "XML:stä puuttuu pakollisia tietoja (antaja, rivit tai summat).",
+      "read": "Tiedostoa ei voitu lukea (tyhjä, liian suuri tai tuntematon merkistö).",
+      "render": "Tämän laskun PDF:ää ei voitu luoda."
+    }
+  }
+}
