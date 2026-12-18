@@ -1,12 +1,12 @@
 import type { BreadcrumbList, SearchAction, FAQPage, HowTo, MobileApplication, Organization, WebApplication, WebSite, WithContext } from "schema-dts";
-import { BRAND, abs } from "@/lib/seo";
+import { BRAND, SITE_NAME, abs } from "@/lib/seo";
 import { RELEASES_URL } from "@/lib/release";
 
 const REPO = "https://github.com/carlosrofarina-ui/iloveyoupdf";
 const FREE = { "@type": "Offer", price: "0", priceCurrency: "USD" } as const;
 
 export function organization(): WithContext<Organization> {
-  return { "@context": "https://schema.org", "@type": "Organization", "@id": abs("/#organization"), name: BRAND, url: abs("/"), logo: abs("/brand-symbol.png"), sameAs: [REPO] };
+  return { "@context": "https://schema.org", "@type": "Organization", "@id": abs("/#organization"), name: SITE_NAME, url: abs("/"), logo: abs("/brand-symbol.png"), sameAs: [REPO] };
 }
 
 /** WebSite with a SearchAction: the home filters the tool list from ?q=. */
@@ -14,7 +14,7 @@ export function website(locale: string, description: string): WithContext<WebSit
   // "query-input" is Google's extension, not in schema-dts: a variable skips the excess-property check
   const search = { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: abs(`/${locale}?q={search_term_string}`) }, "query-input": "required name=search_term_string" } as const;
   return {
-    "@context": "https://schema.org", "@type": "WebSite", "@id": abs("/#website"), name: BRAND, url: abs(`/${locale}`), inLanguage: locale, description,
+    "@context": "https://schema.org", "@type": "WebSite", "@id": abs("/#website"), name: SITE_NAME, url: abs(`/${locale}`), inLanguage: locale, description,
     publisher: { "@id": abs("/#organization") },
     potentialAction: search satisfies SearchAction,
   };

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — 무료 PDF 도구",
-    "description": "브라우저에서 PDF를 병합, 분할, 압축, 변환, 보호하세요. 가입 없이, 파일 저장 없이."
+    "title": "I Love You PDF - 온라인 PDF 도구",
+    "description": "브라우저에서 PDF를 병합, 분할, 압축, 변환, 보호하세요. 무료, 온라인, 가입 불필요."
   },
   "nav": {
     "skip": "본문으로 건너뛰기",
@@ -11,12 +11,12 @@
     "terms": "이용약관",
     "theme": "라이트/다크 테마 전환",
     "language": "언어",
-    "home": "iloveyoupdf 홈",
+    "home": "I Love You PDF 홈",
     "languageSearch": "언어 검색",
     "noLanguage": "언어를 찾을 수 없습니다"
   },
   "home": {
-    "headline": "필요한 그대로의 PDF.",
+    "headline": "온라인 PDF 도구",
     "sub": "문서를 스캔, 병합, 분할, 변환, 서명, 보호하는 33가지 도구. 파일은 처리 후 즉시 삭제됩니다.",
     "drop": "파일을 여기에 놓으면 할 수 있는 작업이 표시됩니다",
     "dropButton": "또는 파일 선택",
@@ -68,7 +68,7 @@
       "q4": "휴대폰에서도 되나요?",
       "a4": "네. 사이트가 화면에 맞게 바뀌고 스캐너는 휴대폰 카메라를 사용합니다. Android 앱도 있습니다.",
       "q5": "정말 무료인가요?",
-      "a5": "네. iloveyoupdf는 무료이며 코드는 GitHub에 공개되어 있습니다."
+      "a5": "네. I Love You PDF는 무료이며 코드는 GitHub에 공개되어 있습니다."
     }
   },
   "groups": {

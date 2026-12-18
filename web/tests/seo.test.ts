@@ -59,7 +59,7 @@ describe("metadata", () => {
 
   it("pageMetadata builds OG and Twitter cards", () => {
     const m = pageMetadata({ locale: "pt-BR", path: "/merge-pdf", title: "Juntar PDF", description: "d", image: "/merge-pdf/opengraph-image" });
-    expect(m.openGraph).toMatchObject({ url: "https://iloveyoupdf.org/pt-BR/merge-pdf", locale: "pt_BR", siteName: "iloveyoupdf" });
+    expect(m.openGraph).toMatchObject({ url: "https://iloveyoupdf.org/pt-BR/merge-pdf", locale: "pt_BR", siteName: "I Love You PDF" });
     expect(m.twitter).toMatchObject({ card: "summary_large_image" });
     expect((m.openGraph!.images as { url: string }[])[0].url).toBe("/pt-BR/merge-pdf/opengraph-image");
   });
@@ -76,6 +76,10 @@ describe("metadata", () => {
       expect([...String(m.description)].length).toBeLessThanOrEqual(DESC_MAX);
     }
     const meta = msg(l).meta as Record<string, string>;
+    const headline = (read(`messages/${l}.json`).home as Tree).headline;
+    expect(meta.title).toBe(`I Love You PDF - ${headline}`);
+    if (l === "pt-BR") expect(meta.title).toBe("I Love You PDF - Ferramentas de PDF online");
+    expect(website(l, meta.description)).toMatchObject({ name: "I Love You PDF", url: alternates(l).canonical, description: meta.description });
     expect([...meta.title].length).toBeLessThanOrEqual(TITLE_MAX);
     expect([...meta.description].length).toBeLessThanOrEqual(DESC_MAX);
   });
@@ -127,7 +131,7 @@ describe("sitemap and robots", () => {
 
   it("manifest is complete", () => {
     const m = manifest();
-    expect(m).toMatchObject({ name: expect.any(String), short_name: "iloveyoupdf", start_url: "/", display: "standalone", theme_color: "#FF2D46" });
+    expect(m).toMatchObject({ name: expect.any(String), short_name: "I Love You PDF", start_url: "/", display: "standalone", theme_color: "#FF2D46" });
     expect(m.icons!.map((i) => i.sizes)).toEqual(expect.arrayContaining(["192x192", "512x512"]));
     expect(m.icons!.some((i) => i.purpose === "maskable")).toBe(true);
   });

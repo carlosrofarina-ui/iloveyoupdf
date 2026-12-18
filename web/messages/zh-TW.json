@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — 免費 PDF 工具",
-    "description": "在瀏覽器中合併、拆分、壓縮、轉換和保護 PDF。無需註冊，不儲存檔案。"
+    "title": "I Love You PDF - 線上 PDF 工具",
+    "description": "在瀏覽器中合併、拆分、壓縮、轉換和保護 PDF。免費、線上、無需註冊。"
   },
   "nav": {
     "skip": "跳到內容",
@@ -11,12 +11,12 @@
     "terms": "條款",
     "theme": "切換淺色/深色主題",
     "language": "語言",
-    "home": "iloveyoupdf 首頁",
+    "home": "I Love You PDF 首頁",
     "languageSearch": "搜尋語言",
     "noLanguage": "未找到語言"
   },
   "home": {
-    "headline": "你的 PDF，正如你所需。",
+    "headline": "線上 PDF 工具",
     "sub": "33 款工具，用於掃描、合併、拆分、轉換、簽署和保護文件。檔案處理後立即刪除。",
     "drop": "將檔案拖放到這裡，看看可以用它做什麼",
     "dropButton": "或選擇檔案",
@@ -68,7 +68,7 @@
       "q4": "手機上能用嗎？",
       "a4": "能。網站會適配你的螢幕，掃描器使用手機相機。另外還有 Android App。",
       "q5": "真的免費嗎？",
-      "a5": "是的。iloveyoupdf 免費，原始碼在 GitHub 上公開。"
+      "a5": "是的。I Love You PDF 免費，原始碼在 GitHub 上公開。"
     }
   },
   "groups": {

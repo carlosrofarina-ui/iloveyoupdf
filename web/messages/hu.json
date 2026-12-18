@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — ingyenes PDF-eszközök",
-    "description": "PDF-ek egyesítése, felosztása, tömörítése, konvertálása és védelme a böngészőben. Regisztráció nélkül, tárolt fájlok nélkül."
+    "title": "I Love You PDF - Online PDF-eszközök",
+    "description": "PDF-ek egyesítése, felosztása, tömörítése, konvertálása és védelme a böngészőben. Ingyenes, online, regisztráció nélkül."
   },
   "nav": {
     "skip": "Ugrás a tartalomra",
@@ -11,12 +11,12 @@
     "terms": "Feltételek",
     "theme": "Világos/sötét téma váltása",
     "language": "Nyelv",
-    "home": "iloveyoupdf kezdőlap",
+    "home": "I Love You PDF kezdőlap",
     "languageSearch": "Nyelv keresése",
     "noLanguage": "Nincs ilyen nyelv"
   },
   "home": {
-    "headline": "A PDF-ed, pont úgy, ahogy kell.",
+    "headline": "Online PDF-eszközök",
     "sub": "33 eszköz dokumentumok szkenneléséhez, egyesítéséhez, felosztásához, konvertálásához, aláírásához és védelméhez. A fájlokat feldolgozzuk, majd azonnal töröljük.",
     "drop": "Húzz ide egy fájlt, és megmutatjuk, mit kezdhetsz vele",
     "dropButton": "vagy válassz fájlt",
@@ -68,7 +68,7 @@
       "q4": "Működik telefonon?",
       "a4": "Igen. Az oldal alkalmazkodik a képernyőhöz, a Szkenner pedig a telefon kameráját használja. Android-alkalmazás is van.",
       "q5": "Tényleg ingyenes?",
-      "a5": "Igen. Az iloveyoupdf ingyenes, a kódja nyílt a GitHubon."
+      "a5": "Igen. Az I Love You PDF ingyenes, a kódja nyílt a GitHubon."
     }
   },
   "groups": {

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — 免费 PDF 工具",
-    "description": "在浏览器中合并、拆分、压缩、转换和保护 PDF。无需注册，不保存文件。"
+    "title": "I Love You PDF - 在线 PDF 工具",
+    "description": "在浏览器中合并、拆分、压缩、转换和保护 PDF。免费、在线、无需注册。"
   },
   "nav": {
     "skip": "跳到内容",
@@ -11,12 +11,12 @@
     "terms": "条款",
     "theme": "切换浅色/深色主题",
     "language": "语言",
-    "home": "iloveyoupdf 首页",
+    "home": "I Love You PDF 首页",
     "languageSearch": "搜索语言",
     "noLanguage": "未找到语言"
   },
   "home": {
-    "headline": "你的 PDF，正如你所需。",
+    "headline": "在线 PDF 工具",
     "sub": "33 款工具，用于扫描、合并、拆分、转换、签署和保护文档。文件处理后立即删除。",
     "drop": "将文件拖放到这里，看看可以用它做什么",
     "dropButton": "或选择文件",
@@ -68,7 +68,7 @@
       "q4": "手机上能用吗？",
       "a4": "能。网站会适配你的屏幕，扫描仪使用手机相机。另外还有 Android 应用。",
       "q5": "真的免费吗？",
-      "a5": "是的。iloveyoupdf 免费，源代码在 GitHub 上公开。"
+      "a5": "是的。I Love You PDF 免费，源代码在 GitHub 上公开。"
     }
   },
   "groups": {

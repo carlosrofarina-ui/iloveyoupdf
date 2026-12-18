@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BRAND, alternates, clip, DESC_MAX, TITLE_MAX } from "@/lib/seo";
+import { SITE_NAME, alternates, clip, DESC_MAX, TITLE_MAX } from "@/lib/seo";
 
 const OG_LOCALE = (l: string) => l.replace("-", "_");
 
@@ -17,7 +17,7 @@ export function pageMetadata({ locale, path = "", title, description, image = "/
     title: { absolute: t },
     description: d,
     alternates: alt,
-    openGraph: { type: "website", siteName: BRAND, title: t, description: d, url: alt.canonical, locale: OG_LOCALE(locale), images: [img] },
+    openGraph: { type: "website", siteName: SITE_NAME, title: t, description: d, url: alt.canonical, locale: OG_LOCALE(locale), images: [img] },
     twitter: { card: "summary_large_image", title: t, description: d, images: [img.url] },
   };
 }

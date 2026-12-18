@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — ilmaiset PDF-työkalut",
-    "description": "Yhdistä, jaa, pakkaa, muunna ja suojaa PDF-tiedostoja selaimessa. Ei rekisteröitymistä, ei tallennettuja tiedostoja."
+    "title": "I Love You PDF - PDF-työkalut verkossa",
+    "description": "Yhdistä, jaa, pakkaa, muunna ja suojaa PDF-tiedostoja selaimessa. Ilmainen, verkossa, ei rekisteröitymistä."
   },
   "nav": {
     "skip": "Siirry sisältöön",
@@ -11,12 +11,12 @@
     "terms": "Ehdot",
     "theme": "Vaihda vaalea/tumma teema",
     "language": "Kieli",
-    "home": "iloveyoupdf-etusivu",
+    "home": "I Love You PDF-etusivu",
     "languageSearch": "Hae kieltä",
     "noLanguage": "Kieltä ei löytynyt"
   },
   "home": {
-    "headline": "PDF juuri sellaisena kuin tarvitset.",
+    "headline": "PDF-työkalut verkossa",
     "sub": "33 työkalua asiakirjojen skannaamiseen, yhdistämiseen, jakamiseen, muuntamiseen, allekirjoittamiseen ja suojaamiseen. Tiedostot käsitellään ja poistetaan heti.",
     "drop": "Pudota tiedosto tähän nähdäksesi, mitä sillä voi tehdä",
     "dropButton": "tai valitse tiedosto",
@@ -68,7 +68,7 @@
       "q4": "Toimiiko se puhelimessa?",
       "a4": "Kyllä. Sivusto mukautuu näyttöön ja Skanneri käyttää puhelimen kameraa. Tarjolla on myös Android-sovellus.",
       "q5": "Onko se todella ilmainen?",
-      "a5": "Kyllä. iloveyoupdf on ilmainen ja sen koodi on avoimesti GitHubissa."
+      "a5": "Kyllä. I Love You PDF on ilmainen ja sen koodi on avoimesti GitHubissa."
     }
   },
   "groups": {

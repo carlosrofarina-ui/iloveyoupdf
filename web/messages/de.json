@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — kostenlose PDF-Werkzeuge",
-    "description": "PDFs im Browser zusammenfügen, teilen, komprimieren, umwandeln und schützen. Ohne Anmeldung, ohne gespeicherte Dateien."
+    "title": "I Love You PDF - Online-PDF-Tools",
+    "description": "PDFs im Browser zusammenfügen, teilen, komprimieren, umwandeln und schützen. Kostenlos, online und ohne Anmeldung."
   },
   "nav": {
     "skip": "Zum Inhalt springen",
@@ -11,12 +11,12 @@
     "terms": "Nutzungsbedingungen",
     "theme": "Helles/dunkles Design umschalten",
     "language": "Sprache",
-    "home": "iloveyoupdf Startseite",
+    "home": "I Love You PDF Startseite",
     "languageSearch": "Sprache suchen",
     "noLanguage": "Keine Sprache gefunden"
   },
   "home": {
-    "headline": "Dein PDF, so wie du es brauchst.",
+    "headline": "Online-PDF-Tools",
     "sub": "33 Werkzeuge zum Scannen, Zusammenfügen, Teilen, Umwandeln, Signieren und Schützen von Dokumenten. Dateien werden verarbeitet und sofort verworfen.",
     "drop": "Lege hier eine Datei ab, um zu sehen, was du damit machen kannst",
     "dropButton": "oder Datei auswählen",
@@ -68,7 +68,7 @@
       "q4": "Funktioniert es auf dem Handy?",
       "a4": "Ja. Die Seite passt sich deinem Bildschirm an und der Scanner nutzt die Handykamera. Es gibt auch eine Android-App.",
       "q5": "Ist es wirklich kostenlos?",
-      "a5": "Ja. iloveyoupdf ist kostenlos und der Code ist offen auf GitHub."
+      "a5": "Ja. I Love You PDF ist kostenlos und der Code ist offen auf GitHub."
     }
   },
   "groups": {

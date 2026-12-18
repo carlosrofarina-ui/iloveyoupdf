@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — gratis PDF-verktyg",
-    "description": "Slå ihop, dela, komprimera, konvertera och skydda PDF:er i webbläsaren. Ingen registrering, inga sparade filer."
+    "title": "I Love You PDF - PDF-verktyg online",
+    "description": "Slå ihop, dela, komprimera, konvertera och skydda PDF:er i webbläsaren. Gratis, online och utan registrering."
   },
   "nav": {
     "skip": "Hoppa till innehållet",
@@ -11,12 +11,12 @@
     "terms": "Villkor",
     "theme": "Växla ljust/mörkt tema",
     "language": "Språk",
-    "home": "iloveyoupdf startsida",
+    "home": "I Love You PDF startsida",
     "languageSearch": "Sök språk",
     "noLanguage": "Inget språk hittades"
   },
   "home": {
-    "headline": "Din PDF, precis som du behöver den.",
+    "headline": "PDF-verktyg online",
     "sub": "33 verktyg för att skanna, slå ihop, dela, konvertera, signera och skydda dokument. Filerna behandlas och kastas direkt.",
     "drop": "Släpp en fil här för att se vad du kan göra med den",
     "dropButton": "eller välj en fil",
@@ -68,7 +68,7 @@
       "q4": "Fungerar det i mobilen?",
       "a4": "Ja. Webbplatsen anpassar sig efter skärmen och Skannern använder mobilkameran. Det finns också en Android-app.",
       "q5": "Är det verkligen gratis?",
-      "a5": "Ja. iloveyoupdf är gratis och koden är öppen på GitHub."
+      "a5": "Ja. I Love You PDF är gratis och koden är öppen på GitHub."
     }
   },
   "groups": {

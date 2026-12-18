@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — ferramentas de PDF grátis",
-    "description": "Junte, divida, comprima, converta e proteja PDFs no navegador. Sem cadastro, sem arquivos guardados."
+    "title": "I Love You PDF - Ferramentas de PDF online",
+    "description": "Junte, divida, comprima, converta e assine PDFs grátis com o I Love You PDF. Tudo online, direto no navegador, sem cadastro nem instalação."
   },
   "nav": {
     "skip": "Pular para o conteúdo",
@@ -11,12 +11,12 @@
     "terms": "Termos",
     "theme": "Alternar tema claro/escuro",
     "language": "Idioma",
-    "home": "Página inicial do iloveyoupdf",
+    "home": "Página inicial do I Love You PDF",
     "languageSearch": "Buscar idioma",
     "noLanguage": "Nenhum idioma encontrado"
   },
   "home": {
-    "headline": "Seu PDF, do jeito que você precisa.",
+    "headline": "Ferramentas de PDF online",
     "sub": "33 ferramentas para escanear, juntar, dividir, converter, assinar e proteger documentos. Os arquivos são processados e descartados na hora.",
     "drop": "Solte um arquivo aqui para ver o que dá pra fazer com ele",
     "dropButton": "ou escolha um arquivo",
@@ -68,7 +68,7 @@
       "q4": "Funciona no celular?",
       "a4": "Sim. O site se adapta à tela e o Scanner usa a câmera do celular. Há também um app para Android.",
       "q5": "É grátis mesmo?",
-      "a5": "Sim. O iloveyoupdf é gratuito e o código é aberto no GitHub."
+      "a5": "Sim. O I Love You PDF é gratuito e o código é aberto no GitHub."
     }
   },
   "groups": {

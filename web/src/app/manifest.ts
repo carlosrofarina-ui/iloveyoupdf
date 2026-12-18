@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { BRAND } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: `${BRAND} — PDF tools`,
-    short_name: BRAND,
+    name: `${SITE_NAME} — PDF tools`,
+    short_name: SITE_NAME,
     description: "Merge, split, compress, convert, sign and protect PDFs in your browser. Free, no sign-up.",
     start_url: "/",
     scope: "/",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — instrumente PDF gratuite",
-    "description": "Unește, împarte, comprimă, convertește și protejează PDF-uri în browser. Fără cont, fără fișiere păstrate."
+    "title": "I Love You PDF - Instrumente PDF online",
+    "description": "Unește, împarte, comprimă, convertește și protejează PDF-uri în browser. Gratuit, online și fără înregistrare."
   },
   "nav": {
     "skip": "Salt la conținut",
@@ -11,12 +11,12 @@
     "terms": "Termeni",
     "theme": "Comută tema deschisă/întunecată",
     "language": "Limbă",
-    "home": "Pagina principală iloveyoupdf",
+    "home": "Pagina principală I Love You PDF",
     "languageSearch": "Caută o limbă",
     "noLanguage": "Nicio limbă găsită"
   },
   "home": {
-    "headline": "PDF-ul tău, exact cum ai nevoie.",
+    "headline": "Instrumente PDF online",
     "sub": "33 de instrumente pentru a scana, uni, împărți, converti, semna și proteja documente. Fișierele sunt procesate și șterse imediat.",
     "drop": "Plasează un fișier aici ca să vezi ce poți face cu el",
     "dropButton": "sau alege un fișier",
@@ -68,7 +68,7 @@
       "q4": "Funcționează pe telefon?",
       "a4": "Da. Site-ul se adaptează ecranului, iar Scannerul folosește camera telefonului. Există și o aplicație Android.",
       "q5": "Chiar e gratuit?",
-      "a5": "Da. iloveyoupdf este gratuit, iar codul e deschis pe GitHub."
+      "a5": "Da. I Love You PDF este gratuit, iar codul e deschis pe GitHub."
     }
   },
   "groups": {

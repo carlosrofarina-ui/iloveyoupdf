@@ -1,7 +1,7 @@
 import { readFile } from "fs/promises";
 import { join } from "path";
 import { ImageResponse } from "next/og";
-import { BRAND } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/seo";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -22,7 +22,7 @@ export async function ogImage(title: string, tagline: string) {
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
           {src ? <img src={src} width={96} height={96} style={{ borderRadius: 24, background: "white" }} /> : null}
-          <span style={{ fontSize: 48, fontWeight: 800 }}>{BRAND}</span>
+          <span style={{ fontSize: 48, fontWeight: 800 }}>{SITE_NAME}</span>
         </div>
         <div style={{ display: "flex", fontSize: title.length > 28 ? 76 : 96, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2 }}>{title}</div>
         <div style={{ display: "flex", fontSize: 36, color: "#FFE3E7" }}>{tagline}</div>

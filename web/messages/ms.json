@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "iloveyoupdf — alat PDF percuma",
-    "description": "Gabung, pisah, mampat, tukar dan lindungi PDF dalam pelayar anda. Tanpa daftar, tiada fail disimpan."
+    "title": "I Love You PDF - Alat PDF dalam talian",
+    "description": "Gabung, pisah, mampat, tukar dan lindungi PDF dalam pelayar anda. Percuma, dalam talian, tanpa daftar."
   },
   "nav": {
     "skip": "Langkau ke kandungan",
@@ -11,12 +11,12 @@
     "terms": "Terma",
     "theme": "Tukar tema cerah/gelap",
     "language": "Bahasa",
-    "home": "Laman utama iloveyoupdf",
+    "home": "Laman utama I Love You PDF",
     "languageSearch": "Cari bahasa",
     "noLanguage": "Tiada bahasa ditemui"
   },
   "home": {
-    "headline": "PDF anda, seperti yang anda perlukan.",
+    "headline": "Alat PDF dalam talian",
     "sub": "33 alat untuk mengimbas, menggabung, memisah, menukar, menandatangani dan melindungi dokumen. Fail diproses dan terus dibuang.",
     "drop": "Lepaskan fail di sini untuk melihat apa yang boleh dibuat dengannya",
     "dropButton": "atau pilih fail",
@@ -68,7 +68,7 @@
       "q4": "Bolehkah digunakan pada telefon?",
       "a4": "Ya. Laman menyesuaikan dengan skrin anda dan Pengimbas menggunakan kamera telefon. Ada juga aplikasi Android.",
       "q5": "Benarkah percuma?",
-      "a5": "Ya. iloveyoupdf percuma dan kodnya terbuka di GitHub."
+      "a5": "Ya. I Love You PDF percuma dan kodnya terbuka di GitHub."
     }
   },
   "groups": {
