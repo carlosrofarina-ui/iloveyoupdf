@@ -12,7 +12,7 @@ import {
   setDashPattern,
 } from "pdf-lib";
 import type { PDFPageProxy, OPS } from "pdfjs-dist";
-import { parseDxf, type Point, type Drawing } from "./dxf";
+import { nearestAci, parseDxf, type Point, type Drawing } from "./dxf";
 export const papers = {
   A4: [210, 297],
   A3: [297, 420],
@@ -128,6 +128,10 @@ export async function toDxf(page: PDFPageProxy, op: typeof OPS) {
     view = page.getViewport({ scale: 1 / mm });
   const base = multiply([1, 0, 0, -1, 0, view.height], view.transform);
   let state = { matrix: base, stroke: "#000000", fill: "#000000" };
+  // pdf.js separates layout (text content) from painting (showText).
+  // Consume visible glyphs in order, since runs may be split or joined.
+  const inks: string[] = [];
+  let glyph = 0;
   const stack: (typeof state)[] = [],
     out: string[] = [],
     colors = new Set<string>();
@@ -141,9 +145,22 @@ export async function toDxf(page: PDFPageProxy, op: typeof OPS) {
     const layer = "C_" + color.slice(1).toUpperCase();
     colors.add(layer);
     out.push(
-      [0, type, 8, layer, 420, parseInt(color.slice(1), 16), ...data].join(
-        "\n",
-      ),
+      [
+        0,
+        type,
+        5,
+        (out.length + 256).toString(16).toUpperCase(),
+        100,
+        "AcDbEntity",
+        8,
+        layer,
+        420,
+        parseInt(color.slice(1), 16),
+        100,
+        type === "TEXT" ? "AcDbText" : "AcDbLine",
+        ...data,
+        ...(type === "TEXT" ? [100, "AcDbText"] : []),
+      ].join("\n"),
     );
   }
   for (let i = 0; i < list.fnArray.length; i++) {
@@ -159,7 +176,12 @@ export async function toDxf(page: PDFPageProxy, op: typeof OPS) {
     else if (f === op.transform) state.matrix = multiply(state.matrix, a);
     else if (f === op.setStrokeRGBColor) state.stroke = a[0];
     else if (f === op.setFillRGBColor) state.fill = a[0];
-    else if (f === op.constructPath && a[0] !== op.endPath) {
+    else if (f === op.showText || f === op.showSpacedText) {
+      for (const g of a[0]) {
+        if (typeof g?.unicode === "string")
+          for (const ch of g.unicode) if (ch.trim()) inks.push(state.fill);
+      }
+    } else if (f === op.constructPath && a[0] !== op.endPath) {
       const path = a[1][0] as Float32Array;
       const color = [op.fill, op.eoFill].includes(a[0])
         ? state.fill
@@ -213,7 +235,9 @@ export async function toDxf(page: PDFPageProxy, op: typeof OPS) {
   for (const item of (await page.getTextContent()).items) {
     if (!("str" in item) || !item.str.trim()) continue;
     const [a, b, c, d, x, y] = multiply(base, item.transform);
-    emit("TEXT", "#000000", [
+    const ink = inks[glyph] ?? "#000000";
+    glyph += Array.from(item.str.replace(/\s/g, "")).length;
+    emit("TEXT", ink, [
       ...point([x, y]),
       40,
       fmt(Math.hypot(c, d)),
@@ -250,19 +274,32 @@ export async function toDxf(page: PDFPageProxy, op: typeof OPS) {
     "TABLE",
     2,
     "LAYER",
+    5,
+    "2",
+    100,
+    "AcDbSymbolTable",
     70,
     colors.size,
   ];
+  let handle = out.length + 256;
   for (const layer of colors)
     header.push(
       0,
       "LAYER",
+      5,
+      (++handle).toString(16).toUpperCase(),
+      330,
+      "2",
+      100,
+      "AcDbSymbolTableRecord",
+      100,
+      "AcDbLayerTableRecord",
       2,
       layer,
       70,
       0,
       62,
-      7,
+      nearestAci(parseInt(layer.slice(2), 16)),
       420,
       parseInt(layer.slice(2), 16),
       6,

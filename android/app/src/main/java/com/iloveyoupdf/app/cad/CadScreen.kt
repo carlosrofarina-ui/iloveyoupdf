@@ -103,18 +103,30 @@ fun CadScreen(id: String, onBack: () -> Unit) {
             source = uri
         }
     }
+    var output by remember { mutableStateOf<ByteArray?>(null) }
     val save = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument(if (pdf) "image/vnd.dxf" else "application/pdf")
     ) { uri ->
-        val input = source
-        if (uri != null && input != null) work {
-            val index = page.toIntOrNull() ?: 0
-            val plotOptions = options
-            val selected = layers
-            val plan = drawing
+        val data = output
+        output = null
+        if (uri != null && data != null) work {
             withContext(Dispatchers.IO) {
+                requireNotNull(resolver.openOutputStream(uri,"wt")).use { it.write(data) }
+            }
+            saved = true
+        }
+    }
+    // Validate before opening the destination, so a failed conversion leaves no empty file.
+    fun convert() {
+        val input = source ?: return
+        val index = page.toIntOrNull() ?: 0
+        val plotOptions = options
+        val selected = layers
+        val plan = drawing
+        work {
+            output = withContext(Dispatchers.IO) {
                 PDFBoxResourceLoader.init(context.applicationContext)
-                val bytes = if (pdf) {
+                if (pdf) {
                     requireNotNull(resolver.openInputStream(input)).use { stream ->
                         PdfLoad.load(stream).use { doc ->
                             require(index in 1..doc.numberOfPages)
@@ -122,9 +134,8 @@ fun CadScreen(id: String, onBack: () -> Unit) {
                         }
                     }
                 } else plot(requireNotNull(plan), plotOptions, selected)
-                requireNotNull(resolver.openOutputStream(uri,"wt")).use { it.write(bytes) }
             }
-            saved = true
+            save.launch("CAD.${tool.out}")
         }
     }
     val scheme = MaterialTheme.colorScheme
@@ -169,7 +180,7 @@ fun CadScreen(id: String, onBack: () -> Unit) {
             }
         }
         item {
-            Button(onClick = { save.launch("CAD.${tool.out}") },
+            Button(onClick = { convert() },
                 enabled = !busy && source != null && (if (pdf) (page.toIntOrNull() ?: 0) > 0 else layers.isNotEmpty()),
                 modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ilyp_ui_save_as)) }
             if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())

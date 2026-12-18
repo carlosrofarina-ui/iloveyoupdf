@@ -108,7 +108,7 @@ internal fun extractDxf(page: PDPage): String {
     fun emit(type: String, rgb: Int, data: String) {
         require(++count <= 45000) { "limit" }
         val layer = layers.getOrPut(rgb) { String.format(Locale.ROOT, "C_%06X", rgb) }
-        entities.append("0\n$type\n100\nAcDbEntity\n8\n$layer\n420\n$rgb\n100\n")
+        entities.append("0\n$type\n5\n${(count+255).toString(16)}\n100\nAcDbEntity\n8\n$layer\n420\n$rgb\n100\n")
             .append(if (type == "LINE") "AcDbLine" else "AcDbText").append('\n').append(data)
     }
     fun fmt(x: Double) = String.format(Locale.ROOT, "%.5f", x)
@@ -165,8 +165,9 @@ internal fun extractDxf(page: PDPage): String {
     require(count > 0) { "scan" }
     return buildString {
         append("0\nSECTION\n2\nHEADER\n9\n\$ACADVER\n1\nAC1015\n9\n\$INSUNITS\n70\n4\n0\nENDSEC\n")
-        append("0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n${layers.size}\n")
-        for ((rgb,name) in layers) append("0\nLAYER\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n2\n$name\n70\n0\n62\n7\n420\n$rgb\n6\nCONTINUOUS\n")
+        append("0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n5\n2\n100\nAcDbSymbolTable\n70\n${layers.size}\n")
+        var handle = count + 256
+        for ((rgb,name) in layers) append("0\nLAYER\n5\n${(++handle).toString(16)}\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n2\n$name\n70\n0\n62\n${nearestAci(rgb)}\n420\n$rgb\n6\nCONTINUOUS\n")
         append("0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n")
         append(entities)
         append("0\nENDSEC\n0\nEOF\n")

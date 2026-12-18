@@ -10,13 +10,11 @@ test("CAD local: PDF page → mm DXF → vector PDF", async ({ page }) => {
   pdf.addPage();
   pdf.addPage().drawLine({ start: { x: 0, y: 0 }, end: { x: 72, y: 36 } });
   await page.goto("/pt-BR/pdf-to-dxf");
-  await page
-    .getByTestId("file-input")
-    .setInputFiles({
-      name: "plan.pdf",
-      mimeType: "application/pdf",
-      buffer: Buffer.from(await pdf.save()),
-    });
+  await page.getByTestId("file-input").setInputFiles({
+    name: "plan.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from(await pdf.save()),
+  });
   await page.getByTestId("convert-run").click();
   await expect(page.locator("p[role=alert]")).toContainText("escaneados");
   await page.getByRole("spinbutton").fill("2");
@@ -32,13 +30,11 @@ test("CAD local: PDF page → mm DXF → vector PDF", async ({ page }) => {
   expect(dxf.toString()).toContain("25.40000");
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/he/dxf-to-pdf");
-  await page
-    .getByTestId("file-input")
-    .setInputFiles({
-      name: "plan.dxf",
-      mimeType: "image/vnd.dxf",
-      buffer: dxf,
-    });
+  await page.getByTestId("file-input").setInputFiles({
+    name: "plan.dxf",
+    mimeType: "image/vnd.dxf",
+    buffer: dxf,
+  });
   await expect(page.getByText("C_000000")).toBeVisible();
   expect((await PDFDocument.load(await convert())).getPageCount()).toBe(1);
   expect(uploads).toEqual([]);

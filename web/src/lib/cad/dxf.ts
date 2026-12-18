@@ -13,6 +13,7 @@ export type Drawing = { shapes: Shape[]; ignored: string[] };
 type Pair = [number, string];
 const rad = Math.PI / 180;
 function aci(c: number) {
+  if (c > 255 || !Number.isInteger(c)) return 0;
   if (c < 10)
     return [
       0, 0xff0000, 0xffff00, 0x00ff00, 0xffff, 255, 0xff00ff, 0, 0x808080,
@@ -29,6 +30,24 @@ function aci(c: number) {
             Math.max(0, Math.min(1, (n + h) % 6, 4 - ((n + h) % 6)))),
     );
   return channel(5) * 65536 + channel(3) * 256 + channel(1);
+}
+// DXF 2000 readers without true-color support use the layer ACI.
+const palette = Array.from({ length: 255 }, (_, i) => aci(i + 1));
+export function nearestAci(color: number) {
+  let best = Infinity,
+    index = 7;
+  for (let i = 0; i < palette.length; i++) {
+    const v = palette[i],
+      distance =
+        ((color >> 16) - (v >> 16)) ** 2 +
+        (((color >> 8) & 255) - ((v >> 8) & 255)) ** 2 +
+        ((color & 255) - (v & 255)) ** 2;
+    if (distance < best) {
+      best = distance;
+      index = i + 1;
+    }
+  }
+  return index;
 }
 class Entity {
   data: Pair[] = [];
@@ -268,6 +287,9 @@ export function parseDxf(raw: string): Drawing {
           .filter((p) => p[0] === 3 || p[0] === 1)
           .map((p) => p[1])
           .join("")
+          .replace(/\\U\+([0-9a-f]{4})/gi, (_, hex) =>
+            String.fromCharCode(parseInt(hex, 16)),
+          )
           .replace(/\\P/g, "\n")
           .replace(/\\[A-Za-z][^;]*;|[{}]/g, "");
         points = [[x, y]];

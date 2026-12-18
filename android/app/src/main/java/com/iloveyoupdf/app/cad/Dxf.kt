@@ -29,6 +29,20 @@ private fun aci(i: Int): Int {
     return channel(5) * 65536 + channel(3) * 256 + channel(1)
 }
 
+private val palette = (1..255).map(::aci)
+internal fun nearestAci(rgb: Int): Int {
+    var best = Int.MAX_VALUE
+    var index = 7
+    for ((i,v) in palette.withIndex()) {
+        val r = (rgb shr 16) - (v shr 16)
+        val g = (rgb shr 8 and 255) - (v shr 8 and 255)
+        val b = (rgb and 255) - (v and 255)
+        val distance = r*r + g*g + b*b
+        if (distance < best) { best = distance; index = i+1 }
+    }
+    return index
+}
+
 private fun vertices(e: Entity, closed: Boolean): List<Pt> {
     val points = mutableListOf<Pt>()
     val bulges = mutableMapOf<Int, Double>()
@@ -197,6 +211,7 @@ internal fun parseDxf(raw: String): Drawing {
             }
             "TEXT", "MTEXT" -> {
                 text = e.data.filter { it.first == 1 || it.first == 3 }.joinToString("") { it.second }
+                    .replace(Regex("""\\U\+([0-9a-fA-F]{4})""")) { it.groupValues[1].toInt(16).toChar().toString() }
                     .replace("\\P", "\n").replace(Regex("""\\[A-Za-z][^;]*;|[{}]"""), "")
                 listOf(origin)
             }
