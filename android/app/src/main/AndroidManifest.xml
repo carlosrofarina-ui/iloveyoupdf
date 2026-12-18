@@ -106,6 +106,12 @@
                 <data android:pathPattern="/.*/scan-to-pdf" />
                 <data android:pathPattern="/.*/jpg-to-pdf" />
                 <data android:pathPattern="/.*/html-to-pdf" />
+                <data android:pathPattern="/.*/epub-to-pdf" />
+                <data android:pathPattern="/.*/markdown-to-pdf" />
+                <data android:pathPattern="/.*/eml-to-pdf" />
+                <data android:pathPattern="/.*/csv-to-pdf" />
+                <data android:pathPattern="/.*/pdf-to-epub" />
+                <data android:pathPattern="/.*/pdf-to-html" />
                 <data android:pathPattern="/.*/pdf-to-word" />
                 <data android:pathPattern="/.*/pdf-to-powerpoint" />
                 <data android:pathPattern="/.*/pdf-to-excel" />
