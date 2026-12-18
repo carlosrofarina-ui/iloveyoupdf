@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { PDFDocument, rgb } from "pdf-lib";
+import { PDFDocument, rgb, degrees } from "pdf-lib";
 import { parseDxf } from "@/lib/cad/dxf";
 import { toPdf, toDxf } from "@/lib/cad/pdf";
 import { getDocument, OPS } from "pdfjs-dist/legacy/build/pdf.mjs";
@@ -79,4 +79,21 @@ it("rejects an image-only page", async () => {
   const doc = await PDFDocument.create();
   doc.addPage();
   await expect(extract(await doc.save())).rejects.toThrow("scan");
+});
+it("keeps the color and escaped accents of text on its own layer",async()=>{
+ const pdf=await PDFDocument.create();
+ pdf.addPage().drawText("Café",{x:20,y:10,size:12,color:rgb(1,0,0)});
+ const d=await extract(await pdf.save());
+ expect(d.shapes[0]).toMatchObject({layer:"C_FF0000",text:"Café"});
+});
+it("reads layer styling and converts inches to millimetres",()=>{
+ const d=parseDxf("9\n$INSUNITS\n70\n1\n0\nSECTION\n2\nTABLES\n0\nLAYER\n2\nA\n62\n1\n6\nDASHED\n0\nENDSEC\n"+wrap("0 LINE 8 A 10 0 20 0 11 1 21 2"));
+ expect(d.shapes[0]).toMatchObject({color:0xff0000,dash:"DASHED",points:[[0,0],[25.4,50.8]]});
+});
+it("keeps crop and rotation in a Cartesian system",async()=>{
+ const pdf=await PDFDocument.create(),page=pdf.addPage();
+ page.setCropBox(20,30,100,200);page.setRotation(degrees(90));
+ page.drawLine({start:{x:20,y:30},end:{x:92,y:66}});
+ const [a,b]=(await extract(await pdf.save())).shapes[0].points;
+ expect(b[0]-a[0]).toBeCloseTo(12.7,2);expect(b[1]-a[1]).toBeCloseTo(-25.4,2)
 });
