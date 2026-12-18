@@ -8,7 +8,7 @@ data class Mark(val title: String, val level: Int, val page: Int)
 /** A part of the document, 0-based inclusive pages; title null = pages before the first bookmark. */
 data class Chapter(val title: String?, val start: Int, val end: Int)
 
-/** Pure logic of the clean/split tools; mirrors web/src/lib/clean/*.ts. */
+/** Pure logic of the clean/split tools; mirrors the site (web/src/lib/clean). */
 object CleanLogic {
     /** Share of ink pixels (ARGB): darker than the paper by 48, 4% margin ignored, isolated specks dropped. */
     fun inkRatio(argb: IntArray, w: Int, h: Int): Double {
