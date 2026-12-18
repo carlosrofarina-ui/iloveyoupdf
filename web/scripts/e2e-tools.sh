@@ -53,6 +53,8 @@ t word-to-pdf pdf 200 -F "fileInput=@$FX/sample.docx" && check word-to-pdf has "
 t powerpoint-to-pdf pdf 200 -F "fileInput=@$FX/sample.pptx"
 t excel-to-pdf pdf 200 -F "fileInput=@$FX/sample.xlsx" && check excel-to-pdf has "$LAST" caneta
 t jpg-to-pdf pdf 200 -F "fileInput=@$FX/sample.jpg" -F "fileInput=@$FX/sample.png" -F fitOption=maintainAspectRatio && check jpg-to-pdf test "$(pages "$LAST")" = 2
+# tiff-to-pdf: the app sends TIFFs here (the site converts them in the browser)
+t tiff-to-pdf pdf 200 -F "fileInput=@$FX/sample.tiff" && check tiff-to-pdf test "$(pages "$LAST")" = 2
 t html-to-pdf pdf 200 -F "fileInput=@$FX/sample.html" && check html-to-pdf has "$LAST" iloveyoupdf
 t html-to-pdf pdf 200 -F "fileInput=@$FX/table.html" && cp "$LAST" "$OUT/table.pdf"
 t pdf-to-word zip 200 "${P[@]}" && check pdf-to-word zhas "$LAST" 'word/document.xml'

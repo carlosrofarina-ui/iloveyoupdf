@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC 轉 PDF",
+      "desc": "將 iPhone 的 HEIC 照片批次合成一個 PDF，直接在瀏覽器中完成：照片不會離開你的裝置。"
+    },
+    "heic-to-jpg": {
+      "name": "HEIC 轉 JPG",
+      "desc": "在瀏覽器中把 iPhone 的 HEIC/HEIF 照片批次轉換為任何裝置都能開啟的 JPG。"
+    },
+    "webp-to-pdf": {
+      "name": "WebP 轉 PDF",
+      "desc": "將 WebP 圖片合併為 PDF，每張圖片一頁，無需上傳。"
+    },
+    "webp-to-png": {
+      "name": "WebP 轉 PNG",
+      "desc": "在瀏覽器中將 WebP 圖片無損轉換為 PNG，並保留透明度。"
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF 轉 PDF",
+      "desc": "在瀏覽器中將單頁或多頁 TIFF（包括傳真和掃描檔）轉換為 PDF。"
+    },
+    "pdf-to-png": {
+      "name": "PDF 轉 PNG",
+      "desc": "將所選 PDF 頁面依你選擇的解析度儲存為 PNG 圖片，打包為 ZIP。"
+    },
+    "pdf-to-svg": {
+      "name": "PDF 轉 SVG",
+      "desc": "在瀏覽器中將 PDF 的每一頁轉換為文字可選取的 SVG 檔案。"
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "頁面",
+      "hint": "留空表示全部。例如：1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi（最高）"
+    }
+  },
+  "convert": {
+    "accepted": "支援：{types}。全部在你的瀏覽器中轉換。",
+    "converting": "正在轉換 {done}/{total}…",
+    "loadingDecoder": "正在載入 HEIC 解碼器（僅首次）…",
+    "pageCount": "{count, plural, one {# 頁} other {# 頁}}",
+    "selected": "{count, plural, one {已選 # 頁} other {已選 # 頁}}",
+    "badPages": "頁碼無效。請使用例如 1-3,5（此檔案共 {count} 頁）。",
+    "failed": "無法轉換：{name}。",
+    "partial": "部分檔案未能轉換：{name}。",
+    "ready": "{count, plural, one {完成：# 個檔案} other {完成：# 個檔案}}",
+    "downloadZip": "全部下載（ZIP）",
+    "files": "產生的檔案",
+    "svgNote": "每個 SVG 都以圖片形式包含頁面，並在上方疊加真實文字（可選取、可搜尋）。圖形和繪圖不會變成可編輯的向量。"
+  }
+}

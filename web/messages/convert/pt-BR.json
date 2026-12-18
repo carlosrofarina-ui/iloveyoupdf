@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC para PDF",
+      "desc": "Converta fotos HEIC do iPhone em um PDF, várias de uma vez, direto no navegador: as fotos não saem do seu aparelho."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC para JPG",
+      "desc": "Transforme fotos HEIC/HEIF do iPhone em JPG compatível com qualquer aparelho, em lote e no navegador."
+    },
+    "webp-to-pdf": {
+      "name": "WebP para PDF",
+      "desc": "Junte imagens WebP em um PDF, uma página por imagem, sem enviar nada ao servidor."
+    },
+    "webp-to-png": {
+      "name": "WebP para PNG",
+      "desc": "Converta imagens WebP em PNG sem perder qualidade e mantendo a transparência, no navegador."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF para PDF",
+      "desc": "Converta TIFF de uma ou várias páginas (inclusive fax e scanner) em PDF, no navegador."
+    },
+    "pdf-to-png": {
+      "name": "PDF para PNG",
+      "desc": "Salve as páginas escolhidas de um PDF como imagens PNG, com resolução ajustável, em um ZIP."
+    },
+    "pdf-to-svg": {
+      "name": "PDF para SVG",
+      "desc": "Converta cada página de um PDF em um arquivo SVG com o texto selecionável, no navegador."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Páginas",
+      "hint": "Deixe vazio para todas. Exemplo: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (máxima)"
+    }
+  },
+  "convert": {
+    "accepted": "Aceita: {types}. Tudo é convertido no seu navegador.",
+    "converting": "Convertendo {done} de {total}…",
+    "loadingDecoder": "Carregando o leitor de HEIC (só na primeira vez)…",
+    "pageCount": "{count, plural, one {# página} other {# páginas}}",
+    "selected": "{count, plural, one {# página escolhida} other {# páginas escolhidas}}",
+    "badPages": "Páginas inválidas. Use, por exemplo, 1-3,5 (o arquivo tem {count} páginas).",
+    "failed": "Não foi possível converter: {name}.",
+    "partial": "Alguns arquivos não puderam ser convertidos: {name}.",
+    "ready": "{count, plural, one {Pronto: # arquivo} other {Pronto: # arquivos}}",
+    "downloadZip": "Baixar tudo (ZIP)",
+    "files": "Arquivos gerados",
+    "svgNote": "Cada SVG traz a página como imagem com o texto real por cima (selecionável e pesquisável). Desenhos e formas não viram vetores editáveis."
+  }
+}

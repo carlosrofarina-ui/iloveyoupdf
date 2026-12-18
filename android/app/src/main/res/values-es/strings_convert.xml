@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ilyp_convert_choose">Elegir archivos</string>
+    <string name="ilyp_convert_choose_one">Elegir PDF</string>
+    <string name="ilyp_convert_local">Hecho en tu dispositivo: los archivos no se envían.</string>
+    <string name="ilyp_convert_converting">Convirtiendo %1$d de %2$d…</string>
+    <string name="ilyp_convert_bad_pages">Páginas no válidas. Usa, por ejemplo, 1-3,5 (el archivo tiene %1$d páginas).</string>
+    <string name="ilyp_convert_failed">No se pudo convertir.</string>
+    <string name="ilyp_convert_partial">Algunos archivos no se pudieron convertir: %1$s</string>
+    <string name="ilyp_convert_heic">HEIC requiere Android 9 o posterior. Usa el sitio iloveyoupdf.org en este dispositivo.</string>
+    <string name="ilyp_convert_svg_note">Cada SVG contiene la página como imagen con el texto real encima (seleccionable y buscable). Los dibujos y formas no se convierten en vectores editables.</string>
+    <string name="ilyp_convert_heic_note">En fotos HEIC con varias imágenes, el dispositivo convierte la imagen principal; el sitio las convierte todas.</string>
+    <string name="ilyp_convert_save">Guardar en Descargas</string>
+    <string name="ilyp_convert_saved">Guardado en Descargas/iloveyoupdf</string>
+    <string name="ilyp_convert_again">Empezar de nuevo</string>
+    <string name="ilyp_convert_remove">Quitar %1$s</string>
+    <string name="ilyp_convert_share_zip">Compartir ZIP</string>
+    <plurals name="ilyp_convert_pages">
+        <item quantity="one">%1$d página</item>
+        <item quantity="other">%1$d páginas</item>
+    </plurals>
+    <plurals name="ilyp_convert_selected">
+        <item quantity="one">%1$d página elegida</item>
+        <item quantity="other">%1$d páginas elegidas</item>
+    </plurals>
+    <plurals name="ilyp_convert_ready">
+        <item quantity="one">Listo: %1$d archivo</item>
+        <item quantity="other">Listo: %1$d archivos</item>
+    </plurals>
+</resources>

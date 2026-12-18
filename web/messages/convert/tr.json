@@ -1,0 +1,55 @@
+{
+  "tools": {
+    "heic-to-pdf": {
+      "name": "HEIC'ten PDF'ye",
+      "desc": "iPhone HEIC fotoğraflarını toplu olarak tek bir PDF'ye tarayıcıda dönüştürün: cihazınızdan çıkmaz."
+    },
+    "heic-to-jpg": {
+      "name": "HEIC'ten JPG'ye",
+      "desc": "iPhone HEIC/HEIF fotoğraflarını her cihazda açılan JPG'ye toplu olarak tarayıcıda dönüştürün."
+    },
+    "webp-to-pdf": {
+      "name": "WebP'den PDF'ye",
+      "desc": "WebP görsellerini her görsel bir sayfa olacak şekilde PDF'de birleştirin, hiçbir şey yüklemeden."
+    },
+    "webp-to-png": {
+      "name": "WebP'den PNG'ye",
+      "desc": "WebP görsellerini kalite kaybı olmadan, saydamlığı koruyarak PNG'ye tarayıcıda dönüştürün."
+    },
+    "tiff-to-pdf": {
+      "name": "TIFF'ten PDF'ye",
+      "desc": "Tek veya çok sayfalı TIFF dosyalarını (faks ve tarayıcı dahil) tarayıcıda PDF'ye dönüştürün."
+    },
+    "pdf-to-png": {
+      "name": "PDF'den PNG'ye",
+      "desc": "Seçtiğiniz PDF sayfalarını istediğiniz çözünürlükte PNG olarak ZIP içinde kaydedin."
+    },
+    "pdf-to-svg": {
+      "name": "PDF'den SVG'ye",
+      "desc": "Bir PDF'nin her sayfasını seçilebilir metinli bir SVG dosyasına tarayıcıda dönüştürün."
+    }
+  },
+  "fields": {
+    "pageRange": {
+      "label": "Sayfalar",
+      "hint": "Tümü için boş bırakın. Örnek: 1-3,5"
+    },
+    "dpi": {
+      "600": "600 dpi (en yüksek)"
+    }
+  },
+  "convert": {
+    "accepted": "Kabul edilenler: {types}. Her şey tarayıcınızda dönüştürülür.",
+    "converting": "Dönüştürülüyor: {done} / {total}…",
+    "loadingDecoder": "HEIC okuyucu yükleniyor (yalnızca ilk sefer)…",
+    "pageCount": "{count, plural, one {# sayfa} other {# sayfa}}",
+    "selected": "{count, plural, one {# sayfa seçildi} other {# sayfa seçildi}}",
+    "badPages": "Geçersiz sayfalar. Örneğin 1-3,5 kullanın (dosyada {count} sayfa var).",
+    "failed": "Dönüştürülemedi: {name}.",
+    "partial": "Bazı dosyalar dönüştürülemedi: {name}.",
+    "ready": "{count, plural, one {Hazır: # dosya} other {Hazır: # dosya}}",
+    "downloadZip": "Tümünü indir (ZIP)",
+    "files": "Oluşturulan dosyalar",
+    "svgNote": "Her SVG, sayfayı görsel olarak ve üzerinde gerçek metinle (seçilebilir ve aranabilir) içerir. Çizimler ve şekiller düzenlenebilir vektörlere dönüşmez."
+  }
+}

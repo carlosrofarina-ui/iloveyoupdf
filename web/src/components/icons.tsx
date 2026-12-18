@@ -1,7 +1,7 @@
 import {
   Combine, Scissors, LayoutList, RotateCw, GitCompare, Minimize2, Wrench, ScanText, Archive, ImageDown,
   FileText, Presentation, Sheet, ImagePlus, Code, FileType, Images, TextSelect, Hash, Stamp, Crop, PenLine,
-  Scaling, FileImage, Lock, LockOpen, EyeOff, ScanLine, FileMinus2, FileOutput, FileCode2, Languages, FilePen, Workflow, ClipboardList, ReceiptText, FileCheck2, ShieldCheck, type LucideIcon,
+  Scaling, FileImage, Lock, LockOpen, EyeOff, ScanLine, FileMinus2, FileOutput, FileCode2, Languages, FilePen, Workflow, ClipboardList, ReceiptText, FileCheck2, ShieldCheck, Aperture, Camera, Globe, Image, PenTool, Layers, type LucideIcon,
 } from "lucide-react";
 
 export const TOOL_ICONS: Record<string, LucideIcon> = {
@@ -11,4 +11,5 @@ export const TOOL_ICONS: Record<string, LucideIcon> = {
   "pdf-to-word": FileType, "pdf-to-powerpoint": Presentation, "pdf-to-excel": Sheet, "pdf-to-jpg": Images, "extract-text": TextSelect,
   "edit-pdf": FilePen, "pdf-forms": ClipboardList, "page-numbers": Hash, watermark: Stamp, "crop-pdf": Crop, "sign-pdf": PenLine, "resize-image": Scaling, "convert-to-jpg": FileImage,
   "scan-to-pdf": ScanLine, "protect-pdf": Lock, "unlock-pdf": LockOpen, "redact-pdf": EyeOff, "translate-pdf": Languages,
+  "heic-to-pdf": Aperture, "heic-to-jpg": Camera, "webp-to-pdf": Globe, "webp-to-png": Image, "tiff-to-pdf": Layers, "pdf-to-png": Image, "pdf-to-svg": PenTool,
 };

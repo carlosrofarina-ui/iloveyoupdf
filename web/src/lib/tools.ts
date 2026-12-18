@@ -5,7 +5,7 @@ export type Field =
   | { name: string; kind: "select"; choices: string[]; default: string }
   | { name: string; kind: "text" | "password" | "number"; default?: string; required?: boolean; send?: string };
 
-export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms" | "invoice" | "danfe" | "sanitize";
+export type Runner = "server" | "browser" | "compare" | "sign" | "scan" | "pages" | "markdown" | "edit" | "flow" | "forms" | "invoice" | "danfe" | "sanitize" | "convert";
 
 export interface Tool {
   id: string;
@@ -27,6 +27,9 @@ export interface Tool {
 
 const PDF = "application/pdf,.pdf";
 const IMG = "image/jpeg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp";
+const HEIC = "image/heic,image/heif,.heic,.heif";
+const WEBP = "image/webp,.webp";
+const TIFF = "image/tiff,.tif,.tiff";
 
 export const TOOLS: Tool[] = [
   // Organizar
@@ -72,6 +75,12 @@ export const TOOLS: Tool[] = [
     fields: [{ name: "fitOption", kind: "select", choices: ["fillPage", "fitDocumentToImage", "maintainAspectRatio"], default: "maintainAspectRatio" }] },
   // XML da NF-e/NFC-e → DANFE (visualização auxiliar), gerado no navegador; vários XMLs viram um ZIP
   { id: "xml-to-danfe", group: "toPdf", accept: "text/xml,application/xml,.xml", min: 1, max: 50, runner: "danfe", out: "pdf", fields: [] },
+  // Conversões de imagem no navegador (src/lib/convert): HEIC com libheif WASM (LGPL), TIFF com UTIF.js (MIT)
+  { id: "heic-to-pdf", group: "toPdf", accept: HEIC, min: 1, max: 50, runner: "convert", out: "pdf", fields: [] },
+  { id: "webp-to-pdf", group: "toPdf", accept: WEBP, min: 1, max: 50, runner: "convert", out: "pdf", fields: [] },
+  // endpoint: the app sends TIFFs to Stirling (Android can't decode TIFF); the site decodes them in the browser
+  { id: "tiff-to-pdf", group: "toPdf", accept: TIFF, min: 1, max: 50, runner: "convert", out: "pdf",
+    endpoint: "/api/v1/convert/img/pdf", fixed: { fitOption: "fitDocumentToImage", colorType: "color", autoRotate: "false" }, fields: [] },
   { id: "html-to-pdf", group: "toPdf", accept: ".html,.htm,.zip", min: 1, max: 1, runner: "server", out: "pdf",
     endpoint: "/api/v1/convert/html/pdf", fixed: { zoom: "1" }, fields: [] },
   // Converter de PDF
@@ -84,6 +93,10 @@ export const TOOLS: Tool[] = [
   { id: "pdf-to-jpg", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "zip",
     endpoint: "/api/v1/convert/pdf/img", fixed: { imageFormat: "jpg", singleOrMultiple: "multiple", colorType: "color" },
     fields: [{ name: "dpi", kind: "select", choices: ["72", "150", "300"], default: "150" }] },
+  { id: "pdf-to-png", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "convert", out: "zip",
+    fields: [{ name: "pageRange", kind: "text", default: "" }, { name: "dpi", kind: "select", choices: ["72", "150", "300", "600"], default: "150" }] },
+  { id: "pdf-to-svg", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "convert", out: "zip",
+    fields: [{ name: "pageRange", kind: "text", default: "" }] },
   { id: "extract-text", group: "fromPdf", accept: PDF, min: 1, max: 1, runner: "server", out: "txt",
     endpoint: "/api/v1/convert/pdf/text", fixed: { outputFormat: "txt" }, fields: [] },
   // Rota própria (/api/tools/translate-pdf): pdf.js + LibreTranslate, não Stirling
@@ -126,6 +139,9 @@ export const TOOLS: Tool[] = [
   { id: "resize-image", group: "edit", accept: IMG, min: 1, max: 20, runner: "browser", out: "jpg",
     fields: [{ name: "scale", kind: "select", choices: ["0.75", "0.5", "0.25"], default: "0.5" }] },
   { id: "convert-to-jpg", group: "edit", accept: IMG, min: 1, max: 20, runner: "browser", out: "jpg", fields: [] },
+  { id: "heic-to-jpg", group: "edit", accept: HEIC, min: 1, max: 50, runner: "convert", out: "jpg",
+    fields: [{ name: "quality", kind: "select", choices: ["0.8", "0.6", "0.4"], default: "0.8" }] },
+  { id: "webp-to-png", group: "edit", accept: WEBP, min: 1, max: 50, runner: "convert", out: "png", fields: [] },
   // Segurança
   { id: "protect-pdf", group: "security", accept: PDF, min: 1, max: 1, runner: "server", out: "pdf",
     endpoint: "/api/v1/security/add-password", fixed: { keyLength: "256" },

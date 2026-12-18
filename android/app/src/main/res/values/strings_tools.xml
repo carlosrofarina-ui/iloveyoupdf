@@ -87,6 +87,20 @@
     <string name="ilyp_tool_xml_to_danfe_desc">Transforme o XML da NF-e ou NFC-e em um PDF no layout do DANFE para conferir, imprimir ou arquivar. Vários XMLs de uma vez viram um ZIP. Tudo no seu dispositivo, sem enviar o XML.</string>
     <string name="ilyp_tool_sanitize_pdf_name">Sanitizar PDF</string>
     <string name="ilyp_tool_sanitize_pdf_desc">Remova JavaScript, arquivos anexados, links externos, metadados e conteúdo oculto do PDF, com um relatório do que foi encontrado e removido.</string>
+    <string name="ilyp_tool_heic_to_pdf_name">HEIC para PDF</string>
+    <string name="ilyp_tool_heic_to_pdf_desc">Converta fotos HEIC do iPhone em um PDF, várias de uma vez, direto no navegador: as fotos não saem do seu aparelho.</string>
+    <string name="ilyp_tool_heic_to_jpg_name">HEIC para JPG</string>
+    <string name="ilyp_tool_heic_to_jpg_desc">Transforme fotos HEIC/HEIF do iPhone em JPG compatível com qualquer aparelho, em lote e no navegador.</string>
+    <string name="ilyp_tool_webp_to_pdf_name">WebP para PDF</string>
+    <string name="ilyp_tool_webp_to_pdf_desc">Junte imagens WebP em um PDF, uma página por imagem, sem enviar nada ao servidor.</string>
+    <string name="ilyp_tool_webp_to_png_name">WebP para PNG</string>
+    <string name="ilyp_tool_webp_to_png_desc">Converta imagens WebP em PNG sem perder qualidade e mantendo a transparência, no navegador.</string>
+    <string name="ilyp_tool_tiff_to_pdf_name">TIFF para PDF</string>
+    <string name="ilyp_tool_tiff_to_pdf_desc">Converta TIFF de uma ou várias páginas (inclusive fax e scanner) em PDF, no navegador.</string>
+    <string name="ilyp_tool_pdf_to_png_name">PDF para PNG</string>
+    <string name="ilyp_tool_pdf_to_png_desc">Salve as páginas escolhidas de um PDF como imagens PNG, com resolução ajustável, em um ZIP.</string>
+    <string name="ilyp_tool_pdf_to_svg_name">PDF para SVG</string>
+    <string name="ilyp_tool_pdf_to_svg_desc">Converta cada página de um PDF em um arquivo SVG com o texto selecionável, no navegador.</string>
     <string name="ilyp_field_pageNumbers_label">Dividir depois das páginas</string>
     <string name="ilyp_field_pageNumbers_hint">Ex.: 2,5 cria partes 1–2, 3–5 e o resto</string>
     <string name="ilyp_field_customMode_label">Modo</string>
@@ -124,6 +138,7 @@
     <string name="ilyp_field_dpi_72">72 dpi (tela)</string>
     <string name="ilyp_field_dpi_150">150 dpi</string>
     <string name="ilyp_field_dpi_300">300 dpi (impressão)</string>
+    <string name="ilyp_field_dpi_600">600 dpi (máxima)</string>
     <string name="ilyp_field_position_label">Posição</string>
     <string name="ilyp_field_position_8">Rodapé, centro</string>
     <string name="ilyp_field_position_2">Topo, centro</string>
@@ -178,6 +193,8 @@
     <string name="ilyp_field_removeXMPMetadata_label">Remover metadados XMP</string>
     <string name="ilyp_field_removeXMPMetadata_true">Sim</string>
     <string name="ilyp_field_removeXMPMetadata_false">Não</string>
+    <string name="ilyp_field_pageRange_label">Páginas</string>
+    <string name="ilyp_field_pageRange_hint">Deixe vazio para todas. Exemplo: 1-3,5</string>
     <string name="ilyp_error_unknown_tool">Essa ferramenta não existe.</string>
     <string name="ilyp_error_no_file">Escolha um arquivo para continuar.</string>
     <string name="ilyp_error_too_many_files">Arquivos demais para esta ferramenta. Remova alguns e tente de novo.</string>
