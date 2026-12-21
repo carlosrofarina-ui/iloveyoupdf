@@ -186,7 +186,7 @@ dependencies {
     implementation(libs.camerax.view)
     implementation(libs.coil.compose)
     implementation(libs.acccompanist.permissions)
-    implementation("androidx.documentfile:documentfile:1.0.1")
+    implementation("androidx.documentfile:documentfile:1.1.0")
 
     // Image editor: GPUImage (upstream 2.1.0, ~0.2 MB; the T8RIN 8.x fork needs compileSdk 37
     // + desugaring and drags in androidx.core 1.19) for GL adjustments/filters, EXIF read/strip,
