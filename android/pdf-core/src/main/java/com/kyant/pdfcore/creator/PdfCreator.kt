@@ -68,7 +68,7 @@ class PdfCreatorImpl : PdfCreator {
         val doc = android.graphics.pdf.PdfDocument()
         for (i in 0 until pageCount) {
             val pageInfo = android.graphics.pdf.PdfDocument.PageInfo.Builder(595, 842, i).create()
-            val page = doc.startPage(pageInfo)
+            val page = com.kyant.pdfcore.PdfLogo.startPage(doc, pageInfo)
             page.canvas.drawColor(android.graphics.Color.WHITE)
             doc.finishPage(page)
         }
@@ -90,7 +90,7 @@ class PdfCreatorImpl : PdfCreator {
         val doc = android.graphics.pdf.PdfDocument()
         images.forEachIndexed { index, bitmap ->
             val pageInfo = android.graphics.pdf.PdfDocument.PageInfo.Builder(bitmap.width, bitmap.height, index).create()
-            val page = doc.startPage(pageInfo)
+            val page = com.kyant.pdfcore.PdfLogo.startPage(doc, pageInfo)
             page.canvas.drawBitmap(bitmap, 0f, 0f, null)
             doc.finishPage(page)
         }
@@ -129,7 +129,7 @@ class PdfCreatorImpl : PdfCreator {
         fun startNewPage() {
             currentPage?.let { doc.finishPage(it) }
             val pageInfo = android.graphics.pdf.PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageIndex++).create()
-            currentPage = doc.startPage(pageInfo)
+            currentPage = com.kyant.pdfcore.PdfLogo.startPage(doc, pageInfo)
             canvas = currentPage!!.canvas
             canvas!!.drawColor(android.graphics.Color.WHITE)
             yPos = margin

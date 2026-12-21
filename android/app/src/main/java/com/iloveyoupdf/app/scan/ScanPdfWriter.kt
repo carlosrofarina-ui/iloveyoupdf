@@ -62,7 +62,7 @@ class ScanPdfWriter(private val context: Context) {
                     if (words.isNotEmpty()) drawInvisibleText(cs, words, r)
                 }
             }
-            PdfLogo.draw(doc)
+            com.kyant.pdfcore.PdfLogo.draw(doc)
             doc.save(out)
         }
         return allWords

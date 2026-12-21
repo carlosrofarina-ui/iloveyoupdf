@@ -83,6 +83,7 @@ internal fun plot(d: Drawing, o: PlotOptions, layers: Set<String>): ByteArray {
                 }
             }
         }
+        com.kyant.pdfcore.PdfLogo.draw(doc, extendSheet = true)
         doc.save(bytes)
     }
     return bytes.toByteArray().also { data -> com.kyant.pdfcore.io.PdfLoad.load(data).use { require(it.numberOfPages == 1) } }

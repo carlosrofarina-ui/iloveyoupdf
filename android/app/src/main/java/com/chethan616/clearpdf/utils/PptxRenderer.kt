@@ -1,6 +1,6 @@
 package com.chethan616.clearpdf.utils
 
-import com.iloveyoupdf.app.scan.PdfLogo
+import com.kyant.pdfcore.PdfLogo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas

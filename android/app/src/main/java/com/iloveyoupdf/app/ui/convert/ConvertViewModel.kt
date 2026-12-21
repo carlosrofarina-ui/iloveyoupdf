@@ -1,6 +1,6 @@
 package com.iloveyoupdf.app.ui.convert
 
-import com.iloveyoupdf.app.scan.PdfLogo
+import com.kyant.pdfcore.PdfLogo
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory

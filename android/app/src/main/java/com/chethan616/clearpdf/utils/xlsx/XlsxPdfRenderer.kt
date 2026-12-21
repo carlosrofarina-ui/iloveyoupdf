@@ -1,6 +1,6 @@
 package com.chethan616.clearpdf.utils.xlsx
 
-import com.iloveyoupdf.app.scan.PdfLogo
+import com.kyant.pdfcore.PdfLogo
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument

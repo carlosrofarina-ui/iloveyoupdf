@@ -1,6 +1,6 @@
 package com.chethan616.clearpdf.ui.screen
 
-import com.iloveyoupdf.app.scan.PdfLogo
+import com.kyant.pdfcore.PdfLogo
 import android.content.Context
 import android.graphics.Paint
 import android.graphics.RectF

@@ -31,14 +31,13 @@ enum class PageFormat {
 /** The content box ends above the transparent logo. */
 data class WatermarkLayout(val margin: Float, val height: Float, val logo: Box, val content: Box) {
     companion object {
-        const val HEIGHT_RATIO = 0.03f
         const val MARGIN_RATIO = 0.03f
-        const val ASPECT = 2100f / 396f
 
         fun compute(size: PageSize): WatermarkLayout {
-            val m = MARGIN_RATIO * min(size.width, size.height)
-            val h = minOf(size.height * HEIGHT_RATIO, size.width * 0.30f / ASPECT, 30f)
-            val logo = Box(size.width - m - h * ASPECT, m, size.width - m, m + h)
+            val pos = com.kyant.pdfcore.PdfLogo.layout(size.width, size.height)
+            val m = pos.bottom
+            val h = pos.height
+            val logo = Box(pos.left, m, pos.right, pos.top)
             return WatermarkLayout(m, h, logo, Box(m, logo.top + m / 2, size.width - m, size.height - m))
         }
 
