@@ -1,5 +1,6 @@
 package com.chethan616.clearpdf.utils
 
+import com.kyant.pdfcore.PdfLogo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -63,7 +64,7 @@ internal object PptxRenderer {
         val (slideW, slideH) = pkg.slideSize()
         var pageNumber = 1
         for (path in slides.take(MaxSlides)) {
-            val page = doc.startPage(
+            val page = PdfLogo.startPage(doc,
                 PdfDocument.PageInfo.Builder(Math.round(slideW), Math.round(slideH), pageNumber).create()
             )
             runCatching { pkg.drawSlide(page.canvas, path, pageNumber) }

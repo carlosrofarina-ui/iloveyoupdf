@@ -1,4 +1,5 @@
 "use client";
+import { brandExport, loadLogo } from "@/lib/pdf-logo";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AlertTriangle, CheckCircle2, Download, FileArchive, FileCode2, FileUp, Info, Loader2, ShieldCheck, Trash2, XCircle } from "lucide-react";
@@ -51,7 +52,7 @@ export default function DanfeTool() {
       const r = parseNfeXml(src);
       if (!r.ok) { out.push({ id, file: f.name, ok: false, error: r.error }); continue; }
       try {
-        const pdf = await renderDanfe(r.danfe);
+        const pdf = await brandExport(await renderDanfe(r.danfe), await loadLogo(), true);
         // validate the output before offering it: it must open and have pages
         const pages = (await PDFDocument.load(pdf)).getPageCount();
         if (!pages) throw new Error("empty");

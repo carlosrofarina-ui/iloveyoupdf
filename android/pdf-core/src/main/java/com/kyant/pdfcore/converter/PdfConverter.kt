@@ -65,16 +65,11 @@ class PdfConverterImpl : PdfConverter {
 
                     PDPageContentStream(doc, page).use { content ->
                         val box = page.mediaBox
-                        if (fitToA4) {
-                            val scale = minOf(box.width / bitmap.width, box.height / bitmap.height)
-                            val w = bitmap.width * scale
-                            val h = bitmap.height * scale
-                            val x = (box.width - w) / 2f
-                            val y = (box.height - h) / 2f
-                            content.drawImage(pdImage, x, y, w, h)
-                        } else {
-                            content.drawImage(pdImage, 0f, 0f, box.width, box.height)
-                        }
+                        val available = box.height - com.kyant.pdfcore.PdfLogo.layout(box.width, box.height).footer
+                        val scale = minOf(box.width / bitmap.width, available / bitmap.height)
+                        val w = bitmap.width * scale
+                        val h = bitmap.height * scale
+                        content.drawImage(pdImage, (box.width - w) / 2f, box.height - (available + h) / 2f, w, h)
                     }
                     pages++
                 } finally {
@@ -84,7 +79,7 @@ class PdfConverterImpl : PdfConverter {
             if (pages == 0) throw IllegalStateException("No readable images")
             val out = context.contentResolver.openOutputStream(outputUri)
                 ?: throw IllegalStateException("Cannot write PDF output")
-            out.use { doc.save(it) }
+            out.use { com.kyant.pdfcore.PdfLogo.draw(doc); doc.save(it) }
         } finally {
             doc.close()
         }

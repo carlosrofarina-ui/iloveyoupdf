@@ -24,7 +24,7 @@ object DanfeRenderer {
     private const val H = 841.89f
     private const val M = 14f
     private const val CW = W - 2 * M
-    private const val FOOT = 20f
+    private const val FOOT = 54f
     private const val ADIC_H = 86f
     private val F: PDFont get() = PDType1Font.HELVETICA
     private val B: PDFont get() = PDType1Font.HELVETICA_BOLD
@@ -421,6 +421,7 @@ object DanfeRenderer {
         doc.documentInformation.producer = "iloveyoupdf"
         doc.documentInformation.creator = "iloveyoupdf"
         if (d.model == "65") render65(doc, d) else render55(doc, d)
+        com.kyant.pdfcore.PdfLogo.draw(doc)
         doc.save(out)
         doc.numberOfPages
     }

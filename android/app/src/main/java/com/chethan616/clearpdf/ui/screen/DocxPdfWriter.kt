@@ -1,5 +1,6 @@
 package com.chethan616.clearpdf.ui.screen
 
+import com.kyant.pdfcore.PdfLogo
 import android.content.Context
 import android.graphics.Paint
 import android.graphics.RectF
@@ -91,7 +92,7 @@ private class Exporter(context: Context, private val pkg: DocxPackage, private v
         fun newPage() {
             page?.let(doc::finishPage)
             number++
-            page = doc.startPage(PdfDocument.PageInfo.Builder(pageW.roundToInt(), pageH.roundToInt(), number).create())
+            page = PdfLogo.startPage(doc, PdfDocument.PageInfo.Builder(pageW.roundToInt(), pageH.roundToInt(), number).create())
             y = top
             fresh = true
         }

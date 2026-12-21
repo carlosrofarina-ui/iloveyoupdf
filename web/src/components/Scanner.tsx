@@ -190,7 +190,7 @@ export default function Scanner({ relay }: { relay?: string } = {}) {
     setError(null);
     results.forEach((r) => URL.revokeObjectURL(r.url));
     setResults([]);
-    const symbol = new Uint8Array(await (await fetch("/brand-symbol.png")).arrayBuffer());
+    const symbol = new Uint8Array(await (await fetch("/pdf-logo.png")).arrayBuffer());
     const [scale, q] = QUALITY[quality];
     const out: ScanPage[] = [];
     for (let i = 0; i < pages.length; i++) {

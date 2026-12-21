@@ -1,0 +1,1 @@
+• New scans and PDF conversions now show the complete logo with a QR code in a separate footer, keeping document content visible.

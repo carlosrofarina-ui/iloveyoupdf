@@ -1,4 +1,5 @@
 "use client";
+import { brandExport, loadLogo } from "@/lib/pdf-logo";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { loadPdfjs } from "@/lib/sign/browser";
 import { zip } from "@/lib/scan/zip";
@@ -149,7 +150,7 @@ export async function convert(
   onProgress({ done: files.length, total: files.length });
   if (spec.to === "pdf" && pdfPages.length) {
     const name = files.length === 1 ? outName(files[0].name, "pdf") : `iloveyoupdf-${toolId.replace(/-to-pdf$/, "")}.pdf`;
-    outputs.push({ name, blob: new Blob([await imagesToPdf(pdfPages) as BlobPart], { type: MIME.pdf }) });
+    outputs.push({ name, blob: new Blob([await brandExport(await imagesToPdf(pdfPages), await loadLogo()) as BlobPart], { type: MIME.pdf }) });
   }
   return { outputs, failed };
 }

@@ -1,5 +1,6 @@
 package com.chethan616.clearpdf.util
 
+import com.kyant.pdfcore.PdfLogo
 import android.content.Context
 import android.graphics.pdf.PdfDocument
 import android.net.Uri
@@ -90,7 +91,7 @@ object HtmlToPdfConverter {
         try {
             while (y < contentHeight) {
                 val pageInfo = PdfDocument.PageInfo.Builder(PAGE_W, PAGE_H, pageNum).create()
-                val page = doc.startPage(pageInfo)
+                val page = PdfLogo.startPage(doc, pageInfo)
                 val canvas = page.canvas
                 canvas.save()
                 canvas.translate(0f, -y.toFloat())

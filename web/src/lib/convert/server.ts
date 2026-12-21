@@ -163,11 +163,14 @@ export async function convertTool(toolId: string, input: FormData, upstream: Ups
   if (!accepted(tool, file)) return fail("bad_type", 400);
   try {
     const out = await run(tool, file, input, upstream);
-    return new Response(out.body as BodyInit, {
+    const body = out.type === "application/pdf"
+      ? await (await import("../pdf-logo-server")).brandConversion(out.body)
+      : out.body;
+    return new Response(body as BodyInit, {
       status: 200,
       headers: {
         "content-type": out.type,
-        "content-length": String(out.body.length),
+        "content-length": String(body.length),
         "cache-control": "no-store",
         "content-disposition": attachment(null, out.name),
         "x-content-type-options": "nosniff",

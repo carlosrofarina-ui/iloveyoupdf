@@ -1,4 +1,5 @@
 "use client";
+import { brandExport, loadLogo } from "@/lib/pdf-logo";
 import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Download, FileUp, ShieldCheck } from "lucide-react";
@@ -86,7 +87,7 @@ export default function CadTool({ toolId }: { toolId: string }) {
           await task.destroy();
         }
       } else if (drawing) {
-        const bytes = await toPdf(drawing, options);
+        const bytes = await brandExport(await toPdf(drawing, options), await loadLogo());
         setResult(
           URL.createObjectURL(
             new Blob([new Uint8Array(bytes)], { type: "application/pdf" }),

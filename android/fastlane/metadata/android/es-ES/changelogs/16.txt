@@ -1,0 +1,1 @@
+• Los nuevos PDF escaneados o convertidos muestran el logotipo completo con código QR en un pie de página separado, sin tapar el contenido.

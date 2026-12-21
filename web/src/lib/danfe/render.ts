@@ -11,7 +11,7 @@ import { FREIGHT, PAYMENT, type Danfe, type Item } from "./nfe-xml";
 import { formatDoc, formatKey } from "@/lib/invoice/nfe";
 
 const W = 595.28, H = 841.89, M = 14, CW = W - 2 * M;
-const FOOT = 20;
+const FOOT = 54; // disclaimer, page number and full logo
 const BLACK = rgb(0, 0, 0), GRAY = rgb(0.35, 0.35, 0.35), LIGHT = rgb(0.85, 0.85, 0.85);
 export const DISCLAIMER = "Visualização auxiliar gerada a partir do XML (iloveyoupdf). Não substitui o DANFE oficial emitido pelo contribuinte; confira a autenticidade no portal da NF-e.";
 

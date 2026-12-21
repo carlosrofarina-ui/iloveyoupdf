@@ -28,6 +28,11 @@ class ScanPdfWriterTest {
         Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { eraseColor(color) }
 
     private fun textOfEachPage(file: File): List<String> = PDDocument.load(file).use { doc ->
+        for (page in doc.pages) {
+            val images = page.resources.xObjectNames.map { page.resources.getXObject(it) }
+                .filterIsInstance<com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject>()
+            assertEquals(1, images.count { it.width == 2100 && it.height == 396 })
+        }
         (1..doc.numberOfPages).map { n ->
             PDFTextStripper().apply { startPage = n; endPage = n }.getText(doc)
         }
@@ -39,18 +44,18 @@ class ScanPdfWriterTest {
         return out
     }
 
-    @Test fun everyPageCarriesTheWatermarkTextA4() {
+    @Test fun everyPageCarriesTheLogoA4() {
         val file = write(PageFormat.A4, listOf(page(600, 800, Color.WHITE), page(800, 600, Color.LTGRAY), page(500, 700, Color.BLUE)))
         val texts = textOfEachPage(file)
         assertEquals(3, texts.size)
-        texts.forEach { assertTrue("watermark on every page: $it", it.contains("iloveyoupdf.org")) }
+        texts.forEach { assertTrue("watermark on every page: $it", !it.contains("iloveyoupdf.org")) }
     }
 
-    @Test fun everyPageCarriesTheWatermarkTextLetterAndFit() {
+    @Test fun everyPageCarriesTheLogoLetterAndFit() {
         for (format in listOf(PageFormat.LETTER, PageFormat.FIT)) {
             val texts = textOfEachPage(write(format, listOf(page(600, 800, Color.WHITE), page(640, 480, Color.RED))))
             assertEquals(2, texts.size)
-            texts.forEach { assertTrue("$format: $it", it.contains("iloveyoupdf.org")) }
+            texts.forEach { assertTrue("$format: $it", !it.contains("iloveyoupdf.org")) }
         }
     }
 
@@ -74,7 +79,7 @@ class ScanPdfWriterTest {
         files.forEach { f ->
             val texts = textOfEachPage(f)
             assertEquals(1, texts.size)
-            assertTrue(texts[0].contains("iloveyoupdf.org"))
+            assertTrue(!texts[0].contains("iloveyoupdf.org"))
         }
     }
 
@@ -84,7 +89,7 @@ class ScanPdfWriterTest {
         val pages = listOf(page(600, 800, Color.WHITE), page(600, 800, Color.GRAY))
         val files = ScanExporter(context, dir).export(pages.map { b -> { b } }, ExportSettings(), now)
         assertEquals(listOf("iloveyoupdf.org-2026-12-11_02-35-07.pdf"), files.map { it.name })
-        assertEquals(2, textOfEachPage(files[0]).count { it.contains("iloveyoupdf.org") })
+        assertEquals(2, textOfEachPage(files[0]).count { !it.contains("iloveyoupdf.org") })
     }
 
     @Test fun perspectiveCropStraightensToQuadSize() {

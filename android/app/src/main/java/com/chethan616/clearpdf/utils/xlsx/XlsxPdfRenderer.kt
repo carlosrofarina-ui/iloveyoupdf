@@ -1,5 +1,6 @@
 package com.chethan616.clearpdf.utils.xlsx
 
+import com.kyant.pdfcore.PdfLogo
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
@@ -47,7 +48,7 @@ object XlsxPdfRenderer {
             for (band in bands) {
                 var r = 0
                 while (r < usedRows) {
-                    val page = doc.startPage(PdfDocument.PageInfo.Builder(PageW, PageH, pageNo++).create())
+                    val page = PdfLogo.startPage(doc, PdfDocument.PageInfo.Builder(PageW, PageH, pageNo++).create())
                     val canvas = page.canvas
                     canvas.drawColor(0xFFFFFFFF.toInt())
                     canvas.drawText(sheet.name, Margin, Margin + 10f, titlePaint)

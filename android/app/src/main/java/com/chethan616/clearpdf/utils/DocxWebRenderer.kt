@@ -1,5 +1,6 @@
 package com.chethan616.clearpdf.utils
 
+import com.kyant.pdfcore.PdfLogo
 import android.content.Context
 import android.graphics.pdf.PdfDocument
 import android.os.Bundle
@@ -273,7 +274,7 @@ internal object DocxWebRenderer {
             var y = 0
             var pageNumber = 1
             while (y < contentHeight && pageNumber <= MaxSlicedPages) {
-                val page = document.startPage(
+                val page = PdfLogo.startPage(document,
                     PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNumber).create()
                 )
                 page.canvas.save()

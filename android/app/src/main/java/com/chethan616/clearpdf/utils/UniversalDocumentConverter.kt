@@ -1,5 +1,6 @@
 package com.chethan616.clearpdf.utils
 
+import com.kyant.pdfcore.PdfLogo
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.graphics.Color
@@ -71,7 +72,7 @@ object UniversalDocumentConverter {
             BitmapFactory.decodeStream(it) ?: throw IllegalStateException("Invalid image")
         }
         val pdfDoc = PdfDocument()
-        val page = pdfDoc.startPage(PdfDocument.PageInfo.Builder(bitmap.width, bitmap.height, 1).create())
+        val page = PdfLogo.startPage(pdfDoc, PdfDocument.PageInfo.Builder(bitmap.width, bitmap.height, 1).create())
         page.canvas.drawBitmap(bitmap, 0f, 0f, null)
         pdfDoc.finishPage(page)
         bitmap.recycle()
@@ -578,13 +579,13 @@ object UniversalDocumentConverter {
         val pdfDoc = PdfDocument()
         var pageNum = 1
         var y = MARGIN
-        var page = pdfDoc.startPage(PdfDocument.PageInfo.Builder(PAGE_W, PAGE_H, pageNum).create())
+        var page = PdfLogo.startPage(pdfDoc, PdfDocument.PageInfo.Builder(PAGE_W, PAGE_H, pageNum).create())
         var canvas = page.canvas
 
         fun newPage() {
             pdfDoc.finishPage(page)
             pageNum++
-            page = pdfDoc.startPage(PdfDocument.PageInfo.Builder(PAGE_W, PAGE_H, pageNum).create())
+            page = PdfLogo.startPage(pdfDoc, PdfDocument.PageInfo.Builder(PAGE_W, PAGE_H, pageNum).create())
             canvas = page.canvas
             y = MARGIN
         }

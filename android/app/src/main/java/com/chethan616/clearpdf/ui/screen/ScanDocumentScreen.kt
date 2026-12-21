@@ -550,7 +550,7 @@ private suspend fun savePagesAsPdf(context: Context, uris: List<Uri>, filter: Sc
                     val pageInfo = PdfDocument.PageInfo.Builder(
                         bitmap.width, bitmap.height, index + 1
                     ).create()
-                    val page = pdfDocument.startPage(pageInfo)
+                    val page = com.kyant.pdfcore.PdfLogo.startPage(pdfDocument, pageInfo)
                     page.canvas.drawBitmap(bitmap, 0f, 0f, null)
                     pdfDocument.finishPage(page)
                     if (bitmap !== originalBitmap) bitmap.recycle()

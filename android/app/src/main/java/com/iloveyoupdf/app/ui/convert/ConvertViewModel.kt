@@ -1,5 +1,6 @@
 package com.iloveyoupdf.app.ui.convert
 
+import com.kyant.pdfcore.PdfLogo
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -141,7 +142,7 @@ class ConvertViewModel(app: Application) : AndroidViewModel(app) {
                         OutKind.PDF -> {
                             val k = minOf(1f, 14400f / maxOf(bmp.width, bmp.height))
                             val w = maxOf(1, (bmp.width * k).toInt()); val h = maxOf(1, (bmp.height * k).toInt())
-                            val page = pdf!!.startPage(PdfDocument.PageInfo.Builder(w, h, ++pageNo).create())
+                            val page = PdfLogo.startPage(pdf!!, PdfDocument.PageInfo.Builder(w, h, ++pageNo).create())
                             page.canvas.drawBitmap(bmp, null, Rect(0, 0, w, h), null)
                             pdf.finishPage(page)
                         }

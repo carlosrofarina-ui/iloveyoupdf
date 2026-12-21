@@ -110,7 +110,7 @@ class ScanDecodeTest {
         assertTrue(files[0].name, files[0].name.matches(Regex("""iloveyoupdf\.org-\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}\.pdf""")))
         PDDocument.load(files[0]).use { doc ->
             assertEquals(2, doc.numberOfPages)
-            assertTrue(PDFTextStripper().getText(doc).contains("iloveyoupdf.org"))
+            assertTrue(!PDFTextStripper().getText(doc).contains("iloveyoupdf.org"))
         }
         assertFalse("no .txt without OCR text", File(out, files[0].nameWithoutExtension + ".txt").exists())
     }

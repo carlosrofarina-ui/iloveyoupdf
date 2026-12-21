@@ -2,8 +2,6 @@ package com.iloveyoupdf.app.scan
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import com.chethan616.clearpdf.R
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
@@ -11,9 +9,6 @@ import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
 import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
 import com.tom_roush.pdfbox.pdmodel.font.PDType1Font
 import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
-import com.tom_roush.pdfbox.pdmodel.graphics.image.LosslessFactory
-import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
-import com.tom_roush.pdfbox.pdmodel.graphics.state.PDExtendedGraphicsState
 import com.tom_roush.pdfbox.pdmodel.graphics.state.RenderingMode
 import com.tom_roush.pdfbox.util.Matrix
 import com.kyant.pdfcore.searchable.InvisibleWord
@@ -21,7 +16,7 @@ import java.io.OutputStream
 
 /**
  * Writes page images to a PDF, one image per page, each with the iloveyoupdf.org watermark
- * (brand symbol + text, bottom-right, 60% opacity, ~3% of the page height) per [WatermarkLayout].
+ * (full transparent logo, bottom-right, ~3% of the page height) per [WatermarkLayout].
  */
 class ScanPdfWriter(private val context: Context) {
 
@@ -49,13 +44,6 @@ class ScanPdfWriter(private val context: Context) {
         val allWords = mutableListOf<List<InvisibleWord>>()
         PDFBoxResourceLoader.init(context.applicationContext)
         PDDocument().use { doc ->
-            val symbolBmp = BitmapFactory.decodeResource(context.resources, R.drawable.ilyp_watermark_symbol)
-            val symbol = LosslessFactory.createFromImage(doc, symbolBmp)
-            val font = PDType1Font.HELVETICA_BOLD
-            val alpha = PDExtendedGraphicsState().apply {
-                nonStrokingAlphaConstant = WatermarkLayout.OPACITY
-                strokingAlphaConstant = WatermarkLayout.OPACITY
-            }
             for ((index, make) in pages.withIndex()) {
                 val bitmap = make()
                 val size = format.pageSize(bitmap.width, bitmap.height)
@@ -72,27 +60,12 @@ class ScanPdfWriter(private val context: Context) {
                     val r = WatermarkLayout.fit(image.width, image.height, layout.content)
                     cs.drawImage(image, r.left, r.bottom, r.width, r.height)
                     if (words.isNotEmpty()) drawInvisibleText(cs, words, r)
-                    drawWatermark(cs, layout, symbol, font, alpha)
                 }
             }
+            com.kyant.pdfcore.PdfLogo.draw(doc)
             doc.save(out)
         }
         return allWords
-    }
-
-    private fun drawWatermark(
-        cs: PDPageContentStream, l: WatermarkLayout, symbol: PDImageXObject, font: PDType1Font, alpha: PDExtendedGraphicsState,
-    ) {
-        cs.saveGraphicsState()
-        cs.setGraphicsStateParameters(alpha)
-        cs.drawImage(symbol, l.symbol.left, l.symbol.bottom, l.symbol.width, l.symbol.height)
-        cs.beginText()
-        cs.setFont(font, l.fontSize)
-        cs.setNonStrokingColor(0x1B / 255f, 0x25 / 255f, 0x39 / 255f) // brand navy
-        cs.newLineAtOffset(l.text.left, l.baseline)
-        cs.showText(WatermarkLayout.TEXT)
-        cs.endText()
-        cs.restoreGraphicsState()
     }
 
     private fun drawInvisibleText(cs: PDPageContentStream, words: List<InvisibleWord>, r: Box) {

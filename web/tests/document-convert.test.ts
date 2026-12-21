@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { zip } from "@/lib/scan/zip";
 import { describe, expect, it } from "vitest";
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument, PDFName } from "pdf-lib";
 import { decodeCsv, detectSeparator, parseCsv, readCsv } from "@/lib/convert/csv";
 import { csvToPdf, isLandscape, winAnsi } from "@/lib/convert/csvpdf";
 import { markdownToHtml, mdDocument } from "@/lib/convert/md";
@@ -122,7 +122,8 @@ describe("convert route", () => {
     ]);
     const pdf = await (await PDFDocument.create()).save();
     const forward = await convertTool("epub-to-pdf", form("book.epub", epub), async () => new Response(Buffer.from(pdf)));
-    expect(new Uint8Array(await forward.arrayBuffer())).toEqual(pdf);
+    const converted = await PDFDocument.load(await forward.arrayBuffer());
+    expect(converted.getPage(0).node.has(PDFName.of("ILYPLogo"))).toBe(true);
     const reverse = await convertTool("pdf-to-epub", form("book.pdf", pdf), async () => new Response(Buffer.from(epub)));
     expect(reverse.headers.get("content-type")).toBe("application/epub+zip");
     expect(new Uint8Array(await reverse.arrayBuffer())).toEqual(epub);
