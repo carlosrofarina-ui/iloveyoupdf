@@ -1,0 +1,1 @@
+• Os novos PDFs digitalizados ou convertidos exibem a logo completa com QR Code em um rodapé separado, sem cobrir o conteúdo.
