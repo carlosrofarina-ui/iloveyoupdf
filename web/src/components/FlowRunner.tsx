@@ -21,7 +21,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const exec: Exec = async (st, input) => {
   if (st.tool === SCAN) {
     const [{ autoQuad, loadImage, render, toJpeg, MAX_SIDE }, { buildPdf }] = await Promise.all([import("@/lib/scan/browser"), import("@/lib/scan/pdf")]);
-    const symbol = new Uint8Array(await (await fetch("/brand-symbol.png")).arrayBuffer());
+    const symbol = new Uint8Array(await (await fetch("/pdf-logo.png")).arrayBuffer());
     const pages = [];
     for (const f of input) {
       const src = await loadImage(f.blob);

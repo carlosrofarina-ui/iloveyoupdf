@@ -90,7 +90,7 @@ describe("scanner modes", () => {
   });
 
   it("ID: front + back pairs become one A4 page each", async () => {
-    const symbol = new Uint8Array(fs.readFileSync(path.join(__dirname, "../public/brand-symbol.png")));
+    const symbol = new Uint8Array(fs.readFileSync(path.join(__dirname, "../public/pdf-logo.png")));
     const jpeg = new Uint8Array(fs.readFileSync(path.join(__dirname, "../e2e/fixtures/doc-angle-1.jpg")));
     const side = { jpeg, width: 856, height: 540 };
     const pdf = await buildIdPdf([[side, side], [side, undefined]], symbol);

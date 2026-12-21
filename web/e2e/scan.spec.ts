@@ -14,7 +14,8 @@ async function pdfPagesHaveMark(bytes: Uint8Array) {
   return doc.getPages().map((p) => {
     const c = p.node.get(PDFName.of("Contents"));
     const refs = c instanceof PDFArray ? c.asArray() : [c];
-    return refs.map((r) => Buffer.from(decodePDFRawStream(doc.context.lookup(r!) as PDFRawStream).decode()).toString("latin1")).join("").toUpperCase().includes(HEX);
+    const stream = refs.map((r) => Buffer.from(decodePDFRawStream(doc.context.lookup(r!) as PDFRawStream).decode()).toString("latin1")).join("").toUpperCase();
+    return p.node.has(PDFName.of("ILYPLogo")) && !stream.includes(HEX);
   });
 }
 

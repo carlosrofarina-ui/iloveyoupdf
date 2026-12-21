@@ -79,7 +79,7 @@ test("scan modes: OCR right after scanning gives a searchable PDF (Stirling)", a
   const doc = await pdfjs.getDocument({ data: bytes.slice() }).promise;
   const text = (await (await doc.getPage(1)).getTextContent()).items.map((i) => ("str" in i ? i.str : "")).join(" ");
   expect(text.toUpperCase()).toContain("INVOICE");
-  expect(text).toContain("iloveyoupdf.org"); // watermark added after the OCR
+  expect(text).not.toContain("iloveyoupdf.org"); // logo has no duplicate text layer
 });
 
 for (const [device, viewport] of Object.entries({ desktop: { width: 1440, height: 1000 }, mobile: { width: 390, height: 844 } }))

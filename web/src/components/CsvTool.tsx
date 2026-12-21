@@ -1,4 +1,5 @@
 "use client";
+import { brandExport, loadLogo } from "@/lib/pdf-logo";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Download, FileSpreadsheet, FileUp, Loader2, RotateCcw } from "lucide-react";
@@ -48,7 +49,8 @@ export default function CsvTool({ maxMb }: { maxMb: number }) {
     setBusy(true); setError(null);
     try {
       const base = file.name.replace(/\.[^.]+$/, "") || "tabela";
-      const bytes = await csvToPdf(table, { orientation: values.orientation as Orientation, monospace: values.monospace === "true" }, base);
+      const raw = await csvToPdf(table, { orientation: values.orientation as Orientation, monospace: values.monospace === "true" }, base);
+      const bytes = await brandExport(raw, await loadLogo());
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       const pages = await assertPdf(blob);
       setResult({ url: URL.createObjectURL(blob), name: `${base}.pdf`, pages });

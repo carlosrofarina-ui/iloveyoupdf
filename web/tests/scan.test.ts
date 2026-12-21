@@ -1,31 +1,25 @@
 import { describe, it, expect } from "vitest";
 import fs from "fs";
 import path from "path";
-import { PDFDocument, PDFRawStream, PDFArray, PDFName, decodePDFRawStream, StandardFonts } from "pdf-lib";
-import { WATERMARK_TEXT, WM, buildPdf, pageSizeFor, watermarkLayout } from "@/lib/scan/pdf";
+import { PDFDocument, PDFRawStream, PDFArray, PDFName, decodePDFRawStream } from "pdf-lib";
+import { WATERMARK_TEXT, buildPdf, pageSizeFor, watermarkPdf } from "@/lib/scan/pdf";
+import { watermarkLayout } from "@/lib/pdf-logo";
 import { applyFilter, boundingRect, detectQuad, homography, applyH, moveCorner, quadSize, toGray, warp, type Quad, type Rgba } from "@/lib/scan/geometry";
 import { zip, crc32 } from "@/lib/scan/zip";
 import { outputNames } from "@/lib/scan/names";
 
-const symbol = new Uint8Array(fs.readFileSync(path.join(__dirname, "../public/brand-symbol.png")));
+const symbol = new Uint8Array(fs.readFileSync(path.join(__dirname, "../public/pdf-logo.png")));
 const jpeg = new Uint8Array(fs.readFileSync(path.join(__dirname, "../e2e/fixtures/doc-angle-1.jpg")));
 
 describe("watermark layout", () => {
-  const measure = (s: number) => s * 6; // fake text width
   it.each([[595.28, 841.89], [612, 792], [841.89, 595.28], [300, 900]])("sits bottom-right inside the margin on %sx%s", (w, h) => {
-    const l = watermarkLayout(w, h, measure, 256 / 224);
-    const margin = Math.max(WM.minMargin, Math.min(w, h) * WM.marginRatio);
-    expect(l.height).toBeCloseTo(h * 0.03, 5);
+    const l = watermarkLayout(w, h);
+    const margin = Math.min(w, h) * 0.03;
+    expect(l.width / l.height).toBeCloseTo(2100 / 396);
     expect(l.x + l.width).toBeCloseTo(w - margin, 5);
     expect(l.y).toBeCloseTo(margin, 5);
     expect(l.x).toBeGreaterThan(w / 2); // right half
-    expect(l.symbol.x).toBe(l.x);
-    expect(l.text.x).toBeGreaterThan(l.symbol.x + l.symbol.width);
-    expect(l.text.x + l.text.width).toBeCloseTo(w - margin, 5);
-    expect(l.text.y).toBeGreaterThanOrEqual(l.y);
-    expect(l.text.size).toBeLessThan(l.height);
   });
-  it("uses ~60% opacity", () => expect(WM.opacity).toBe(0.6));
 });
 
 async function pageTexts(bytes: Uint8Array) {
@@ -41,38 +35,30 @@ async function pageTexts(bytes: Uint8Array) {
 }
 
 describe("buildPdf", () => {
-  it.each(["a4", "letter", "fit"] as const)("puts %s pages with the watermark text on every page", async (size) => {
+  it.each(["a4", "letter", "fit"] as const)("puts %s pages with the full logo on every page", async (size) => {
     const bytes = await buildPdf([{ jpeg, width: 1200, height: 1600 }, { jpeg, width: 1200, height: 1600 }, { jpeg, width: 1200, height: 1600 }], size, symbol);
     const doc = await PDFDocument.load(bytes);
     expect(doc.getPageCount()).toBe(3);
     const hex = Buffer.from(WATERMARK_TEXT, "latin1").toString("hex").toUpperCase();
     const texts = await pageTexts(bytes);
     for (const t of texts) {
-      expect(t.toUpperCase()).toContain(hex);
-      expect(t).toMatch(/Do/); // symbol image drawn
+      expect(t.toUpperCase()).not.toContain(hex);
+      expect(t.match(/ Do/g)).toHaveLength(2);
     }
     const [w, h] = pageSizeFor(size, 1200, 1600);
     expect(doc.getPage(0).getSize().width).toBeCloseTo(w, 1);
     expect(doc.getPage(0).getSize().height).toBeCloseTo(h, 1);
   });
 
-  it("draws the text at the computed position and size", async () => {
-    const bytes = await buildPdf([{ jpeg, width: 1200, height: 1600 }], "a4", symbol);
-    const [t] = await pageTexts(bytes);
-    const tmp = await PDFDocument.create();
-    const font = await tmp.embedFont(StandardFonts.Helvetica);
-    const l = watermarkLayout(595.28, 841.89, (s) => font.widthOfTextAtSize(WATERMARK_TEXT, s), 256 / 224);
-    const tf = t.match(/\/Helvetica\S* ([\d.]+) Tf/)!;
-    const tm = t.match(/1 0 0 1 ([\d.]+) ([\d.]+) Tm/)!;
-    expect(+tf[1]).toBeCloseTo(l.text.size, 3);
-    expect(+tm[1]).toBeCloseTo(l.text.x, 3);
-    expect(+tm[2]).toBeCloseTo(l.text.y, 3);
-    // symbol: placed with a cm at (x, y), then scaled to (w, h)
-    const sym = t.match(/gs\s+1 0 0 1 ([\d.]+) ([\d.]+) cm\s+1 0 0 1 0 0 cm\s+([\d.]+) 0 0 ([\d.]+) 0 0 cm\s+1 0 0 1 0 0 cm\s+\/Image\S+ Do/)!;
-    expect(+sym[1]).toBeCloseTo(l.symbol.x, 3);
-    expect(+sym[2]).toBeCloseTo(l.symbol.y, 3);
-    expect(+sym[4]).toBeCloseTo(841.89 * 0.03, 3);
-    expect(t).toMatch(/\/GS\S+ gs/); // opacity graphics state
+  it("reserves space before OCR and brands the result only once", async () => {
+    const clean = await buildPdf([{ jpeg, width: 1200, height: 1600 }], "a4", symbol, false);
+    const once = await watermarkPdf(clean, symbol);
+    expect(await watermarkPdf(once, symbol)).toBe(once);
+    const [stream] = await pageTexts(once);
+    expect(stream.match(/ Do/g)).toHaveLength(2);
+    const logo = watermarkLayout(595.28, 841.89);
+    expect(stream).toContain(`1 0 0 1 ${logo.x} ${logo.y} cm`);
+    expect(Buffer.from(once).toString("latin1")).toContain("/SMask");
   });
 
   it("orients A4 to the image", () => {

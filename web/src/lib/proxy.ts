@@ -80,6 +80,11 @@ export async function proxyTool(toolId: string, req: Request, fetchImpl: typeof 
   });
   headers.set("content-disposition", attachment(res.headers.get("content-disposition"), `iloveyoupdf-${toolId}.${built.out}`));
   headers.set("x-content-type-options", "nosniff");
+  if (getTool(toolId)?.group === "toPdf" && built.out === "pdf") {
+    const { brandConversion } = await import("./pdf-logo-server");
+    const bytes = await brandConversion(new Uint8Array(await res.arrayBuffer()));
+    return new Response(bytes as BodyInit, { status: 200, headers });
+  }
   return new Response(res.body, { status: 200, headers });
 }
 
