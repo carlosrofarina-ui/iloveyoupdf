@@ -47,17 +47,14 @@ class ScanLogicTest {
         // ~3% of the page height
         assertEquals(size.height * 0.03f, l.height, 0.01f)
         // bottom-right, inside the safety margin
-        assertTrue(l.text.right <= size.width - l.margin + 0.01f)
-        assertTrue(l.symbol.bottom >= l.margin - 0.01f)
-        assertTrue("symbol left of text", l.symbol.right <= l.text.left)
-        assertEquals(l.symbol.bottom, l.text.bottom, 0.01f)
-        assertEquals(l.height, l.symbol.height, 0.01f)
+        assertTrue(l.logo.right <= size.width - l.margin + 0.01f)
+        assertTrue(l.logo.bottom >= l.margin - 0.01f)
+        assertEquals(2100f / 396f, l.logo.width / l.logo.height, 0.01f)
         // in the right half and the bottom band
-        assertTrue(l.symbol.left > size.width / 2)
-        assertTrue(l.symbol.top < size.height * 0.1f)
+        assertTrue(l.logo.left > size.width / 2)
+        assertTrue(l.logo.top < size.height * 0.1f)
         // never overlaps the content box (PDF coordinates: y up)
-        assertTrue("content above watermark", l.content.bottom >= l.symbol.top + l.margin / 2 - 0.01f)
-        assertEquals(0.6f, l.opacity, 0.001f)
+        assertTrue("content above watermark", l.content.bottom >= l.logo.top + l.margin / 2 - 0.01f)
     }
 
     @Test fun watermarkOnA4() = checkWatermark(PageFormat.A4.pageSize(1000, 1414))

@@ -1,5 +1,6 @@
 package com.chethan616.clearpdf.ui.viewmodel
 
+import com.iloveyoupdf.app.scan.PdfLogo
 import android.app.Application
 import android.content.Context
 import android.graphics.Bitmap
@@ -562,7 +563,7 @@ class ImageEditorViewModel(app: Application) : AndroidViewModel(app) {
                 val bmp = renderFullResolution() ?: return@runCatching null
                 withContext(Dispatchers.IO) {
                     val pdf = android.graphics.pdf.PdfDocument()
-                    val page = pdf.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(bmp.width, bmp.height, 1).create())
+                    val page = PdfLogo.startPage(pdf, android.graphics.pdf.PdfDocument.PageInfo.Builder(bmp.width, bmp.height, 1).create())
                     page.canvas.drawColor(android.graphics.Color.WHITE)
                     page.canvas.drawBitmap(bmp, 0f, 0f, null)
                     pdf.finishPage(page)
